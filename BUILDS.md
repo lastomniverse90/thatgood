@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 68 · Dec 18, 2026
+- Tapping the current tab glides back to the top
+
 ## Build 67 · Dec 18, 2026
 - Half card shows the artist page behind it; For you top 3 matches Home and holds all day; more full-size covers
 
