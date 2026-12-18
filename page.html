@@ -472,6 +472,9 @@ html{overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adjust:100%;text-siz
 .listen .chev{width:18px;height:18px;fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .ptabs{margin-top:26px;gap:6px}.ptabs .kpill{padding:0 12px;font-size:14px;gap:6px;min-height:38px}.ptabs .kpill small{min-width:18px;height:18px;padding:0 5px}
 .lib .libstack.sm{width:74px}
+
+.sorts{margin-top:14px;gap:6px}.sorts .kpill{min-height:34px;padding:0 13px;font-size:13px}
+.sorts .kpill[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 22%,var(--card));color:var(--ink);border-color:color-mix(in srgb,var(--acc) 55%,transparent)}
 @media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
 </style>
 </head>
@@ -494,7 +497,7 @@ html{overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adjust:100%;text-siz
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 26;
+const BUILD = 27;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Punk & rock", "Electronic"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99"];
@@ -712,26 +715,39 @@ const results = () => { const s = q.trim().toLowerCase();
   ${list.length ? `<div class="grid">${list.map(a => tile(a, "AOTY " + a.r)).join("")}</div>` : `<div class="empty">Nothing in the crate matches “${esc(q)}”.</div>`}`; };
 
 // ---------- Profile ----------
-let pTab = "diary", pView = null, libSort = "recent";
+const PVIEWS = ["albums", "artists", "unrated", "listen"];
+function viewOf() { const [t, v] = location.hash.slice(1).split("/"); return t === "profile" && PVIEWS.includes(v) ? v : null; }
+let pTab = "diary", pView = viewOf(), pPushed = false;
+let pScroll = null;
+const openView = v => { pPushed = true; pScroll = scrollY; location.hash = "profile/" + v; };
+const leaveView = () => { if (pPushed && history.length > 1) { pPushed = false; history.back(); } else location.replace("#profile"); };
+// sorting for every list on the profile
+const pSorts = { albums: "new", unrated: "new", listen: "new", artists: "az", diary: "new", ratings: "top", reviews: "new", later: "new" };
+const whenOf = { albums: a => mine(a).saved ?? 0, unrated: a => mine(a).saved ?? 0, listen: a => laterAt(a), later: a => laterAt(a), diary: a => mine(a).logged ?? 0, ratings: a => (mine(a).on ?? 0) * 864e5 + (mine(a).logged ?? 0) % 864e5, reviews: a => mine(a).reviewed ?? 0 };
+const laterAt = a => { const v = mine(a).later; return v === true ? 0 : v ?? 0; };
+const sortBy = (key, list) => { const k = pSorts[key], w = whenOf[key];
+  const cmp = { new: (a, b) => w(b) - w(a), old: (a, b) => w(a) - w(b), az: (a, b) => a.artist.localeCompare(b.artist) || a.title.localeCompare(b.title), za: (a, b) => b.artist.localeCompare(a.artist) || a.title.localeCompare(b.title), top: (a, b) => (mine(b).stars ?? 0) - (mine(a).stars ?? 0) || b.r - a.r }[k];
+  return list.slice().sort(cmp); };
+const sortBar = (key, top = false, artists = false) => { const opts = [["new", artists ? "Newest followed" : "Newest"], ["old", "Oldest"], ["az", artists ? "A–Z" : "Artist A–Z"], ["za", artists ? "Z–A" : "Artist Z–A"]]; if (top) opts.unshift(["top", "Top rated"]);
+  return `<div class="kpills sorts" role="group" aria-label="Sort">${opts.map(([v, l]) => `<button class="kpill" data-sort="${key}:${v}" aria-pressed="${pSorts[key] === v}">${l}</button>`).join("")}</div>`; };
 const libAlbums = () => ALL().filter(a => mine(a).saved);
 const unrated = () => libAlbums().filter(a => !mine(a).stars).sort((a, b) => mine(b).saved - mine(a).saved);
 const libPage = () => { const back = `<button class="backlink" id="pback" style="margin-top:4px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Profile</button>`;
   if (pView === "albums") { const list = libAlbums(), n = list.length;
-    const by = { recent: (a, b) => mine(b).saved - mine(a).saved, title: (a, b) => a.title.localeCompare(b.title), artist: (a, b) => a.artist.localeCompare(b.artist) || a.title.localeCompare(b.title), rating: (a, b) => (mine(b).stars ?? 0) - (mine(a).stars ?? 0) || mine(b).saved - mine(a).saved }[libSort];
     return back + `<h1 style="margin-top:6px">My Albums</h1><div class="libcount"><b>${n}</b><span>album${n === 1 ? "" : "s"} in your collection</span></div>
-    ${n ? `<div class="seg" role="group" aria-label="Sort" style="margin-top:18px">${[["recent", "Recent"], ["title", "A–Z"], ["artist", "Artist"], ["rating", "Rating"]].map(([k, l]) => `<button data-ls="${k}" aria-pressed="${libSort === k}">${l}</button>`).join("")}</div>
-    <div class="grid" style="margin-top:18px">${list.sort(by).map(a => tile(a, mine(a).stars ? "" : a.year)).join("")}</div>`
+    ${n ? `${sortBar("albums", true)}
+    <div class="grid" style="margin-top:18px">${sortBy("albums", list).map(a => tile(a, mine(a).stars ? "" : a.year)).join("")}</div>`
     : `<div class="empty" style="margin-top:18px">Nothing here yet. Open any album, anywhere in the app, and tap the <b>+</b> next to its title to add it.</div>`}<footer>Build ${BUILD}</footer>`; }
   if (pView === "listen") { const list = ALL().filter(a => mine(a).later), n = list.length;
     return back + `<h1 style="margin-top:6px">Listen list</h1><div class="libcount"><b>${n}</b><span>album${n === 1 ? "" : "s"} to hear next</span></div>
-    ${n ? `<div class="grid" style="margin-top:22px">${list.map(a => tile(a, mine(a).stars ? "" : a.year)).join("")}</div>` : `<div class="empty" style="margin-top:18px">Nothing here yet. Open any album and tap <b>Listen list</b>.</div>`}<footer>Build ${BUILD}</footer>`; }
+    ${n ? `${sortBar("listen")}<div class="grid" style="margin-top:18px">${sortBy("listen", list).map(a => tile(a, mine(a).stars ? "" : a.year)).join("")}</div>` : `<div class="empty" style="margin-top:18px">Nothing here yet. Open any album and tap <b>Listen list</b>.</div>`}<footer>Build ${BUILD}</footer>`; }
   if (pView === "unrated") { const list = unrated(), n = list.length;
     return back + `<h1 style="margin-top:6px">Added, not rated</h1><div class="libcount"><b>${n}</b><span>album${n === 1 ? "" : "s"} in My Albums waiting for stars</span></div>
-    ${n ? `<p class="muted" style="margin:14px 0 0;font-size:14px">Rate one and it moves off this list. Separate from your Listen list.</p><div class="grid" style="margin-top:18px">${list.map(a => tile(a, a.year)).join("")}</div>`
+    ${n ? `<p class="muted" style="margin:14px 0 0;font-size:14px">Rate one and it moves off this list. Separate from your Listen list.</p>${sortBar("unrated")}<div class="grid" style="margin-top:18px">${sortBy("unrated", list).map(a => tile(a, a.year)).join("")}</div>`
     : `<div class="empty" style="margin-top:18px">${libAlbums().length ? "Everything in My Albums has a rating." : "Albums you add with <b>+</b> show up here until you rate them."}</div>`}<footer>Build ${BUILD}</footer>`; }
   const fl = follows(), latest = id => { const it = (REL[id]?.items ?? [])[0]; return it ? `${it[1]} · ${sayDate(it[2])}` : ""; };
   return back + `<h1 style="margin-top:6px">My Artists</h1><div class="libcount"><b>${fl.length}</b><span>artist${fl.length === 1 ? "" : "s"} you follow</span></div>
-  ${fl.length ? `<div class="alist" style="margin-top:18px">${fl.map(([id, v]) => `<div class="arow"><button class="aname" data-artist="${id}" data-name="${esc(v.name)}">${avatar(v.art, v.name)}<span><b>${esc(v.name)}</b><small>${latest(id) ? "Latest: " + esc(latest(id)) : "Discography"}</small></span></button><button class="fbtn on" data-follow="${id}" data-name="${esc(v.name)}">Following</button></div>`).join("")}</div>`
+  ${fl.length ? `${sortBar("artists", false, true)}<div class="alist" style="margin-top:18px">${(() => { const k = pSorts.artists; return fl.slice().sort(k === "new" ? (x, y) => (y[1].at ?? 0) - (x[1].at ?? 0) : k === "old" ? (x, y) => (x[1].at ?? 0) - (y[1].at ?? 0) : k === "za" ? (x, y) => y[1].name.localeCompare(x[1].name) : (x, y) => x[1].name.localeCompare(y[1].name)); })().map(([id, v]) => `<div class="arow"><button class="aname" data-artist="${id}" data-name="${esc(v.name)}">${avatar(v.art, v.name)}<span><b>${esc(v.name)}</b><small>${latest(id) ? "Latest: " + esc(latest(id)) : "Discography"}</small></span></button><button class="fbtn on" data-follow="${id}" data-name="${esc(v.name)}">Following</button></div>`).join("")}</div>`
     : `<div class="empty" style="margin-top:18px">You're not following anyone yet. Follow artists from their page, from Search, or from the New tab.</div>`}
   <button class="btn wide" id="findart" style="width:100%;margin-top:18px">Find artists to follow</button><footer>Build ${BUILD}</footer>`; };
 let histPick = null, bkPending = null, bkPaste = false;
@@ -753,14 +769,14 @@ const profile = () => { if (pView) return libPage(); const rated = ALL().filter(
   const dist = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5].map(n => [n, rated.filter(a => mine(a).stars === n).length]), top = Math.max(1, ...dist.map(d => d[1]));
   const gen = {}; for (const a of rated) { const f = FAM[a.fam] ?? a.genre; gen[f] = (gen[f] ?? 0) + mine(a).stars; } const gs = Object.entries(gen).sort((x, y) => y[1] - x[1]).slice(0, 5), gtop = Math.max(1, ...gs.map(g => g[1]));
   let body = "";
-  if (pTab === "diary") { const list = logged.sort((a, b) => mine(b).logged - mine(a).logged); let m = "";
-    body = list.length ? list.map(a => { const dt = new Date(mine(a).logged), mm = dt.toLocaleDateString(undefined, { month: "long", year: "numeric" }), head = mm !== m ? `<p class="month">${esc(mm)}</p>` : ""; m = mm;
+  if (pTab === "diary") { const list = sortBy("diary", logged), flat = pSorts.diary === "az" || pSorts.diary === "za"; let m = "";
+    body = list.length ? list.map(a => { const dt = new Date(mine(a).logged), mm = dt.toLocaleDateString(undefined, { month: "long", year: "numeric" }), head = !flat && mm !== m ? `<p class="month">${esc(mm)}</p>` : ""; m = mm;
       return head + `<button class="row drow" data-a="${a.i}"><div class="dd">${dt.getDate()}<small>${esc(dt.toLocaleDateString(undefined, { weekday: "short" }))}</small></div>${cover(a)}<div><p class="rt">${esc(a.title)}</p><p class="ra">${esc(a.artist)}</p>${mine(a).review ? `<p class="quote">“${esc(mine(a).review)}”</p>` : ""}</div><span class="mine">${starIcons(mine(a).stars)}</span></button>`; }).join("")
       : `<div class="empty">Your diary is empty. Open an album and tap Log listen.</div>`; }
-  if (pTab === "ratings") body = rated.length ? `<div class="grid">${rated.sort((a, b) => mine(b).stars - mine(a).stars || b.r - a.r).map(a => tile(a)).join("")}</div>` : `<div class="empty">No ratings yet. Tap the stars on any album.</div>`;
-  if (pTab === "reviews") { const rv = ALL().filter(a => mine(a).review).sort((a, b) => (mine(b).reviewed ?? 0) - (mine(a).reviewed ?? 0));
+  if (pTab === "ratings") body = rated.length ? `<div class="grid">${sortBy("ratings", rated).map(a => tile(a)).join("")}</div>` : `<div class="empty">No ratings yet. Tap the stars on any album.</div>`;
+  if (pTab === "reviews") { const rv = sortBy("reviews", ALL().filter(a => mine(a).review));
     body = rv.length ? rv.map(a => `<button class="row" data-a="${a.i}" style="align-items:flex-start;grid-template-columns:72px minmax(0,1fr)">${cover(a)}<div><p class="rt">${esc(a.title)}</p><p class="ra">${esc(a.artist)}${mine(a).stars ? " · " + starIcons(mine(a).stars) : ""}</p><p class="quote" style="-webkit-line-clamp:4">“${esc(mine(a).review)}”</p></div></button>`).join("") : `<div class="empty">No reviews yet. Open an album and write your thoughts under Your review.</div>`; }
-  if (pTab === "later") body = later.length ? `<div class="grid">${later.map(a => tile(a)).join("")}</div>` : `<div class="empty">Your listen list is empty. Tap <b>Listen list</b> on any album to save it here.</div>`;
+  if (pTab === "later") body = later.length ? `<div class="grid">${sortBy("later", later).map(a => tile(a)).join("")}</div>` : `<div class="empty">Your listen list is empty. Tap <b>Listen list</b> on any album to save it here.</div>`;
   const P = S.profile, pic = P.photo ? "/_blob/" + encodeURIComponent(P.photo) : P.local;
   return `<div class="me"><div class="av" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div><div style="flex:1"><h1 style="margin:0">${esc(P.name || "Your crate")}</h1><p class="sub">Digging since ${esc(sayDay(S.start, { month: "long", day: "numeric", year: "numeric" }))}</p></div>
   <button class="btn" id="editp" style="min-height:40px;padding:0 16px;font-size:15px">${editing ? "Done" : "Edit"}</button></div>
@@ -790,6 +806,7 @@ const profile = () => { if (pView) return libPage(); const rated = ALL().filter(
   <h2>Top sounds <small>share of your stars</small></h2><div class="bars">${(() => { const all = Object.values(gen).reduce((x, y) => x + y, 0) || 1, pc = gs.map(([, v]) => Math.round(v / all * 100));
     return gs.map(([g, v], i) => `<div class="bar" style="grid-template-columns:120px minmax(0,1fr) 48px"><span>${esc(g)}</span><i style="width:${(v / gtop) * 100}%;opacity:${1 - i * .14}"></i><em class="pct">${pc[i]}%</em></div>`).join(""); })()}</div>` : ""}
   <div class="kpills ptabs" role="group" aria-label="Show">${[["diary", "Diary", logged.length], ["ratings", "Ratings", rated.length], ["reviews", "Reviews", ALL().filter(a => mine(a).review).length], ["later", "Listen list", later.length]].map(([k, l, n]) => `<button class="kpill" data-p="${k}" aria-pressed="${pTab === k}">${l}${n ? `<small>${n}</small>` : ""}</button>`).join("")}</div>
+  ${({ diary: logged, ratings: rated, reviews: ALL().filter(a => mine(a).review), later })[pTab]?.length > 1 ? sortBar(pTab, pTab === "ratings") : ""}
   <div style="margin-top:8px">${body}</div>
   <h2>Backup</h2><div class="bk">${bkPending ? `<p class="bkt"><b>Restore this backup?</b> From ${esc(new Date(bkPending.saved).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }))}: ${Object.values(bkPending.data.albums ?? {}).filter(v => v.stars).length} ratings, ${Object.keys(bkPending.data.albums ?? {}).length} albums, top 5 and profile. It replaces everything in the app now.</p>
     <div class="bka"><button class="btn" id="bk-no">Cancel</button><button class="btn pri" id="bk-yes">Restore</button></div>`
@@ -1050,7 +1067,7 @@ const toast = s => { const t = $("toast"); t.textContent = s; t.hidden = false; 
 
 // ---------- routing and taps ----------
 const TABS = { home, "for-you": forYou, new: newTab, search, activity: actTab, profile };
-const tabOf = () => TABS[location.hash.slice(1)] ? location.hash.slice(1) : "home";
+const tabOf = () => { const h = location.hash.slice(1).split("/")[0]; return TABS[h] ? h : "home"; };
 let heroImg = null;
 // Glass tab bar: the lens springs between tabs, stretching as it travels, and follows a finger dragged along the bar
 let lensX = null, tdrag = null, skipTab = false;
@@ -1083,7 +1100,7 @@ const retap = () => { const t = tabOf(); if (!$("scrim").hidden) closeSheet();
   if (t === "search") { q = ""; famPick = null; sRes = null; sBusy = false; clearTimeout(sT); }
   if (t === "new") { fq = ""; fRes = null; fBusy = false; clearTimeout(fT); newKind = "all"; }
   if (t === "home") { look = null; calOpen = false; }
-  if (t === "profile") pView = null;
+  if (t === "profile" && pView) { if (!$("scrim").hidden) closeSheet(); return leaveView(); }
   if (t === "for-you") fyGenre = "all";
   render(); window.scrollTo({ top: 0, behavior: "auto" }); };
 // iPhone can leave fixed bars stranded after the keyboard closes: nudge the page so they snap back
@@ -1097,16 +1114,16 @@ const render = () => { if (drag?.moved) { renderLater = true; return; } const t 
   const img = document.querySelector("#hero img"); if (img) { const tint = () => { try { const c = document.createElement("canvas"); c.width = c.height = 8; const x = c.getContext("2d"); x.drawImage(img, 0, 0, 8, 8);
       const p = x.getImageData(0, 0, 8, 8).data; let r = 0, g = 0, b = 0; for (let i = 0; i < p.length; i += 4) { r += p[i]; g += p[i + 1]; b += p[i + 2]; }
       $("hero").style.setProperty("--hero", `rgb(${r / 64 | 0},${g / 64 | 0},${b / 64 | 0})`); } catch {} }; img.complete ? tint() : img.addEventListener("load", tint, { once: true }); } };
-addEventListener("hashchange", () => { if (!$("scrim").hidden) closeSheet(); pView = null; window.scrollTo(0, 0); render(); const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; });
+addEventListener("hashchange", () => { if (!$("scrim").hidden) closeSheet(); pView = viewOf(); if (!pView) pPushed = false; window.scrollTo(0, 0); render(); if (tabOf() === "profile" && !pView && pScroll != null) { window.scrollTo(0, pScroll); pScroll = null; } else if (tabOf() !== "profile") pScroll = null; const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; });
 document.querySelector(".tabs").addEventListener("click", e => { if (skipTab) return; const b = e.target.closest(".tab"); if (b) { if (tabOf() === b.dataset.tab) retap(); else location.hash = b.dataset.tab; } });
 let editing = false, noClick = false, drag = null, typeT = 0;
 $("view").addEventListener("click", e => {
   if (noClick) { noClick = false; e.preventDefault(); return; }
   const el = e.target.closest("button"); if (!el) return;
   if (el.id === "editp") { editing = !editing; return render(); }
-  if (el.id === "mylib" || el.id === "myart" || el.id === "myunr" || el.id === "mylisten") { pView = { mylib: "albums", myart: "artists", myunr: "unrated", mylisten: "listen" }[el.id]; render(); return window.scrollTo(0, 0); }
-  if (el.id === "pback") { pView = null; render(); return window.scrollTo(0, 0); }
-  if (el.dataset.ls) { libSort = el.dataset.ls; return render(); }
+  if (el.id === "mylib" || el.id === "myart" || el.id === "myunr" || el.id === "mylisten") return openView({ mylib: "albums", myart: "artists", myunr: "unrated", mylisten: "listen" }[el.id]);
+  if (el.id === "pback") return leaveView();
+  if (el.dataset.sort) { const [k, v] = el.dataset.sort.split(":"); pSorts[k] = v; const x = el.parentElement.scrollLeft; render(); const sb = $("view").querySelector(`[data-sort="${k}:${v}"]`)?.parentElement; if (sb) sb.scrollLeft = x; return; }
   if (el.id === "findart") { location.hash = "new"; return; }
   if (el.id === "histx") { histPick = null; return render(); }
   if (el.id === "bk-paste") { bkPaste = !bkPaste; return render(); }
@@ -1242,7 +1259,7 @@ $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return 
   if (el.dataset.swap != null) { const i = +el.dataset.swap, out = BYK.get(S.top[i]); S.top = S.top.map((k, j) => j === i ? a.k : k); swapOpen = false; saveMeta(); toast(`${a.title} is now No. ${i + 1}` + (out ? ` · ${out.title} is out` : "")); }
   if (el.id === "artist" || el.id === "artistall") { artistOf = { name: a.artist, id: a.x ? a.artistId : AID[a.artist] ?? null, from: a, more: {} }; swapOpen = false; setFull(true); $("sheet").innerHTML = sheet(a); sheetEl.scrollTop = 0; showArtist(artistOf); return; }
   if (el.id === "addlib") { setMine(a, { saved: m.saved ? null : Date.now() }); { const n = ALL().filter(b => mine(b).saved).length; toast(m.saved ? "Removed from My Albums" : `Added to My Albums · ${n} album${n === 1 ? "" : "s"}`); } }
-  if (el.id === "later") { setMine(a, { later: !m.later }); toast(m.later ? "Removed from your listen list" : "Added to your listen list"); }
+  if (el.id === "later") { setMine(a, { later: m.later ? 0 : Date.now() }); toast(m.later ? "Removed from your listen list" : "Added to your listen list"); }
   $("sheet").innerHTML = sheet(a); });
 // Rating: tap or slide across the stars; the left half of a star is a half
 const rateAt = x => { const r = $("rate").getBoundingClientRect(); return Math.max(0.5, Math.min(5, Math.ceil(((x - r.left) / r.width) * 10) / 2)); };
