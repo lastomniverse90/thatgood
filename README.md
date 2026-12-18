@@ -12,3 +12,7 @@ Open the site in Safari, tap Share, then **Add to Home Screen**. It opens full s
 - `covers/`: album cover art, one file per album.
 - `manifest.webmanifest`, `icon-*.png`, `sw.js`: Home Screen name, icon and offline support.
 - `icon-source.html`: draws the icon; open it in a browser to see it.
+
+## Album data
+
+Scores and genres: Album of the Year user scores, from the public "AOTY 5000 highest user-rated albums" dataset (2024 snapshot), plus the original crate. Covers: Deezer and Apple Music.
