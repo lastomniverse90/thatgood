@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 83 · Dec 18, 2026
+- Haptic tap on the nav bar
+
 ## Build 82 · Dec 18, 2026
 - Past the daily max, ratings and reviews earn a third of their XP
 
