@@ -373,6 +373,54 @@ html{overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adjust:100%;text-siz
 .rk{position:absolute;top:6px;left:6px;z-index:2;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:grid;place-items:center;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff;background:#000000a8;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px #ffffff24}
 .rk.r2{color:var(--silver)}.rk.r3{color:var(--bronze)}
 .bento .tile.big .rk{top:10px;left:10px;height:22px;min-width:22px;font-size:12px}
+/* Home: date button, calendar, Big 3 stack, dashboard */
+.datebtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:8px 12px 8px 10px;border-radius:999px;background:var(--tint);color:var(--ink);font-size:15px;box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,transform .3s var(--ease)}
+.datebtn:active{transform:scale(.97)}.datebtn.on{background:color-mix(in srgb,var(--acc) 18%,var(--tint))}
+.datebtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.datebtn span{color:var(--dim);font-size:13px;font-weight:600}.datebtn .dchev{width:16px;height:16px;color:var(--dim);transition:transform .3s var(--ease)}.datebtn.on .dchev{transform:rotate(180deg)}
+.hcal{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 12px 14px;animation:fadein .3s ease}
+.hcal .mhead{margin-top:0}.hcalf{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px}.hcalf .linkbtn{font-size:13px}
+.b3{margin-top:22px}
+.b3k{margin:0;color:var(--acc);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.b3h{display:block;margin:6px 0 0;font-size:28px;line-height:1.1;letter-spacing:-.03em;font-weight:800}.b3h span{color:var(--soft);font-weight:700}
+.s3{position:relative;aspect-ratio:1.78;max-height:300px;margin:22px 0 4px}
+.s3c{position:absolute;top:0;width:44%;transition:transform .35s var(--ease)}
+.s3c .cv{display:block;border-radius:14px;box-shadow:0 0 0 2px var(--onyx),0 0 0 3.5px var(--m),0 22px 40px -18px #000}
+.s3c .cv .none{display:grid;place-items:center;height:100%;padding:8px;text-align:center;font-weight:700;color:var(--soft)}
+.s3c.gold{--m:var(--gold)}.s3c.silver{--m:var(--silver)}.s3c.bronze{--m:var(--bronze)}
+.s3-1{left:50%;width:50%;z-index:3;transform:translateX(-50%)}
+.s3-2{left:0;top:9%;z-index:2;transform:rotate(-7deg)}
+.s3-3{right:0;top:9%;z-index:1;transform:rotate(7deg)}
+.s3c:active{transform:scale(.97)}.s3-1:active{transform:translateX(-50%) scale(.97)}.s3-2:active{transform:rotate(-7deg) scale(.97)}.s3-3:active{transform:rotate(7deg) scale(.97)}
+.s3n{position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--onyx);color:var(--m);box-shadow:0 0 0 1.5px var(--m)}
+.s3-2 .s3n{left:34%}.s3-3 .s3n{left:66%}
+.s3list{margin-top:24px;background:var(--onyx);border-radius:18px;padding:4px 14px;border:1px solid #ffffff14}
+.s3r{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid #ffffff12;color:#f4f4f2}
+.s3r:last-child{border-bottom:0}
+.s3r.gold{--m:var(--gold)}.s3r.silver{--m:var(--silver)}.s3r.bronze{--m:var(--bronze)}
+.s3rn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--m);box-shadow:inset 0 0 0 1.5px var(--m)}
+.s3rt b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s3rt small{display:block;color:#a7a7a4;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s3rs{font-weight:800;font-size:16px;text-align:right}.s3rs small{display:block;font-weight:500;color:#a7a7a4;font-size:12px}.s3rs .ms{color:#fff}
+.seeall{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:14px;min-height:46px;border-radius:999px;background:var(--tint);color:var(--ink);font-weight:700;text-decoration:none}
+.seeall svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+.hstats>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.hstats b{display:block;font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1.1;background:linear-gradient(180deg,var(--ink),var(--acc) 160%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hstats span{color:var(--dim);font-size:12px}
+.dicecard{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
+.dch{display:flex;align-items:center;gap:10px}.dch>div:first-child{flex:1;min-width:0}.dch b{display:block;font-size:17px}.dch span{color:var(--dim);font-size:13px}
+.dcb{display:flex;align-items:center;gap:6px}.dcb .btn{min-height:42px;padding:0 16px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;margin-top:14px}.g3 .tile .t{font-size:13px}.g3 .tile .a,.g3 .tile .why{font-size:12px}
+.hmore{margin-left:auto;font-size:14px;font-weight:600;color:var(--acc);text-decoration:none}
+/* For you: the Big 3 as three small squares in a row */
+.top3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.t3{display:flex;flex-direction:column;text-align:left;min-width:0}
+.t3.gold{--m:var(--gold)}.t3.silver{--m:var(--silver)}.t3.bronze{--m:var(--bronze)}
+.t3 .cv{display:block;border-radius:10px;box-shadow:0 0 0 2px var(--onyx),0 0 0 3px var(--m),0 10px 22px -12px #000}
+.t3 .cv .none{display:grid;place-items:center;height:100%;padding:6px;font-size:12px;font-weight:700;text-align:center;color:var(--soft)}
+.t3n{position:absolute;top:6px;left:6px;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;font-size:11px;font-weight:800;background:var(--onyx);color:var(--m);box-shadow:0 0 0 1px var(--m)}
+.t3t{margin-top:9px;font-weight:700;font-size:13px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.t3a{color:var(--dim);font-size:12px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
 </style>
 </head>
@@ -395,7 +443,7 @@ html{overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adjust:100%;text-siz
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 23;
+const BUILD = 24;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Punk & rock", "Electronic"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99"];
@@ -478,30 +526,6 @@ const draw3 = (pool, ws, rnd, N = 5) => { pool = pool.slice(); ws = ws.slice(); 
   while (out.length < N && pool.length) { let x = rnd() * ws.reduce((s, w) => s + w, 0), i = 0; while (i < ws.length - 1 && (x -= ws[i]) > 0) i++;
     const a = pool.splice(i, 1)[0]; ws.splice(i, 1); if (!out.some(b => b.fam === a.fam || b.artist === a.artist)) out.push(a); }
   return out.sort((a, b) => b.r - a.r); };
-const MEMO = new Map(); let memoSig = "";
-const picksOn = on => { const sig = JSON.stringify([S.start, S.days, Object.entries(S.albums).map(([k, v]) => [k, v.stars, v.on])]); if (sig !== memoSig) { memoSig = sig; MEMO.clear(); }
-  const f = S.days[on]; if (Array.isArray(f) && (f.length === 5 || (f.length === 3 && on < today())) && f.every(k => BYK.has(k))) return f.map(k => BYK.get(k)).sort((a, b) => b.r - a.r);
-  if (MEMO.has(on)) return MEMO.get(on);
-  const t = tasteOf(on), used = new Set(); for (let d = Math.max(S.start, on - 90); d < on; d++) for (const a of picksOn(d)) used.add(a.k);
-  let pool = A.filter(a => !used.has(a.k) && !t.rated.has(a.k)); if (pool.length < 30) pool = A.filter(a => !t.rated.has(a.k)); if (pool.length < 30) pool = A.slice();
-  const out = draw3(pool, pool.map(a => weightOf(t, a)), dice((on * 48271) % 2147483646 + 1)); MEMO.set(on, out); return out; };
-// Days already seen stay as they were, so a later star never rewrites them
-const freeze = () => { const d = today(); let changed = false; for (let on = Math.max(S.start, d - 60); on <= d; on++) if (!S.days[on] || (on === d && S.days[on].length !== 5)) { if (on === d) delete S.days[on]; S.days[on] = picksOn(on).map(a => a.k); changed = true; }
-  for (const k of Object.keys(S.days)) if (+k < d - 90) { delete S.days[k]; changed = true; } if (changed) saveMeta(); };
-
-// ---------- Home: today's picks, the dice, Back and the day tracker ----------
-const SESSION = "crate-digger-rolls";
-let rolls = []; try { const r = JSON.parse(sessionStorage.getItem(SESSION) || "null"); if (r && r.day === today()) rolls = r.list; } catch {}
-const keepRolls = () => { try { sessionStorage.setItem(SESSION, JSON.stringify({ day: today(), list: rolls })); } catch {} };
-let look = null;   // a past day being viewed
-const shown = () => look != null ? { list: picksOn(look), on: look, rolled: false } : rolls.length ? { list: rolls[rolls.length - 1].map(k => BYK.get(k)).filter(Boolean), on: today(), rolled: true } : { list: picksOn(today()), on: today(), rolled: false };
-const roll = () => { const d = today(), avoid = new Set([...shown().list.map(a => a.k), ...S.seen]);
-  for (let k = 0; k <= 14; k++) for (const a of picksOn(d + k)) avoid.add(a.k);
-  for (const [k, v] of Object.entries(S.albums)) if (v.stars) avoid.add(k);
-  let pool = A.filter(a => !avoid.has(a.k)); if (pool.length < 30) pool = A.slice();
-  const out = draw3(pool, pool.map(() => 1), Math.random);
-  rolls.push(out.map(a => a.k)); keepRolls(); look = null; S.seen = [...S.seen, ...out.map(a => a.k)].slice(-90); saveMeta(); render(); };
-
 const cover = (a, cls = "") => a.art ? `<div class="cv ${cls}"><img src="${src(a)}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async"></div>` : `<div class="cv none ${cls}">${esc(a.title)}</div>`;
 const STARP = "M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8z";
 const starIcons = v => !v ? "" : `<span class="ms" role="img" aria-label="${v} star${v === 1 ? "" : "s"}">${`<svg viewBox="0 0 24 24"><path d="${STARP}"/></svg>`.repeat(Math.floor(v))}${v % 1 ? `<span class="hs"><svg class="o" viewBox="0 0 24 24"><path d="${STARP}"/></svg><span><svg viewBox="0 0 24 24"><path d="${STARP}"/></svg></span></span>` : ""}</span>`;
@@ -509,25 +533,71 @@ const starsTxt = n => n ? "★".repeat(Math.floor(n)) + (n % 1 ? "½" : "") : ""
 const row = (a, extra = "") => `<button class="row" data-a="${a.i}">${cover(a)}<div><p class="rt">${esc(a.title)}</p><p class="ra">${esc(a.artist)} · ${esc(a.year)}</p>${extra}</div><div class="rs">${a.x ? (mine(a).stars ? starIcons(mine(a).stars) : `<small>${esc(a.kind)}</small>`) : `${esc(a.r)}<small>AOTY</small>`}</div></button>`;
 const tile = (a, why = "") => `<button class="tile" data-a="${a.i}"><div class="cv">${a.art ? `<img src="${src(a)}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}${mine(a).stars ? `<span class="badge">${starIcons(mine(a).stars)}</span>` : ""}</div><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p>${why ? `<p class="why">${esc(why)}</p>` : ""}</button>`;
 
-const home = () => { freeze(); const v = shown(), d = today(), [top, ...rest] = v.list, later = ALL().filter(a => mine(a).later), logged = ALL().filter(a => mine(a).logged).sort((a, b) => mine(b).logged - mine(a).logged).slice(0, 12);
+// ---------- one ranking for Home's Big 3 and the For you list ----------
+// Your stars from before the day shape it, and albums you rated or logged before then drop out, so it holds steady all day and turns over at midnight
+const rankOn = (d, gk = null) => { const t = tasteOf(d);
+  return A.filter(a => { const v = before(mine(a), d); return !v.stars && !v.logged && (!gk || broadOf(a).includes(gk)); }).map(a => ({ a, w: weightOf(t, a) * (a.r / 80) ** 3 })).sort((x, y) => y.w - x.w).map(x => x.a); };
+// A day's Big 3 is kept once seen, so a later star never rewrites a past day
+const big3On = on => { const f = S.days[on], d = today();
+  if (Array.isArray(f) && f.length >= 3 && f.every(k => BYK.has(k)) && (f.length === 3 || on < d)) return f.slice(0, 3).map(k => BYK.get(k));
+  const out = rankOn(on).slice(0, 3); if (on >= S.start && on <= d) { S.days[on] = out.map(a => a.k); for (const k of Object.keys(S.days)) if (+k < d - 400) delete S.days[k]; saveMeta(); } return out; };
+const freeze = () => { big3On(today()); };
+
+// ---------- Home: the Big 3 of the day, a calendar of past days, the dice and your recent activity ----------
+const SESSION = "crate-digger-rolls";
+let rolls = []; try { const r = JSON.parse(sessionStorage.getItem(SESSION) || "null"); if (r && r.day === today()) rolls = r.list; } catch {}
+const keepRolls = () => { try { sessionStorage.setItem(SESSION, JSON.stringify({ day: today(), list: rolls })); } catch {} };
+let look = null, calOpen = false, homeMonth = null;   // a past day being viewed, and the calendar under the date
+// The dice: three wildcards from outside your Top 50 that you haven't rated or logged
+const roll = () => { const d = today(), top = new Set(rankOn(d).slice(0, 50).map(a => a.k)), avoid = new Set([...top, ...S.seen]);
+  for (const [k, v] of Object.entries(S.albums)) if (v.stars || v.logged) avoid.add(k);
+  let pool = A.filter(a => !avoid.has(a.k)); if (pool.length < 6) pool = A.filter(a => !top.has(a.k) && !S.albums[a.k]?.stars);
+  const out = draw3(pool, pool.map(() => 1), Math.random, 3);
+  rolls.push(out.map(a => a.k)); keepRolls(); S.seen = [...S.seen, ...out.map(a => a.k)].slice(-90); saveMeta(); render(); };
+const MEDAL = ["gold", "silver", "bronze"];
+// The three side by side, overlapping like a fanned hand: No. 1 in front and center
+const stack3 = (list, big = false) => `<div class="s3 ${big ? "big" : ""}">${[1, 0, 2].map(i => { const a = list[i]; if (!a) return ""; return `<button class="s3c s3-${i + 1} ${MEDAL[i]}" data-a="${a.i}" aria-label="No. ${i + 1}: ${esc(a.title)} by ${esc(a.artist)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="${big ? "eager" : "lazy"}" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}</span><span class="s3n">${i + 1}</span></button>`; }).join("")}</div>
+  <div class="s3list">${list.slice(0, 3).map((a, i) => `<button class="s3r ${MEDAL[i]}" data-a="${a.i}"><span class="s3rn">${i + 1}</span><span class="s3rt"><b>${esc(a.title)}</b><small>${esc(a.artist)} · ${esc(a.year)}</small></span><span class="s3rs">${mine(a).stars ? starIcons(mine(a).stars) : `${esc(a.r)}<small>AOTY</small>`}</span></button>`).join("")}</div>`;
+const homeCal = () => { const m = activity(), d = today(), now = dateOf(d), begin = Math.min(d, S.start, ...m.keys()), b0 = dateOf(begin), sel = look ?? d;
+  if (!homeMonth) { const s0 = dateOf(sel); homeMonth = [s0.getFullYear(), s0.getMonth()]; }
+  const [Y, M] = homeMonth, firstOn = dayOf(new Date(Y, M, 1)), lastOn = dayOf(new Date(Y, M + 1, 0)), lead = (dateOf(firstOn).getDay() + 6) % 7, weeks = Math.ceil((lead + lastOn - firstOn + 1) / 7);
+  const canPrev = Y * 12 + M > b0.getFullYear() * 12 + b0.getMonth(), canNext = Y * 12 + M < now.getFullYear() * 12 + now.getMonth();
+  let cells = ""; for (let w = 0; w < weeks; w++) for (let r = 0; r < 7; r++) { const on = firstOn - lead + w * 7 + r;
+    if (on < firstOn || on > lastOn) { cells += `<span class="c out"></span>`; continue; } const n = countOf(m.get(on)), num = dateOf(on).getDate();
+    cells += on > d ? `<span class="c fut"><i>${num}</i></span>` : on < begin ? `<span class="c fut"><i>${num}</i></span>`
+      : `<button class="c l${lvl(n)} ${on === sel ? "sel" : ""} ${on === d ? "today" : ""}" data-hday="${on}" aria-label="${esc(sayDay(on, { weekday: "long", month: "long", day: "numeric" }))}: ${n} rated or logged"><i>${num}</i></button>`; }
+  return `<div class="hcal" id="hcal"><div class="mhead"><button class="ib" id="hmprev" aria-label="Month before" ${canPrev ? "" : "disabled"}><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+  <div><b>${esc(new Date(Y, M, 1).toLocaleDateString(undefined, { month: "long", year: "numeric" }))}</b><span class="muted" style="font-size:13px">Tap a day to look back</span></div>
+  <button class="ib" id="hmnext" aria-label="Month after" ${canNext ? "" : "disabled"}><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
+  <div class="cal"><div class="wd3" aria-hidden="true">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(x => `<span>${x}</span>`).join("")}</div><div class="hg3">${cells}</div></div>
+  <div class="hcalf"><div class="legend" style="margin:0">Less <span class="c"></span><span class="c l1"></span><span class="c l2"></span><span class="c l3"></span><span class="c l4"></span> More</div><button class="linkbtn" id="reset">Reset day count</button></div>
+  <div id="confirm"></div></div>`; };
+const home = () => { const d = today(), on = look ?? d, b3 = big3On(on), long = { weekday: "long", month: "long", day: "numeric" };
+  const m = activity(), dayE = m.get(on), dayList = dayE ? [...new Set([...dayE.rated, ...dayE.logged])] : [];
+  const later = ALL().filter(a => mine(a).later), rated = ALL().filter(a => mine(a).stars).sort((a, b) => (mine(b).on ?? 0) - (mine(a).on ?? 0) || (mine(b).logged ?? 0) - (mine(a).logged ?? 0)).slice(0, 12);
+  const wk = ALL().filter(a => mine(a).stars && mine(a).on > d - 7).length, all = ALL().filter(a => mine(a).stars), avg = all.length ? (all.reduce((s, a) => s + mine(a).stars, 0) / all.length).toFixed(1) : "–";
+  let streak = 0; for (let x = countOf(m.get(d)) ? d : d - 1; countOf(m.get(x)); x--) streak++;
+  const roll3 = rolls.length ? rolls[rolls.length - 1].map(k => BYK.get(k)).filter(Boolean) : [], fresh = look == null && follows().length ? feedItems().slice(0, 8) : [];
   return `<h1 class="wordmark">THATGOOD</h1>
-  <div class="daybar"><button class="ib" id="prev" aria-label="Day before" ${v.on <= S.start ? "disabled" : ""}><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
-  <b>${esc(sayDay(v.on))}</b><span class="muted">&nbsp;Day ${v.on - S.start + 1}</span>
-  <button class="ib" id="next" aria-label="Day after" ${v.on >= d ? "disabled" : ""}><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
-  <span class="spacer"></span><button class="ib" id="reset" aria-label="Reset day count"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>
-  <div id="confirm"></div>
-  <p class="mode">${v.rolled ? "Random roll" : look != null ? "Picks from " + esc(sayDay(v.on, { weekday: "long" })) : "Today's picks"}</p>
-  <button class="hero" data-a="${top.i}" style="text-align:left;width:100%" id="hero">${cover(top)}<div><p class="rank gold-rank"><span class="g1">1</span>${v.rolled ? "Top of this roll" : "Top pick today"} · highest score</p><p class="ht">${esc(top.title)}</p><p class="ha">${esc(top.artist)}</p>
-  <div class="chips"><span class="chip score">AOTY ${esc(top.r)}</span><span class="chip">${esc(top.n)} ratings</span><span class="chip">${esc(top.year)}</span><span class="chip">${esc(top.genre)}</span></div>
-  <p class="sound">${esc(top.sound)}</p>${mine(top).stars ? `<p class="mine" style="margin-top:8px">${starIcons(mine(top).stars)}</p>` : ""}</div></button>
-  <div style="margin-top:8px">${rest.map((a, i) => { const h = row(a, mine(a).stars ? `<span class="mine">${starIcons(mine(a).stars)}</span>` : `<p class="ra" style="font-size:14px;color:var(--dim)">${esc(a.genre)}</p>`);
-    return i > 1 ? h : h.replace('class="row"', `class="row medal ${i ? "bronze" : "silver"}"`).replace('<div><p class="rt">', `<div><p class="mrank"><span class="g1">${i + 2}</span>${i ? "Third pick" : "Second pick"}</p><p class="rt">`); }).join("")}</div>
-  <div class="acts"><button class="btn" id="back" aria-label="Back to the picks before" ${rolls.length && look == null ? "" : "hidden"}><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>Back</button>
-  ${look != null ? `<button class="btn pri" id="now">Back to today</button>` : `<button class="btn pri" id="roll"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>Roll the dice</button>`}</div>
-  ${rolls.length && look == null ? `<button class="freshbtn" id="fresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span><b>Reset to today's recommended picks</b><small>Clears all ${rolls.length} roll${rolls.length === 1 ? "" : "s"} and brings back today's 5</small></span></button>` : ""}
+  <button class="datebtn ${calOpen ? "on" : ""}" id="cal" aria-expanded="${calOpen}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><b>${esc(sayDay(on, long))}</b><span>Day ${Math.max(1, on - S.start + 1)}</span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  ${calOpen ? homeCal() : ""}
+  <section class="b3">
+  <p class="b3k">${look == null ? "Today · your top picks" : "Looking back"}</p>
+  <h2 class="b3h">The Big 3 of ${esc(sayDay(on, { weekday: "long" }))},<br><span>${esc(sayDay(on, { month: "long", day: "numeric", year: dateOf(on).getFullYear() !== dateOf(d).getFullYear() ? "numeric" : undefined }))}</span></h2>
+  ${b3.length ? stack3(b3) : `<div class="empty">You've rated every album in the crate.</div>`}
+  ${look == null ? `<a class="seeall" href="#for-you">See all 50 recommended <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>` : `<button class="btn pri wide" id="now" style="width:100%;margin-top:16px">Back to today</button>`}
+  </section>
+  ${look != null ? `<h2>What you rated that day <small>${dayList.length || ""}</small></h2>${dayList.length ? dayList.map(a => row(a, mine(a).stars ? `<span class="mine">${starIcons(mine(a).stars)}</span>` : `<p class="ra" style="font-size:14px;color:var(--dim)">Logged</p>`)).join("") : `<div class="empty">Nothing rated or logged on this day.</div>`}` : `
+  <div class="hstats"><div><b>${wk}</b><span>Rated this week</span></div><div><b>${avg}</b><span>Avg stars</span></div><div><b>${streak}</b><span>Day streak</span></div></div>
+  <div class="dicecard"><div class="dch"><div><b>Roll the dice</b><span>${roll3.length ? "Wildcards from outside your Top 50" : "Three wildcards from outside your Top 50"}</span></div>
+  <div class="dcb">${rolls.length > 1 ? `<button class="ib" id="back" aria-label="Previous roll"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>` : ""}${roll3.length ? `<button class="ib" id="fresh" aria-label="Clear the dice"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>` : ""}
+  <button class="btn pri" id="roll"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>${roll3.length ? "Again" : "Roll"}</button></div></div>
+  ${roll3.length ? `<div class="grid g3">${roll3.map(a => tile(a, a.genre)).join("")}</div>` : ""}</div>
+  ${fresh.length ? `<h2>New from artists you follow <a class="hmore" href="#new">See all</a></h2><div class="shelf">${fresh.map(x => tile(x.a, `${x.kind} · ${sayDate(x.date)}`)).join("")}</div>` : ""}
+  <h2>Recently rated <small>${rated.length ? "" : ""}</small></h2>
+  ${rated.length ? `<div class="shelf">${rated.map(a => tile(a)).join("")}</div>` : `<div class="empty">Albums you rate show up here. Open any album and tap the stars.</div>`}
   <h2>Listen later <small>${later.length || ""}</small></h2>
-  ${later.length ? `<div class="shelf">${later.map(a => tile(a)).join("")}</div>` : `<div class="empty">Albums you save for later show up here. Open any album and tap Listen later.</div>`}
-  ${logged.length ? `<h2>Recently logged</h2><div class="shelf">${logged.map(a => tile(a, sayDay(dayOf(new Date(mine(a).logged)), { month: "short", day: "numeric" }))).join("")}</div>` : ""}
+  ${later.length ? `<div class="shelf">${later.map(a => tile(a)).join("")}</div>` : `<div class="empty">Albums you save for later show up here.</div>`}`}
   <footer>Build ${BUILD} · scores are Album of the Year user scores</footer>`; };
 
 // ---------- For you ----------
@@ -553,13 +623,14 @@ const GENRES = BROAD.map(([k, l]) => [k, l, A.filter(a => broadOf(a).includes(k)
 let fyGenre = "all";
 const fyTile = (a, why, cls = "", tag = "") => { const m = mine(a); return `<button class="tile ${cls}" data-a="${a.i}"><div class="cv">${a.art ? `<img src="${esc(src(a))}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}${tag}${m.stars ? `<span class="badge">${starIcons(m.stars)}</span>` : ""}</div><div class="cap"><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p>${why ? `<p class="why">${esc(why)}</p>` : ""}</div></button>`; };
 const forYou = () => { const d = today(); BIG = bigOn(d); const t = tasteOf(d), liked = A.filter(a => before(mine(a), d).stars >= 4), g = GENRES.find(x => x[0] === fyGenre);
-  const pool = A.filter(a => { const v = before(mine(a), d); return !v.stars && !v.logged && (!g || broadOf(a).includes(g[0])); }).map(a => ({ a, w: weightOf(t, a) * (a.r / 80) ** 3 })).sort((x, y) => y.w - x.w).slice(0, 50);
+  const pool = rankOn(d, g?.[0]).slice(0, 50).map(a => ({ a }));
   const why = a => t.n ? reasonOf(a, liked) : "AOTY " + a.r, n = pool.length;
-  const rank = i => i === 0 ? `<span class="goldtag">No. 1 ${g ? "in " + esc(g[1]) : "for you"}</span>` : i < 10 ? `<span class="rk r${i + 1}">${i + 1}</span>` : "";
+  const rank = i => i < 10 ? `<span class="rk">${i + 1}</span>` : "";
   return `<h1>For you</h1><p class="sub fysub">${t.n ? `Tuned by your ${t.n} rating${t.n === 1 ? "" : "s"}. New picks every night at midnight.` : "Ranked by AOTY score for now. Rate a few albums and tomorrow it tunes to your taste."}</p>
   <div class="fams fytabs" role="tablist" aria-label="Genre">${[["all", "For you", null], ...GENRES].map(([k, l]) => `<button class="fam" role="tab" data-fyg="${k}" aria-pressed="${fyGenre === k}" aria-selected="${fyGenre === k}">${esc(l)}</button>`).join("")}</div>
   <h2 class="fyh">Top ${n} recommended albums${g ? ` <span class="fyg">· ${esc(g[1])}</span>` : ""} <small>${esc(sayDay(d))}</small></h2>
-  ${n ? `<div class="grid bento">${pool.map(({ a }, i) => { if (!i) return fyTile(a, why(a), "gold", rank(0)); const big = g ? -1 : BIG.indexOf(i); return fyTile(a, why(a), big < 0 ? "" : `big ${big % 2 ? "right" : "left"}`, rank(i)); }).join("")}</div>`
+  ${n ? `<div class="top3">${pool.slice(0, 3).map(({ a }, i) => `<button class="t3 ${MEDAL[i]}" data-a="${a.i}" aria-label="No. ${i + 1}: ${esc(a.title)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}<span class="t3n">${i + 1}</span></span><span class="t3t">${esc(a.title)}</span><span class="t3a">${esc(a.artist)}</span></button>`).join("")}</div>
+  <div class="grid bento">${pool.slice(3).map(({ a }, j) => { const i = j + 3, big = g ? -1 : BIG.indexOf(i); return fyTile(a, why(a), big < 0 ? "" : `big ${big % 2 ? "right" : "left"}`, rank(i)); }).join("")}</div>`
     : `<div class="empty">You've rated everything in ${g ? esc(g[1]) : "the crate"}. Nice digging.</div>`}
   ${g && n < 50 ? `<p class="muted" style="text-align:center;margin-top:16px">That's every ${esc(g[1])} album in your crate you haven't rated yet.</p>` : ""}
   <footer>Build ${BUILD}</footer>`; };
@@ -932,7 +1003,7 @@ addEventListener("resize", () => { lensX = null; moveLens(); });
 const retap = () => { const t = tabOf(); if (!$("scrim").hidden) closeSheet();
   if (t === "search") { q = ""; famPick = null; sRes = null; sBusy = false; clearTimeout(sT); }
   if (t === "new") { fq = ""; fRes = null; fBusy = false; clearTimeout(fT); newKind = "all"; }
-  if (t === "home") look = null;
+  if (t === "home") { look = null; calOpen = false; }
   if (t === "profile") pView = null;
   if (t === "for-you") fyGenre = "all";
   render(); window.scrollTo({ top: 0, behavior: "auto" }); };
@@ -972,6 +1043,7 @@ $("view").addEventListener("click", e => {
   if (el.dataset.artist) return openArtist({ name: el.dataset.name, id: el.dataset.artist, from: null, more: {} });
   if (el.dataset.aname) return openArtist({ name: el.dataset.aname, id: AID[el.dataset.aname] ?? null, from: el.dataset.a2 != null ? albumAt(el.dataset.a2) : null, more: {} });
   if (el.dataset.nk) { newKind = el.dataset.nk; return paintFeed(); }
+  if (el.dataset.hday != null) { const on = +el.dataset.hday; look = on >= today() ? null : on; calOpen = false; render(); document.querySelector(".b3")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   if (el.dataset.fyg) { const x = $("view").querySelector(".fytabs")?.scrollLeft ?? 0; fyGenre = el.dataset.fyg; render(); const tb = $("view").querySelector(".fytabs"); if (tb) tb.scrollLeft = x; window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   if (el.id === "frefresh") { refreshFeed(true); return; }
   if (el.dataset.a != null) return openSheet(albumAt(el.dataset.a));
@@ -985,10 +1057,10 @@ $("view").addEventListener("click", e => {
   switch (el.id) {
     case "roll": return roll();
     case "back": rolls.pop(); keepRolls(); return render();
-    case "fresh": rolls = []; keepRolls(); toast("Back to today's recommended picks"); window.scrollTo({ top: 0, behavior: "smooth" }); return render();
-    case "now": look = null; return render();
-    case "prev": look = Math.max(S.start, shown().on - 1); return render();
-    case "next": { const to = shown().on + 1; look = to >= d ? null : to; return render(); }
+    case "fresh": rolls = []; keepRolls(); toast("Dice cleared"); return render();
+    case "cal": calOpen = !calOpen; homeMonth = null; return render();
+    case "hmprev": case "hmnext": { const [y, mo] = homeMonth, t2 = new Date(y, mo + (el.id === "hmprev" ? -1 : 1), 1); homeMonth = [t2.getFullYear(), t2.getMonth()]; const x = scrollY; render(); scrollTo(0, x); return; }
+    case "now": look = null; calOpen = false; render(); return window.scrollTo({ top: 0, behavior: "smooth" });
     case "reset": $("confirm").innerHTML = `<div class="empty" style="text-align:left;margin-top:8px">Start the day count again at Day 1? Your ratings and lists stay.<div class="confirm"><button class="btn acc" id="yes">Reset to Day 1</button><button class="btn" id="no">Cancel</button></div></div>`; return;
     case "yes": S.start = d; S.days = {}; look = null; rolls = []; keepRolls(); saveMeta(); toast("Day count reset"); return render();
     case "no": $("confirm").innerHTML = ""; return;
