@@ -763,6 +763,12 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .avr.lost{background:linear-gradient(135deg,#ffb3b3,#e5262f 45%,#ff7a7a 65%,#8a0e14)!important;box-shadow:0 0 16px -2px #ff3b3b99;animation:lostPulse 2.4s ease-in-out infinite}.avr.lost::before{display:none}
 @keyframes lostPulse{50%{box-shadow:0 0 22px 0 #ff3b3bcc}}@media(prefers-reduced-motion:reduce){.avr.lost{animation:none}}
 .rklost{display:flex;align-items:flex-start;gap:7px;margin:8px 0 0;font-size:12.5px;line-height:1.35;color:#ff6b6b}.rklost b{font-weight:700}.rklost svg{flex:none;width:14px;height:14px;margin-top:1px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* done check on today's picks */
+.dn{position:absolute;inset:0;z-index:3;display:grid;place-items:center;border-radius:inherit;background:#0006;pointer-events:none;animation:dnIn .45s cubic-bezier(.2,1.4,.4,1)}
+.dn svg{width:42%;max-width:64px;aspect-ratio:1;padding:9%;box-sizing:border-box;border-radius:50%;background:#2fd36b;box-shadow:0 0 0 3px #ffffffe6,0 6px 18px -4px #000a,0 0 22px #2fd36b80;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.t3 .dn svg{width:46%;padding:10%}.bento .tile.big .dn{align-items:start;justify-items:end;padding:12px;background:none}.bento .tile.big .dn svg{width:44px}
+@keyframes dnIn{from{opacity:0;transform:scale(.7)}}@media(prefers-reduced-motion:reduce){.dn{animation:none}}
 </style>
 </head>
 <body>
@@ -786,7 +792,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 79;
+const BUILD = 80;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -947,7 +953,7 @@ const MEDAL = ["gold", "silver", "bronze"];
 const stack3 = list => { const d = look ?? today(), liked = A.filter(a => before(mine(a), d).stars >= 4);
   return `<div class="car" id="car" aria-roledescription="carousel" aria-label="Your Big 3">${list.slice(0, 3).map((a, i) => { const m = mine(a), why = liked.length ? reasonOf(a, liked) : "";
     return `<article class="cs ${MEDAL[i]}" aria-label="No. ${i + 1} of 3">
-    <button class="csc" data-a="${a.i}" aria-label="Open ${esc(a.title)} by ${esc(a.artist)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="${i ? "lazy" : "eager"}" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}</span><span class="s3n">${i + 1}</span></button>
+    <button class="csc" data-a="${a.i}" aria-label="Open ${esc(a.title)} by ${esc(a.artist)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="${i ? "lazy" : "eager"}" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}${doneMark(a)}</span><span class="s3n">${i + 1}</span></button>
     <div class="csi"><b class="cst">${esc(a.title)}</b><p class="csa">${esc(a.artist)} · ${esc(a.year)}</p>
     <div class="csm"><span class="csx"><b>${esc(a.r)}</b><small>AOTY${a.n ? ` · ${esc(a.n)} ratings` : ""}</small></span>${m.stars ? `<span class="csx"><b class="ms">${starIcons(m.stars)}</b><small>Your rating</small></span>` : ""}</div>
     <div class="chips">${[a.genre, ...String(a.sound || "").split(",").map(x => x.trim())].filter(Boolean).slice(0, 4).map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>
@@ -1030,7 +1036,9 @@ const fySorted = list => { const c = { aoty: (x, y) => (y.a.r || 0) - (x.a.r || 
 const nichesOf = () => { const t = tasteOf(today() + 1); if (!t.mass) return [];
   const c = {}; for (const a of A) if (a.art) for (const f of featOf(a)) c[f] = (c[f] ?? 0) + 1;
   return Object.entries(t.g).filter(([f, w]) => w > 0 && (c[f] ?? 0) >= 6 && !BROAD.some(([, l]) => l.toLowerCase() === f) && !/^(electronic|pop|rock|jazz|metal|folk|soul|funk|hip hop|r&b|experimental|ambient)$/.test(f)).sort((x, y) => y[1] - x[1]).slice(0, 10).map(([f]) => f); };
-const fyTile = (a, why, cls = "", tag = "") => { const m = mine(a); return `<button class="tile ${cls}" data-a="${a.i}"><div class="cv">${a.art ? `<img src="${esc(src(a))}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}${tag}${m.stars ? `<span class="badge">${starIcons(m.stars)}</span>` : ""}</div><div class="cap"><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p>${why ? `<p class="why">${esc(why)}</p>` : ""}</div></button>`; };
+// Today's picks you've rated or reviewed get a green check: done
+const doneMark = a => { const m = mine(a); return m.stars || (m.review ?? "").trim() ? `<span class="dn" role="img" aria-label="Done: ${m.stars ? "rated" : "reviewed"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.2 12.6 4.4 4.4 9.2-9.6"/></svg></span>` : ""; };
+const fyTile = (a, why, cls = "", tag = "") => { const m = mine(a); return `<button class="tile ${cls}" data-a="${a.i}"><div class="cv">${a.art ? `<img src="${esc(src(a))}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}${tag}${m.stars ? `<span class="badge">${starIcons(m.stars)}</span>` : ""}${doneMark(a)}</div><div class="cap"><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p>${why ? `<p class="why">${esc(why)}</p>` : ""}</div></button>`; };
 const forYou = () => { const d = today(); BIG = bigOn(d); const t = tasteOf(d), liked = A.filter(a => before(mine(a), d).stars >= 4), g = GENRES.find(x => x[0] === fyGenre);
   const isTop = fyGenre === "top", niche = fyGenre.startsWith("n:") ? fyGenre.slice(2) : null, niches = nichesOf(), nOpen = fyNiche || !!niche;
   const tg = isTop ? GENRES.find(x => x[0] === fyTopG) : null;
@@ -1049,7 +1057,7 @@ const forYou = () => { const d = today(); BIG = bigOn(d); const t = tasteOf(d), 
   <p class="fyctx${isTop ? " top" : ""}"><span>${isTop ? "Top rated" : niche ? "Your sounds" : "For you"}</span>${esc(isTop ? (tg ? tg[1] : "All genres") : niche ? titleCase(niche) : g ? g[1] : "All sounds")}</p>
   ${n ? `<div class="kpills sorts fysorts" role="group" aria-label="Sort">${FY_SORTS.map(([v, l]) => `<button class="kpill" data-fys="${v}" aria-pressed="${fySort === v}">${v === "match" && isTop ? "Rank" : l}</button>`).join("")}</div>` : ""}
   ${n && fySort !== "match" ? `<div class="grid">${fySorted(pool).map(({ a, i }) => fyTile(a, why(a), "", rank(i) + sc(a))).join("")}</div>`
-    : n ? `<div class="top3">${pool.slice(0, 3).map(({ a }, i) => `<button class="t3 ${MEDAL[i]}" data-a="${a.i}" aria-label="No. ${i + 1}: ${esc(a.title)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}<span class="t3n">${i + 1}</span>${sc(a)}</span><span class="t3t">${esc(a.title)}</span><span class="t3a">${esc(a.artist)}</span></button>`).join("")}</div>
+    : n ? `<div class="top3">${pool.slice(0, 3).map(({ a }, i) => `<button class="t3 ${MEDAL[i]}" data-a="${a.i}" aria-label="No. ${i + 1}: ${esc(a.title)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}<span class="t3n">${i + 1}</span>${sc(a)}${doneMark(a)}</span><span class="t3t">${esc(a.title)}</span><span class="t3a">${esc(a.artist)}</span></button>`).join("")}</div>
   <div class="grid bento">${pool.slice(3).map(({ a }, j) => { const i = j + 3; return fyTile(a, why(a), BIG.get(i) ?? "", rank(i) + sc(a)); }).join("")}</div>`
     : `<div class="empty">You've rated everything in ${g ? esc(g[1]) : "the crate"}. Nice digging.</div>`}
   ${g && n < 50 ? `<p class="muted" style="text-align:center;margin-top:16px">That's every ${esc(g[1])} album in your crate you haven't rated yet.</p>` : ""}

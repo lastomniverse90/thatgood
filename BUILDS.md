@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 80 · Dec 18, 2026
+- Green done check on today's picks once rated or reviewed
+
 ## Build 79 · Dec 18, 2026
 - Shorter Good to know, reviews count from 20 characters
 
