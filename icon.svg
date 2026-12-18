@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ff5b5b"/>
-      <stop offset="1" stop-color="#c4122f"/>
+      <stop offset="0" stop-color="#1c1c1e"/>
+      <stop offset="1" stop-color="#000"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" fill="url(#bg)"/>
   <g fill="#fff" transform="translate(4 26)">
     <!-- horns -->
-    <path d="M196 190 L196 176 C166 166 154 138 174 104 C182 128 210 146 254 158 Z"/>
-    <path d="M392 150 L392 136 C422 122 430 92 410 60 C402 86 378 108 336 142 Z"/>
+    <path d="M196 182 L196 168 C192 132 204 106 240 92 C228 112 226 138 240 160 Z"/>
+    <path d="M392 142 L392 128 C396 92 384 66 348 52 C360 72 362 98 348 132 Z"/>
     <!-- beam -->
     <path d="M196 170 L392 128 L392 182 L196 224 Z"/>
     <!-- stems -->
