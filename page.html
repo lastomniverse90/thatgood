@@ -312,7 +312,7 @@ footer{color:var(--dim);font-size:13px;text-align:center;margin-top:36px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 16;
+const BUILD = 17;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Punk & rock", "Electronic"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99"];
@@ -393,12 +393,12 @@ const roll = () => { const d = today(), avoid = new Set([...shown().list.map(a =
   const out = draw3(pool, pool.map(() => 1), Math.random);
   rolls.push(out.map(a => a.k)); keepRolls(); look = null; S.seen = [...S.seen, ...out.map(a => a.k)].slice(-90); saveMeta(); render(); };
 
-const cover = (a, cls = "") => a.art ? `<div class="cv ${cls}"><img src="covers/${a.i}.jpg" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async"></div>` : `<div class="cv none ${cls}">${esc(a.title)}</div>`;
+const cover = (a, cls = "") => a.art ? `<div class="cv ${cls}"><img src="covers/${a.i}.jpg?v=hd" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async"></div>` : `<div class="cv none ${cls}">${esc(a.title)}</div>`;
 const STARP = "M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8z";
 const starIcons = v => !v ? "" : `<span class="ms" role="img" aria-label="${v} star${v === 1 ? "" : "s"}">${`<svg viewBox="0 0 24 24"><path d="${STARP}"/></svg>`.repeat(Math.floor(v))}${v % 1 ? `<span class="hs"><svg class="o" viewBox="0 0 24 24"><path d="${STARP}"/></svg><span><svg viewBox="0 0 24 24"><path d="${STARP}"/></svg></span></span>` : ""}</span>`;
 const starsTxt = n => n ? "★".repeat(Math.floor(n)) + (n % 1 ? "½" : "") : "";
 const row = (a, extra = "") => `<button class="row" data-a="${a.i}">${cover(a)}<div><p class="rt">${esc(a.title)}</p><p class="ra">${esc(a.artist)} · ${esc(a.year)}</p>${extra}</div><div class="rs">${esc(a.r)}<small>AOTY</small></div></button>`;
-const tile = (a, why = "") => `<button class="tile" data-a="${a.i}"><div class="cv">${a.art ? `<img src="covers/${a.i}.jpg" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}${mine(a).stars ? `<span class="badge">${starIcons(mine(a).stars)}</span>` : ""}</div><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p>${why ? `<p class="why">${esc(why)}</p>` : ""}</button>`;
+const tile = (a, why = "") => `<button class="tile" data-a="${a.i}"><div class="cv">${a.art ? `<img src="covers/${a.i}.jpg?v=hd" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}${mine(a).stars ? `<span class="badge">${starIcons(mine(a).stars)}</span>` : ""}</div><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p>${why ? `<p class="why">${esc(why)}</p>` : ""}</button>`;
 
 const home = () => { freeze(); const v = shown(), d = today(), [top, ...rest] = v.list, later = A.filter(a => mine(a).later), logged = A.filter(a => mine(a).logged).sort((a, b) => mine(b).logged - mine(a).logged).slice(0, 12);
   return `<h1 class="wordmark">THATGOOD</h1>
@@ -486,7 +486,7 @@ const profile = () => { const rated = A.filter(a => mine(a).stars), logged = A.f
   <label class="fl" for="pname">Name</label><input id="pname" maxlength="40" value="${esc(P.name ?? "")}" placeholder="Your crate" autocomplete="off">
   <label class="fl" for="pbio">Bio</label><textarea id="pbio" maxlength="160" rows="3" placeholder="What you dig, in a line or two">${esc(P.bio ?? "")}</textarea><p class="muted" style="margin:4px 0 0">Saves as you type.</p></div>` : ""}
   <h2>Top 5 <small>${S.top.length ? "" : "optional"}</small></h2>
-  <div class="top5" id="top5">${[0, 1, 2, 3, 4].map(n => { const a = BYK.get(S.top[n]); return a ? `<button class="tile m${n + 1}" data-a="${a.i}" data-top="${n}" aria-label="No. ${n + 1}: ${esc(a.title)}. Drag to reorder"><div class="pw"><div class="cv">${a.art ? `<img src="covers/${a.i}.jpg" alt="" loading="lazy" draggable="false">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}</div><span class="plaque">${n + 1}</span></div><p class="t">${esc(a.title)}</p></button>` : `<a class="slot" href="#search" aria-label="Add an album to your top 5">+</a>`; }).join("")}</div>
+  <div class="top5" id="top5">${[0, 1, 2, 3, 4].map(n => { const a = BYK.get(S.top[n]); return a ? `<button class="tile m${n + 1}" data-a="${a.i}" data-top="${n}" aria-label="No. ${n + 1}: ${esc(a.title)}. Drag to reorder"><div class="pw"><div class="cv">${a.art ? `<img src="covers/${a.i}.jpg?v=hd" alt="" loading="lazy" draggable="false">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}</div><span class="plaque">${n + 1}</span></div><p class="t">${esc(a.title)}</p></button>` : `<a class="slot" href="#search" aria-label="Add an album to your top 5">+</a>`; }).join("")}</div>
   <p class="muted top5hint" style="margin:8px 0 0" id="t5hint" aria-live="polite"></p><p class="muted" style="margin:2px 0 0;font-size:14px">${S.top.length > 1 ? "Drag sideways to reorder · drag down to unpin" : ""}${S.top.length < 5 ? (S.top.length > 1 ? " · " : "") + "Pin albums from their page" : ""}</p>
   <div class="stats"><div class="stat"><b>${logged.length}</b><span>Logged</span></div><div class="stat"><b>${rated.length}</b><span>Rated</span></div><div class="stat"><b>${avg}</b><span>Avg stars</span></div></div>
   ${rated.length ? `<h2>Your ratings</h2><p class="hread" id="hread">${histPick != null ? `<b>${starIcons(histPick)}</b> · ${dist.find(x => x[0] === histPick)?.[1] ?? 0} albums` : "Hold and slide across the bars, tap one to see those albums"}</p>
@@ -570,7 +570,7 @@ const sheet = a => { if (artistOf) return artistPage(artistOf); const m = mine(a
   ${S.top.includes(a.k) && S.top.length > 1 ? `<button class="btn" id="movel" ${S.top.indexOf(a.k) === 0 ? "disabled" : ""}>Move up</button><button class="btn" id="mover" ${S.top.indexOf(a.k) === S.top.length - 1 ? "disabled" : ""}>Move down</button>` : ""}
   <button class="btn wide ${S.top.includes(a.k) ? "on" : ""}" id="pin">${S.top.includes(a.k) ? "Pinned to top 5 · No. " + (S.top.indexOf(a.k) + 1) : S.top.length >= 5 ? (swapOpen ? "Cancel swap" : "Sub out one of your top 5") : "Pin to top 5"}</button>
   ${swapOpen && !S.top.includes(a.k) ? `<div class="swap wide" id="swapbox"><p class="swaphead">Tap the album ${esc(a.title)} replaces. It takes that spot.</p>
-  <div class="swaprow">${S.top.map((k, i) => { const b = BYK.get(k); return `<button class="swapc m${i + 1}" data-swap="${i}" aria-label="Replace No. ${i + 1}, ${esc(b?.title ?? "")}"><div class="pw"><div class="cv">${b?.art ? `<img src="covers/${b.i}.jpg" alt="" draggable="false">` : ""}</div><span class="plaque">${i + 1}</span></div><p class="t">${esc(b?.title ?? "")}</p></button>`; }).join("")}</div>
+  <div class="swaprow">${S.top.map((k, i) => { const b = BYK.get(k); return `<button class="swapc m${i + 1}" data-swap="${i}" aria-label="Replace No. ${i + 1}, ${esc(b?.title ?? "")}"><div class="pw"><div class="cv">${b?.art ? `<img src="covers/${b.i}.jpg?v=hd" alt="" draggable="false">` : ""}</div><span class="plaque">${i + 1}</span></div><p class="t">${esc(b?.title ?? "")}</p></button>`; }).join("")}</div>
   <p class="muted" style="font-size:13px;margin:10px 0 0">To change the order instead, drag them on your profile.</p></div>` : ""}
   <a class="btn pri wide" href="${esc(a.link ?? "https://music.apple.com/us/search?term=" + encodeURIComponent(a.artist + " " + a.title))}" target="_blank" rel="noopener">Open in Apple Music</a></div>
   <dl class="facts"><dt>AOTY score</dt><dd><b>${esc(a.r)}</b> from ${esc(a.n)} ratings</dd><dt>Released</dt><dd>${esc(a.year)}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd><dt>Sound</dt><dd>${esc(a.sound)}</dd>${a.words.length ? `<dt>Vibe</dt><dd>${esc(a.words.join(", "))}</dd>` : ""}<dt>Family</dt><dd>${FAM[a.fam]}</dd></dl>

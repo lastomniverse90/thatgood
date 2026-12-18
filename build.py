@@ -17,6 +17,20 @@ head = """<meta name="viewport" content="width=device-width, initial-scale=1, vi
 old = '<meta name="viewport" content="width=device-width, initial-scale=1">'
 assert old in s
 s = s.replace(old, head).replace("__DATA__", data)
-s = s.replace("</body>", '<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>\n</body>', 1)
+import re
+build = re.search(r"const BUILD = (\d+);", s).group(1)
+# Updates: the service worker always asks the network first, and whenever the app comes back to the
+# front it checks for a newer build and reloads once to show it.
+s = s.replace("</body>", """<script>
+window.THATGOOD_BUILD = %s;
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
+const checkUpdate = async () => { try {
+  const t = await (await fetch("./index.html?u=" + Date.now(), { cache: "no-store" })).text(), m = t.match(/const BUILD = (\\d+);/);
+  if (m && +m[1] > window.THATGOOD_BUILD && sessionStorage.getItem("thatgood-reloaded") !== m[1]) { sessionStorage.setItem("thatgood-reloaded", m[1]); location.reload(); }
+} catch {} };
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkUpdate(); });
+checkUpdate();
+</script>
+</body>""" % build, 1)
 (here / "index.html").write_text(s)
 print("index.html", len(s), "bytes")
