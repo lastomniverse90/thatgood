@@ -786,7 +786,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 77;
+const BUILD = 78;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1217,25 +1217,25 @@ const restoreBackup = async () => { const j = bkPending; bkPending = null; if (!
 // ---------- XP and ranks ----------
 // Worked out from what's in your crate, so it survives backups and restores, and taking something back takes its XP back too.
 // Daily limits keep it about steady digging over time, not one big binge.
-const XPV = { rate: 500, review: 500, later: 50, listened: 50, follow: 100, day: 250, away: 100 };
+const XPV = { rate: 500, review: 500, later: 50, listened: 50, follow: 100, day: 250, away: 250 };
 const TIERS = [["Bronze", "I", 0], ["Bronze", "II", 2500], ["Bronze", "III", 5500], ["Silver", "I", 10000], ["Silver", "II", 15000], ["Silver", "III", 22000], ["Gold", "I", 40000], ["Gold", "II", 60000], ["Gold", "III", 85000], ["Platinum", "I", 120000], ["Platinum", "II", 160000], ["Platinum", "III", 210000], ["Ultra", "", 300000]];
-const TIER_TIME = { Bronze: "Day one", Silver: "About a week of steady digging", Gold: "About a month", Platinum: "About 3 months", Ultra: "About 6 months of steady digging" };
+const TIER_TIME = { Bronze: "Day one", Silver: "About a week", Gold: "About a month", Platinum: "About 3 months", Ultra: "About 6 months" };
 const tierName = t => t[0] + (t[1] ? " " + t[1] : "");
-const xpOf = () => { const day = new Map(), bump = (d, k) => { let o = day.get(d); if (!o) day.set(d, o = { rate: 0, rev: 0, later: 0, log: 0, fol: 0 }); return ++o[k]; }, p = { rate: 0, review: 0, later: 0, listened: 0, follow: 0, days: 0 };
+const xpOf = () => { const day = new Map(), bump = (d, k) => { let o = day.get(d); if (!o) day.set(d, o = { rate: 0, rev: 0, later: 0, log: 0, fol: 0 }); return ++o[k]; }, p = { rate: 0, review: 0, later: 0, listened: 0, follow: 0, days: 0 }, c = { rate: 0, review: 0, later: 0, listened: 0, follow: 0, days: 0 };
   for (const v of Object.values(S.albums ?? {})) {
-    if (v.stars && v.on != null) { const n = bump(v.on, "rate"); p.rate += n <= 5 ? XPV.rate : n <= 10 ? XPV.rate / 2 : 25; }
-    if ((v.review ?? "").trim().length >= 40) { const n = bump(v.reviewed ? dayTs(v.reviewed) : v.on ?? -1, "rev"); p.review += n <= 3 ? XPV.review : 100; }
-    if (v.later || v.laterXp) { const lt = v.later || v.laterXp, d = lt === true ? -1 : dayTs(lt), n = bump(d, "later"); if (d < 0 || n <= 10) p.later += XPV.later; }
-    if (v.logged && !v.stars) { const n = bump(dayTs(v.logged), "log"); if (n <= 10) p.listened += XPV.listened; } }
-  for (const f of Object.values(S.follow ?? {})) { const d = f.at ? dayTs(f.at) : -1, n = bump(d, "fol"); if (d < 0 || n <= 10) p.follow += XPV.follow; }
-  for (const [d, o] of day) if (d >= 0 && (o.rate || o.rev)) p.days += XPV.day;
+    if (v.stars && v.on != null) { c.rate++; const n = bump(v.on, "rate"); p.rate += n <= 5 ? XPV.rate : n <= 10 ? XPV.rate / 2 : 25; }
+    if ((v.review ?? "").trim().length >= 40) { c.review++; const n = bump(v.reviewed ? dayTs(v.reviewed) : v.on ?? -1, "rev"); p.review += n <= 3 ? XPV.review : 100; }
+    if (v.later || v.laterXp) { c.later++; const lt = v.later || v.laterXp, d = lt === true ? -1 : dayTs(lt), n = bump(d, "later"); if (d < 0 || n <= 10) p.later += XPV.later; }
+    if (v.logged && !v.stars) { c.listened++; const n = bump(dayTs(v.logged), "log"); if (n <= 10) p.listened += XPV.listened; } }
+  for (const f of Object.values(S.follow ?? {})) { c.follow++; const d = f.at ? dayTs(f.at) : -1, n = bump(d, "fol"); if (d < 0 || n <= 10) p.follow += XPV.follow; }
+  for (const [d, o] of day) if (d >= 0 && (o.rate || o.rev)) { p.days += XPV.day; c.days++; }
   // a small cost for each full day with nothing rated, logged, reviewed, listen-listed or followed (counted from when XP began; today never counts)
   const act = new Set([...day.keys()].filter(d => d >= 0)), t0 = S.xpFrom ?? today(), td = today(); let away = 0, last = -1; for (let d = t0; d < td; d++) if (!act.has(d)) away++;
   for (const d of act) if (d < td && d > last) last = d; p.away = away; p.awayXp = away * XPV.away;
   // missed days in a row right before today, while nothing's been done yet today: show the warning until you do something
   let run = 0; if (!act.has(td)) for (let d = td - 1; d >= t0 && !act.has(d); d--) run++; p.run = run;
   const xp = Math.max(0, p.rate + p.review + p.later + p.listened + p.follow + p.days - p.awayXp); let i = 0; while (i < TIERS.length - 1 && xp >= TIERS[i + 1][2]) i++;
-  return { xp, p, i, t: TIERS[i], next: TIERS[i + 1] ?? null }; };
+  return { xp, p, c, i, t: TIERS[i], next: TIERS[i + 1] ?? null }; };
 const fmtXp = n => Math.round(n).toLocaleString("en-US");
 const markOpen = () => { const d = today(); S.open ??= []; if (S.xpFrom == null) S.xpFrom = d; if (!S.open.includes(d)) { S.open.push(d); if (S.open.length > 900) S.open.splice(0, S.open.length - 900); keep(); } };
 const ROMAN = { I: 1, II: 2, III: 3 };
@@ -1281,13 +1281,14 @@ const rankCard = () => { const r = xpOf(), lo = r.t[2], f = r.next ? Math.min(1,
     <span class="rkxp"><b>${fmtXp(r.xp)} XP</b>${r.next ? ` · ${fmtXp(r.next[2] - r.xp)} to ${tierName(r.next)}` : " · top rank"}</span></div></div>`; };
 const rankLine = r => { const lo = r.t[2], f = r.next ? Math.min(1, (r.xp - lo) / (r.next[2] - lo)) : 1;
   return `<div class="rkline t-${r.t[0].toLowerCase()}"><span class="rkmini" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f * 100)}" aria-label="Progress to next rank"><i style="width:${(f * 100).toFixed(1)}%"></i></span><span class="rkt"><b>${fmtXp(r.xp)} XP</b>${r.next ? ` · ${fmtXp(r.next[2] - r.xp)} to ${tierName(r.next)}` : " · top rank"}</span><button class="rkq" data-xp aria-label="How XP and ranks work">?</button></div>${r.p.run ? `<p class="rklost" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span><b>−${fmtXp(r.p.run * XPV.away)} XP</b> after ${r.p.run} day${r.p.run === 1 ? "" : "s"} away. Log or rate an album to prevent further XP loss.</span></p>` : ""}`; };
-const xpHelpHtml = () => { const r = xpOf(), row = (l, v, k) => `<li><span>${l}</span><b>${v}</b>${k != null ? `<small>${fmtXp(k)} so far</small>` : ""}</li>`;
+const xpHelpHtml = () => { const r = xpOf(), pl = (n, one, many = one + "s") => `${fmtXp(n)} ${n === 1 ? one : many}`;
+  const row = (l, v, n, xp) => `<li><span>${l}</span><b>${v}</b><small>${n} · ${fmtXp(xp)} XP</small></li>`;
   return `<div class="xph"><span class="xpgrab" aria-hidden="true"></span><div class="xphh"><b>XP & ranks</b><button class="xpx" data-xpx aria-label="Close">✕</button></div>
   <p class="xpme">${rankBadge(r.t)}<span><b>${tierName(r.t)}</b> · ${fmtXp(r.xp)} XP${r.next ? `<br><small>${fmtXp(r.next[2] - r.xp)} XP to ${tierName(r.next)}</small>` : ""}</span></p>
-  <h3>How you earn XP</h3><ul class="xpl">${row("Rate an album", "+500", r.p.rate)}${row("Write a review (40+ characters)", "+500", r.p.review)}${row("Add to your listen list", "+50", r.p.later)}${row("Mark as listened", "+50", r.p.listened)}${row("Follow an artist", "+100", r.p.follow)}${row("Each day you rate or review", "+250", r.p.days)}<li class="neg"><span>Each day without any activity</span><b>−100</b><small>${r.p.away ? `${r.p.away} day${r.p.away === 1 ? "" : "s"} away · −${fmtXp(r.p.awayXp)} so far` : "No days missed"}</small></li></ul>
-  <h3>Keeping it fair</h3><ul class="xpn"><li>Your first 5 ratings each day earn full XP, the next 5 earn half, and after that it's 25 each.</li><li>Your first 3 reviews each day earn full XP, then 100 each.</li><li>Listen list adds, listens and follows count up to 10 a day.</li><li>Unrating, deleting a review or unfollowing takes that XP back off.</li><li>Each full day without rating, logging, reviewing, adding to your listen list or following an artist costs 100 XP. One of those a day keeps you safe, today never counts against you, and XP never drops below 0.</li><li>When you've lost XP, your photo gets a red ring until you do something again.</li></ul>
-  <h3>Ranks</h3><ol class="xpr">${TIERS.map((t, i) => `<li class="t-${t[0].toLowerCase()} ${i === r.i ? "cur" : i < r.i ? "done" : ""}">${rankBadge(t)}<span>${tierName(t)}${t[1] === "I" || t[0] === "Ultra" ? `<small>${TIER_TIME[t[0]]}</small>` : ""}</span><b>${fmtXp(t[2])}</b></li>`).join("")}</ol>
-  <p class="xpfoot">Times assume a couple of ratings and a review every few days. Ultra takes months of steady digging.</p></div>`; };
+  <h3>Earn</h3><ul class="xpl">${row("Rate an album", "+500", pl(r.c.rate, "album rated", "albums rated"), r.p.rate)}${row("Write a review", "+500", pl(r.c.review, "review"), r.p.review)}${row("Add to listen list", "+50", pl(r.c.later, "album added", "albums added"), r.p.later)}${row("Mark as listened", "+50", pl(r.c.listened, "album logged", "albums logged"), r.p.listened)}${row("Follow an artist", "+100", pl(r.c.follow, "artist followed", "artists followed"), r.p.follow)}${row("Active day bonus", "+250", pl(r.c.days, "active day"), r.p.days)}</ul>
+  <h3>Lose</h3><ul class="xpl"><li class="neg"><span>Each day with no activity</span><b>−250</b><small>${r.p.away ? `${pl(r.p.away, "day")} missed · −${fmtXp(r.p.awayXp)} XP` : "No days missed"}</small></li></ul>
+  <h3>Good to know</h3><ul class="xpn"><li>Rating, logging, reviewing, adding or following keeps the day active.</li><li>Full XP for your first 5 ratings and 3 reviews a day. Reviews need 40+ characters.</li><li>Undo something and its XP comes back off.</li></ul>
+  <h3>Ranks</h3><ol class="xpr">${TIERS.map((t, i) => `<li class="t-${t[0].toLowerCase()} ${i === r.i ? "cur" : i < r.i ? "done" : ""}">${rankBadge(t)}<span>${tierName(t)}${t[1] === "I" || t[0] === "Ultra" ? `<small>${TIER_TIME[t[0]]}</small>` : ""}</span><b>${fmtXp(t[2])}</b></li>`).join("")}</ol></div>`; };
 const xpHelp = () => { let d = $("xpdlg"); if (!d) { d = document.createElement("dialog"); d.id = "xpdlg"; d.setAttribute("aria-label", "XP and ranks"); document.body.append(d);
     d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-xpx]")) xpClose(); }); d.addEventListener("cancel", e => { e.preventDefault(); xpClose(); });
     // pull it down from the top to put it away
