@@ -156,7 +156,7 @@ h2 small{font-size:14px;color:var(--dim);font-weight:500;margin-left:auto}
 /* sheet */
 .scrim{position:fixed;inset:0;z-index:10;background:#0000008c;display:flex;align-items:flex-end;justify-content:center}
 .scrim[hidden]{display:none}
-html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
+html.locked body{position:fixed;left:0;right:0;overflow:hidden;overscroll-behavior:none}
 .scrim{transition:background .3s}
 .sheet{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transition:max-height .5s var(--ease),border-radius .5s var(--ease),transform .5s var(--ease),padding .5s var(--ease)}
 .sheet.full{max-height:100%;height:100%;max-width:760px;border-radius:0;padding-top:max(10px,env(safe-area-inset-top))}
@@ -312,7 +312,7 @@ footer{color:var(--dim);font-size:13px;text-align:center;margin-top:36px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 15;
+const BUILD = 16;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Punk & rock", "Electronic"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99"];
@@ -581,8 +581,12 @@ const sheet = a => { if (artistOf) return artistPage(artistOf); const m = mine(a
     return (same.length ? `<h2>More by ${esc(a.artist)}</h2><div class="grid">${same.map(b => tile(b)).join("")}</div>` : "") + (like.length ? `<h2>Sounds like this</h2><div class="grid">${like.map(b => tile(b)).join("")}</div>` : ""); })()}</div>`; };
 const STAR = `<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8z"/></svg>`;
 const starsRow = v => [1, 2, 3, 4, 5].map(n => `<span class="star">${STAR}<span class="fill" style="width:${Math.max(0, Math.min(1, v - n + 1)) * 34}px">${STAR}</span></span>`).join("");
-const openSheet = (a, full) => { open = a; artistOf = null; const sh = $("sheet"); if (!full) sh.classList.remove("full"); sh.innerHTML = sheet(a); $("scrim").hidden = false; document.documentElement.classList.add("locked"); sh.scrollTop = 0; sh.style.transform = ""; sh.querySelector(".star")?.focus({ preventScroll: true }); };
-const closeSheet = () => { flushReview(); open = null; artistOf = null; swapOpen = false; $("scrim").hidden = true; $("sheet").classList.remove("full"); $("sheet").style.transform = ""; document.documentElement.classList.remove("locked"); render(); };
+// The page behind an open album is pinned where it was, and put back exactly there on close
+let sheetY = 0;
+const lockPage = () => { if (document.documentElement.classList.contains("locked")) return; sheetY = scrollY; document.body.style.top = -sheetY + "px"; document.documentElement.classList.add("locked"); };
+const unlockPage = () => { if (!document.documentElement.classList.contains("locked")) return; document.documentElement.classList.remove("locked"); document.body.style.top = ""; scrollTo({ top: sheetY, behavior: "instant" }); };
+const openSheet = (a, full) => { open = a; artistOf = null; const sh = $("sheet"); if (!full) sh.classList.remove("full"); sh.innerHTML = sheet(a); $("scrim").hidden = false; lockPage(); sh.scrollTop = 0; sh.style.transform = ""; sh.querySelector(".star")?.focus({ preventScroll: true }); };
+const closeSheet = () => { flushReview(); open = null; artistOf = null; swapOpen = false; $("scrim").hidden = true; $("sheet").classList.remove("full"); $("sheet").style.transform = ""; render(); unlockPage(); };
 const setFull = on => { const sh = $("sheet"); sh.classList.toggle("full", on); sh.style.transform = ""; $("grab")?.setAttribute("aria-label", on ? "Shrink to half page" : "Expand to full page"); if (!on) sh.scrollTop = 0; };
 // Reviews save as you type
 let revT = 0, revFor = null;
