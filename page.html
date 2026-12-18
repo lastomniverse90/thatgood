@@ -526,6 +526,23 @@ h1.wordmark span{background:linear-gradient(180deg,#ffffff 0%,#e9ebee 38%,#a9aeb
 .sheet:not(.full) .sh{grid-template-columns:112px minmax(0,1fr)}
 .sheet:not(.full) .stars{margin-top:12px}
 .sheet:not(.full) .llrow{margin-top:10px}
+
+/* half card: only the essentials; the rest appears on the full page */
+.sheet:not(.full){max-height:92%}
+.sheet:not(.full) :is(.logrow,.sacts,.facts,.revh,#review,.revsaved,.more){display:none}
+.sheet:not(.full) .ht{font-size:22px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sheet:not(.full) .artistlink{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.sheet:not(.full) .sh{align-items:center}
+.llrow{gap:8px;flex-wrap:wrap}
+.amhalf{display:none;align-items:center;gap:6px;min-height:34px;padding:0 14px 0 12px;border-radius:999px;font-size:14px;font-weight:700;color:#0b0b0c;background:linear-gradient(180deg,#fff,#e6e7ea);text-decoration:none;transition:transform .2s var(--ease)}
+.amhalf svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.amhalf:active{transform:scale(.95)}
+.sheet:not(.full) .amhalf{display:inline-flex}
+.upcue{display:none;margin:-4px auto 0;width:44px;height:16px;place-items:center;color:var(--dim);opacity:.55}
+.upcue svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-3px)}}
+.sheet:not(.full) .upcue{display:grid}
+.sheet:not(.full) .grab{margin-top:-2px}
 @media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
 </style>
 </head>
@@ -548,7 +565,7 @@ h1.wordmark span{background:linear-gradient(180deg,#ffffff 0%,#e9ebee 38%,#a9aeb
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 37;
+const BUILD = 38;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Punk & rock", "Electronic"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99"];
@@ -1058,10 +1075,10 @@ const loadTracks = async a => { const cid = cidOf(a); if (!cid || TRK.has(a.k)) 
 // ---------- album sheet ----------
 let open = null;
 const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queueMicrotask(() => loadTracks(a));
-  return `<div class="grab" id="grab" role="button" tabindex="0" aria-label="${$("sheet").classList.contains("full") ? "Shrink to half page" : "Expand to full page"}"></div><span class="swipehint">Swipe up for the full page</span><div class="sh">${cover(a)}<div class="shx"><button class="addlib ${m.saved ? "on" : ""}" id="addlib" aria-pressed="${!!m.saved}" aria-label="${m.saved ? "In My Albums. Tap to remove" : "Add to My Albums"}"><svg viewBox="0 0 24 24" aria-hidden="true">${m.saved ? '<path d="m5 12.5 4.5 4.5L19 7.5"/>' : '<path d="M12 5v14M5 12h14"/>'}</svg></button><p class="ht" style="font-size:24px">${esc(a.title)}</p><button class="artistlink" id="artist" aria-label="More by ${esc(a.artist)}"><span class="av xs" data-pic="${esc(a.artist)}"></span>${esc(a.artist)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+  return `<div class="grab" id="grab" role="button" tabindex="0" aria-label="${$("sheet").classList.contains("full") ? "Shrink to half page" : "Expand to full page"}"></div><button class="upcue" id="upcue" aria-label="Open the full page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><span class="swipehint">Swipe up for the full page</span><div class="sh">${cover(a)}<div class="shx"><button class="addlib ${m.saved ? "on" : ""}" id="addlib" aria-pressed="${!!m.saved}" aria-label="${m.saved ? "In My Albums. Tap to remove" : "Add to My Albums"}"><svg viewBox="0 0 24 24" aria-hidden="true">${m.saved ? '<path d="m5 12.5 4.5 4.5L19 7.5"/>' : '<path d="M12 5v14M5 12h14"/>'}</svg></button><p class="ht" style="font-size:24px">${esc(a.title)}</p><button class="artistlink" id="artist" aria-label="More by ${esc(a.artist)}"><span class="av xs" data-pic="${esc(a.artist)}"></span>${esc(a.artist)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
   <div class="stars" id="rate" role="slider" tabindex="0" aria-label="Your rating" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${m.stars ?? 0}" aria-valuetext="${m.stars ? m.stars + " stars" : "Not rated"}">${starsRow(m.stars ?? 0)}</div>
   <p class="muted" id="ratehint">${m.stars ? starIcons(m.stars) + " · " + m.stars + (m.stars === 1 ? " star" : " stars") : "Tap or slide · this will affect your taste profile"}</p>
-  <div class="llrow"><button class="ll ${m.later ? "on" : ""}" id="later" aria-pressed="${!!m.later}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>${m.later ? "On your listen list" : "Add to listen list"}</span></button></div>
+  <div class="llrow"><button class="ll ${m.later ? "on" : ""}" id="later" aria-pressed="${!!m.later}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>${m.later ? "On your listen list" : "Add to listen list"}</span></button><a class="amhalf" href="${esc(a.link ?? "https://music.apple.com/us/search?term=" + encodeURIComponent(a.artist + " " + a.title))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Apple Music</a></div>
   <div class="logrow"><button class="logmini ${m.logged ? "on" : ""}" id="log" aria-pressed="${!!m.logged}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>${m.logged ? "Listened " + esc(sayDay(dayOf(new Date(m.logged)), { month: "short", day: "numeric" })) : "Mark as listened"}</button></div>
   <div class="sacts">
   ${S.top.includes(a.k) && S.top.length > 1 ? `<button class="btn" id="movel" ${S.top.indexOf(a.k) === 0 ? "disabled" : ""}>Move up</button><button class="btn" id="mover" ${S.top.indexOf(a.k) === S.top.length - 1 ? "disabled" : ""}>Move down</button>` : ""}
@@ -1071,7 +1088,7 @@ const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queue
   <p class="muted" style="font-size:13px;margin:10px 0 0">To change the order instead, drag them on your profile.</p></div>` : ""}
   <a class="btn pri wide" href="${esc(a.link ?? "https://music.apple.com/us/search?term=" + encodeURIComponent(a.artist + " " + a.title))}" target="_blank" rel="noopener">Open in Apple Music</a></div>
   <dl class="facts">${a.x ? `<dt>Released</dt><dd>${esc(a.date ? sayDate(a.date) : a.year)}</dd><dt>Type</dt><dd>${esc(a.kind)}${a.tracks ? ` · ${a.tracks} track${a.tracks === 1 ? "" : "s"}` : ""}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd><dt>AOTY score</dt><dd>Not in the crate, so no AOTY score yet</dd>` : `<dt>AOTY score</dt><dd><b>${esc(a.r)}</b> from ${esc(a.n)} ratings</dd><dt>Released</dt><dd>${esc(a.year)}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd><dt>Sound</dt><dd>${esc(a.sound)}</dd>${a.words.length ? `<dt>Vibe</dt><dd>${esc(a.words.join(", "))}</dd>` : ""}<dt>Family</dt><dd>${FAM[a.fam]}</dd>`}</dl>
-  <h2 style="margin-top:26px">Your review <small>${m.review ? (m.reviewed ? esc(sayDay(dayOf(new Date(m.reviewed)), { month: "short", day: "numeric" })) : "") : "optional"}</small></h2>
+  <h2 class="revh" style="margin-top:26px">Your review <small>${m.review ? (m.reviewed ? esc(sayDay(dayOf(new Date(m.reviewed)), { month: "short", day: "numeric" })) : "") : "optional"}</small></h2>
   <textarea class="review" id="review" maxlength="2000" placeholder="Thoughts on ${esc(a.title)}? What stuck, what didn't, favorite tracks…">${esc(m.review ?? "")}</textarea>
   <p class="revsaved" id="revsaved">${m.review ? "Saved" : "Saves as you type. Only you can see it."}</p>
   <div class="more">${cidOf(a) ? `<h2>Tracks</h2><ol class="tracks" id="tracks">${trackHtml(a)}</ol>` : ""}${(() => { const same = A.filter(b => b !== a && b.artist === a.artist).slice(0, 6), like = a.fam < 0 ? [] : A.filter(b => b !== a && b.artist !== a.artist && b.fam === a.fam).sort((x, y) => y.r - x.r).slice(0, 6);
@@ -1316,7 +1333,7 @@ $("view").addEventListener("pointerup", endDrag); $("view").addEventListener("po
 $("view").addEventListener("contextmenu", e => { if (e.target.closest(".top5")) e.preventDefault(); });
 $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return dismissSheet();
   const cvz = e.target.closest(".sh .cv"); if (cvz && open && !artistOf) return openZoom(open, cvz);
-  if (e.target.id === "grab" || e.target.classList.contains("swipehint")) return setFull(!sheetEl.classList.contains("full"));
+  if (e.target.id === "grab" || e.target.closest("#upcue") || e.target.classList.contains("swipehint")) return setFull(!sheetEl.classList.contains("full"));
   const tl = e.target.closest(".tile[data-a]"); if (tl) { flushReview(); openSheet(albumAt(tl.dataset.a), true); sheetEl.scrollTo({ top: 0, behavior: "smooth" }); return; }
   const el = e.target.closest("button"); if (!el) return;
   if (el.id === "afollow" && artistOf?.id) { const d2 = DISC.get(String(artistOf.id)), nw = d2?.items.find(x => x.kind === "Album") ?? d2?.items[0]; toggleFollow(artistOf.id, d2?.name || artistOf.name, nw?.r.artworkUrl100); return paintArtist(artistOf); }
