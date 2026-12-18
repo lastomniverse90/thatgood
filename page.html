@@ -708,7 +708,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .lpick .chev{width:20px;height:20px;fill:none;stroke:#ff9a4a;stroke-width:2.2;flex:none}
 .lpick.spin .cv{filter:blur(.6px)}.lpick.land{animation:lland .5s cubic-bezier(.3,1.5,.5,1)}
 @keyframes lland{0%{transform:scale(.94);box-shadow:0 0 0 0 #ff8a3d00}40%{transform:scale(1.03);box-shadow:0 0 0 2px #ff8a3d99,0 0 24px -4px #ff8a3d}100%{transform:none;box-shadow:0 0 0 0 #ff8a3d00}}
-.fysorts{margin:12px 0 14px}
+.fysorts{margin:12px -18px 14px;padding:0 18px;gap:8px}.fysorts .kpill{min-height:32px;padding:0 14px;font-size:13.5px}
 </style>
 </head>
 <body>
@@ -732,7 +732,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 63;
+const BUILD = 64;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -961,8 +961,8 @@ const broadOf = a => { const t = (a.genre + ", " + a.sound).toLowerCase(); retur
 const GENRES = BROAD.map(([k, l]) => [k, l, A.filter(a => broadOf(a).includes(k)).length]).filter(g => g[2] >= 3);
 let fyGenre = "all", fyNiche = false, fyTopG = null, fySort = "match";
 // Sorting the 50: by your match (the ranking itself), AOTY score, year or artist. Rank numbers stay, so you can still see each one's place
-const FY_SORTS = [["match", "Best match"], ["aoty", "AOTY score"], ["new", "Newest"], ["old", "Oldest"], ["az", "Artist A–Z"]];
-const fySorted = list => { const c = { aoty: (x, y) => (y.a.r || 0) - (x.a.r || 0), new: (x, y) => (y.a.year || 0) - (x.a.year || 0) || (y.a.r || 0) - (x.a.r || 0), old: (x, y) => (x.a.year || 9999) - (y.a.year || 9999) || (y.a.r || 0) - (x.a.r || 0), az: (x, y) => x.a.artist.localeCompare(y.a.artist) || x.a.title.localeCompare(y.a.title) }[fySort]; return c ? list.slice().sort(c) : list; };
+const FY_SORTS = [["match", "Best match"], ["aoty", "AOTY score"], ["new", "Newest"], ["old", "Oldest"]];
+const fySorted = list => { const c = { aoty: (x, y) => (y.a.r || 0) - (x.a.r || 0), new: (x, y) => (y.a.year || 0) - (x.a.year || 0) || (y.a.r || 0) - (x.a.r || 0), old: (x, y) => (x.a.year || 9999) - (y.a.year || 9999) || (y.a.r || 0) - (x.a.r || 0) }[fySort]; return c ? list.slice().sort(c) : list; };
 // your own hyper-niche sounds: the specific subgenres your ratings lean into most
 const nichesOf = () => { const t = tasteOf(today() + 1); if (!t.mass) return [];
   const c = {}; for (const a of A) if (a.art) for (const f of featOf(a)) c[f] = (c[f] ?? 0) + 1;
