@@ -638,6 +638,14 @@ h2.shh{display:flex;align-items:center;gap:6px}
 @keyframes spSwirl{0%{transform:rotate(-90deg) scale(.82);opacity:0}25%{opacity:1}75%{opacity:1}100%{transform:rotate(450deg) scale(1.04);opacity:0}}
 @keyframes spLift{to{transform:translateY(-34px) scale(.94);opacity:0}}
 @keyframes spCurtain{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(100% 0 0 0)}}
+.ashelf{display:flex;gap:12px;overflow-x:auto;margin:0 -18px;padding:2px 18px 8px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:18px;touch-action:pan-x pan-y;overscroll-behavior-x:contain}.ashelf::-webkit-scrollbar{display:none}
+.acard{flex:none;width:132px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 10px 12px}
+.acard .av{width:84px;height:84px;font-size:30px}
+.acard b{margin-top:10px;font-size:14px;line-height:1.2;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acard small{margin-top:3px;font-size:11.5px;line-height:1.25;color:var(--dim);height:2.5em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.fpill{margin-top:10px;min-height:30px;padding:0 14px;border-radius:999px;font-weight:700;font-size:13px;background:var(--ink);color:var(--bg);transition:transform .15s,background .2s,color .2s}
+.fpill.on{background:var(--tint);color:var(--ink)}.fpill:active,.fbtn:active{transform:scale(.94)}
+.arank{width:22px;flex:none;text-align:center;font-weight:800;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){#splash{animation:spFade .35s ease .45s forwards}.spl,.spt,.spt svg,.spr{animation:none}.spr{display:none}@keyframes spFade{to{opacity:0}}}
 @media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
 </style>
@@ -663,7 +671,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 50;
+const BUILD = 51;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1259,11 +1267,48 @@ const agoOf = t => { const m = Math.round((Date.now() - t) / 6e4); return m < 1 
 const suggest = () => { const seen = new Set(), out = [];
   for (const a of [...S.top.map(k => BYK.get(k)).filter(Boolean), ...ALL().filter(a => mine(a).stars >= 4).sort((x, y) => mine(y).stars - mine(x).stars), ...ALL().filter(a => mine(a).later)]) if (!seen.has(a.artist)) { seen.add(a.artist); out.push(a); }
   return out.slice(0, 10); };
-const newTab = () => { const fl = follows(), sg = fl.length ? [] : suggest();
+// Artists to discover: one entry per artist in the crate, ranked two ways
+let ARTS = null;
+const artists = () => ARTS ??= (() => { const m = new Map(); for (const a of A) { if (!a.artist || /various artists/i.test(a.artist)) continue; const k = norm(a.artist); if (!m.has(k)) m.set(k, { name: a.artist, albums: [] }); m.get(k).albums.push(a); }
+  for (const v of m.values()) { v.albums.sort((x, y) => y.r - x.r); v.best = v.albums[0]; v.cover = v.albums.find(a => a.art) ?? null; } return [...m.values()]; })();
+const followedName = name => { const n = norm(name), id = AID[name]; return !!(id && S.follow?.[id]) || Object.values(S.follow ?? {}).some(v => norm(v.name) === n); };
+const followIdOf = name => { const id = AID[name]; if (id && S.follow?.[id]) return id; const n = norm(name); return Object.entries(S.follow ?? {}).find(([, v]) => norm(v.name) === n)?.[0] ?? null; };
+// Top artists: the strongest catalogues by AOTY user score, a deep run of great albums counting for more than one hit
+const topArtists = () => artists().map(v => { const r = v.albums.slice(0, 3).map(a => a.r), avg = r.reduce((x, y) => x + y, 0) / r.length; return { ...v, score: avg + 1.6 * Math.min(v.albums.length, 5), avg: Math.round(avg) }; })
+  .filter(v => v.cover).sort((x, y) => y.score - x.score);
+// Suggested: artists your ratings point to (last 2 weeks counting most), plus ones you rated highly but don't follow yet
+const suggestedArtists = () => { const t = tasteOf(today() + 1), liked = new Map();
+  for (const [k, v] of Object.entries(S.albums)) if (v.stars >= 4 || v.saved || v.later) { const a = BYK.get(k); if (a) liked.set(norm(a.artist), Math.max(liked.get(norm(a.artist)) ?? 0, v.stars ?? 3.5)); }
+  if (!t.mass) return topArtists().filter(v => !followedName(v.name)).map(v => ({ ...v, why: `AOTY ${v.avg} average` }));
+  const g = Object.entries(t.g).filter(([, w]) => w > 0).sort((x, y) => y[1] - x[1]).map(([f]) => f);
+  return artists().filter(v => v.cover && !followedName(v.name)).map(v => { const w = Math.max(...v.albums.slice(0, 4).map(a => weightOf(t, a))), mine2 = liked.get(norm(v.name));
+      const share = g.find(f => v.albums.some(a => featOf(a).includes(f))); return { ...v, score: w + (mine2 ? .25 + mine2 / 20 : 0) + .02 * (v.best.r - 80) / 10, why: mine2 ? `You rated them ${starsTxt(mine2)}` : share ? `Because you like ${titleCase(share)}` : "Fits your taste" }; })
+    .filter(v => v.score > 0).sort((x, y) => y.score - x.score); };
+const artCard = (v, why) => { const on = followedName(v.name); return `<div class="acard"><button class="acv" data-aname="${esc(v.name)}" data-ahint="${v.best.i}" aria-label="${esc(v.name)}: discography"><span class="av" data-pic="${esc(v.name)}">${v.cover ? `<img src="${esc(src(v.cover))}" alt="" loading="lazy">` : esc(v.name.charAt(0))}</span></button>
+  <b>${esc(v.name)}</b><small>${esc(why)}</small><button class="fpill ${on ? "on" : ""}" data-fname="${esc(v.name)}" data-fa="${v.best.i}">${on ? "Following" : "Follow"}</button></div>`; };
+const artRow = (v, why, n) => { const on = followedName(v.name); return `<div class="arow">${n ? `<span class="arank">${n}</span>` : ""}<button class="aname" data-aname="${esc(v.name)}" data-ahint="${v.best.i}">${avatar(v.cover ? src(v.cover) : "", v.name)}<span><b>${esc(v.name)}</b><small>${esc(why)}</small></span></button><button class="fbtn ${on ? "on" : ""}" data-fname="${esc(v.name)}" data-fa="${v.best.i}">${on ? "Following" : "Follow"}</button></div>`; };
+const ART_VIEWS = { suggested: ["Suggested artists", "Picked from your ratings, with the last 2 weeks counting most. Follow to get their new releases here."], top: ["Top artists", "The strongest catalogues by AOTY user score: a run of great albums counts for more than one hit."] };
+const newView = () => { const [t, v] = location.hash.slice(1).split("/"); return t === "new" && ART_VIEWS[v] ? v : null; };
+const artShelves = () => { const sg = suggestedArtists().slice(0, 14), tp = topArtists().slice(0, 14), more = h => `<a class="hmore" href="#new/${h}">View all</a>`;
+  return `${sg.length ? `<h2>Suggested artists ${more("suggested")}</h2><div class="ashelf">${sg.map(v => artCard(v, v.why)).join("")}</div>` : ""}
+  <h2>Top artists ${more("top")}</h2><div class="ashelf">${tp.map((v, i) => artCard(v, `No. ${i + 1} · AOTY ${v.avg}`)).join("")}</div>`; };
+const artViewPage = v => { const [title, sub] = ART_VIEWS[v], list = (v === "top" ? topArtists().map((x, i) => [x, `${x.albums.length} album${x.albums.length === 1 ? "" : "s"} · AOTY ${x.avg}`, i + 1]) : suggestedArtists().map(x => [x, x.why, 0])).slice(0, 100);
+  return `<button class="backlink" id="artback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>New</button><h1 style="margin-top:6px">${title}</h1><p class="muted" style="margin:-4px 0 0">${sub}</p>
+  <div class="alist" style="margin-top:16px">${list.map(([x, why, n]) => artRow(x, why, n)).join("")}</div><footer>Build ${BUILD}</footer>`; };
+let followBusy = new Set();
+const followByName = async (name, a, btn) => { if (followBusy.has(name)) return; const cur = followIdOf(name);
+  if (cur) { toggleFollow(cur, S.follow[cur].name, ""); return paintFollow(name); }
+  followBusy.add(name); document.querySelectorAll(`[data-fname="${CSS.escape(name)}"]`).forEach(b => { b.textContent = "…"; b.disabled = true; });
+  try { const id = await artistIdFor(name, a); if (!id) throw 0; toggleFollow(id, name, a?.art && !a.x ? "" : a?.art ?? ""); }
+  catch { toast("Couldn't find " + name + " on Apple Music"); }
+  finally { followBusy.delete(name); paintFollow(name); } };
+const paintFollow = name => { const on = followedName(name); document.querySelectorAll(`[data-fname="${CSS.escape(name)}"]`).forEach(b => { b.disabled = false; b.classList.toggle("on", on); b.textContent = on ? "Following" : "Follow"; }); };
+const newTab = () => { if (newView()) return artViewPage(newView()); const fl = follows(), sg = [];
   return `<h1>New</h1><p class="muted" style="margin:-4px 0 0">${fl.length ? `Releases from the ${fl.length} artist${fl.length === 1 ? "" : "s"} you follow` : "Follow artists and their new albums, EPs and singles land here the day they drop."}</p>
   <label class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
   <input id="fq" type="search" placeholder="Find an artist to follow" value="${esc(fq)}" autocomplete="off" aria-label="Find an artist to follow"></label>
   <div id="fres">${fresHtml()}</div>
+  ${artShelves()}
   ${fl.length ? `<h2>Following <small>${fl.length}</small></h2><div class="follows">${fl.map(([id, v]) => `<button class="fol" data-artist="${id}" data-name="${esc(v.name)}">${avatar(v.art, v.name)}<span>${esc(v.name)}</span></button>`).join("")}</div>`
     : sg.length ? `<h2>From your crate</h2><p class="muted" style="margin:-6px 0 10px">Artists you rated highly. Tap one to see their discography and follow.</p><div class="follows">${sg.map(a => `<button class="fol" data-aname="${esc(a.artist)}" data-a2="${a.i}"><span class="av" data-pic="${esc(a.artist)}">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy">` : esc(a.artist.charAt(0))}</span><span>${esc(a.artist)}</span></button>`).join("")}</div>` : ""}
   <div id="feed">${feedHtml()}</div><footer>Build ${BUILD}</footer>`; };
@@ -1288,7 +1333,7 @@ const artistPage = () => { const v = artistOf, d = v.id ? DISC.get(String(v.id))
     : KINDS.map(([k, l]) => { const g = items.filter(x => x.kind === k); if (!g.length) return ""; const lim = k === "Album" ? 24 : 9, all = v.more?.[k];
       return `<h2>${l} <small>${g.length}</small></h2><div class="grid">${(all ? g : g.slice(0, lim)).map(discTile).join("")}</div>${g.length > lim ? `<button class="btn wide more" data-more="${k}" style="width:100%;margin-top:14px">${all ? "Show fewer" : `Show all ${g.length}`}</button>` : ""}`; }).join("") || `<div class="empty" style="margin-top:22px">Apple Music has no releases listed for ${esc(name)}.</div>`}`; };
 const paintArtist = v => { if (artistOf !== v || $("scrim").hidden) return; const y = sheetEl.scrollTop; $("sheet").innerHTML = artistPage(); sheetEl.scrollTop = y; };
-const showArtist = async v => { try { if (!v.id) { v.id = await artistIdFor(v.name, v.from); paintArtist(v); } if (!v.id) throw new Error("no artist"); await loadDisc(v.id); v.err = false; } catch { v.err = true; } paintArtist(v); };
+const showArtist = async v => { try { if (!v.id) { v.id = await artistIdFor(v.name, v.from ?? v.hint); paintArtist(v); } if (!v.id) throw new Error("no artist"); await loadDisc(v.id); v.err = false; } catch { v.err = true; } paintArtist(v); };
 const openArtist = v => { flushReview(); open = null; artistOf = v; swapOpen = false; const sh = $("sheet"); sh.classList.add("full"); sh.innerHTML = artistPage(); $("scrim").hidden = false; lockPage(); sh.scrollTop = 0; sh.style.transform = ""; showArtist(v); };
 // Tracklists, from Apple Music, on the full album page
 const TRK = new Map(), TRKP = new Set();
@@ -1465,6 +1510,9 @@ $("view").addEventListener("click", e => {
   if (el.id === "nophoto") { S.profile = { ...S.profile, photo: null, local: null }; saveMeta(); return render(); }
   if (el.dataset.follow) { const y = scrollY; toggleFollow(el.dataset.follow, el.dataset.name, ""); render(); scrollTo(0, y); return; }
   if (el.dataset.artist) return openArtist({ name: el.dataset.name, id: el.dataset.artist, from: null, more: {} });
+  if (el.dataset.fname) return followByName(el.dataset.fname, el.dataset.fa != null ? albumAt(el.dataset.fa) : null, el);
+  if (el.id === "artback") { if (history.length > 1) history.back(); else location.replace("#new"); return; }
+  if (el.dataset.aname && el.dataset.ahint != null) return openArtist({ name: el.dataset.aname, id: AID[el.dataset.aname] ?? null, from: null, hint: albumAt(el.dataset.ahint), more: {} });
   if (el.dataset.aname) return openArtist({ name: el.dataset.aname, id: AID[el.dataset.aname] ?? null, from: el.dataset.a2 != null ? albumAt(el.dataset.a2) : null, more: {} });
   if (el.dataset.nk) { newKind = el.dataset.nk; return paintFeed(); }
   if (el.dataset.hday != null) { const on = +el.dataset.hday; look = on >= today() ? null : on; calOpen = false; render(); document.querySelector(".b3")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
