@@ -543,6 +543,11 @@ h1.wordmark span{background:linear-gradient(180deg,#ffffff 0%,#e9ebee 38%,#a9aeb
 @keyframes cue{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-3px)}}
 .sheet:not(.full) .upcue{display:grid}
 .sheet:not(.full) .grab{margin-top:-2px}
+
+.fyupd{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:12px;color:var(--dim)}
+.fyupd svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.fam.gold{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 10%,var(--card))}
+.fam.gold[aria-pressed=true]{background:linear-gradient(135deg,#f6dc8a,var(--gold) 55%,#b98a2e);color:#1a1205;border-color:transparent;box-shadow:0 6px 18px -10px var(--gold)}
 @media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
 </style>
 </head>
@@ -565,7 +570,7 @@ h1.wordmark span{background:linear-gradient(180deg,#ffffff 0%,#e9ebee 38%,#a9aeb
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 39;
+const BUILD = 40;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -640,12 +645,27 @@ const saveMeta = () => { keep(); if (!DB) return; clearTimeout(metaTimer); metaT
 
 // ---------- taste: your stars shape the days ahead and the For you tab ----------
 const mine = a => S.albums[a.k] ?? {};
-const tasteOf = before => { const t = { fam: {}, g: {}, ar: {}, w: {}, n: 0, rated: new Set() };
-  for (const [k, v] of Object.entries(S.albums)) { const a = BYK.get(k); if (!a || !v.stars || !(v.on < before)) continue; const d = v.stars - 3; t.n++; t.rated.add(k);
-    t.fam[a.fam] = (t.fam[a.fam] ?? 0) + d; t.g[a.g] = (t.g[a.g] ?? 0) + d; t.ar[a.artist] = (t.ar[a.artist] ?? 0) + d; for (const w of a.words) t.w[w] = (t.w[w] ?? 0) + d; }
+// ---------- Taste model: For you is built from YOUR ratings, not from AOTY consensus ----------
+// Every album is described by its genres (primary counts most), sound family, artist and decade.
+// Each of your ratings pushes those features up or down: stars are read against both the middle of the scale
+// and your own average, so a 3.5 from someone who rates most things 4.5 counts as a mild "not for me".
+// Saving, listen-listing or logging an album without stars counts as a small yes. Only activity from before
+// today counts, so the list changes once a day, at midnight.
+const featOf = a => a._f ??= [...new Set([a.genre, ...String(a.sound || "").split(",")].map(x => String(x).trim().toLowerCase()).filter(Boolean))];
+const decOf = a => a.year ? Math.floor(+a.year / 10) : -1;
+const dayTs = ts => typeof ts === "number" ? dayOf(new Date(ts)) : -Infinity;
+const tasteOf = before => { const t = { g: {}, fam: {}, ar: {}, dec: {}, n: 0, soft: 0, mass: 0, rated: new Set() }, sig = [];
+  const rs = Object.entries(S.albums).filter(([k, v]) => BYK.has(k) && v.stars && v.on < before), mean = rs.length >= 3 ? rs.reduce((x, [, v]) => x + v.stars, 0) / rs.length : 3;
+  for (const [k, v] of rs) { t.n++; t.rated.add(k); sig.push([BYK.get(k), .6 * (v.stars - 3) + .7 * (v.stars - mean)]); }
+  for (const [k, v] of Object.entries(S.albums)) { const a = BYK.get(k); if (!a || (v.stars && v.on < before)) continue;
+    let w = 0; if (v.saved && dayTs(v.saved) < before) w += .6; if (v.later && (v.later === true || dayTs(v.later) < before)) w += .4; if (v.logged && dayTs(v.logged) < before) w += .3; if (w) { t.soft++; sig.push([a, w]); } }
+  for (const [a, w] of sig) { const gs = featOf(a), k = 1 / Math.sqrt(gs.length || 1); t.mass += Math.abs(w);
+    gs.forEach((g, i) => t.g[g] = (t.g[g] ?? 0) + w * k * (i ? 1 : 1.6)); t.fam[a.fam] = (t.fam[a.fam] ?? 0) + w; t.ar[a.artist] = (t.ar[a.artist] ?? 0) + w; const d = decOf(a); t.dec[d] = (t.dec[d] ?? 0) + w; }
   return t; };
-const weightOf = (t, a) => { if (!t.n) return 1; const s = 0.35 * (t.fam[a.fam] ?? 0) + 0.5 * (t.g[a.g] ?? 0) + 0.6 * (t.ar[a.artist] ?? 0) + 0.2 * a.words.reduce((x, w) => x + (t.w[w] ?? 0), 0);
-  return Math.exp(Math.max(-3, Math.min(3, s / Math.sqrt(t.n)))); };
+// how well an album fits your taste (0 = no signal either way)
+const weightOf = (t, a) => { if (!t.mass) return 0; const gs = featOf(a), k = 1 / Math.sqrt(gs.length || 1);
+  const g = gs.reduce((x, f, i) => x + (t.g[f] ?? 0) * k * (i ? 1 : 1.6), 0);
+  return (g + .55 * (t.fam[a.fam] ?? 0) + .8 * (t.ar[a.artist] ?? 0) + .2 * (t.dec[decOf(a)] ?? 0)) / t.mass; };
 const dice = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const draw3 = (pool, ws, rnd, N = 5) => { pool = pool.slice(); ws = ws.slice(); const out = [];
   while (out.length < N && pool.length) { let x = rnd() * ws.reduce((s, w) => s + w, 0), i = 0; while (i < ws.length - 1 && (x -= ws[i]) > 0) i++;
@@ -660,8 +680,20 @@ const tile = (a, why = "") => `<button class="tile" data-a="${a.i}"><div class="
 
 // ---------- one ranking for Home's Big 3 and the For you list ----------
 // Your stars from before the day shape it, and albums you rated or logged before then drop out, so it holds steady all day and turns over at midnight
-const rankOn = (d, gk = null) => { const t = tasteOf(d);
-  return A.filter(a => { const v = before(mine(a), d); return a.art && !v.stars && !v.logged && (!gk || broadOf(a).includes(gk)); }).map(a => ({ a, w: weightOf(t, a) * (a.r / 80) ** 3 })).sort((x, y) => y.w - x.w).map(x => x.a); };
+const RANKS = new Map();
+const rankOn = (d, gk = null) => { const key = d + "|" + gk + "|" + Object.keys(S.albums).length; if (RANKS.has(key)) return RANKS.get(key); if (RANKS.size > 30) RANKS.clear();
+  const t = tasteOf(d), ok = a => { const v = before(mine(a), d); return a.art && !v.stars && !v.logged && (!gk || broadOf(a).includes(gk)); };
+  let list;
+  if (t.mass) { // your taste decides; AOTY score only breaks near-ties
+    list = A.filter(ok).map(a => ({ a, w: weightOf(t, a) + .04 * (a.r - 80) / 10 })).sort((x, y) => y.w - x.w).map(x => x.a);
+    // keep it varied: at most 2 per artist and 8 per primary genre near the top
+    const per = {}, gen = {}, top = [], rest = []; for (const a of list) { if (top.length < 60 && ((per[a.artist] ?? 0) >= 2 || (gen[a.genre] ?? 0) >= 8)) { rest.push(a); continue; } per[a.artist] = (per[a.artist] ?? 0) + 1; gen[a.genre] = (gen[a.genre] ?? 0) + 1; top.push(a); }
+    list = top.concat(rest);
+  } else { // nothing rated yet: a spread of starter picks across every sound, so your first ratings teach it something
+    const by = {}; for (const a of A.filter(ok).sort((x, y) => y.r - x.r)) (by[a.fam] ??= []).push(a);
+    const fams = Object.values(by); list = []; for (let r = 0; fams.some(f => f.length > r); r++) for (const f of fams) if (f[r]) list.push(f[r]); }
+  RANKS.set(key, list); return list; };
+const topRated = d => A.filter(a => { const v = before(mine(a), d); return a.art && !v.stars && !v.logged; }).sort((x, y) => y.r - x.r || parseFloat(y.n) * (/K/.test(y.n) ? 1000 : 1) - parseFloat(x.n) * (/K/.test(x.n) ? 1000 : 1));
 // A day's Big 3 is kept once seen, so a later star never rewrites a past day
 const big3On = on => { const f = S.days[on], d = today();
   if (Array.isArray(f) && f.length >= 3 && f.every(k => BYK.has(k)) && (f.length === 3 || on < d)) return f.slice(0, 3).map(k => BYK.get(k));
@@ -743,7 +775,7 @@ const home = () => { const d = today(), on = look ?? d, b3 = big3On(on), long = 
 
 // ---------- For you ----------
 const reasonOf = (a, liked) => { const by = f => liked.filter(f).sort((x, y) => mine(y).stars - mine(x).stars)[0];
-  const b = by(x => x.artist === a.artist) ?? by(x => x.g === a.g) ?? by(x => x.fam === a.fam);
+  const fa = featOf(a), b = by(x => x.artist === a.artist) ?? by(x => x.g === a.g) ?? by(x => featOf(x).some(f => fa.includes(f))) ?? by(x => x.fam === a.fam);
   return b ? "Because you rated " + b.title + " " + starsTxt(mine(b).stars) : ""; };
 // For you is worked out from what you had rated and logged before today, so it changes once a day, at midnight
 const before = (v, d) => ({ stars: v.stars && v.on < d ? v.stars : 0, logged: v.logged && dayOf(new Date(v.logged)) < d });
@@ -766,14 +798,15 @@ const GENRES = BROAD.map(([k, l]) => [k, l, A.filter(a => broadOf(a).includes(k)
 let fyGenre = "all";
 const fyTile = (a, why, cls = "", tag = "") => { const m = mine(a); return `<button class="tile ${cls}" data-a="${a.i}"><div class="cv">${a.art ? `<img src="${esc(src(a))}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}${tag}${m.stars ? `<span class="badge">${starIcons(m.stars)}</span>` : ""}</div><div class="cap"><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p>${why ? `<p class="why">${esc(why)}</p>` : ""}</div></button>`; };
 const forYou = () => { const d = today(); BIG = bigOn(d); const t = tasteOf(d), liked = A.filter(a => before(mine(a), d).stars >= 4), g = GENRES.find(x => x[0] === fyGenre);
-  const pool = rankOn(d, g?.[0]).slice(0, 50).map(a => ({ a }));
-  const why = a => t.n ? reasonOf(a, liked) : "AOTY " + a.r, n = pool.length;
+  const isTop = fyGenre === "top", pool = (isTop ? topRated(d) : rankOn(d, g?.[0])).slice(0, 50).map(a => ({ a }));
+  const why = a => isTop ? "AOTY " + a.r : t.mass ? reasonOf(a, liked) : "Starter pick", n = pool.length;
   const rank = i => i < 10 ? `<span class="rk">${i + 1}</span>` : "";
-  return `<h1>For you</h1><p class="sub fysub">${t.n ? `Tuned by your ${t.n} rating${t.n === 1 ? "" : "s"}. New picks every night at midnight.` : "Ranked by AOTY score for now. Rate a few albums and tomorrow it tunes to your taste."}</p>
-  <div class="fams fytabs" role="tablist" aria-label="Genre">${[["all", "For you", null], ...GENRES].map(([k, l]) => `<button class="fam" role="tab" data-fyg="${k}" aria-pressed="${fyGenre === k}" aria-selected="${fyGenre === k}">${esc(l)}</button>`).join("")}</div>
-  <h2 class="fyh">Top ${n} recommended albums${g ? ` <span class="fyg">· ${esc(g[1])}</span>` : ""} <small>${esc(sayDay(d))}</small></h2>
+  return `<h1>For you</h1><p class="sub fysub">${isTop ? "The highest AOTY user scores you haven't rated yet. Same for everyone." : t.mass ? `Built only from your taste: ${t.n} rating${t.n === 1 ? "" : "s"}${t.soft ? ` and ${t.soft} saved or listen-listed album${t.soft === 1 ? "" : "s"}` : ""}.` : "Starter picks from every sound. Rate a few albums and tomorrow this becomes yours."}</p>
+  <p class="fyupd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>${isTop ? "Updates once a day" : "Updates once a day at midnight"}</p>
+  <div class="fams fytabs" role="tablist" aria-label="Genre">${[["all", "For you", null], ["top", "Top rated", null], ...GENRES].map(([k, l]) => `<button class="fam ${k === "top" ? "gold" : ""}" role="tab" data-fyg="${k}" aria-pressed="${fyGenre === k}" aria-selected="${fyGenre === k}">${esc(l)}</button>`).join("")}</div>
+  <h2 class="fyh">${isTop ? `Top ${n} rated albums` : `Top ${n} recommended albums`}${g && !isTop ? ` <span class="fyg">· ${esc(g[1])}</span>` : ""} <small>${esc(sayDay(d))}</small></h2>
   ${n ? `<div class="top3">${pool.slice(0, 3).map(({ a }, i) => `<button class="t3 ${MEDAL[i]}" data-a="${a.i}" aria-label="No. ${i + 1}: ${esc(a.title)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}<span class="t3n">${i + 1}</span></span><span class="t3t">${esc(a.title)}</span><span class="t3a">${esc(a.artist)}</span></button>`).join("")}</div>
-  <div class="grid bento">${pool.slice(3).map(({ a }, j) => { const i = j + 3, big = g ? -1 : BIG.indexOf(i); return fyTile(a, why(a), big < 0 ? "" : `big ${big % 2 ? "right" : "left"}`, rank(i)); }).join("")}</div>`
+  <div class="grid bento">${pool.slice(3).map(({ a }, j) => { const i = j + 3, big = g ? -1 : BIG.indexOf(i); return fyTile(a, why(a), big < 0 || isTop ? "" : `big ${big % 2 ? "right" : "left"}`, rank(i)); }).join("")}</div>`
     : `<div class="empty">You've rated everything in ${g ? esc(g[1]) : "the crate"}. Nice digging.</div>`}
   ${g && n < 50 ? `<p class="muted" style="text-align:center;margin-top:16px">That's every ${esc(g[1])} album in your crate you haven't rated yet.</p>` : ""}
   <footer>Build ${BUILD}</footer>`; };
@@ -1444,6 +1477,8 @@ addEventListener("keydown", e => { if (e.key === "Escape" && open) dismissSheet(
 addEventListener("claude:export", e => e.detail.setRows("#view", ALL().filter(a => S.albums[a.k]).map(a => ({ Album: a.title, Artist: a.artist, Stars: mine(a).stars ?? "", "Listen list": mine(a).later ? "yes" : "", Logged: mine(a).logged ? new Date(mine(a).logged).toLocaleDateString() : "" }))));
 // No pinch or double-tap zoom: it should feel like an app, not a web page
 for (const ev of ["gesturestart", "gesturechange"]) document.addEventListener(ev, e => e.preventDefault(), { passive: false });
+// the taste model changed (Build 40): rebuild today's Big 3 with it once; earlier days keep theirs
+if (S.algo !== 2) { if (S.days) delete S.days[today()]; S.algo = 2; saveMeta(); }
 render();
 refreshFeed(); addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refreshFeed(); });
 }
