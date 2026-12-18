@@ -744,6 +744,21 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .xpr li{display:flex;align-items:center;gap:12px;padding:7px 8px;border-radius:12px;font-size:14.5px}.xpr li>span:not(.rkb){flex:1}.xpr li .rkb{flex:none}.xpr li small{display:block;color:var(--dim);font-size:11.5px}.xpr li b{font-variant-numeric:tabular-nums;color:var(--soft);font-weight:600;font-size:13.5px}
 .xpr li.done{opacity:.55}.xpr li.cur{background:color-mix(in srgb,var(--tc,#fff) 12%,transparent);box-shadow:inset 0 0 0 1px #ffffff1f}.xpr li.cur span{font-weight:700}
 .xpfoot{margin:14px 0 0;font-size:12px;color:var(--dim);line-height:1.4}
+
+/* rank on the profile: a small chip by your name, a ring round your photo, a slim XP line */
+.pnrow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.rkchip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 4px;border-radius:999px;border:1px solid color-mix(in srgb,var(--tc) 45%,transparent);background:color-mix(in srgb,var(--tc) 12%,transparent);color:var(--tc);font-size:12.5px;font-weight:600;letter-spacing:.01em;line-height:1}
+.rkchip .rkb{width:17px;height:19px}.rkchip:active{transform:scale(.95)}
+.t-ultra.rkchip{color:#fff;border-color:#ffffff55;background:linear-gradient(90deg,#ff2e9333,#ffe02e26,#22f5a026,#1fb4ff33,#8a4dff33)}
+.avr{--ring:var(--tc);position:relative;flex:none;padding:3px;border-radius:50%;background:var(--ring);overflow:hidden;box-shadow:0 0 14px -2px color-mix(in srgb,var(--tc) 55%,transparent)}
+.avr .av{position:relative;z-index:1;box-shadow:0 0 0 2px var(--bg)}
+.avr.t-bronze{--ring:linear-gradient(135deg,#ffe2c2,#b8692f 40%,#ffd0a3 62%,#7a3b14)}.avr.t-silver{--ring:linear-gradient(135deg,#fff,#9aa5b1 40%,#f4f8fb 62%,#5b6672)}
+.avr.t-gold{--ring:linear-gradient(135deg,#fff6c7,#d99a00 40%,#ffe98a 62%,#8a5a00)}.avr.t-platinum{--ring:linear-gradient(135deg,#f4e4ff,#8d45f0 40%,#e6c8ff 62%,#4a159e)}
+.avr.t-ultra{background:#000;box-shadow:0 0 16px -2px #ff2e9380,0 0 22px -4px #1fb4ff80}.avr.t-ultra::before{content:"";position:absolute;inset:-30%;background:conic-gradient(#ff2e93,#ff8a1f,#ffe02e,#22f5a0,#1fb4ff,#8a4dff,#ff2e93);animation:avSpin 6s linear infinite}
+@keyframes avSpin{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.avr.t-ultra::before{animation:none}}
+.rkline{display:flex;align-items:center;gap:10px;margin:14px 0 2px;font-size:12.5px;color:var(--soft)}.rkline b{color:var(--ink);font-weight:600}
+.rkmini{flex:none;width:72px;height:4px;border-radius:999px;background:#ffffff14;overflow:hidden}.rkmini i{display:block;height:100%;border-radius:inherit;background:var(--tc)}.t-ultra .rkmini i{background:linear-gradient(90deg,#ff2e93,#ffe02e,#22f5a0,#1fb4ff,#8a4dff)}
+.rkt{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rkline .rkq{width:18px;height:18px;font-size:11px;flex:none}
 </style>
 </head>
 <body>
@@ -767,7 +782,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 73;
+const BUILD = 74;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1232,6 +1247,8 @@ const rankCard = () => { const r = xpOf(), lo = r.t[2], f = r.next ? Math.min(1,
   return `<div class="rankc t-${r.t[0].toLowerCase()}">${rankBadge(r.t, true)}<div class="rkm"><span class="rkl">Current rank<button class="rkq" id="xphelp" aria-label="How XP and ranks work">?</button></span><b class="rkn">${tierName(r.t)}</b>
     <div class="rkbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f * 100)}" aria-label="Progress to next rank"><i style="width:${(f * 100).toFixed(1)}%"></i></div>
     <span class="rkxp"><b>${fmtXp(r.xp)} XP</b>${r.next ? ` · ${fmtXp(r.next[2] - r.xp)} to ${tierName(r.next)}` : " · top rank"}</span></div></div>`; };
+const rankLine = r => { const lo = r.t[2], f = r.next ? Math.min(1, (r.xp - lo) / (r.next[2] - lo)) : 1;
+  return `<div class="rkline t-${r.t[0].toLowerCase()}"><span class="rkmini" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f * 100)}" aria-label="Progress to next rank"><i style="width:${(f * 100).toFixed(1)}%"></i></span><span class="rkt"><b>${fmtXp(r.xp)} XP</b>${r.next ? ` · ${fmtXp(r.next[2] - r.xp)} to ${tierName(r.next)}` : " · top rank"}</span><button class="rkq" data-xp aria-label="How XP and ranks work">?</button></div>`; };
 const xpHelpHtml = () => { const r = xpOf(), row = (l, v, k) => `<li><span>${l}</span><b>${v}</b>${k != null ? `<small>${fmtXp(k)} so far</small>` : ""}</li>`;
   return `<div class="xph"><span class="xpgrab" aria-hidden="true"></span><div class="xphh"><b>XP & ranks</b><button class="xpx" data-xpx aria-label="Close">✕</button></div>
   <p class="xpme">${rankBadge(r.t)}<span><b>${tierName(r.t)}</b> · ${fmtXp(r.xp)} XP${r.next ? `<br><small>${fmtXp(r.next[2] - r.xp)} XP to ${tierName(r.next)}</small>` : ""}</span></p>
@@ -1265,10 +1282,11 @@ const profile = () => { if (pView) return libPage(); const rated = ALL().filter(
     body = rv.length ? rv.map(a => `<button class="row" data-a="${a.i}" style="align-items:flex-start;grid-template-columns:72px minmax(0,1fr)">${cover(a)}<div><p class="rt">${esc(a.title)}</p><p class="ra">${esc(a.artist)}${mine(a).stars ? " · " + starIcons(mine(a).stars) : ""}</p><p class="quote" style="-webkit-line-clamp:4">“${esc(mine(a).review)}”</p></div></button>`).join("") : `<div class="empty">No reviews yet. Open an album and write your thoughts under Your review.</div>`; }
   if (pTab === "later") body = later.length ? `<div class="grid">${sortBy("later", later).map(a => tile(a)).join("")}</div>` : `<div class="empty">Your listen list is empty. Tap <b>Listen list</b> on any album to save it here.</div>`;
   const P = S.profile, pic = P.photo ? "/_blob/" + encodeURIComponent(P.photo) : P.local;
-  return `<div class="me"><div class="av" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div><div style="flex:1"><h1 style="margin:0">${esc(P.name || "Your crate")}</h1><p class="sub since">Digging since,<b>${esc(sayDay(S.start, { month: "long", day: "numeric", year: "numeric" }))}</b></p></div>
+  const RK = xpOf(), rk = RK.t[0].toLowerCase();
+  return `<div class="me"><div class="avr t-${rk}"><div class="av" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div></div><div style="flex:1;min-width:0"><div class="pnrow"><h1 style="margin:0">${esc(P.name || "Your crate")}</h1>${editing ? "" : `<button class="rkchip t-${rk}" data-xp aria-label="Rank: ${tierName(RK.t)}. How XP and ranks work">${rankBadge(RK.t)}<span>${tierName(RK.t)}</span></button>`}</div><p class="sub since">Digging since,<b>${esc(sayDay(S.start, { month: "long", day: "numeric", year: "numeric" }))}</b></p></div>
   <button class="btn" id="editp" style="min-height:40px;padding:0 16px;font-size:15px">${editing ? "Done" : "Edit"}</button></div>
   ${P.bio && !editing ? `<p class="bio">${esc(P.bio)}</p>` : ""}
-  ${editing ? "" : rankCard()}
+  ${editing ? "" : rankLine(RK)}
   ${editing ? `<div class="edit"><div class="photo"><div class="av">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div><label class="btn" for="pfile">Choose photo</label>${pic ? `<button class="btn" id="nophoto">Remove</button>` : ""}<input id="pfile" type="file" accept="image/*" hidden></div>
   <label class="fl" for="pname">Name</label><input id="pname" maxlength="40" value="${esc(P.name ?? "")}" placeholder="Your crate" autocomplete="off">
   <label class="fl" for="pbio">Bio</label><textarea id="pbio" maxlength="160" rows="3" placeholder="What you dig, in a line or two">${esc(P.bio ?? "")}</textarea><p class="muted" style="margin:4px 0 0">Saves as you type.</p></div>` : ""}
@@ -1821,7 +1839,7 @@ let editing = false, noClick = false, drag = null, typeT = 0;
 $("view").addEventListener("click", e => {
   if (noClick) { noClick = false; e.preventDefault(); return; }
   const el = e.target.closest("button"); if (!el) return;
-  if (el.id === "xphelp") return xpHelp();
+  if (el.id === "xphelp" || el.dataset.xp != null) return xpHelp();
   if (el.id === "editp") { editing = !editing; return render(); }
   if (el.id === "mylib" || el.id === "myart" || el.id === "myunr" || el.id === "mylisten") return openView({ mylib: "albums", myart: "artists", myunr: "unrated", mylisten: "listen" }[el.id]);
   if (el.id === "pback") return leaveView();
