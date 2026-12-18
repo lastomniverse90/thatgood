@@ -356,6 +356,23 @@ html{overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adjust:100%;text-siz
 .libav .av{width:32px;height:32px;font-size:13px;margin-right:-10px}
 .libav .av:last-child{margin-right:0}
 .lib{gap:16px}
+/* For you: tighter captions, genre tabs, rank numbers */
+.fysub{margin-top:4px;line-height:1.4;max-width:34ch;font-size:15px}
+.fytabs{margin-top:16px}
+.fyh{margin-top:22px;flex-wrap:wrap;row-gap:2px}.fyh .fyg{color:var(--acc);font-weight:700}
+.bento .tile .cap{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.bento .tile .cap .t,.bento .tile .cap .a,.bento .tile .cap .why{margin:0}
+.bento .tile:not(.big):not(.gold) .cap .t{font-size:13px;line-height:1.25}
+.bento .tile:not(.big):not(.gold) .cap .a{font-size:12px;line-height:1.3}
+.bento .tile:not(.big):not(.gold) .cap .why{font-size:12px;line-height:1.3;margin-top:1px}
+.bento .tile.gold .cap{gap:3px;margin-top:12px}
+.bento .tile.big .cap{position:absolute;left:12px;right:12px;bottom:12px;z-index:1;margin:0;gap:3px}
+.bento .tile.big .cap .t,.bento .tile.big .cap .a,.bento .tile.big .cap .why{position:static;left:auto;right:auto;bottom:auto}
+.bento .tile.big .cap .t{font-size:17px;line-height:1.2;-webkit-line-clamp:2}
+.bento .tile.big .cap .a{font-size:13px}
+.rk{position:absolute;top:6px;left:6px;z-index:2;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:grid;place-items:center;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff;background:#000000a8;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px #ffffff24}
+.rk.r2{color:var(--silver)}.rk.r3{color:var(--bronze)}
+.bento .tile.big .rk{top:10px;left:10px;height:22px;min-width:22px;font-size:12px}
 @media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
 </style>
 </head>
@@ -378,7 +395,7 @@ html{overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adjust:100%;text-siz
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 22;
+const BUILD = 23;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Punk & rock", "Electronic"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99"];
@@ -521,11 +538,30 @@ const reasonOf = (a, liked) => { const by = f => liked.filter(f).sort((x, y) => 
 const before = (v, d) => ({ stars: v.stars && v.on < d ? v.stars : 0, logged: v.logged && dayOf(new Date(v.logged)) < d });
 // Which For you tiles are drawn big changes each day: one every five to eight tiles, alternating sides
 let BIG = [];
-const bigOn = d => { let r = (d * 2654435761) >>> 0; const rnd = () => (r = (r * 1103515245 + 12345) >>> 0) / 2 ** 32, out = []; let i = 3 + Math.floor(rnd() * 3); while (i < 36) { out.push(i); i += 6 + Math.floor(rnd() * 4); } return out; };
-const forYou = () => { const d = today(); BIG = bigOn(d); const t = tasteOf(d), liked = A.filter(a => before(mine(a), d).stars >= 4);
-  const pool = A.filter(a => { const v = before(mine(a), d); return !v.stars && !v.logged; }).map(a => ({ a, w: weightOf(t, a) * (a.r / 80) ** 3 })).sort((x, y) => y.w - x.w).slice(0, 36);
-  return `<h1>For you</h1><p class="sub">${t.n ? `Tuned by your ${t.n} rating${t.n === 1 ? "" : "s"}. New picks every night at midnight.` : "Highest scored albums for now. Rate a few and tomorrow this tunes to your taste."}</p>
-  <h2>Recommended <small>${esc(sayDay(d))}</small></h2><div class="grid bento">${pool.map(({ a }, i) => i ? (() => { const big = BIG.indexOf(i); const h = tile(a, t.n ? reasonOf(a, liked) : "AOTY " + a.r); return big < 0 ? h : h.replace('class="tile"', `class="tile big ${big % 2 ? "right" : "left"}"`); })() : tile(a, t.n ? reasonOf(a, liked) : "AOTY " + a.r).replace('class="tile"', 'class="tile gold"').replace('<div class="cv">', '<div class="cv"><span class="goldtag">No. 1 for you</span>')).join("")}</div>
+const bigOn = d => { let r = (d * 2654435761) >>> 0; const rnd = () => (r = (r * 1103515245 + 12345) >>> 0) / 2 ** 32, out = []; let i = 10 + Math.floor(rnd() * 3); while (i < 50) { out.push(i); i += 6 + Math.floor(rnd() * 4); } return out; };
+// Broad genres for the For you tabs, read from each album's genre and sound tags (an album can sit in more than one)
+const BROAD = [["electronic", "Electronic", /electro|house|techno|trance|\bbass\b|club|edm|electronic|indietronica|hardstyle|hard dance|gabber|ebm|synthwave|chillwave|vaporwave|wonky|garage|dariacore|digicore|plunderphonics|sampledelia|mashup|downtempo|ambient|idm|breakbeat|drum and bass|dubstep|future funk|jersey club|complextro|witch house|new rave/],
+  ["pop", "Pop", /\bpop\b|electropop|synthpop|hyperpop|j-pop|art pop|dance-pop|glitch pop|bubblegum pop|k-pop/],
+  ["hiphop", "Hip-Hop / Rap", /hip hop|hip-hop|\brap\b|pop rap|rap rock|trap|drill|\brage\b|grime|boom bap|hip house/],
+  ["rnb", "R&B / Soul", /r&b|soul/],
+  ["funk", "Funk & Disco", /funk|disco|boogie/],
+  ["rock", "Rock & Punk", /rock|punk|shoegaze|grunge|psychedelia|post-punk/],
+  ["metal", "Metal", /metal|metalcore|deathcore|hardcore punk/],
+  ["jazz", "Jazz", /jazz/]];
+const broadOf = a => { const t = (a.genre + ", " + a.sound).toLowerCase(); return BROAD.filter(([, , re]) => re.test(t)).map(([k]) => k); };
+const GENRES = BROAD.map(([k, l]) => [k, l, A.filter(a => broadOf(a).includes(k)).length]).filter(g => g[2] >= 3);
+let fyGenre = "all";
+const fyTile = (a, why, cls = "", tag = "") => { const m = mine(a); return `<button class="tile ${cls}" data-a="${a.i}"><div class="cv">${a.art ? `<img src="${esc(src(a))}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}${tag}${m.stars ? `<span class="badge">${starIcons(m.stars)}</span>` : ""}</div><div class="cap"><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p>${why ? `<p class="why">${esc(why)}</p>` : ""}</div></button>`; };
+const forYou = () => { const d = today(); BIG = bigOn(d); const t = tasteOf(d), liked = A.filter(a => before(mine(a), d).stars >= 4), g = GENRES.find(x => x[0] === fyGenre);
+  const pool = A.filter(a => { const v = before(mine(a), d); return !v.stars && !v.logged && (!g || broadOf(a).includes(g[0])); }).map(a => ({ a, w: weightOf(t, a) * (a.r / 80) ** 3 })).sort((x, y) => y.w - x.w).slice(0, 50);
+  const why = a => t.n ? reasonOf(a, liked) : "AOTY " + a.r, n = pool.length;
+  const rank = i => i === 0 ? `<span class="goldtag">No. 1 ${g ? "in " + esc(g[1]) : "for you"}</span>` : i < 10 ? `<span class="rk r${i + 1}">${i + 1}</span>` : "";
+  return `<h1>For you</h1><p class="sub fysub">${t.n ? `Tuned by your ${t.n} rating${t.n === 1 ? "" : "s"}. New picks every night at midnight.` : "Ranked by AOTY score for now. Rate a few albums and tomorrow it tunes to your taste."}</p>
+  <div class="fams fytabs" role="tablist" aria-label="Genre">${[["all", "For you", null], ...GENRES].map(([k, l]) => `<button class="fam" role="tab" data-fyg="${k}" aria-pressed="${fyGenre === k}" aria-selected="${fyGenre === k}">${esc(l)}</button>`).join("")}</div>
+  <h2 class="fyh">Top ${n} recommended albums${g ? ` <span class="fyg">· ${esc(g[1])}</span>` : ""} <small>${esc(sayDay(d))}</small></h2>
+  ${n ? `<div class="grid bento">${pool.map(({ a }, i) => { if (!i) return fyTile(a, why(a), "gold", rank(0)); const big = g ? -1 : BIG.indexOf(i); return fyTile(a, why(a), big < 0 ? "" : `big ${big % 2 ? "right" : "left"}`, rank(i)); }).join("")}</div>`
+    : `<div class="empty">You've rated everything in ${g ? esc(g[1]) : "the crate"}. Nice digging.</div>`}
+  ${g && n < 50 ? `<p class="muted" style="text-align:center;margin-top:16px">That's every ${esc(g[1])} album in your crate you haven't rated yet.</p>` : ""}
   <footer>Build ${BUILD}</footer>`; };
 
 // ---------- Search ----------
@@ -898,6 +934,7 @@ const retap = () => { const t = tabOf(); if (!$("scrim").hidden) closeSheet();
   if (t === "new") { fq = ""; fRes = null; fBusy = false; clearTimeout(fT); newKind = "all"; }
   if (t === "home") look = null;
   if (t === "profile") pView = null;
+  if (t === "for-you") fyGenre = "all";
   render(); window.scrollTo({ top: 0, behavior: "auto" }); };
 // iPhone can leave fixed bars stranded after the keyboard closes: nudge the page so they snap back
 if (window.visualViewport) { let kb = false; visualViewport.addEventListener("resize", () => { const open2 = visualViewport.height < innerHeight * 0.8; if (kb && !open2) setTimeout(() => window.scrollTo(window.scrollX, window.scrollY), 60); kb = open2; }); }
@@ -935,6 +972,7 @@ $("view").addEventListener("click", e => {
   if (el.dataset.artist) return openArtist({ name: el.dataset.name, id: el.dataset.artist, from: null, more: {} });
   if (el.dataset.aname) return openArtist({ name: el.dataset.aname, id: AID[el.dataset.aname] ?? null, from: el.dataset.a2 != null ? albumAt(el.dataset.a2) : null, more: {} });
   if (el.dataset.nk) { newKind = el.dataset.nk; return paintFeed(); }
+  if (el.dataset.fyg) { const x = $("view").querySelector(".fytabs")?.scrollLeft ?? 0; fyGenre = el.dataset.fyg; render(); const tb = $("view").querySelector(".fytabs"); if (tb) tb.scrollLeft = x; window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   if (el.id === "frefresh") { refreshFeed(true); return; }
   if (el.dataset.a != null) return openSheet(albumAt(el.dataset.a));
   if (el.dataset.fam != null) { const f = +el.dataset.fam; famPick = famPick === f ? null : f; return render(); }
