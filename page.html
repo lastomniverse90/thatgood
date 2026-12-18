@@ -479,6 +479,20 @@ html{min-height:100%;overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adju
 /* every page fills at least the whole screen, so the fixed tab bar sits in the same spot on short pages */
 body{min-height:100%}
 #view{box-sizing:border-box;min-height:100vh;min-height:100lvh}
+
+/* album sheet: centred stars, small orange listen list pill */
+.stars{margin:20px auto 4px}
+#ratehint{margin:0;text-align:center}
+.llrow{display:flex;justify-content:center;margin-top:14px}
+.ll{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 14px 0 11px;border-radius:999px;font-size:14px;font-weight:700;color:#ffad66;background:linear-gradient(135deg,#ff9a4a29,#ff5f2e1f);border:1px solid #ff8a3d73;transition:transform .2s var(--ease),background .3s,color .2s}
+.ll svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.ll:active{transform:scale(.95)}
+.ll.on{color:#1a0d05;background:linear-gradient(135deg,#ffc06b,#ff8a3d 50%,#f2582c);border-color:transparent;box-shadow:0 6px 18px -8px #ff6a2e}
+/* profile Listen list bar in orange */
+.listen{background:linear-gradient(120deg,color-mix(in srgb,#ff8a3d 24%,var(--card)),var(--card) 72%);border-color:#ff8a3d66}
+.lsi{background:linear-gradient(135deg,#ffc06b,#ff8a3d 50%,#f2582c);color:#1a0d05}
+.lsi svg{fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.listen em{color:#ff9a4a}.listen .chev{stroke:#ff9a4a}
 @media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
 </style>
 </head>
@@ -501,7 +515,7 @@ body{min-height:100%}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 29;
+const BUILD = 30;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Punk & rock", "Electronic"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99"];
@@ -800,7 +814,7 @@ const profile = () => { if (pView) return libPage(); const rated = ALL().filter(
     <button class="libc" id="myart"><div class="libav">${fl.slice(0, 4).map(([, v]) => avatar(v.art, v.name)).join("") || `<span class="av">♪</span>`}</div><em class="libn">${fl.length}</em><b>My Artists</b><span>${fl.length ? "following" : "Follow from any artist"}</span></button>
     </div>
     <button class="lib sm" id="myunr"><div class="libstack sm">${ur.slice(0, 3).map(a => `<span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy">` : ""}</span>`).join("") || `<span class="cv libplus">✓</span>`}</div><div class="libt"><b>Added, not yet rated</b><span>${ur.length ? `${ur.length} waiting for stars` : "All caught up"}</span></div><em class="libn">${ur.length}</em>${chev}</button>
-    <button class="listen" id="mylisten"><span class="lsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></span><span class="lst"><b>Listen list</b><span>${lt.length ? lt.slice(0, 2).map(a => esc(a.title)).join(" · ") + (lt.length > 2 ? ` +${lt.length - 2}` : "") : "Albums you want to hear next"}</span></span><em>${lt.length}</em>${chev}</button>
+    <button class="listen" id="mylisten"><span class="lsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></span><span class="lst"><b>Listen list</b><span>${lt.length ? lt.slice(0, 2).map(a => esc(a.title)).join(" · ") + (lt.length > 2 ? ` +${lt.length - 2}` : "") : "Albums you want to hear next"}</span></span><em>${lt.length}</em>${chev}</button>
     </div>`; })()}
   <div class="stats"><div class="stat"><b>${logged.length}</b><span>Logged</span></div><div class="stat"><b>${rated.length}</b><span>Rated</span></div><div class="stat"><b>${avg}</b><span>Avg stars</span></div></div>
   ${rated.length ? `<h2>Your ratings</h2><p class="hread" id="hread">${histPick != null ? `<b>${starIcons(histPick)}</b> · ${dist.find(x => x[0] === histPick)?.[1] ?? 0} albums` : "Hold and slide across the bars, tap one to see those albums"}</p>
@@ -1009,9 +1023,9 @@ let open = null;
 const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queueMicrotask(() => loadTracks(a));
   return `<div class="grab" id="grab" role="button" tabindex="0" aria-label="${$("sheet").classList.contains("full") ? "Shrink to half page" : "Expand to full page"}"></div><span class="swipehint">Swipe up for the full page</span><div class="sh">${cover(a)}<div class="shx"><button class="addlib ${m.saved ? "on" : ""}" id="addlib" aria-pressed="${!!m.saved}" aria-label="${m.saved ? "In My Albums. Tap to remove" : "Add to My Albums"}"><svg viewBox="0 0 24 24" aria-hidden="true">${m.saved ? '<path d="m5 12.5 4.5 4.5L19 7.5"/>' : '<path d="M12 5v14M5 12h14"/>'}</svg></button><p class="ht" style="font-size:24px">${esc(a.title)}</p><button class="artistlink" id="artist" aria-label="More by ${esc(a.artist)}"><span class="av xs" data-pic="${esc(a.artist)}"></span>${esc(a.artist)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
   <div class="stars" id="rate" role="slider" tabindex="0" aria-label="Your rating" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${m.stars ?? 0}" aria-valuetext="${m.stars ? m.stars + " stars" : "Not rated"}">${starsRow(m.stars ?? 0)}</div>
-  <p class="muted" style="margin:0" id="ratehint">${m.stars ? starIcons(m.stars) + " · " + m.stars + " stars · tap the same spot to clear" : "Tap or slide · halves count · it shapes your picks and For you"}</p>
-  <div class="sacts"><button class="btn ${m.logged ? "on" : ""}" id="log">${m.logged ? "Logged " + esc(sayDay(dayOf(new Date(m.logged)), { month: "short", day: "numeric" })) : "Log listen"}</button>
-  <button class="btn ${m.later ? "on" : ""}" id="later">${m.later ? "On listen list" : "Listen list"}</button>
+  <p class="muted" id="ratehint">${m.stars ? starIcons(m.stars) + " · " + m.stars + " stars · tap the same spot to clear" : "Tap or slide to rate · halves count"}</p>
+  <div class="llrow"><button class="ll ${m.later ? "on" : ""}" id="later" aria-pressed="${!!m.later}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>${m.later ? "On your listen list" : "Add to listen list"}</span></button></div>
+  <div class="sacts"><button class="btn wide ${m.logged ? "on" : ""}" id="log">${m.logged ? "Logged " + esc(sayDay(dayOf(new Date(m.logged)), { month: "short", day: "numeric" })) : "Log listen"}</button>
   ${S.top.includes(a.k) && S.top.length > 1 ? `<button class="btn" id="movel" ${S.top.indexOf(a.k) === 0 ? "disabled" : ""}>Move up</button><button class="btn" id="mover" ${S.top.indexOf(a.k) === S.top.length - 1 ? "disabled" : ""}>Move down</button>` : ""}
   <button class="btn wide ${S.top.includes(a.k) ? "on" : ""}" id="pin">${S.top.includes(a.k) ? "Pinned to top 5 · No. " + (S.top.indexOf(a.k) + 1) : S.top.length >= 5 ? (swapOpen ? "Cancel swap" : "Sub out one of your top 5") : "Pin to top 5"}</button>
   ${swapOpen && !S.top.includes(a.k) ? `<div class="swap wide" id="swapbox"><p class="swaphead">Tap the album ${esc(a.title)} replaces. It takes that spot.</p>
