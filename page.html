@@ -160,7 +160,9 @@ h2 small{font-size:14px;color:var(--dim);font-weight:500;margin-left:auto}
 html.locked,html.locked body{overscroll-behavior:none}
 .scrim{transition:background .3s}
 .sheet{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transition:max-height .5s var(--ease),border-radius .5s var(--ease),transform .5s var(--ease),padding .5s var(--ease)}
-.sheet.full{max-height:100%;height:100%;max-width:760px;border-radius:0;padding-top:max(10px,env(safe-area-inset-top))}
+.sheet.full{max-height:100%;height:100%;max-width:760px;border-radius:0;padding-top:max(10px,env(safe-area-inset-top));background:var(--bg)}
+.sheet.under{position:fixed;left:0;right:0;bottom:0;margin:0 auto;animation:none;pointer-events:none;overflow:hidden;transition:none}
+.sheet.under::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none}
 .sheet.dragging{transition:none}
 .grab{cursor:grab;touch-action:none;padding:8px 0;margin:-8px auto 2px;background-clip:content-box!important;height:5px;box-sizing:content-box}
 .sheet .more{display:none}.sheet.full .more{display:block}
@@ -676,16 +678,12 @@ h2.shh{display:flex;align-items:center;gap:6px}
 /* Build 54: living tab bar */
 .tabs>div::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(110px 70px at var(--fx,50%) 0%,light-dark(#ffffffb3,#ffffff38),transparent 72%);opacity:0;transition:opacity .35s}
 .tabs>div.press::before{opacity:1}
-.tab svg{--m:0;transform:translateY(calc(var(--m) * -11px)) scale(calc(1 + var(--m) * .62));transform-origin:50% 80%;transition:transform .9s cubic-bezier(.3,1.45,.45,1),stroke .25s}
-.tab{--m:0}.tab svg{--m:inherit}
-.tabs>div.press .tab svg{transition:transform .16s cubic-bezier(.2,.8,.3,1),stroke .2s}
+.tab svg{transform-origin:50% 80%;transition:stroke .25s;will-change:transform}
 .tab:active{transform:none}
 
-.tcur{position:fixed;left:0;top:0;width:0;height:0;z-index:10;pointer-events:none;border-radius:var(--r,12px);opacity:0;
-  background:color-mix(in srgb,var(--acc) 15%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 80%,transparent),0 0 26px -6px color-mix(in srgb,var(--acc) 80%,transparent);
-  transition:transform .2s cubic-bezier(.3,1.3,.5,1),width .2s cubic-bezier(.3,1.3,.5,1),height .2s cubic-bezier(.3,1.3,.5,1),border-radius .2s,opacity .35s ease}
-.tcur.on{opacity:1;transition:transform .26s cubic-bezier(.25,1.15,.5,1),width .26s cubic-bezier(.25,1.15,.5,1),height .26s cubic-bezier(.25,1.15,.5,1),border-radius .26s,opacity .18s ease}
-.tcur.snap,.tcur.snap.on{transition:opacity .25s ease}
+.tcur{position:fixed;left:0;top:0;width:0;height:0;z-index:10;pointer-events:none;border-radius:var(--r,12px);opacity:0;will-change:transform,width,height;
+  background:color-mix(in srgb,var(--acc) 15%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 80%,transparent),0 0 26px -6px color-mix(in srgb,var(--acc) 80%,transparent);transition:opacity .3s ease,border-radius .2s}
+.tcur.on{opacity:1;transition:opacity .1s ease,border-radius .2s}
 .hg3 .c.lit{animation:trail .9s cubic-bezier(.2,.7,.3,1);z-index:1}
 @keyframes trail{0%{background-color:var(--acc);box-shadow:0 0 0 1.5px var(--acc),0 0 16px 2px color-mix(in srgb,var(--acc) 80%,transparent);transform:scale(1.22)}35%{box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 70%,transparent),0 0 12px color-mix(in srgb,var(--acc) 45%,transparent);transform:scale(1.08)}}
 @media(prefers-reduced-motion:reduce){.tcur,.tab svg{transition:opacity .2s}.hg3 .c.lit{animation:none}}
@@ -721,7 +719,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 57;
+const BUILD = 58;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1430,7 +1428,12 @@ const paintFeed = () => { if (tabOf() === "new" && $("feed")) $("feed").innerHTM
 let artistOf = null, swapOpen = false;
 // Pages opened inside a sheet stack up: album → artist → album. Swiping one away goes back a single step
 const SHSTACK = [];
-const pushSheet = () => SHSTACK.push({ open, artist: artistOf, top: $("sheet").scrollTop, full: $("sheet").classList.contains("full") });
+const pushSheet = () => SHSTACK.push({ open, artist: artistOf, top: $("sheet").scrollTop, full: $("sheet").classList.contains("full"), html: $("sheet").innerHTML });
+// The page underneath: while you swipe the top page away, the previous one is already there behind it, exactly as you left it
+let UNDER = null;
+const underOn = () => { if (UNDER || !SHSTACK.length) return UNDER; const v = SHSTACK[SHSTACK.length - 1], u = document.createElement("div"); u.className = "sheet under" + (v.full ? " full" : ""); u.setAttribute("aria-hidden", "true");
+  u.innerHTML = v.html; u.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); $("scrim").insertBefore(u, $("sheet")); u.scrollTop = v.top; UNDER = u; return u; };
+const underOff = () => { UNDER?.remove(); UNDER = null; };
 const discTile = x => { const a = x.a, m = mine(a); return `<button class="tile" data-a="${a.i}"><div class="cv"><img src="${esc(src(a))}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">${m.stars ? `<span class="badge">${starIcons(m.stars)}</span>` : ""}</div><p class="t">${esc(a.title)}</p><p class="a">${esc(x.date.slice(0, 4))}${x.kind === "Appears on" ? " · " + esc(a.artist) : x.a.tracks > 1 && x.kind !== "Single" ? ` · ${x.a.tracks} tracks` : ""}${x.eds ? ` · +${x.eds} edition${x.eds === 1 ? "" : "s"}` : ""}</p></button>`; };
 const artistPage = () => { const v = artistOf, d = v.id ? DISC.get(String(v.id)) : null, name = d?.name || v.name, crate = A.filter(b => b.artist === v.name || norm(b.artist) === norm(name)).sort((x, y) => y.year - x.year);
   const on = v.id && S.follow?.[v.id], items = d?.items ?? [], newest = items.find(x => x.kind === "Album") ?? items[0], rated = [...new Set([...crate, ...items.map(x => x.a)])].filter(b => mine(b).stars);
@@ -1504,15 +1507,15 @@ const dismissSheet = (fromY = 0) => { const sh = $("sheet"), sc = $("scrim"); if
   sh.style.transition = "none"; sh.style.transform = `translateY(${from}px)`;
   const go = sh.animate([{ transform: `translateY(${from}px)` }, { transform: `translateY(${h}px)` }], T);
   sc.animate([{ backgroundColor: getComputedStyle(sc).backgroundColor }, { backgroundColor: "rgba(0,0,0,0)" }], T);
-  if (SHSTACK.length) sc.getAnimations().forEach(a => a.cancel());
-  go.finished.catch(() => {}).then(() => { if (tok !== closeTok) return; if (SHSTACK.length) { delete sh.dataset.closing; sh.getAnimations().forEach(a => a.cancel()); return popSheet(h); } closeSheet(); sh.getAnimations().forEach(a => a.cancel()); sc.getAnimations().forEach(a => a.cancel()); sh.style.transition = ""; sh.style.transform = ""; delete sh.dataset.closing; }); };
+  if (SHSTACK.length) { sc.getAnimations().forEach(a => a.cancel()); underOn(); }
+  go.finished.catch(() => {}).then(() => { if (tok !== closeTok) return; if (SHSTACK.length) { delete sh.dataset.closing; sh.getAnimations().forEach(a => a.cancel()); sh.style.transform = ""; return popSheet(0); } closeSheet(); sh.getAnimations().forEach(a => a.cancel()); sc.getAnimations().forEach(a => a.cancel()); sh.style.transition = ""; sh.style.transform = ""; delete sh.dataset.closing; }); };
 // Back one step: the previous page rises back into place where you left it
 const popSheet = h => { const v = SHSTACK.pop(), sh = $("sheet"); flushReview(); swapOpen = false; open = v.open; artistOf = v.artist;
   sh.style.transition = "none"; sh.classList.toggle("full", v.full); sh.innerHTML = artistOf ? artistPage() : sheet(open); sh.scrollTop = v.top;
   if (artistOf && !DISC.get(String(artistOf.id))) showArtist(artistOf);
-  if (h && sh.animate && !still.matches) { sh.style.transform = ""; sh.animate([{ transform: `translateY(${h}px)` }, { transform: "translateY(0)" }], { duration: 480, easing: "cubic-bezier(.32,.72,0,1)" }).finished.catch(() => {}).then(() => { sh.style.transition = ""; }); }
+  underOff(); if (h && sh.animate && !still.matches) { sh.style.transform = ""; sh.animate([{ transform: `translateY(${h}px)` }, { transform: "translateY(0)" }], { duration: 480, easing: "cubic-bezier(.32,.72,0,1)" }).finished.catch(() => {}).then(() => { sh.style.transition = ""; }); }
   else { sh.style.transform = ""; sh.style.transition = ""; } };
-const closeSheet = () => { SHSTACK.length = 0; flushReview(); artKeep.clear(); open = null; artistOf = null; swapOpen = false; $("scrim").hidden = true; $("sheet").classList.remove("full"); $("sheet").style.transform = ""; render(); unlockPage(); };
+const closeSheet = () => { underOff(); SHSTACK.length = 0; flushReview(); artKeep.clear(); open = null; artistOf = null; swapOpen = false; $("scrim").hidden = true; $("sheet").classList.remove("full"); $("sheet").style.transform = ""; render(); unlockPage(); };
 // Going full page (and back) glides: the sheet grows to the top while the cover slides and scales into place
 const setFull = (on, fromDy = 0) => { const sh = $("sheet"), was = sh.classList.contains("full"); sh.style.transition = "none"; sh.style.transform = ""; void sh.offsetHeight; sh.style.transition = "";
   if (was === on || still.matches || !sh.animate) { sh.classList.toggle("full", on); $("grab")?.setAttribute("aria-label", on ? "Shrink to half page" : "Expand to full page"); if (!on) sh.scrollTop = 0; return; }
@@ -1535,9 +1538,10 @@ let sw = null;
 const sheetEl = $("sheet");
 sheetEl.addEventListener("touchstart", e => { if (e.touches.length !== 1 || e.target.closest("textarea")) { sw = null; return; } sw = { x0: e.touches[0].clientX, y0: e.touches[0].clientY, t0: Date.now(), dy: 0, top: sheetEl.scrollTop <= 0, mode: null }; }, { passive: true });
 sheetEl.addEventListener("touchmove", e => { if (!sw) return; const dy = e.touches[0].clientY - sw.y0; sw.dy = dy; const full = sheetEl.classList.contains("full");
-  if (sw.mode === "back") { e.preventDefault(); const dx = Math.max(0, e.touches[0].clientX - sw.x0); sw.dx = dx; sheetEl.style.transform = `translateX(${dx}px)`; $("scrim").style.opacity = String(1 - Math.min(1, dx / innerWidth) * (SHSTACK.length ? .3 : 1)); return; }
+  if (sw.mode === "back") { e.preventDefault(); const dx = Math.max(0, e.touches[0].clientX - sw.x0), f = Math.min(1, dx / innerWidth); sw.dx = dx; sheetEl.style.transform = `translateX(${dx}px)`;
+    if (UNDER) { UNDER.style.transform = `translateX(${(-26 * (1 - f)).toFixed(2)}%)`; UNDER.style.setProperty("--dim", (.28 * (1 - f)).toFixed(3)); } else $("scrim").style.opacity = String(1 - f); return; }
   if (!sw.mode) { const dx = e.touches[0].clientX - sw.x0; if (Math.abs(dy) < 6 && Math.abs(dx) < 6) return;
-    if (dx > 0 && dx > Math.abs(dy) * 1.2 && !rating?.live && sheetEl.classList.contains("full") && (sw.x0 < 40 || !hScroller(e.target))) { sw.mode = "back"; sheetEl.classList.add("dragging"); e.preventDefault(); return; }
+    if (dx > 0 && dx > Math.abs(dy) * 1.2 && !rating?.live && sheetEl.classList.contains("full") && (sw.x0 < 40 || !hScroller(e.target))) { sw.mode = "back"; sheetEl.classList.add("dragging"); sheetEl.style.boxShadow = "-12px 0 30px -10px #000"; if (underOn()) { UNDER.style.transform = "translateX(-26%)"; UNDER.style.setProperty("--dim", ".28"); } e.preventDefault(); return; }
     if (Math.abs(dx) >= Math.abs(dy)) { sw = null; return; } if (rating?.live) { sw = null; return; } sw.mode = dy < 0 && !full && sw.top ? "up" : dy > 0 && sw.top && sheetEl.scrollTop <= 0 ? "down" : "scroll"; }
   if (sw.mode === "scroll") { const y = e.touches[0].clientY, d = y - (sw.ly ?? sw.y0), st = sheetEl.scrollTop, max = sheetEl.scrollHeight - sheetEl.clientHeight; sw.ly = y;
     if ((d > 0 && st <= 0) || (d < 0 && st >= max - 1)) e.preventDefault(); return; }
@@ -1550,11 +1554,15 @@ const swEnd = () => { if (!sw) return; const { mode, dy, t0 } = sw; if (mode ===
       const H = sheetEl.getBoundingClientRect().height; if (dy > H * .55 || (fast && dy > H * .4)) dismissSheet(dy); else setFull(false, dy); } else sheetEl.style.transform = ""; } };
 // Swipe right (from the left edge, or anywhere that isn't a sideways row) on a full page to go back one step
 const hScroller = el => { for (let n = el; n && n !== sheetEl; n = n.parentElement) if (n.scrollWidth > n.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return true; return false; };
-const backEnd = g => { sw = null; sheetEl.classList.remove("dragging"); const dx = g.dx ?? 0, W = innerWidth, fast = dx / Math.max(1, Date.now() - g.t0) > .45, sc = $("scrim");
-  const T = { duration: 300, easing: "cubic-bezier(.25,.8,.3,1)" };
-  if (dx > W * .33 || (fast && dx > 40)) { const go = sheetEl.animate([{ transform: `translateX(${dx}px)` }, { transform: `translateX(${W}px)` }], T); sheetEl.style.transform = `translateX(${W}px)`;
-    go.finished.catch(() => {}).then(() => { sc.style.opacity = ""; if (SHSTACK.length) { popSheet(0); sheetEl.animate([{ transform: `translateX(${-W * .28}px)`, opacity: .4 }, { transform: "translateX(0)", opacity: 1 }], { duration: 340, easing: "cubic-bezier(.22,.8,.3,1)" }); } else { sheetEl.style.transform = ""; closeSheet(); } }); }
-  else { sheetEl.animate([{ transform: `translateX(${dx}px)` }, { transform: "translateX(0)" }], { duration: 320, easing: "cubic-bezier(.3,1.3,.5,1)" }); sheetEl.style.transform = ""; sc.style.opacity = ""; } };
+const backEnd = g => { sw = null; sheetEl.classList.remove("dragging"); const dx = g.dx ?? 0, W = innerWidth, fast = dx / Math.max(1, Date.now() - g.t0) > .45, sc = $("scrim"), u = UNDER, f = dx / W;
+  const T = { duration: 340, easing: "cubic-bezier(.25,.8,.3,1)" }, done = () => { sheetEl.style.boxShadow = ""; sc.style.opacity = ""; };
+  if (dx > W * .33 || (fast && dx > 40)) {
+    const go = sheetEl.animate([{ transform: `translateX(${dx}px)` }, { transform: `translateX(${W}px)` }], T); sheetEl.style.transform = `translateX(${W}px)`;
+    if (u) { u.animate([{ transform: `translateX(${-26 * (1 - f)}%)` }, { transform: "translateX(0)" }], T); u.style.transform = "translateX(0)"; u.style.setProperty("--dim", "0"); }
+    else sc.animate([{ opacity: 1 - f }, { opacity: 0 }], T);
+    go.finished.catch(() => {}).then(() => { done(); if (SHSTACK.length) { sheetEl.style.transform = ""; popSheet(0); } else { sheetEl.style.transform = ""; closeSheet(); } }); }
+  else { const back = { duration: 300, easing: "cubic-bezier(.3,1.2,.5,1)" }; sheetEl.animate([{ transform: `translateX(${dx}px)` }, { transform: "translateX(0)" }], back); sheetEl.style.transform = "";
+    if (u) u.animate([{ transform: `translateX(${-26 * (1 - f)}%)` }, { transform: "translateX(-26%)" }], back).finished.catch(() => {}).then(underOff); else sc.style.opacity = ""; setTimeout(done, 300); } };
 sheetEl.addEventListener("touchend", swEnd); sheetEl.addEventListener("touchcancel", swEnd);
 // Mouse and keyboard: the handle toggles the full page
 $("scrim").addEventListener("keydown", e => { if (e.target.id === "grab" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setFull(!sheetEl.classList.contains("full")); } });
@@ -1592,14 +1600,22 @@ let navT = 0;
 const goTab = t => { if (!$("scrim").hidden) closeSheet(); location.replace("#" + t); };
 // Like the Dock: icons near your finger swell and lift, the nearest most, and spring back with a little overshoot when you let go.
 // A soft sheen follows your finger across the glass
-const magnify = x => { const r = bar.getBoundingClientRect(); if (x != null) bar.style.setProperty("--fx", (x - r.left) + "px");
-  document.querySelectorAll(".tab").forEach(t => { if (x == null || still.matches) return t.style.setProperty("--m", 0); const q = t.getBoundingClientRect(), d = Math.abs(x - (q.left + q.width / 2)); t.style.setProperty("--m", Math.max(0, 1 - d / (q.width * 1.6)) ** 1.6); }); };
-// The tab you land on gives a quick squash-and-bounce
+const TBTN = [...document.querySelectorAll(".tab")], MAG = TBTN.map(() => ({ m: 0, v: 0, t: 0 })); let magRaf = 0, magHeld = false;
+// One spring per icon, stepped every frame: while you hold, they follow your finger quickly with no wobble; when you let go
+// they settle back slowly with one soft bounce. (Driving this with CSS transitions restarted them on every finger move: that was the wiggle)
+const magnify = x => { const r = bar.getBoundingClientRect(); if (x != null) bar.style.setProperty("--fx", (x - r.left) + "px"); magHeld = x != null && !still.matches;
+  TBTN.forEach((t, i) => { if (!magHeld) return MAG[i].t = 0; const q = t.getBoundingClientRect(), d = Math.abs(x - (q.left + q.width / 2)); MAG[i].t = Math.max(0, 1 - d / (q.width * 1.55)) ** 1.5; });
+  if (!magRaf) magRaf = requestAnimationFrame(magStep); };
+const magStep = () => { magRaf = 0; let busy = false; const k = magHeld ? .2 : .018, damp = magHeld ? .6 : .82;
+  TBTN.forEach((t, i) => { const s = MAG[i]; s.v = (s.v + (s.t - s.m) * k) * damp; s.m += s.v;
+    if (Math.abs(s.t - s.m) < .0015 && Math.abs(s.v) < .0015) { s.m = s.t; s.v = 0; } else busy = true;
+    const svg = t.querySelector("svg"); svg.style.transform = s.m ? `translateY(${(-11 * s.m).toFixed(2)}px) scale(${(1 + .6 * s.m).toFixed(4)})` : ""; });
+  if (busy) magRaf = requestAnimationFrame(magStep); };
 const bounceTab = b => { const i = b.querySelector("svg"); if (!i?.animate || still.matches) return;
-  i.animate([{ transform: "scale(1)" }, { transform: "scale(.78,.86)", offset: .18 }, { transform: "translateY(-4px) scale(1.22)", offset: .48 }, { transform: "translateY(0) scale(.94,1.04)", offset: .74 }, { transform: "scale(1)" }], { duration: 620, easing: "cubic-bezier(.3,1.25,.4,1)", composite: "add" }); };
+  i.animate([{ transform: "scale(1)" }, { transform: "scale(.78,.86)", offset: .18 }, { transform: "translateY(-4px) scale(1.22)", offset: .48 }, { transform: "translateY(0) scale(.94,1.04)", offset: .74 }, { transform: "scale(1)" }], { duration: 620, easing: "cubic-bezier(.3,1.25,.4,1)" }); };
 const dropLens = e => { if (!tdrag || e.pointerId !== tdrag.id) return; clearTimeout(navT); const moved = tdrag.moved; tdrag = null; bar.classList.remove("press"); magnify(null); document.querySelectorAll(".tab.over").forEach(t => t.classList.remove("over"));
   const b = e.type === "pointerup" ? tabAt(e.clientX) : null;
-  if (b) { skipTab = true; setTimeout(() => skipTab = false, 400); bounceTab(b);
+  if (b) { skipTab = true; setTimeout(() => skipTab = false, 400); if (!moved) bounceTab(b);
     if (b.dataset.tab !== tabOf()) { location.hash = b.dataset.tab; return; }
     if (!moved) retap(); }
   moveLens("release"); };
@@ -1620,7 +1636,7 @@ let shownTab = null;
 const TAB_ORDER = ["home", "for-you", "new", "search", "activity", "profile"];
 const render = () => { if (drag?.moved) { renderLater = true; return; } const t = tabOf(); const cx = t === shownTab ? $("car")?.scrollLeft ?? 0 : 0; const vw = $("view"), di = TAB_ORDER.indexOf(t) - TAB_ORDER.indexOf(shownTab);
   vw.classList.remove("enter", "sl", "sr"); if (t === "new" && shownTab !== "new") { aDock = "suggested"; aBig = false; } if (t !== shownTab) { void vw.offsetWidth; vw.classList.add("enter", shownTab && di ? (di > 0 ? "sr" : "sl") : "up"); } shownTab = t; $("view").innerHTML = TABS[t](); const car = $("car"); if (car) { car.scrollLeft = cx; carSync(car); }
-  document.querySelectorAll(".tab").forEach(b => b.dataset.tab === t ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")); moveLens();
+  document.querySelectorAll(".tab").forEach(b => b.dataset.tab === t ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")); if (!tdrag) moveLens();
   const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; armArtMore();
   if (t === "new") { setTimeout(markSeen, 1500); if (!Object.keys(REL).length || Object.values(REL).some(v => Date.now() - v.t > 36e5)) refreshFeed(); } badge();
   const img = document.querySelector("#hero img"); if (img) { const tint = () => { try { const c = document.createElement("canvas"); c.width = c.height = 8; const x = c.getContext("2d"); x.drawImage(img, 0, 0, 8, 8);
@@ -1800,28 +1816,31 @@ addEventListener("touchend", dropChip, { passive: true }); addEventListener("tou
 // without pressing it. The glow glides from one thing to the next and follows them as the page scrolls.
 // On the activity calendar, days light up as your thumb passes and fade out behind it, leaving a short trail.
 const tcur = Object.assign(document.createElement("div"), { className: "tcur" }); tcur.setAttribute("aria-hidden", "true"); document.body.append(tcur);
-let tXY = null, tEl = null, tRaf = 0, tShowT = 0, tCell = null;
+let tXY = null, tEl = null, tRaf = 0, tCell = null;
 const T_SEL = "button, a[href], .tile, [data-a], [data-day], [data-aname]";
 const tTarget = (x, y) => { const el = document.elementFromPoint(x, y); if (!el || el.closest(".tabs, .tcur, .stars, .grab, input, textarea, .sg.open .sgsub, .hg3")) return null;
-  const t = el.closest(T_SEL); if (!t || !t.closest("#view, #sheet")) return null; const r = t.getBoundingClientRect(); return r.height > 230 || r.width < 8 ? null : t; };
-let tCand = null, tCandAt = 0, tLast = null, tMoveAt = 0;
-// Steady while you scroll: the glow stays glued to its button with no lag, fades out while things are moving under your thumb,
-// and fades back in on whatever you settle on. It only glides to a new button once your thumb has rested on it a moment
-const tPlace = (r, snap) => { const pad = 3; tcur.classList.toggle("snap", snap); tcur.style.transform = `translate(${r.left - pad}px, ${r.top - pad}px)`; tcur.style.width = r.width + pad * 2 + "px"; tcur.style.height = r.height + pad * 2 + "px"; };
-const tPaint = () => { tRaf = 0; if (!tXY) return; const [x, y] = tXY, now = performance.now();
+  const t = el.closest(T_SEL); if (!t || !t.closest("#view, #sheet")) return null; const r = t.getBoundingClientRect(); return r.height > 460 || r.width < 8 ? null : t; };
+// Rebuilt (Build 58): the glow is glued to its target every frame, so it moves exactly with the page as you scroll. Moving to a
+// new target, it glides there by easing out an offset (no CSS transitions to restart, which made it bounce up and down).
+// It appears the moment you touch, and a brief gap between two buttons doesn't make it blink
+let tCur = null, tOff = null, tLastT = 0, tNullAt = 0, tShown = false;
+const tPaint = () => { tRaf = 0; if (!tXY) return; const [x, y] = tXY, now = performance.now(), dt = Math.min(64, now - (tLastT || now)); tLastT = now;
   // calendar trail
   const c = document.elementFromPoint(x, y)?.closest(".hg3 .c:not(.out)"); if (c !== tCell) { tCell = c; if (c) { c.classList.remove("lit"); void c.offsetWidth; c.classList.add("lit"); } }
-  const t = drag?.moved || rating ? null : tTarget(x, y); if (t !== tCand) { tCand = t; tCandAt = now; }
-  if (tEl) { const r = tEl.getBoundingClientRect(); if (tLast && (Math.abs(r.top - tLast.top) > 1 || Math.abs(r.left - tLast.left) > 1)) tMoveAt = now; tLast = r; if (tEl.isConnected) tPlace(r, true); }
-  const moving = now - tMoveAt < 160;
-  if (!t) { if (now - tCandAt > 60) { tEl = null; tLast = null; tcur.classList.remove("on"); } }
-  else if (t !== tEl && now - tCandAt > (moving ? 140 : 70)) { const r = t.getBoundingClientRect(), br = parseFloat(getComputedStyle(t).borderTopLeftRadius) || 10;
-    tcur.style.setProperty("--r", Math.min(br + 3, (r.height + 6) / 2) + "px"); tPlace(r, !tEl || !tcur.classList.contains("on") || moving); tEl = t; tLast = r; }
-  if (tEl) tcur.classList.toggle("on", !moving);
+  let t = drag?.moved || rating ? null : tTarget(x, y);
+  if (!t) { if (!tNullAt) tNullAt = now; if (tEl?.isConnected && now - tNullAt < 140) t = tEl; } else tNullAt = 0;
+  if (t) { const q = t.getBoundingClientRect(), pad = 3, r = { x: q.left - pad, y: q.top - pad, w: q.width + pad * 2, h: q.height + pad * 2 };
+    if (t !== tEl) { const br = parseFloat(getComputedStyle(t).borderTopLeftRadius) || 10; tcur.style.setProperty("--r", Math.min(br + pad, r.h / 2) + "px");
+      tOff = tCur && tShown ? { x: tCur.x - r.x, y: tCur.y - r.y, w: tCur.w - r.w, h: tCur.h - r.h } : { x: 0, y: 0, w: 0, h: 0 }; tEl = t; }
+    const k = Math.exp(-dt / 60); tOff = { x: tOff.x * k, y: tOff.y * k, w: tOff.w * k, h: tOff.h * k };
+    tCur = { x: r.x + tOff.x, y: r.y + tOff.y, w: r.w + tOff.w, h: r.h + tOff.h };
+    tcur.style.transform = `translate3d(${tCur.x.toFixed(1)}px, ${tCur.y.toFixed(1)}px, 0)`; tcur.style.width = tCur.w.toFixed(1) + "px"; tcur.style.height = tCur.h.toFixed(1) + "px";
+    if (!tShown) { tShown = true; tcur.classList.add("on"); } }
+  else if (tShown) { tShown = false; tEl = null; tcur.classList.remove("on"); }
   tRaf = requestAnimationFrame(tPaint); };
-const tStart = e => { tXY = [e.touches[0].clientX, e.touches[0].clientY]; clearTimeout(tShowT); tShowT = setTimeout(() => { if (tXY && !tRaf) tRaf = requestAnimationFrame(tPaint); }, 70); };
+const tStart = e => { tXY = [e.touches[0].clientX, e.touches[0].clientY]; tLastT = 0; tNullAt = 0; if (!tRaf) tRaf = requestAnimationFrame(tPaint); };
 const tMove = e => { tXY = [e.touches[0].clientX, e.touches[0].clientY]; if (!tRaf) tRaf = requestAnimationFrame(tPaint); };
-const tEnd = () => { tXY = null; tCell = null; tCand = null; tLast = null; clearTimeout(tShowT); cancelAnimationFrame(tRaf); tRaf = 0; tEl = null; tcur.classList.remove("on"); };
+const tEnd = () => { tXY = null; tCell = null; cancelAnimationFrame(tRaf); tRaf = 0; tEl = null; tShown = false; tcur.classList.remove("on"); };
 document.addEventListener("touchstart", e => e.touches.length === 1 ? tStart(e) : tEnd(), { passive: true }); document.addEventListener("touchmove", e => e.touches.length === 1 && tMove(e), { passive: true });
 document.addEventListener("touchend", tEnd, { passive: true }); document.addEventListener("touchcancel", tEnd, { passive: true });
 

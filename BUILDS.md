@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 58 · Dec 18, 2026
+- Spring-driven tab icons, stacked pages for swipe back, rebuilt thumb highlight
+
 ## Build 57 · Dec 18, 2026
 - Smooth follow on artist pages, slower flourish, New opens collapsed on Suggested
 
