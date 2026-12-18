@@ -592,6 +592,19 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .fyctx{display:flex;align-items:center;gap:7px;margin:0 0 14px;font-size:13px;font-weight:650;color:var(--acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fyctx span{color:var(--dim);font-weight:600}.fyctx span::after{content:"·";margin-left:7px}
 .fyctx.top{color:var(--gold)}
+.top5{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 10px}
+.top5>:first-child{grid-column:1/-1;justify-self:center;width:min(62%,250px)}
+.top5>.tile:first-child .cv{border-radius:16px}
+.top5>.tile:first-child .t{font-size:17px;font-weight:800;text-align:center;margin-top:20px;letter-spacing:-.02em}
+.top5>.tile:first-child .a{display:block;text-align:center;font-size:14px;color:var(--dim);margin:2px 0 0}
+.top5>.tile:first-child .plaque{width:34px;height:34px;bottom:-16px;font-size:16px}
+.top5>.tile:first-child .pw{margin-bottom:6px}
+.top5>.tile:first-child.m1 .cv{box-shadow:0 0 0 3px var(--onyx),0 0 0 4.5px var(--gold),0 22px 44px -18px color-mix(in srgb,var(--gold) 60%,transparent)}
+.top5>.slot:first-child{font-size:30px;border-radius:16px}
+.slot{text-decoration:none}
+.top5 .tile.lift{transition:none}
+.top5.sorting .tile .t,.top5.sorting .tile .a{opacity:0;transition:opacity .15s}
+.top5 .plaque{transition:transform .35s var(--ease)}.top5 .tile.lift .plaque{transition:none}
 @media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
 </style>
 </head>
@@ -614,7 +627,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 44;
+const BUILD = 45;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -857,7 +870,7 @@ const forYou = () => { const d = today(); BIG = bigOn(d); const t = tasteOf(d), 
   const rank = i => i < 10 ? `<span class="rk">${i + 1}</span>` : "";
   return `<h1>For you</h1><p class="sub fysub">${isTop ? `The highest AOTY user scores${tg ? ` in ${esc(tg[1])}` : ""}. Same for everyone.` : niche ? `Your ${esc(titleCase(niche))} picks, ranked by your taste, with the last 2 weeks counting most.` : t.n ? `Built from your ${pl(nAll)}, with the last 2 weeks counting most.${nToday ? ` ${nToday} from today join at midnight.` : ""}` : nAll ? `Your ${pl(nAll)} from today shape tomorrow's picks. Until then, starter picks from every sound.` : t.mass ? `Built from ${t.soft} saved and listen-listed album${t.soft === 1 ? "" : "s"}, the last 2 weeks counting most. Rate albums to sharpen it.` : "Starter picks from every sound. Rate a few albums and tomorrow this becomes yours."}</p>
   <p class="fyupd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>${isTop ? "Updates once a day" : "Updates once a day at midnight"}</p>
-  <div class="fams fytabs" role="tablist" aria-label="Genre">${[["all", "For you", null], ["top", "Top rated", null], ["niche", "Your sounds", null], ...GENRES].map(([k, l]) => k === "niche" ? `<button class="fam niche" data-fyn="1" aria-expanded="${nOpen}" aria-pressed="${!!niche}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/></svg>${l}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` : `<button class="fam ${k === "top" ? "gold" : ""}" role="tab" data-fyg="${k}" aria-pressed="${fyGenre === k}" aria-selected="${fyGenre === k}">${esc(l)}</button>`).join("")}</div>
+  <div class="fams fytabs" role="tablist" aria-label="Genre">${[["all", "For you", null], ["niche", "Your sounds", null], ["top", "Top rated", null], ...GENRES].map(([k, l]) => k === "niche" ? `<button class="fam niche" data-fyn="1" aria-expanded="${nOpen}" aria-pressed="${!!niche}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/></svg>${l}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` : `<button class="fam ${k === "top" ? "gold" : ""}" role="tab" data-fyg="${k}" aria-pressed="${fyGenre === k}" aria-selected="${fyGenre === k}">${esc(l)}</button>`).join("")}</div>
   ${isTop ? `<div class="fams nichetabs toptabs" aria-label="Top rated by genre">${[[null, "All genres"], ...GENRES].map(([k, l]) => `<button class="fam tfam" data-fyt="${k ?? ""}" aria-pressed="${(fyTopG ?? null) === k}">${esc(l)}</button>`).join("")}</div>` : ""}
   ${nOpen ? `<div class="fams nichetabs" aria-label="Your sounds">${niches.length ? niches.map(f => `<button class="fam nfam" data-fyg="n:${esc(f)}" aria-pressed="${niche === f}">${esc(titleCase(f))}</button>`).join("") : `<p class="nichenone">Rate a few albums and your own niche sounds show up here, like French house or jazz rap.</p>`}</div>` : ""}
   <h2 class="fyh"><span class="fyt">${isTop ? `Top ${n} rated albums` : `Top ${n} recommended albums`}</span><small>${esc(sayDay(d))}</small></h2>
@@ -967,18 +980,18 @@ const profile = () => { if (pView) return libPage(); const rated = ALL().filter(
   <label class="fl" for="pname">Name</label><input id="pname" maxlength="40" value="${esc(P.name ?? "")}" placeholder="Your crate" autocomplete="off">
   <label class="fl" for="pbio">Bio</label><textarea id="pbio" maxlength="160" rows="3" placeholder="What you dig, in a line or two">${esc(P.bio ?? "")}</textarea><p class="muted" style="margin:4px 0 0">Saves as you type.</p></div>` : ""}
   <h2>Top 5 <small>${S.top.length ? "" : "optional"}</small></h2>
-  <div class="top5" id="top5">${[0, 1, 2, 3, 4].map(n => { const a = BYK.get(S.top[n]); return a ? `<button class="tile m${n + 1}" data-a="${a.i}" data-top="${n}" aria-label="No. ${n + 1}: ${esc(a.title)}. Drag to reorder"><div class="pw"><div class="cv">${a.art ? `<img src="${src(a)}" alt="" loading="lazy" draggable="false">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}</div><span class="plaque">${n + 1}</span></div><p class="t">${esc(a.title)}</p></button>` : `<a class="slot" href="#search" aria-label="Add an album to your top 5">+</a>`; }).join("")}</div>
-  <p class="muted top5hint" style="margin:8px 0 0" id="t5hint" aria-live="polite"></p><p class="muted" style="margin:2px 0 0;font-size:14px">${S.top.length > 1 ? "Drag sideways to reorder · drag down to unpin" : ""}${S.top.length < 5 ? (S.top.length > 1 ? " · " : "") + "Pin albums from their page" : ""}</p>
+  <div class="top5" id="top5">${[0, 1, 2, 3, 4].map(n => { const a = BYK.get(S.top[n]); return a ? `<button class="tile m${n + 1}" data-a="${a.i}" data-top="${n}" aria-label="No. ${n + 1}: ${esc(a.title)}. Drag to reorder"><div class="pw"><div class="cv">${a.art ? `<img src="${src(a)}" alt="" loading="lazy" draggable="false">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}</div><span class="plaque">${n + 1}</span></div><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p></button>` : `<a class="slot" href="#search" aria-label="Add an album to your top 5">+</a>`; }).join("")}</div>
+  <p class="muted top5hint" style="margin:8px 0 0" id="t5hint" aria-live="polite"></p><p class="muted" style="margin:2px 0 0;font-size:14px">${S.top.length > 1 ? "Hold and drag to reorder · drag out of the box to unpin" : ""}${S.top.length < 5 ? (S.top.length > 1 ? " · " : "") + "Pin albums from their page" : ""}</p>
   ${(() => { const lib = libAlbums().sort((a, b) => mine(b).saved - mine(a).saved), fl = follows(), ur = unrated();
 
     const lt = later.slice().sort((a, b) => (mine(b).later === true ? 0 : mine(b).later) - (mine(a).later === true ? 0 : mine(a).later)), chev = `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`;
     return `<div class="libs">
+    <button class="listen" id="mylisten"><span class="lsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></span><span class="lst"><b>Listen list</b><span>${lt.length ? lt.slice(0, 2).map(a => esc(a.title)).join(" · ") + (lt.length > 2 ? ` +${lt.length - 2}` : "") : "Albums you want to hear next"}</span></span><em>${lt.length}</em>${chev}</button>
     <div class="lib2">
     <button class="libc" id="mylib"><div class="libstack">${lib.slice(0, 3).map(a => `<span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy">` : ""}</span>`).join("") || `<span class="cv libplus">+</span>`}</div><em class="libn">${lib.length}</em><b>My Albums</b><span>${lib.length ? `album${lib.length === 1 ? "" : "s"} saved` : "Tap + on any album"}</span></button>
     <button class="libc" id="myart"><div class="libav">${fl.slice(0, 4).map(([, v]) => avatar(v.art, v.name)).join("") || `<span class="av">♪</span>`}</div><em class="libn">${fl.length}</em><b>My Artists</b><span>${fl.length ? "following" : "Follow from any artist"}</span></button>
     </div>
     <button class="lib sm" id="myunr"><div class="libstack sm">${ur.slice(0, 3).map(a => `<span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy">` : ""}</span>`).join("") || `<span class="cv libplus">✓</span>`}</div><div class="libt"><b>Added, not yet rated</b><span>${ur.length ? `${ur.length} waiting for stars` : "All caught up"}</span></div><em class="libn">${ur.length}</em>${chev}</button>
-    <button class="listen" id="mylisten"><span class="lsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></span><span class="lst"><b>Listen list</b><span>${lt.length ? lt.slice(0, 2).map(a => esc(a.title)).join(" · ") + (lt.length > 2 ? ` +${lt.length - 2}` : "") : "Albums you want to hear next"}</span></span><em>${lt.length}</em>${chev}</button>
     </div>`; })()}
   <div class="stats"><div class="stat"><b>${logged.length}</b><span>Logged</span></div><div class="stat"><b>${rated.length}</b><span>Rated</span></div><div class="stat"><b>${avg}</b><span>Avg stars</span></div></div>
   ${rated.length ? `<h2>Your ratings</h2><p class="hread" id="hread">${histPick != null ? `<b>${starIcons(histPick)}</b> · ${dist.find(x => x[0] === histPick)?.[1] ?? 0} albums` : "Hold and slide across the bars, tap one to see those albums"}</p>
@@ -1422,14 +1435,20 @@ addEventListener("pointerup", endHold); addEventListener("pointercancel", endHol
 let renderLater = false;
 const t5 = () => [...document.querySelectorAll("#top5 .tile")];
 const orderFor = d => { const o = S.top.slice(); const [k] = o.splice(d.from, 1); if (!d.out) o.splice(d.to, 0, k); return o; };
+// each spot keeps its own size, so an album moving into No. 1 grows and the one leaving it shrinks
+const spotT = (R, i, ni) => ni < 0 || ni === i ? "" : `translate(${R[ni].left - R[i].left}px,${R[ni].top - R[i].top}px) scale(${R[ni].width / R[i].width})`;
+// keep the number badge its real size while the album around it grows or shrinks
+const plaqueT = (i, ni, s) => { const want = ni === 0 ? 34 : 24, own = i === 0 ? 34 : 24; return `translateX(-50%) scale(${(want / own / s).toFixed(3)})`; };
 const paintT5 = d => { const o = orderFor(d);
   d.tiles.forEach((el, i) => { const k = S.top[i], ni = o.indexOf(k), pl = el.querySelector(".plaque");
     for (let m = 1; m <= 5; m++) el.classList.toggle("m" + m, ni === m - 1);
     if (pl) pl.textContent = ni < 0 ? "–" : ni + 1;
-    if (el !== d.el) el.style.transform = ni < 0 || ni === i ? "" : `translateX(${d.lefts[ni] - d.lefts[i]}px)`; });
+    if (el !== d.el) { el.style.transform = spotT(d.R, i, ni); if (pl) pl.style.transform = plaqueT(i, ni < 0 ? i : ni, ni < 0 ? 1 : d.R[ni].width / d.R[i].width); }
+    else if (pl) pl.style.transform = plaqueT(i, d.out ? i : d.to, d.out ? 1.06 : d.R[d.to].width / d.R[i].width * 1.06); });
   $("t5hint").textContent = d.out ? "Let go to unpin" : d.to === d.from ? "Drag to a new spot" : `Move to No. ${d.to + 1}`; };
-const liftT5 = d => { d.moved = true; clearTimeout(d.holdT); d.tiles = t5(); d.lefts = d.tiles.map(el => el.getBoundingClientRect().left);
-  d.el.classList.remove("held"); d.el.classList.add("lift"); $("top5").classList.add("sorting"); d.el.style.transform = "scale(1.08)"; paintT5(d); };
+const liftT5 = d => { d.moved = true; clearTimeout(d.holdT); d.tiles = t5(); d.R = d.tiles.map(el => el.getBoundingClientRect()); d.box = $("top5").getBoundingClientRect();
+  d.tiles.forEach(el => el.style.transformOrigin = "0 0"); const r = d.R[d.from]; d.el.style.transformOrigin = `${d.x0 - r.left}px ${d.y0 - r.top}px`;
+  d.el.classList.remove("held"); d.el.classList.add("lift"); $("top5").classList.add("sorting"); d.el.style.transform = "scale(1.06)"; paintT5(d); };
 $("view").addEventListener("pointerdown", e => { const t = e.target.closest(".top5 .tile"); if (!t || drag || e.button > 0) return;
   drag = { el: t, from: +t.dataset.top, to: +t.dataset.top, x0: e.clientX, y0: e.clientY, ly: e.clientY, id: e.pointerId, moved: false, out: false, scroll: false, touch: e.pointerType !== "mouse" };
   try { t.setPointerCapture(e.pointerId); } catch {}
@@ -1438,9 +1457,11 @@ $("view").addEventListener("pointermove", e => { const d = drag; if (!d || e.poi
   if (d.scroll) { scrollBy(0, d.ly - e.clientY); d.ly = e.clientY; return; }
   if (!d.moved) { if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) { clearTimeout(d.holdT); d.el.classList.remove("held"); if (d.touch) { d.scroll = true; d.ly = e.clientY; } else drag = null; return; }
     if (Math.abs(dx) > 5) liftT5(d); else return; }
-  const n = S.top.length, w = d.lefts[1] != null ? d.lefts[1] - d.lefts[0] : 1, c = d.lefts[d.from] + dx;
-  d.out = dy > 80; d.to = Math.max(0, Math.min(n - 1, Math.round((c - d.lefts[0]) / w)));
-  d.el.style.transform = `translate(${dx}px,${dy}px) scale(1.08)`; d.el.classList.toggle("out", d.out); paintT5(d); });
+  const x = e.clientX, y = e.clientY, B = d.box;
+  d.out = y > B.bottom + 50 || y < B.top - 50 || x < B.left - 40 || x > B.right + 40;
+  if (!d.out) { let best = d.to, bd = Infinity; d.R.forEach((r, i) => { const inside = x >= r.left && x <= r.right && y >= r.top && y <= r.bottom, dist = inside ? -1 : Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.width / 2)); if (dist < bd) { bd = dist; best = i; } }); d.to = best; }
+  const sc = d.out ? 1 : d.R[d.to].width / d.R[d.from].width;
+  d.el.style.transform = `translate(${dx}px,${dy}px) scale(${(sc * 1.06).toFixed(3)})`; d.el.classList.toggle("out", d.out); paintT5(d); });
 const endDrag = e => { const d = drag; if (!d || e.pointerId !== d.id) return; drag = null; clearTimeout(d.holdT); d.el.classList.remove("held");
   try { d.el.releasePointerCapture(d.id); } catch {}
   if (!d.moved) { if (renderLater) { renderLater = false; render(); } return; }
@@ -1449,8 +1470,8 @@ const endDrag = e => { const d = drag; if (!d || e.pointerId !== d.id) return; d
   if (changed) { S.top = o; saveMeta(); }
   renderLater = false; const y = scrollY; render(); scrollTo(0, y);
   if (gone) { toast("Unpinned " + gone.title); return; }
-  const el = t5()[d.to]; if (el) { const r1 = el.getBoundingClientRect(); el.style.transition = "none"; el.style.zIndex = 3; el.style.transform = `translate(${r0.left - r1.left}px,${r0.top - r1.top}px) scale(1.08)`;
-    el.getBoundingClientRect(); el.style.transition = "transform .45s cubic-bezier(.34,1.4,.5,1)"; el.style.transform = ""; setTimeout(() => { el.style.transition = el.style.zIndex = ""; }, 500); }
+  const el = t5()[d.to]; if (el) { const r1 = el.getBoundingClientRect(); el.style.transition = "none"; el.style.zIndex = 3; el.style.transformOrigin = "0 0"; el.style.transform = `translate(${r0.left - r1.left}px,${r0.top - r1.top}px) scale(${r0.width / r1.width})`;
+    el.getBoundingClientRect(); el.style.transition = "transform .45s cubic-bezier(.34,1.4,.5,1)"; el.style.transform = ""; setTimeout(() => { el.style.transition = el.style.zIndex = el.style.transformOrigin = ""; }, 500); }
   $("t5hint").textContent = changed ? `Now No. ${d.to + 1}` : ""; };
 $("view").addEventListener("pointerup", endDrag); $("view").addEventListener("pointercancel", endDrag); $("view").addEventListener("lostpointercapture", e => { if (drag && e.pointerId === drag.id) endDrag(e); });
 $("view").addEventListener("contextmenu", e => { if (e.target.closest(".top5")) e.preventDefault(); });
