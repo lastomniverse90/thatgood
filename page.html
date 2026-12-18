@@ -553,7 +553,7 @@ h1.wordmark span{background:linear-gradient(180deg,#ffffff 0%,#e9ebee 38%,#a9aeb
 .fam.gold[aria-pressed=true]{background:linear-gradient(135deg,#f6dc8a,var(--gold) 55%,#b98a2e);color:#1a1205;border-color:transparent;box-shadow:0 6px 18px -10px var(--gold)}
 .aoty{position:absolute;top:6px;right:6px;z-index:2;display:inline-flex;align-items:baseline;gap:3px;padding:3px 7px;border-radius:999px;background:#000000c4;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--gold);font-size:12px;font-weight:800;letter-spacing:-.01em;box-shadow:0 0 0 1px #e9c46a55}.aoty i{font-style:normal;font-size:8px;font-weight:700;letter-spacing:.08em;color:#ffffffa8}
 
-.fytabs .fam,.nichetabs .fam{min-height:32px;padding:0 13px;font-size:13.5px}
+.fytabs .fam,.nichetabs .fam{min-height:32px;padding:0 13px;font-size:13.5px}.fam{transition:background-color .3s var(--ease),color .3s ease,border-color .3s ease,box-shadow .3s ease}
 .fytabs{gap:6px}
 .fam.niche{display:inline-flex;align-items:center;gap:5px;border-color:color-mix(in srgb,var(--acc) 45%,var(--line));color:var(--acc)}
 .fam.niche svg{width:13px;height:13px;fill:currentColor}
@@ -733,7 +733,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 68;
+const BUILD = 69;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1573,6 +1573,20 @@ const popSheet = h => { const v = SHSTACK.pop(), sh = $("sheet"); if (!v) return
   else { sh.style.transform = ""; sh.style.transition = ""; } };
 const closeSheet = () => { disarmHist(); underOff(); SHSTACK.length = 0; flushReview(); artKeep.clear(); open = null; artistOf = null; swapOpen = false; $("scrim").hidden = true; $("sheet").classList.remove("full"); $("sheet").style.transform = ""; render(); quietView(); unlockPage(); };
 // Closing an album redraws the page underneath in place: skip the little entrance effects so nothing seems to reload
+// For you tabs and sorts: the pill lights up at once, the list fades down, the new one rises in and its covers fade in as they arrive
+const FYB = ".fysub,.fyh,.fyctx,.fysorts,.top3,.bento,#view>.grid,#view>.empty";
+let fyTok = 0;
+const fyIn = (rows = new Set()) => { if (still.matches) return; quietView(); const v = $("view"), list = [...v.querySelectorAll(FYB)];
+  for (const r of v.querySelectorAll(".toptabs,.nichetabs")) if (!rows.has(r.className)) list.unshift(r);
+  list.forEach((e, i) => e.animate?.([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: Math.min(i, 4) * 22, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }));
+  for (const im of v.querySelectorAll(".top3 img,.bento img,#view>.grid img")) if (!im.complete) { im.style.opacity = "0"; im.addEventListener("load", () => { im.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease-out" }); im.style.opacity = ""; }, { once: true }); im.addEventListener("error", () => { im.style.opacity = ""; }, { once: true }); } };
+const fySwap = (btn, apply, toTop = false) => { const v = $("view"), rows = new Set([...v.querySelectorAll(".toptabs,.nichetabs")].map(r => r.className));
+  if (btn) btn.parentElement?.querySelectorAll("[aria-pressed]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+  const old = [...v.querySelectorAll(FYB)], tok = ++fyTok;
+  const run = () => { if (tok !== fyTok) return; apply(); if (toTop && scrollY > 0) glideTop(); fyIn(rows); };
+  if (still.matches || !old.length || !old[0].animate) return run();
+  old.forEach(e => e.animate([{ opacity: 0, transform: "translateY(-6px)" }], { duration: 140, easing: "ease-in", fill: "forwards" }));
+  setTimeout(run, 140); };
 const quietView = () => { for (const x of $("view").getAnimations?.({ subtree: true }) ?? []) { try { if (x.effect?.getComputedTiming().iterations !== Infinity) x.finish(); } catch {} } };
 // Going full page (and back) glides: the sheet grows to the top while the cover slides and scales into place
 const setFull = (on, fromDy = 0) => { const sh = $("sheet"), was = sh.classList.contains("full"); sh.style.transition = "none"; sh.style.transform = ""; void sh.offsetHeight; sh.style.transition = "";
@@ -1748,10 +1762,10 @@ $("view").addEventListener("click", e => {
   if (el.dataset.nk) { newKind = el.dataset.nk; return paintFeed(); }
   if (el.dataset.hday != null) { const on = +el.dataset.hday; look = on >= today() ? null : on; calOpen = false; render(); document.querySelector(".b3")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   if (el.dataset.shelf) { const sh = el.closest("h2")?.nextElementSibling; if (sh?.classList.contains("shelf")) sh.scrollBy({ left: +el.dataset.shelf * sh.clientWidth * .8, behavior: "smooth" }); return; }
-  if (el.dataset.fyt != null) { const x = $("view").querySelector(".fytabs")?.scrollLeft ?? 0, nx = $("view").querySelector(".toptabs")?.scrollLeft ?? 0; fyTopG = el.dataset.fyt || null; render(); const tb = $("view").querySelector(".fytabs"); if (tb) tb.scrollLeft = x; const nt = $("view").querySelector(".toptabs"); if (nt) nt.scrollLeft = nx; window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-  if (el.dataset.fys) { fySort = el.dataset.fys; const x = el.parentElement.scrollLeft, y = scrollY; render(); scrollTo(0, y); const sb = $("view").querySelector(".fysorts"); if (sb) sb.scrollLeft = x; return; }
-  if (el.dataset.fyn) { const x = $("view").querySelector(".fytabs")?.scrollLeft ?? 0; fyNiche = !(fyNiche || fyGenre.startsWith("n:")); if (!fyNiche && fyGenre.startsWith("n:")) fyGenre = "all"; render(); const tb = $("view").querySelector(".fytabs"); if (tb) tb.scrollLeft = x; return; }
-  if (el.dataset.fyg) { const x = $("view").querySelector(".fytabs")?.scrollLeft ?? 0, nx = $("view").querySelector(".nichetabs")?.scrollLeft ?? 0; fyGenre = el.dataset.fyg; fyNiche = fyGenre.startsWith("n:"); requestAnimationFrame(() => { const nt = $("view").querySelector(".nichetabs"); if (nt) nt.scrollLeft = nx; }); render(); const tb = $("view").querySelector(".fytabs"); if (tb) tb.scrollLeft = x; window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  if (el.dataset.fyt != null) { const x = $("view").querySelector(".fytabs")?.scrollLeft ?? 0, nx = $("view").querySelector(".toptabs")?.scrollLeft ?? 0; fySwap(el, () => { fyTopG = el.dataset.fyt || null; render(); const tb = $("view").querySelector(".fytabs"); if (tb) tb.scrollLeft = x; const nt = $("view").querySelector(".toptabs"); if (nt) nt.scrollLeft = nx; }, true); return; }
+  if (el.dataset.fys) { const x = el.parentElement.scrollLeft; fySwap(el, () => { const y = scrollY; fySort = el.dataset.fys; render(); scrollTo(0, y); const sb = $("view").querySelector(".fysorts"); if (sb) sb.scrollLeft = x; }); return; }
+  if (el.dataset.fyn) { const x = $("view").querySelector(".fytabs")?.scrollLeft ?? 0, was = fyGenre; fyNiche = !(fyNiche || fyGenre.startsWith("n:")); if (!fyNiche && fyGenre.startsWith("n:")) fyGenre = "all"; const go = () => { render(); const tb = $("view").querySelector(".fytabs"); if (tb) tb.scrollLeft = x; }; if (was !== fyGenre) fySwap(null, go, true); else go(); return; }
+  if (el.dataset.fyg) { const x = $("view").querySelector(".fytabs")?.scrollLeft ?? 0, nx = $("view").querySelector(".nichetabs")?.scrollLeft ?? 0; if (el.dataset.fyg === fyGenre) return; fySwap(el, () => { fyGenre = el.dataset.fyg; fyNiche = fyGenre.startsWith("n:"); render(); const tb = $("view").querySelector(".fytabs"); if (tb) tb.scrollLeft = x; const nt = $("view").querySelector(".nichetabs"); if (nt) nt.scrollLeft = nx; }, true); return; }
   if (el.id === "frefresh") { refreshFeed(true); return; }
   if (el.dataset.a != null) return openSheet(albumAt(el.dataset.a));
   if (el.dataset.sgo) { const k = el.dataset.sgo, on = !sOpen.has(k), card = el.closest(".sg"); on ? sOpen.add(k) : sOpen.delete(k);

@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 69 · Dec 18, 2026
+- Smooth crossfade when switching For you tabs and sorts
+
 ## Build 68 · Dec 18, 2026
 - Tapping the current tab glides back to the top
 
