@@ -91,7 +91,7 @@ h2 small{font-size:14px;color:var(--dim);font-weight:500;margin-left:auto}
 @media(min-width:560px){.bento{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .bento .tile.gold{grid-column:1/-1}
 .bento .tile.big{grid-column:span 2;grid-row:span 2;align-self:stretch;position:relative}
-.bento .tile.big.left{grid-column:1/span 2}.bento .tile.big.right{grid-column:-3/span 2}
+.bento .tile.big.left{grid-column:1/span 2}.bento .tile.big.right{grid-column:-3/span 2}.bento .tile.big.full{grid-column:1/-1;grid-row:auto}.bento .tile.big.full .cv{aspect-ratio:1/1;height:auto}.bento .tile.big.full .t{font-size:22px}
 .bento .tile.big .cv{height:100%;aspect-ratio:auto;border-radius:16px}
 .bento .tile.big .cv img{width:100%;height:100%;object-fit:cover}
 .bento .tile.big .cv::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#000000d9);pointer-events:none}
@@ -733,7 +733,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 65;
+const BUILD = 66;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -946,8 +946,10 @@ const reasonOf = (a, liked) => { const by = f => liked.filter(f).sort((x, y) => 
 // For you is worked out from what you had rated and logged before today, so it changes once a day, at midnight
 const before = (v, d) => ({ stars: v.stars && v.on < d ? v.stars : 0, logged: v.logged && dayOf(new Date(v.logged)) < d });
 // Which For you tiles are drawn big changes each day: one every five to eight tiles, alternating sides
-let BIG = [];
-const bigOn = d => { let r = (d * 2654435761) >>> 0; const rnd = () => (r = (r * 1103515245 + 12345) >>> 0) / 2 ** 32, out = []; let i = 10 + Math.floor(rnd() * 3); while (i < 50) { out.push(i); i += 6 + Math.floor(rnd() * 4); } return out; };
+let BIG = new Map();
+// Today's layout under the top 3: a big cover straight away, then big ones dropped in at uneven gaps, left or right, with the odd full-width one
+const bigOn = d => { let r = (d * 2654435761) >>> 0; const rnd = () => (r = (r * 1103515245 + 12345) >>> 0) / 2 ** 32, out = new Map(); let i = 3, side = rnd() < .5 ? 0 : 1, n = 0;
+  while (i < 50) { out.set(i, n % 4 === 2 ? "big full" : `big ${side ? "right" : "left"}`); if (rnd() < .7) side = 1 - side; n++; i += (n % 4 === 3 ? 3 : 4) + Math.floor(rnd() * 5); } return out; };
 // Broad genres for the For you tabs, read from each album's genre and sound tags (an album can sit in more than one)
 const BROAD = [["electronic", "Electronic", /electro|house|techno|trance|\bbass\b|club|edm|electronic|indietronica|hardstyle|hard dance|gabber|ebm|synthwave|chillwave|vaporwave|wonky|garage|dariacore|digicore|plunderphonics|sampledelia|mashup|downtempo|ambient|idm|breakbeat|drum and bass|dubstep|future funk|jersey club|complextro|witch house|new rave/],
   ["pop", "Pop", /\bpop\b|electropop|synthpop|hyperpop|j-pop|art pop|dance-pop|glitch pop|bubblegum pop|k-pop/],
@@ -988,7 +990,7 @@ const forYou = () => { const d = today(); BIG = bigOn(d); const t = tasteOf(d), 
   ${n ? `<div class="kpills sorts fysorts" role="group" aria-label="Sort">${FY_SORTS.map(([v, l]) => `<button class="kpill" data-fys="${v}" aria-pressed="${fySort === v}">${v === "match" && isTop ? "Rank" : l}</button>`).join("")}</div>` : ""}
   ${n && fySort !== "match" ? `<div class="grid">${fySorted(pool).map(({ a, i }) => fyTile(a, why(a), "", rank(i) + sc(a))).join("")}</div>`
     : n ? `<div class="top3">${pool.slice(0, 3).map(({ a }, i) => `<button class="t3 ${MEDAL[i]}" data-a="${a.i}" aria-label="No. ${i + 1}: ${esc(a.title)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}<span class="t3n">${i + 1}</span>${sc(a)}</span><span class="t3t">${esc(a.title)}</span><span class="t3a">${esc(a.artist)}</span></button>`).join("")}</div>
-  <div class="grid bento">${pool.slice(3).map(({ a }, j) => { const i = j + 3, big = g ? -1 : BIG.indexOf(i); return fyTile(a, why(a), big < 0 || isTop ? "" : `big ${big % 2 ? "right" : "left"}`, rank(i) + sc(a)); }).join("")}</div>`
+  <div class="grid bento">${pool.slice(3).map(({ a }, j) => { const i = j + 3; return fyTile(a, why(a), BIG.get(i) ?? "", rank(i) + sc(a)); }).join("")}</div>`
     : `<div class="empty">You've rated everything in ${g ? esc(g[1]) : "the crate"}. Nice digging.</div>`}
   ${g && n < 50 ? `<p class="muted" style="text-align:center;margin-top:16px">That's every ${esc(g[1])} album in your crate you haven't rated yet.</p>` : ""}
   <footer>Build ${BUILD}</footer>`; };
@@ -1480,7 +1482,7 @@ let UNDER = null;
 const underOn = () => { if (UNDER || !SHSTACK.length) return UNDER; const v = SHSTACK[SHSTACK.length - 1], u = document.createElement("div"); u.className = "sheet under" + (v.full ? " full" : ""); u.setAttribute("aria-hidden", "true");
   u.innerHTML = v.html; u.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); $("scrim").insertBefore(u, $("sheet")); u.scrollTop = v.top; UNDER = u; return u; };
 const underOff = () => { UNDER?.remove(); UNDER = null; };
-const discTile = x => { const a = x.a, m = mine(a); return `<button class="tile" data-a="${a.i}"><div class="cv"><img src="${esc(src(a))}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">${m.stars ? `<span class="badge">${starIcons(m.stars)}</span>` : ""}</div><p class="t">${esc(a.title)}</p><p class="a">${esc(x.date.slice(0, 4))}${x.kind === "Appears on" ? " · " + esc(a.artist) : x.a.tracks > 1 && x.kind !== "Single" ? ` · ${x.a.tracks} tracks` : ""}${x.eds ? ` · +${x.eds} edition${x.eds === 1 ? "" : "s"}` : ""}</p></button>`; };
+const discTile = x => { const a = x.a, m = mine(a); return `<button class="tile" data-a="${a.i}"><div class="cv"><img src="${esc(src(a))}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">${a.r ? `<span class="aoty"><i>AOTY</i>${esc(a.r)}</span>` : ""}${m.stars ? `<span class="badge">${starIcons(m.stars)}</span>` : ""}</div><p class="t">${esc(a.title)}</p><p class="a">${esc(x.date.slice(0, 4))}${x.kind === "Appears on" ? " · " + esc(a.artist) : x.a.tracks > 1 && x.kind !== "Single" ? ` · ${x.a.tracks} tracks` : ""}${x.eds ? ` · +${x.eds} edition${x.eds === 1 ? "" : "s"}` : ""}</p></button>`; };
 const artistPage = () => { const v = artistOf, d = v.id ? DISC.get(String(v.id)) : null, name = d?.name || v.name, crate = A.filter(b => b.artist === v.name || norm(b.artist) === norm(name)).sort((x, y) => y.year - x.year);
   const on = v.id && S.follow?.[v.id], items = d?.items ?? [], newest = items.find(x => x.kind === "Album") ?? items[0], rated = [...new Set([...crate, ...items.map(x => x.a)])].filter(b => mine(b).stars);
   const avg = rated.length ? (rated.reduce((x, b) => x + mine(b).stars, 0) / rated.length).toFixed(1) : null, count = k => items.filter(x => x.kind === k).length;
@@ -1562,7 +1564,9 @@ const popSheet = h => { const v = SHSTACK.pop(), sh = $("sheet"); if (!v) return
   if (artistOf && !DISC.get(String(artistOf.id))) showArtist(artistOf);
   underOff(); if (h && sh.animate && !still.matches) { sh.style.transform = ""; sh.animate([{ transform: `translateY(${h}px)` }, { transform: "translateY(0)" }], { duration: 480, easing: "cubic-bezier(.32,.72,0,1)" }).finished.catch(() => {}).then(() => { sh.style.transition = ""; }); }
   else { sh.style.transform = ""; sh.style.transition = ""; } };
-const closeSheet = () => { disarmHist(); underOff(); SHSTACK.length = 0; flushReview(); artKeep.clear(); open = null; artistOf = null; swapOpen = false; $("scrim").hidden = true; $("sheet").classList.remove("full"); $("sheet").style.transform = ""; render(); unlockPage(); };
+const closeSheet = () => { disarmHist(); underOff(); SHSTACK.length = 0; flushReview(); artKeep.clear(); open = null; artistOf = null; swapOpen = false; $("scrim").hidden = true; $("sheet").classList.remove("full"); $("sheet").style.transform = ""; render(); quietView(); unlockPage(); };
+// Closing an album redraws the page underneath in place: skip the little entrance effects so nothing seems to reload
+const quietView = () => { for (const x of $("view").getAnimations?.({ subtree: true }) ?? []) { try { if (x.effect?.getComputedTiming().iterations !== Infinity) x.finish(); } catch {} } };
 // Going full page (and back) glides: the sheet grows to the top while the cover slides and scales into place
 const setFull = (on, fromDy = 0) => { const sh = $("sheet"), was = sh.classList.contains("full"); sh.style.transition = "none"; sh.style.transform = ""; void sh.offsetHeight; sh.style.transition = "";
   if (was === on || still.matches || !sh.animate) { sh.classList.toggle("full", on); $("grab")?.setAttribute("aria-label", on ? "Shrink to half page" : "Expand to full page"); if (!on) sh.scrollTop = 0; return; }
@@ -1681,10 +1685,10 @@ if (window.visualViewport) { let kb = false; visualViewport.addEventListener("re
 addEventListener("focusout", e => { if (e.target.matches?.("input,textarea")) setTimeout(() => { if (!document.activeElement?.matches?.("input,textarea")) window.scrollTo(window.scrollX, window.scrollY); }, 80); });
 let shownTab = null;
 const TAB_ORDER = ["home", "for-you", "new", "search", "activity", "profile"];
-const render = () => { if (drag?.moved) { renderLater = true; return; } const t = tabOf(); const cx = t === shownTab ? $("car")?.scrollLeft ?? 0 : 0; const vw = $("view"), di = TAB_ORDER.indexOf(t) - TAB_ORDER.indexOf(shownTab);
+const render = () => { if (drag?.moved) { renderLater = true; return; } const t = tabOf(); const cx = t === shownTab ? $("car")?.scrollLeft ?? 0 : 0, hx = t === shownTab ? $("hs")?.scrollLeft : null; const vw = $("view"), di = TAB_ORDER.indexOf(t) - TAB_ORDER.indexOf(shownTab);
   vw.classList.remove("enter", "sl", "sr"); if (t === "new" && shownTab !== "new") { aDock = "suggested"; aBig = false; } if (t !== shownTab) { void vw.offsetWidth; vw.classList.add("enter", shownTab && di ? (di > 0 ? "sr" : "sl") : "up"); } shownTab = t; $("view").innerHTML = TABS[t](); const car = $("car"); if (car) { car.scrollLeft = cx; carSync(car); }
   document.querySelectorAll(".tab").forEach(b => b.dataset.tab === t ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")); if (!tdrag) moveLens();
-  const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; armArtMore();
+  const hs = $("hs"); if (hs) hs.scrollLeft = hx ?? hs.scrollWidth; armArtMore();
   if (t === "new") { setTimeout(markSeen, 1500); if (!Object.keys(REL).length || Object.values(REL).some(v => Date.now() - v.t > 36e5)) refreshFeed(); } badge();
   const img = document.querySelector("#hero img"); if (img) { const tint = () => { try { const c = document.createElement("canvas"); c.width = c.height = 8; const x = c.getContext("2d"); x.drawImage(img, 0, 0, 8, 8);
       const p = x.getImageData(0, 0, 8, 8).data; let r = 0, g = 0, b = 0; for (let i = 0; i < p.length; i += 4) { r += p[i]; g += p[i + 1]; b += p[i + 2]; }

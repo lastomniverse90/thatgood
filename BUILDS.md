@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 66 · Dec 18, 2026
+- AOTY scores on discography covers, no redraw effect after closing an album, livelier For you layout
+
 ## Build 65 · Dec 18, 2026
 - My Albums fills itself from ratings, listens and listen list; remove option in My Albums
 
