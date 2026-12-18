@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 82 · Dec 18, 2026
+- Past the daily max, ratings and reviews earn a third of their XP
+
 ## Build 81 · Dec 18, 2026
 - Rank chip by the XP bar, next-rank breakdown, 50 XP past the daily max, darker done check
 
