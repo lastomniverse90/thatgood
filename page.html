@@ -696,6 +696,19 @@ h2.shh{display:flex;align-items:center;gap:6px}
 @keyframes ffspk{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--h) / -2 - 16px)) scale(.4)}}
 .afans{margin:3px 0 0;font-size:13px;font-weight:600;color:var(--soft)}.afans:empty{display:none}
 .fnote:not([hidden]){animation:fadein .5s ease}
+
+/* Listen list dice (orange, like the list) */
+.lroll{margin-top:16px;background:linear-gradient(120deg,color-mix(in srgb,#ff8a3d 16%,var(--card)),var(--card) 70%);border:1px solid #ff8a3d55;border-radius:20px;padding:14px}
+.lrbtn{min-height:42px;padding:0 16px;background:linear-gradient(135deg,#ffc06b,#ff8a3d 50%,#f2582c);color:#1a0d05;flex:none}
+.lrbtn svg{fill:none;stroke:currentColor;stroke-width:2.2;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}.lrbtn:active svg,.lrbtn.spinning svg{transform:rotate(200deg) scale(.9)}
+.lrbtn[disabled]{opacity:1}
+.lpick{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:8px;border-radius:14px;background:color-mix(in srgb,#000 22%,transparent);text-align:left}
+.lpick .cv{width:64px;height:64px;flex:none;border-radius:10px}.lpick>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.lpick b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lpick small{color:var(--soft);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lpick em{font-style:normal;color:#ff9a4a;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lpick .chev{width:20px;height:20px;fill:none;stroke:#ff9a4a;stroke-width:2.2;flex:none}
+.lpick.spin .cv{filter:blur(.6px)}.lpick.land{animation:lland .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes lland{0%{transform:scale(.94);box-shadow:0 0 0 0 #ff8a3d00}40%{transform:scale(1.03);box-shadow:0 0 0 2px #ff8a3d99,0 0 24px -4px #ff8a3d}100%{transform:none;box-shadow:0 0 0 0 #ff8a3d00}}
+.fysorts{margin:12px 0 14px}
 </style>
 </head>
 <body>
@@ -719,7 +732,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 62;
+const BUILD = 63;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -946,7 +959,10 @@ const BROAD = [["electronic", "Electronic", /electro|house|techno|trance|\bbass\
   ["experimental", "Experimental", /experimental|noise|avant-garde|drone|industrial|musique concr|sound collage/]];
 const broadOf = a => { const t = (a.genre + ", " + a.sound).toLowerCase(); return BROAD.filter(([, , re]) => re.test(t)).map(([k]) => k); };
 const GENRES = BROAD.map(([k, l]) => [k, l, A.filter(a => broadOf(a).includes(k)).length]).filter(g => g[2] >= 3);
-let fyGenre = "all", fyNiche = false, fyTopG = null;
+let fyGenre = "all", fyNiche = false, fyTopG = null, fySort = "match";
+// Sorting the 50: by your match (the ranking itself), AOTY score, year or artist. Rank numbers stay, so you can still see each one's place
+const FY_SORTS = [["match", "Best match"], ["aoty", "AOTY score"], ["new", "Newest"], ["old", "Oldest"], ["az", "Artist A–Z"]];
+const fySorted = list => { const c = { aoty: (x, y) => (y.a.r || 0) - (x.a.r || 0), new: (x, y) => (y.a.year || 0) - (x.a.year || 0) || (y.a.r || 0) - (x.a.r || 0), old: (x, y) => (x.a.year || 9999) - (y.a.year || 9999) || (y.a.r || 0) - (x.a.r || 0), az: (x, y) => x.a.artist.localeCompare(y.a.artist) || x.a.title.localeCompare(y.a.title) }[fySort]; return c ? list.slice().sort(c) : list; };
 // your own hyper-niche sounds: the specific subgenres your ratings lean into most
 const nichesOf = () => { const t = tasteOf(today() + 1); if (!t.mass) return [];
   const c = {}; for (const a of A) if (a.art) for (const f of featOf(a)) c[f] = (c[f] ?? 0) + 1;
@@ -955,7 +971,7 @@ const fyTile = (a, why, cls = "", tag = "") => { const m = mine(a); return `<but
 const forYou = () => { const d = today(); BIG = bigOn(d); const t = tasteOf(d), liked = A.filter(a => before(mine(a), d).stars >= 4), g = GENRES.find(x => x[0] === fyGenre);
   const isTop = fyGenre === "top", niche = fyGenre.startsWith("n:") ? fyGenre.slice(2) : null, niches = nichesOf(), nOpen = fyNiche || !!niche;
   const tg = isTop ? GENRES.find(x => x[0] === fyTopG) : null;
-  const pool = (isTop ? topRated(d, tg?.[0]) : niche ? rankOn(d, fyGenre) : rankOn(d, g?.[0])).slice(0, 50).map(a => ({ a }));
+  const pool = (isTop ? topRated(d, tg?.[0]) : niche ? rankOn(d, fyGenre) : rankOn(d, g?.[0])).slice(0, 50).map((a, i) => ({ a, i }));
   const nAll = Object.values(S.albums).filter(v => v.stars).length, nToday = Math.max(0, nAll - t.n), pl = n => `${n} rating${n === 1 ? "" : "s"}`;
   const sc = a => a.r ? `<span class="aoty"><i>AOTY</i>${esc(a.r)}</span>` : "";
   const why = a => isTop ? (a.n ? `${a.n} ratings · ${a.year}` : String(a.year || "")) : t.mass ? reasonOf(a, liked) : "Starter pick", n = pool.length;
@@ -967,7 +983,9 @@ const forYou = () => { const d = today(); BIG = bigOn(d); const t = tasteOf(d), 
   ${nOpen ? `<div class="fams nichetabs" aria-label="Your sounds">${niches.length ? niches.map(f => `<button class="fam nfam" data-fyg="n:${esc(f)}" aria-pressed="${niche === f}">${esc(titleCase(f))}</button>`).join("") : `<p class="nichenone">Rate a few albums and your own niche sounds show up here, like French house or jazz rap.</p>`}</div>` : ""}
   <h2 class="fyh"><span class="fyt">${isTop ? `Top ${n} rated albums` : `Top ${n} recommended albums`}</span><small>${esc(sayDay(d))}</small></h2>
   <p class="fyctx${isTop ? " top" : ""}"><span>${isTop ? "Top rated" : niche ? "Your sounds" : "For you"}</span>${esc(isTop ? (tg ? tg[1] : "All genres") : niche ? titleCase(niche) : g ? g[1] : "All sounds")}</p>
-  ${n ? `<div class="top3">${pool.slice(0, 3).map(({ a }, i) => `<button class="t3 ${MEDAL[i]}" data-a="${a.i}" aria-label="No. ${i + 1}: ${esc(a.title)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}<span class="t3n">${i + 1}</span>${sc(a)}</span><span class="t3t">${esc(a.title)}</span><span class="t3a">${esc(a.artist)}</span></button>`).join("")}</div>
+  ${n ? `<div class="kpills sorts fysorts" role="group" aria-label="Sort">${FY_SORTS.map(([v, l]) => `<button class="kpill" data-fys="${v}" aria-pressed="${fySort === v}">${v === "match" && isTop ? "Rank" : l}</button>`).join("")}</div>` : ""}
+  ${n && fySort !== "match" ? `<div class="grid">${fySorted(pool).map(({ a, i }) => fyTile(a, why(a), "", rank(i) + sc(a))).join("")}</div>`
+    : n ? `<div class="top3">${pool.slice(0, 3).map(({ a }, i) => `<button class="t3 ${MEDAL[i]}" data-a="${a.i}" aria-label="No. ${i + 1}: ${esc(a.title)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}<span class="t3n">${i + 1}</span>${sc(a)}</span><span class="t3t">${esc(a.title)}</span><span class="t3a">${esc(a.artist)}</span></button>`).join("")}</div>
   <div class="grid bento">${pool.slice(3).map(({ a }, j) => { const i = j + 3, big = g ? -1 : BIG.indexOf(i); return fyTile(a, why(a), big < 0 || isTop ? "" : `big ${big % 2 ? "right" : "left"}`, rank(i) + sc(a)); }).join("")}</div>`
     : `<div class="empty">You've rated everything in ${g ? esc(g[1]) : "the crate"}. Nice digging.</div>`}
   ${g && n < 50 ? `<p class="muted" style="text-align:center;margin-top:16px">That's every ${esc(g[1])} album in your crate you haven't rated yet.</p>` : ""}
@@ -1017,6 +1035,19 @@ const sortBy = (key, list) => { const k = pSorts[key], w = whenOf[key];
   return list.slice().sort(cmp); };
 const sortBar = (key, top = false, artists = false) => { const opts = [["new", artists ? "Newest followed" : "Newest"], ["old", "Oldest"], ["az", artists ? "A–Z" : "Artist A–Z"], ["za", artists ? "Z–A" : "Artist Z–A"]]; if (top) opts.unshift(["top", "Top rated"]);
   return `<div class="kpills sorts" role="group" aria-label="Sort">${opts.map(([v, l]) => `<button class="kpill" data-sort="${key}:${v}" aria-pressed="${pSorts[key] === v}">${l}</button>`).join("")}</div>`; };
+// Listen list dice: can't pick what to play next? Roll, the covers spin like a slot machine and land on one.
+// Every album comes up once before any repeats
+let lPick = null, lBag = [];
+const lrollCard = (spin = null) => { const list = ALL().filter(a => mine(a).later); if (lPick && !mine(BYK.get(lPick) ?? {}).later) lPick = null; const a = spin ?? (lPick ? BYK.get(lPick) : null);
+  return `<div class="lroll" id="lroll"><div class="dch"><div><b>Roll the dice</b><span>${a ? (spin ? "Rolling…" : "Tonight's listen") : `Can't decide? Let the dice pick from your ${list.length}`}</span></div>
+  <button class="btn lrbtn${spin ? " spinning" : ""}" id="lrbtn" ${list.length < 1 || spin ? "disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>${lPick ? "Again" : "Roll"}</button></div>
+  ${a ? `<button class="lpick${spin ? " spin" : " land"}" data-a="${a.i}">${cover(a)}<span><b>${esc(a.title)}</b><small>${esc(a.artist)}</small><em>${esc([a.year, a.genre].filter(Boolean).join(" · "))}</em></span>${spin ? "" : `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`}</button>` : ""}</div>`; };
+const lroll = () => { const list = ALL().filter(a => mine(a).later); if (!list.length) return; lBag = lBag.filter(k => list.some(a => a.k === k));
+  if (!lBag.length) { lBag = list.map(a => a.k).sort(() => Math.random() - .5); if (lBag.length > 1 && lBag[lBag.length - 1] === lPick) lBag.unshift(lBag.pop()); }
+  const pick = lBag.pop(), paint = h => { const c = $("lroll"); if (c) c.outerHTML = h; };
+  if (still.matches || list.length < 2) { lPick = pick; return paint(lrollCard()); }
+  const waits = [55, 60, 65, 75, 85, 100, 120, 145, 175]; let i = 0;
+  const step = () => { if (i < waits.length) { paint(lrollCard(list[Math.floor(Math.random() * list.length)])); setTimeout(step, waits[i++]); } else { lPick = pick; paint(lrollCard()); tick(); } }; step(); };
 const libAlbums = () => ALL().filter(a => mine(a).saved);
 const unrated = () => libAlbums().filter(a => !mine(a).stars).sort((a, b) => mine(b).saved - mine(a).saved);
 const libPage = () => { const back = `<button class="backlink" id="pback" style="margin-top:4px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Profile</button>`;
@@ -1027,7 +1058,7 @@ const libPage = () => { const back = `<button class="backlink" id="pback" style=
     : `<div class="empty" style="margin-top:18px">Nothing here yet. Open any album, anywhere in the app, and tap the <b>+</b> next to its title to add it.</div>`}<footer>Build ${BUILD}</footer>`; }
   if (pView === "listen") { const list = ALL().filter(a => mine(a).later), n = list.length;
     return back + `<h1 style="margin-top:6px">Listen list</h1><div class="libcount"><b>${n}</b><span>album${n === 1 ? "" : "s"} to hear next</span></div>
-    ${n ? `${sortBar("listen")}<div class="grid" style="margin-top:18px">${sortBy("listen", list).map(a => tile(a, mine(a).stars ? "" : a.year)).join("")}</div>` : `<div class="empty" style="margin-top:18px">Nothing here yet. Open any album and tap <b>Listen list</b>.</div>`}<footer>Build ${BUILD}</footer>`; }
+    ${n ? `${lrollCard()}${sortBar("listen")}<div class="grid" style="margin-top:18px">${sortBy("listen", list).map(a => tile(a, mine(a).stars ? "" : a.year)).join("")}</div>` : `<div class="empty" style="margin-top:18px">Nothing here yet. Open any album and tap <b>Listen list</b>.</div>`}<footer>Build ${BUILD}</footer>`; }
   if (pView === "unrated") { const list = unrated(), n = list.length;
     return back + `<h1 style="margin-top:6px">Added, not rated</h1><div class="libcount"><b>${n}</b><span>album${n === 1 ? "" : "s"} in My Albums waiting for stars</span></div>
     ${n ? `<p class="muted" style="margin:14px 0 0;font-size:14px">Rate one and it moves off this list. Separate from your Listen list.</p>${sortBar("unrated")}<div class="grid" style="margin-top:18px">${sortBy("unrated", list).map(a => tile(a, a.year)).join("")}</div>`
@@ -1640,7 +1671,7 @@ const retap = () => { const t = tabOf(); if (!$("scrim").hidden) closeSheet();
   if (t === "new") { fq = ""; fRes = null; fBusy = false; clearTimeout(fT); newKind = "all"; }
   if (t === "home") { look = null; calOpen = false; }
   if (t === "profile" && pView) { if (!$("scrim").hidden) closeSheet(); return leaveView(); }
-  if (t === "for-you") { fyGenre = "all"; fyNiche = false; fyTopG = null; }
+  if (t === "for-you") { fyGenre = "all"; fyNiche = false; fyTopG = null; fySort = "match"; }
   render(); window.scrollTo({ top: 0, behavior: "auto" }); };
 // iPhone can leave fixed bars stranded after the keyboard closes: nudge the page so they snap back
 if (window.visualViewport) { let kb = false; visualViewport.addEventListener("resize", () => { const open2 = visualViewport.height < innerHeight * 0.8; if (kb && !open2) setTimeout(() => window.scrollTo(window.scrollX, window.scrollY), 60); kb = open2; }); }
@@ -1687,6 +1718,7 @@ $("view").addEventListener("click", e => {
   if (el.dataset.artist) return openArtist({ name: el.dataset.name, id: el.dataset.artist, from: null, more: {} });
   if (el.dataset.fname) return followByName(el.dataset.fname, el.dataset.fa != null ? albumAt(el.dataset.fa) : null, el);
   if (el.id === "amore-btn") return artMore();
+  if (el.id === "lrbtn") return lroll();
   if (el.dataset.adk) { aDock = el.dataset.adk; return paintDock(); }
   if (el.id === "adx") { aBig = !aBig; return paintDock(); }
   if (el.id === "artback") { if (history.length > 1) history.back(); else location.replace("#new"); return; }
@@ -1696,6 +1728,7 @@ $("view").addEventListener("click", e => {
   if (el.dataset.hday != null) { const on = +el.dataset.hday; look = on >= today() ? null : on; calOpen = false; render(); document.querySelector(".b3")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   if (el.dataset.shelf) { const sh = el.closest("h2")?.nextElementSibling; if (sh?.classList.contains("shelf")) sh.scrollBy({ left: +el.dataset.shelf * sh.clientWidth * .8, behavior: "smooth" }); return; }
   if (el.dataset.fyt != null) { const x = $("view").querySelector(".fytabs")?.scrollLeft ?? 0, nx = $("view").querySelector(".toptabs")?.scrollLeft ?? 0; fyTopG = el.dataset.fyt || null; render(); const tb = $("view").querySelector(".fytabs"); if (tb) tb.scrollLeft = x; const nt = $("view").querySelector(".toptabs"); if (nt) nt.scrollLeft = nx; window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  if (el.dataset.fys) { fySort = el.dataset.fys; const x = el.parentElement.scrollLeft, y = scrollY; render(); scrollTo(0, y); const sb = $("view").querySelector(".fysorts"); if (sb) sb.scrollLeft = x; return; }
   if (el.dataset.fyn) { const x = $("view").querySelector(".fytabs")?.scrollLeft ?? 0; fyNiche = !(fyNiche || fyGenre.startsWith("n:")); if (!fyNiche && fyGenre.startsWith("n:")) fyGenre = "all"; render(); const tb = $("view").querySelector(".fytabs"); if (tb) tb.scrollLeft = x; return; }
   if (el.dataset.fyg) { const x = $("view").querySelector(".fytabs")?.scrollLeft ?? 0, nx = $("view").querySelector(".nichetabs")?.scrollLeft ?? 0; fyGenre = el.dataset.fyg; fyNiche = fyGenre.startsWith("n:"); requestAnimationFrame(() => { const nt = $("view").querySelector(".nichetabs"); if (nt) nt.scrollLeft = nx; }); render(); const tb = $("view").querySelector(".fytabs"); if (tb) tb.scrollLeft = x; window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   if (el.id === "frefresh") { refreshFeed(true); return; }

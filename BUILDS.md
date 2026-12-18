@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 63 · Dec 18, 2026
+- Listen list dice roll, sorting for recommended albums
+
 ## Build 62 · Dec 18, 2026
 - Shelve the button highlight; keep calendar trail and subgenre chips
 
