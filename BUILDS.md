@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 77 · Dec 18, 2026
+- Rating an album takes it off the listen list
+
 ## Build 76 · Dec 18, 2026
 - Unique vibrant rank icons for every tier and step
 

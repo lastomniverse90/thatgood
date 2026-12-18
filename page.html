@@ -786,7 +786,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 76;
+const BUILD = 77;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -803,6 +803,7 @@ const sayDay = (on, o = { weekday: "short", month: "short", day: "numeric" }) =>
 const LS = "crate-digger-app-1";
 const blank = () => ({ start: null, days: {}, seen: [], albums: {}, top: [], profile: {}, follow: {}, ext: {}, relSeen: [] });
 let S = blank(); try { S = { ...blank(), ...JSON.parse(localStorage.getItem(LS) || "{}") }; } catch {}
+if (!S.ratedOffList) { for (const v of Object.values(S.albums ?? {})) if (v.stars && v.later) { v.laterXp = v.later; delete v.later; } S.ratedOffList = 1; try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} }
 if (!S.autoLib) { for (const v of Object.values(S.albums ?? {})) if (!v.saved && (v.stars || v.later || v.logged)) v.saved = v.logged || v.later || (v.on ? v.on * 864e5 : Date.now()); S.autoLib = 1; try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} }
 if (!Number.isInteger(S.start)) S.start = today();
 const keep = () => { try { S.ext = Object.fromEntries([...X.values()].filter(a => S.albums[a.k] || S.top.includes(a.k)).map(a => [a.k, a.m])); localStorage.setItem(LS, JSON.stringify(S)); } catch {} };
@@ -1209,6 +1210,7 @@ const cloudCard = () => { const when = t => new Date(t).toLocaleString(undefined
     : `<div class="bka"><button class="btn pri" id="cl-set">Connect GitHub</button></div>`}</div>`; };
 const restoreBackup = async () => { const j = bkPending; bkPending = null; if (!j) return; const old = Object.keys(S.albums);
   S = { ...blank(), ...j.data, profile: { ...(j.data.profile ?? {}) } };
+  for (const v of Object.values(S.albums ?? {})) if (v.stars && v.later) { v.laterXp = v.later; delete v.later; }
   if (j.photo) { try { const assets = await window.claude?.use?.("assets"); if (assets) { const up = await assets.upload(await (await fetch(j.photo)).blob()); S.profile.photo = up.id; } else S.profile.local = j.photo; } catch { S.profile.local = j.photo; } }
   keep(); saveMeta(); for (const k of new Set([...old, ...Object.keys(S.albums)])) { const a = BYK.get(k); if (a) saveAlbum(a); }
   RANKS.clear(); toast("Backup restored"); render(); };
@@ -1223,7 +1225,7 @@ const xpOf = () => { const day = new Map(), bump = (d, k) => { let o = day.get(d
   for (const v of Object.values(S.albums ?? {})) {
     if (v.stars && v.on != null) { const n = bump(v.on, "rate"); p.rate += n <= 5 ? XPV.rate : n <= 10 ? XPV.rate / 2 : 25; }
     if ((v.review ?? "").trim().length >= 40) { const n = bump(v.reviewed ? dayTs(v.reviewed) : v.on ?? -1, "rev"); p.review += n <= 3 ? XPV.review : 100; }
-    if (v.later) { const d = v.later === true ? -1 : dayTs(v.later), n = bump(d, "later"); if (d < 0 || n <= 10) p.later += XPV.later; }
+    if (v.later || v.laterXp) { const lt = v.later || v.laterXp, d = lt === true ? -1 : dayTs(lt), n = bump(d, "later"); if (d < 0 || n <= 10) p.later += XPV.later; }
     if (v.logged && !v.stars) { const n = bump(dayTs(v.logged), "log"); if (n <= 10) p.listened += XPV.listened; } }
   for (const f of Object.values(S.follow ?? {})) { const d = f.at ? dayTs(f.at) : -1, n = bump(d, "fol"); if (d < 0 || n <= 10) p.follow += XPV.follow; }
   for (const [d, o] of day) if (d >= 0 && (o.rate || o.rev)) p.days += XPV.day;
@@ -1781,7 +1783,9 @@ sheetEl.addEventListener("touchend", swEnd); sheetEl.addEventListener("touchcanc
 // Mouse and keyboard: the handle toggles the full page
 $("scrim").addEventListener("keydown", e => { if (e.target.id === "grab" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setFull(!sheetEl.classList.contains("full")); } });
 $("scrim").addEventListener("touchmove", e => { if (!e.target.closest("#sheet")) return e.preventDefault(); if (!sw && !e.target.closest(".shelf,.hs,.fams,.kpills,textarea")) e.preventDefault(); }, { passive: false });
-const setMine = (a, patch) => { const v = { ...mine(a), ...patch }; if (!v.saved && (patch.stars || patch.later || patch.logged)) v.saved = Date.now(); for (const k of Object.keys(v)) if (v[k] == null || v[k] === false || v[k] === 0) delete v[k];
+const setMine = (a, patch) => { const v = { ...mine(a), ...patch }; if (!v.saved && (patch.stars || patch.later || patch.logged)) v.saved = Date.now();
+  // rating an album takes it off your listen list (it keeps the XP it earned there)
+  if (patch.stars && v.later) { v.laterXp = v.later; v.later = null; } for (const k of Object.keys(v)) if (v[k] == null || v[k] === false || v[k] === 0) delete v[k];
   if (Object.keys(v).length) S.albums[a.k] = v; else delete S.albums[a.k]; saveAlbum(a); };
 let toastT = 0;
 const toast = s => { const t = $("toast"); t.textContent = s; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 1800); };
