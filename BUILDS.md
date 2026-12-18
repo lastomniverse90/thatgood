@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 70 · Dec 18, 2026
+- Recommendations lean hardest on your last 3 weeks of ratings, with a note on For you
+
 ## Build 69 · Dec 18, 2026
 - Smooth crossfade when switching For you tabs and sorts
 

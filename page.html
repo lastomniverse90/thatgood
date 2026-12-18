@@ -547,7 +547,7 @@ h1.wordmark span{background:linear-gradient(180deg,#ffffff 0%,#e9ebee 38%,#a9aeb
 .sheet:not(.full) .upcue{display:grid}
 .sheet:not(.full) .grab{margin-top:-2px}
 
-.fyupd{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:12px;color:var(--dim)}
+.fyupd{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:12px;color:var(--dim)}.fyinf{display:flex;align-items:center;gap:6px;margin:10px 0 0;font-size:11.5px;font-weight:600;letter-spacing:-.005em;white-space:nowrap;color:var(--acc)}.fyinf svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .fyupd svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
 .fam.gold{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 10%,var(--card))}
 .fam.gold[aria-pressed=true]{background:linear-gradient(135deg,#f6dc8a,var(--gold) 55%,#b98a2e);color:#1a1205;border-color:transparent;box-shadow:0 6px 18px -10px var(--gold)}
@@ -733,7 +733,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 69;
+const BUILD = 70;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -818,11 +818,11 @@ const mine = a => S.albums[a.k] ?? {};
 const featOf = a => a._f ??= [...new Set([a.genre, ...String(a.sound || "").split(",")].map(x => String(x).trim().toLowerCase()).filter(Boolean))];
 const decOf = a => a.year ? Math.floor(+a.year / 10) : -1;
 const dayTs = ts => typeof ts === "number" ? dayOf(new Date(ts)) : -Infinity;
-// the last 2 weeks count about twice as much as anything older, newest most
-const recW = age => age <= 14 ? 2.4 - .6 * Math.max(0, age - 1) / 13 : 1;
+// the last 3 weeks count far more than anything older (about 3x for this week, easing to nearly 2x at three weeks); older ratings still shape the base
+const recW = age => age <= 21 ? 3 - 1.2 * Math.max(0, age - 1) / 20 : 1;
 const tasteOf = before => { const t = { g: {}, fam: {}, ar: {}, dec: {}, n: 0, recent: 0, soft: 0, mass: 0, rated: new Set() }, sig = [];
   const rs = Object.entries(S.albums).filter(([k, v]) => BYK.has(k) && v.stars && v.on < before), mean = rs.length >= 3 ? rs.reduce((x, [, v]) => x + v.stars, 0) / rs.length : 3;
-  for (const [k, v] of rs) { t.n++; t.rated.add(k); const age = before - v.on; if (age <= 14) t.recent++; sig.push([BYK.get(k), (.6 * (v.stars - 3) + .7 * (v.stars - mean)) * recW(age)]); }
+  for (const [k, v] of rs) { t.n++; t.rated.add(k); const age = before - v.on; if (age <= 21) t.recent++; sig.push([BYK.get(k), (.6 * (v.stars - 3) + .7 * (v.stars - mean)) * recW(age)]); }
   for (const [k, v] of Object.entries(S.albums)) { const a = BYK.get(k); if (!a || (v.stars && v.on < before)) continue;
     let w = 0; if (v.saved && dayTs(v.saved) < before) w += .6; if (v.later && (v.later === true || dayTs(v.later) < before)) w += .4; if (v.logged && dayTs(v.logged) < before) w += .3; if (w) { t.soft++; const ts = Math.max(v.saved ?? 0, v.later === true ? 0 : v.later ?? 0, v.logged ?? 0); sig.push([a, w * (ts ? recW(before - dayTs(ts)) : 1)]); } }
   for (const [a, w] of sig) { const gs = featOf(a), k = 1 / Math.sqrt(gs.length || 1); t.mass += Math.abs(w);
@@ -928,7 +928,7 @@ const home = () => { const d = today(), on = look ?? d, b3 = big3On(on), long = 
   <button class="datebtn ${calOpen ? "on" : ""}" id="cal" aria-expanded="${calOpen}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><b>${esc(sayDay(on, long))}</b><span>Day ${Math.max(1, on - S.start + 1)}</span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
   ${calOpen ? homeCal() : ""}
   <section class="b3">
-  <p class="b3k">${look == null ? "Today · tuned to your last 2 weeks" : "Looking back"}</p>
+  <p class="b3k">${look == null ? "Today · tuned to your last 3 weeks" : "Looking back"}</p>
   <h2 class="b3h">The Big 3 of ${esc(sayDay(on, { weekday: "long" }))},<br><span>${esc(sayDay(on, { month: "long", day: "numeric", year: dateOf(on).getFullYear() !== dateOf(d).getFullYear() ? "numeric" : undefined }))}</span></h2>
   ${b3.length ? stack3(b3) : `<div class="empty">You've rated every album in the crate.</div>`}
   ${look == null ? `<a class="seeall" href="#for-you">See all 50 recommended <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>` : `<button class="btn pri wide" id="now" style="width:100%;margin-top:16px">Back to today</button>`}
@@ -985,7 +985,8 @@ const forYou = () => { const d = today(); BIG = bigOn(d); const t = tasteOf(d), 
   const sc = a => a.r ? `<span class="aoty"><i>AOTY</i>${esc(a.r)}</span>` : "";
   const why = a => isTop ? (a.n ? `${a.n} ratings · ${a.year}` : String(a.year || "")) : t.mass ? reasonOf(a, liked) : "Starter pick", n = pool.length;
   const rank = i => i < 10 ? `<span class="rk">${i + 1}</span>` : "";
-  return `<h1>For you</h1><p class="sub fysub">${isTop ? `The highest AOTY user scores${tg ? ` in ${esc(tg[1])}` : ""}. Same for everyone.` : niche ? `Your ${esc(titleCase(niche))} picks, ranked by your taste, with the last 2 weeks counting most.` : t.n ? `Built from your ${pl(nAll)}, with the last 2 weeks counting most.${nToday ? ` ${nToday} from today join at midnight.` : ""}` : nAll ? `Your ${pl(nAll)} from today shape tomorrow's picks. Until then, starter picks from every sound.` : t.mass ? `Built from ${t.soft} saved and listen-listed album${t.soft === 1 ? "" : "s"}, the last 2 weeks counting most. Rate albums to sharpen it.` : "Starter picks from every sound. Rate a few albums and tomorrow this becomes yours."}</p>
+  return `<h1>For you</h1><p class="sub fysub">${isTop ? `The highest AOTY user scores${tg ? ` in ${esc(tg[1])}` : ""}. Same for everyone.` : niche ? `Your ${esc(titleCase(niche))} picks, ranked by your taste.` : t.n ? `Built from your ${pl(nAll)}.${nToday ? ` ${nToday} from today join at midnight.` : ""}` : nAll ? `Your ${pl(nAll)} from today shape tomorrow's picks. Until then, starter picks from every sound.` : t.mass ? `Built from ${t.soft} saved and listen-listed album${t.soft === 1 ? "" : "s"}. Rate albums to sharpen it.` : "Starter picks from every sound. Rate a few albums and tomorrow this becomes yours."}</p>
+  ${isTop ? "" : `<p class="fyinf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg>Most heavily influenced by your past 3 weeks of ratings</p>`}
   <p class="fyupd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>${isTop ? "Updates once a day" : "Updates once a day at midnight"}</p>
   <div class="fams fytabs" role="tablist" aria-label="Genre">${[["all", "For you", null], ["niche", "Your sounds", null], ["top", "Top rated", null], ...GENRES].map(([k, l]) => k === "niche" ? `<button class="fam niche" data-fyn="1" aria-expanded="${nOpen}" aria-pressed="${!!niche}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/></svg>${l}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` : `<button class="fam ${k === "top" ? "gold" : ""}" role="tab" data-fyg="${k}" aria-pressed="${fyGenre === k}" aria-selected="${fyGenre === k}">${esc(l)}</button>`).join("")}</div>
   ${isTop ? `<div class="fams nichetabs toptabs" aria-label="Top rated by genre">${[[null, "All genres"], ...GENRES].map(([k, l]) => `<button class="fam tfam" data-fyt="${k ?? ""}" aria-pressed="${(fyTopG ?? null) === k}">${esc(l)}</button>`).join("")}</div>` : ""}
@@ -1402,7 +1403,7 @@ let TOPS = null;
 const topArtists = () => TOPS ??= (() => { const seen = new Set(); return artists().filter(v => v.cover && v.fans > 0).sort((x, y) => y.fans - x.fans || y.best.r - x.best.r)
   .filter(v => { const k = bare(v.name); if (seen.has(k)) return false; seen.add(k); return true; })
   .map(v => { const r = v.albums.slice(0, 3).map(a => a.r); return { ...v, avg: Math.round(r.reduce((x, y) => x + y, 0) / r.length) }; }); })();
-// Suggested: artists your ratings point to (last 2 weeks counting most), plus ones you rated highly but don't follow yet
+// Suggested: artists your ratings point to (last 3 weeks counting most), plus ones you rated highly but don't follow yet
 const suggestedArtists = () => { const t = tasteOf(today() + 1), liked = new Map();
   for (const [k, v] of Object.entries(S.albums)) if (v.stars >= 4 || v.saved || v.later) { const a = BYK.get(k); if (a) liked.set(norm(a.artist), Math.max(liked.get(norm(a.artist)) ?? 0, v.stars ?? 3.5)); }
   if (!t.mass) return topArtists().filter(showArt).map(v => ({ ...v, why: fansTxt(v.fans) }));
@@ -1413,7 +1414,7 @@ const suggestedArtists = () => { const t = tasteOf(today() + 1), liked = new Map
 const artCard = (v, why) => { const on = followedName(v.name); return `<div class="acard"><button class="acv" data-aname="${esc(v.name)}" data-ahint="${v.best.i}" aria-label="${esc(v.name)}: discography"><span class="av" data-pic="${esc(v.name)}">${v.cover ? `<img src="${esc(src(v.cover))}" alt="" loading="lazy">` : esc(v.name.charAt(0))}</span></button>
   <b>${esc(v.name)}</b><small>${esc(why)}</small><button class="fpill ${on ? "on" : ""}" data-fname="${esc(v.name)}" data-fa="${v.best.i}">${on ? "Following" : "Follow"}</button></div>`; };
 const artRow = (v, why, n) => { const on = followedName(v.name); return `<div class="arow">${n ? `<span class="arank">${n}</span>` : ""}<button class="aname" data-aname="${esc(v.name)}" data-ahint="${v.best.i}">${avatar(v.cover ? src(v.cover) : "", v.name)}<span><b>${esc(v.name)}</b><small>${esc(why)}</small></span></button><button class="fbtn ${on ? "on" : ""}" data-fname="${esc(v.name)}" data-fa="${v.best.i}">${on ? "Following" : "Follow"}</button></div>`; };
-const ART_VIEWS = { suggested: ["Suggested artists", "Picked from your ratings, with the last 2 weeks counting most. Follow to get their new releases here."], top: ["Top artists", "The most popular artists, by their fans on Deezer."] };
+const ART_VIEWS = { suggested: ["Suggested artists", "Picked from your ratings, with the last 3 weeks counting most. Follow to get their new releases here."], top: ["Top artists", "The most popular artists, by their fans on Deezer."] };
 const newView = () => { const [t, v] = location.hash.slice(1).split("/"); return t === "new" && ART_VIEWS[v] ? v : null; };
 const artShelves = () => { const sg = suggestedArtists().slice(0, 14), tp = topArtists().filter(showArt).slice(0, 14), more = h => `<a class="hmore" href="#new/${h}">View all</a>`;
   return `${sg.length ? `<h2>Suggested artists ${more("suggested")}</h2><div class="ashelf">${sg.map(v => artCard(v, v.why)).join("")}</div>` : ""}
