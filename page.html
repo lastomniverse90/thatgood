@@ -322,6 +322,8 @@ footer{color:var(--dim);font-size:13px;text-align:center;margin-top:36px}
 .tracks .tn{color:var(--dim);font-variant-numeric:tabular-nums;font-size:13px}.tracks .td{color:var(--dim);font-variant-numeric:tabular-nums;font-size:13px}
 .tracks .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tracks .ttot{border:0;color:var(--dim);font-size:13px}
+/* the tab bar stays reachable over open album and artist pages */
+.tabs{z-index:11}.sheet{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
 </style>
 </head>
@@ -344,7 +346,7 @@ footer{color:var(--dim);font-size:13px;text-align:center;margin-top:36px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 18;
+const BUILD = 19;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Punk & rock", "Electronic"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99"];
@@ -504,7 +506,7 @@ const results = () => { const s = q.trim().toLowerCase();
   if (!s && famPick == null) return `<h2>Browse by sound</h2><div class="cards">${FAM.map((f, i) => { const n = A.filter(a => a.fam === i).length; return n ? `<button class="gcard" data-fam="${i}" style="background:${FAMC[i]}">${f}<small>${n} albums</small></button>` : ""; }).join("")}</div>`;
   const list = A.filter(a => (famPick == null || a.fam === famPick) && (!s || [a.title, a.artist, a.genre, a.sound].join(" ").toLowerCase().includes(s))).sort((a, b) => b.r - a.r);
   const genres = famPick != null ? [...new Set(list.map(a => a.genre))] : [];
-  return `<h2>${famPick != null ? FAM[famPick] : "Results"} <small>${list.length} albums</small></h2>${genres.length > 1 ? `<p class="muted" style="margin-top:-6px">${esc(genres.join(" · "))}</p>` : ""}
+  return `<div id="sart">${famPick == null ? sartHtml() : ""}</div><h2>${famPick != null ? FAM[famPick] : q.trim().length >= 2 ? "In your crate" : "Results"} <small>${list.length} albums</small></h2>${genres.length > 1 ? `<p class="muted" style="margin-top:-6px">${esc(genres.join(" · "))}</p>` : ""}
   ${list.length ? `<div class="grid">${list.map(a => tile(a, "AOTY " + a.r)).join("")}</div>` : `<div class="empty">Nothing in the crate matches “${esc(q)}”.</div>`}`; };
 
 // ---------- Profile ----------
@@ -661,10 +663,15 @@ let newKind = "all", fq = "", fRes = null, fBusy = false, fT = 0;
 const KTAB = [["all", "All"], ["Album", "Albums"], ["EP", "EPs"], ["Single", "Singles"], ["other", "Other"]];
 const kindMatch = (k, f) => f === "all" || (f === "other" ? k === "Live" || k === "Compilation" : k === f);
 const avatar = (art, name) => art ? `<span class="av"><img src="${esc(sizedArt(art, 200))}" alt="" loading="lazy"></span>` : `<span class="av">${esc(String(name).trim().charAt(0).toUpperCase())}</span>`;
-const fresHtml = () => { if (fq.trim().length < 2) return ""; if (fBusy && !fRes) return `<p class="muted" style="margin:12px 2px">Searching Apple Music…</p>`;
-  if (fRes === "err") return `<p class="muted" style="margin:12px 2px">Couldn't reach Apple Music. Check your connection.</p>`;
-  if (!fRes?.length) return `<p class="muted" style="margin:12px 2px">No artists called “${esc(fq)}”.</p>`;
-  return `<div class="alist">${fRes.map(r => { const on = !!S.follow?.[r.artistId]; return `<div class="arow"><button class="aname" data-artist="${r.artistId}" data-name="${esc(r.artistName)}">${avatar(S.follow?.[r.artistId]?.art, r.artistName)}<span><b>${esc(r.artistName)}</b><small>${esc(r.primaryGenreName ?? "Artist")}</small></span></button><button class="fbtn ${on ? "on" : ""}" data-follow="${r.artistId}" data-name="${esc(r.artistName)}">${on ? "Following" : "Follow"}</button></div>`; }).join("")}</div>`; };
+const artistList = (term, res, busy) => { if (term.trim().length < 2) return ""; if (busy && !res) return `<p class="muted" style="margin:12px 2px">Searching Apple Music…</p>`;
+  if (res === "err") return `<p class="muted" style="margin:12px 2px">Couldn't reach Apple Music. Check your connection.</p>`;
+  if (!res?.length) return `<p class="muted" style="margin:12px 2px">No artists called “${esc(term)}”.</p>`;
+  return `<div class="alist">${res.map(r => { const on = !!S.follow?.[r.artistId]; return `<div class="arow"><button class="aname" data-artist="${r.artistId}" data-name="${esc(r.artistName)}">${avatar(S.follow?.[r.artistId]?.art, r.artistName)}<span><b>${esc(r.artistName)}</b><small>${esc(r.primaryGenreName ?? "Artist")} · Discography</small></span></button><button class="fbtn ${on ? "on" : ""}" data-follow="${r.artistId}" data-name="${esc(r.artistName)}">${on ? "Following" : "Follow"}</button></div>`; }).join("")}</div>`; };
+const fresHtml = () => artistList(fq, fRes, fBusy);
+// Search tab: artists on Apple Music, above the crate's albums
+let sRes = null, sBusy = false, sT = 0;
+const sartHtml = () => q.trim().length < 2 ? "" : `<h2>Artists <small>Apple Music</small></h2>` + artistList(q, sRes?.slice(0, 5), sBusy);
+const findArtists = (term, set) => itunes(`search?term=${encodeURIComponent(term)}&entity=musicArtist&limit=8`).then(r => set(r.filter(x => x.artistId)), () => set("err"));
 const feedHtml = () => { const fl = follows(); if (!fl.length) return "";
   const all = feedItems(), list = all.filter(x => kindMatch(x.kind, newKind)), t = ymd(new Date()), wk = ymd(new Date(Date.now() - 7 * DAY)), mo = ymd(new Date(Date.now() - 30 * DAY));
   const groups = [["Coming soon", x => x.date > t], ["Out today", x => x.date === t], ["This week", x => x.date < t && x.date >= wk], ["This month", x => x.date < wk && x.date >= mo], ["Earlier", x => x.date < mo]];
@@ -788,7 +795,7 @@ const lensTo = (x, w, kind = "spring") => { const l = document.querySelector(".l
 const moveLens = kind => { const b = document.querySelector(".tab[aria-current=page]"); if (b) lensTo(b.offsetLeft, b.offsetWidth, kind); };
 const bar = document.querySelector(".tabs>div");
 const tabAt = x => [...document.querySelectorAll(".tab")].find(b => { const r = b.getBoundingClientRect(); return x >= r.left && x <= r.right; });
-bar.addEventListener("pointerdown", e => { const b = tabAt(e.clientX); if (!b) return; tdrag = { x0: e.clientX, id: e.pointerId, moved: false }; bar.classList.add("press");
+bar.addEventListener("pointerdown", e => { const b = tabAt(e.clientX); if (!b) return; if (document.activeElement?.matches?.("input,textarea")) document.activeElement.blur(); tdrag = { x0: e.clientX, id: e.pointerId, moved: false }; bar.classList.add("press");
   const r = bar.getBoundingClientRect(), w = b.offsetWidth; lensTo(Math.max(5, Math.min(r.width - w - 5, e.clientX - r.left - w / 2)), w, "follow"); try { bar.setPointerCapture(e.pointerId); } catch {} });
 bar.addEventListener("pointermove", e => { if (!tdrag || e.pointerId !== tdrag.id) return; if (Math.abs(e.clientX - tdrag.x0) > 6) tdrag.moved = true;
   const r = bar.getBoundingClientRect(), w = document.querySelector(".tab").offsetWidth; lensTo(Math.max(5, Math.min(r.width - w - 5, e.clientX - r.left - w / 2)), w, "follow");
@@ -797,10 +804,19 @@ const dropLens = e => { if (!tdrag || e.pointerId !== tdrag.id) return; const mo
   const b = e.type === "pointerup" ? tabAt(e.clientX) : null;
   if (b) { skipTab = true; setTimeout(() => skipTab = false, 400);
     if (b.dataset.tab !== tabOf()) { location.hash = b.dataset.tab; return; }
-    if (!moved) { look = null; window.scrollTo({ top: 0, behavior: "smooth" }); render(); } }
+    if (!moved) retap(); }
   moveLens("release"); };
 bar.addEventListener("pointerup", dropLens); bar.addEventListener("pointercancel", dropLens);
 addEventListener("resize", () => { lensX = null; moveLens(); });
+// Tapping the tab you're on starts it over: any open album or artist page closes, New and Search clear their searches, and the page goes back to the top
+const retap = () => { const t = tabOf(); if (!$("scrim").hidden) closeSheet();
+  if (t === "search") { q = ""; famPick = null; sRes = null; sBusy = false; clearTimeout(sT); }
+  if (t === "new") { fq = ""; fRes = null; fBusy = false; clearTimeout(fT); newKind = "all"; }
+  if (t === "home") look = null;
+  render(); window.scrollTo({ top: 0, behavior: "auto" }); };
+// iPhone can leave fixed bars stranded after the keyboard closes: nudge the page so they snap back
+if (window.visualViewport) { let kb = false; visualViewport.addEventListener("resize", () => { const open2 = visualViewport.height < innerHeight * 0.8; if (kb && !open2) setTimeout(() => window.scrollTo(window.scrollX, window.scrollY), 60); kb = open2; }); }
+addEventListener("focusout", e => { if (e.target.matches?.("input,textarea")) setTimeout(() => { if (!document.activeElement?.matches?.("input,textarea")) window.scrollTo(window.scrollX, window.scrollY); }, 80); });
 let shownTab = null;
 const render = () => { if (drag?.moved) { renderLater = true; return; } const t = tabOf(); $("view").classList.toggle("enter", t !== shownTab); shownTab = t; $("view").innerHTML = TABS[t]();
   document.querySelectorAll(".tab").forEach(b => b.dataset.tab === t ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")); moveLens();
@@ -809,8 +825,8 @@ const render = () => { if (drag?.moved) { renderLater = true; return; } const t 
   const img = document.querySelector("#hero img"); if (img) { const tint = () => { try { const c = document.createElement("canvas"); c.width = c.height = 8; const x = c.getContext("2d"); x.drawImage(img, 0, 0, 8, 8);
       const p = x.getImageData(0, 0, 8, 8).data; let r = 0, g = 0, b = 0; for (let i = 0; i < p.length; i += 4) { r += p[i]; g += p[i + 1]; b += p[i + 2]; }
       $("hero").style.setProperty("--hero", `rgb(${r / 64 | 0},${g / 64 | 0},${b / 64 | 0})`); } catch {} }; img.complete ? tint() : img.addEventListener("load", tint, { once: true }); } };
-addEventListener("hashchange", () => { window.scrollTo(0, 0); render(); const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; });
-document.querySelector(".tabs").addEventListener("click", e => { if (skipTab) return; const b = e.target.closest(".tab"); if (b) { if (tabOf() === b.dataset.tab) { look = null; window.scrollTo({ top: 0, behavior: "smooth" }); render(); } else location.hash = b.dataset.tab; } });
+addEventListener("hashchange", () => { if (!$("scrim").hidden) closeSheet(); window.scrollTo(0, 0); render(); const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; });
+document.querySelector(".tabs").addEventListener("click", e => { if (skipTab) return; const b = e.target.closest(".tab"); if (b) { if (tabOf() === b.dataset.tab) retap(); else location.hash = b.dataset.tab; } });
 let editing = false, noClick = false, drag = null, typeT = 0;
 $("view").addEventListener("click", e => {
   if (noClick) { noClick = false; e.preventDefault(); return; }
@@ -850,7 +866,8 @@ $("view").addEventListener("click", e => {
     case "yes": S.start = d; S.days = {}; look = null; rolls = []; keepRolls(); saveMeta(); toast("Day count reset"); return render();
     case "no": $("confirm").innerHTML = ""; return;
   } });
-$("view").addEventListener("input", e => { if (e.target.id === "q") { q = e.target.value; $("results").innerHTML = results(); }
+$("view").addEventListener("input", e => { if (e.target.id === "q") { q = e.target.value; clearTimeout(sT); const term = q.trim(); sRes = null; sBusy = term.length >= 2; $("results").innerHTML = results();
+    if (sBusy) sT = setTimeout(() => findArtists(term, r => { if (q.trim() !== term) return; sRes = r; sBusy = false; if ($("sart")) $("sart").innerHTML = sartHtml(); }), 350); }
   if (e.target.id === "fq") { fq = e.target.value; clearTimeout(fT); const term = fq.trim(); if (term.length < 2) { fRes = null; $("fres").innerHTML = ""; return; } fBusy = true; fRes = null; $("fres").innerHTML = fresHtml();
     fT = setTimeout(async () => { try { const r = await itunes(`search?term=${encodeURIComponent(term)}&entity=musicArtist&limit=8`); if (fq.trim() === term) fRes = r.filter(x => x.artistId); } catch { if (fq.trim() === term) fRes = "err"; } fBusy = false; if (fq.trim() === term && $("fres")) $("fres").innerHTML = fresHtml(); }, 350); }
   if (e.target.id === "pname" || e.target.id === "pbio") { S.profile = { ...S.profile, [e.target.id === "pname" ? "name" : "bio"]: e.target.value }; keep(); clearTimeout(typeT); typeT = setTimeout(saveMeta, 700); } });
