@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>THATGOOD</title>
 <meta name="claude:search" content="A personal music diary app for albums: three daily picks with a dice roll, star ratings, a listen-later list, recommendations tuned by your ratings, genre search and a profile of everything you have logged. Clean modern layout with big album covers, a bottom tab bar and Album of the Year user scores. Like a film diary app, but for albums.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -297,7 +297,7 @@ footer{color:var(--dim);font-size:13px;text-align:center;margin-top:36px}
 .av{width:64px;height:64px;border-radius:50%;overflow:hidden;background:var(--tint);display:grid;place-items:center;font-size:24px;font-weight:800;color:var(--soft);flex:none;box-shadow:0 0 0 1px var(--line),0 8px 20px -12px #000}
 .av img{width:100%;height:100%;object-fit:cover}
 .av.big{width:84px;height:84px;font-size:32px}
-.follows{display:flex;gap:14px;overflow-x:auto;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none}.follows::-webkit-scrollbar{display:none}
+.follows{display:flex;gap:14px;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}.follows::-webkit-scrollbar{display:none}
 .fol{display:flex;flex-direction:column;align-items:center;gap:7px;width:72px;flex:none}
 .fol>span:last-child{font-size:12px;font-weight:600;color:var(--soft);max-width:72px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .alist{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 12px}
@@ -324,6 +324,13 @@ footer{color:var(--dim);font-size:13px;text-align:center;margin-top:36px}
 .tracks .ttot{border:0;color:var(--dim);font-size:13px}
 /* the tab bar stays reachable over open album and artist pages */
 .tabs{z-index:11}.sheet{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+/* app-like: only vertical scrolling, no zoom; artist photos sit over the cover or initial */
+html{overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.sheet,#view{touch-action:pan-y}
+.shelf,.fams,.hs,.follows{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+.av{position:relative}.av img.dz{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0}}
+.av.xs{width:24px;height:24px;font-size:0;margin-right:7px;box-shadow:0 0 0 1px var(--line)}.av.xs:not(:has(img)){display:none}
 @media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
 </style>
 </head>
@@ -346,7 +353,7 @@ footer{color:var(--dim);font-size:13px;text-align:center;margin-top:36px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 19;
+const BUILD = 20;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Punk & rock", "Electronic"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99"];
@@ -608,6 +615,32 @@ const actTab = () => { const m = activity(), d = today(), begin = Math.min(d, S.
     : `<div class="empty" style="margin-top:8px">Nothing this month yet.</div>`}</div>
   <footer>Build ${BUILD}</footer>`; };
 
+// ---------- artist photos, from Deezer ----------
+// Deezer only answers web pages through JSONP (a script), so its script runs in a sealed frame that can't see this app or its saved data; only the search results come back
+const deezer = (() => { let fr = null, ready = null, n = 0; const wait = new Map();
+  const boot = () => ready ??= new Promise(res => { fr = document.createElement("iframe"); fr.setAttribute("sandbox", "allow-scripts"); fr.hidden = true; fr.setAttribute("aria-hidden", "true"); fr.tabIndex = -1;
+    fr.srcdoc = `<!DOCTYPE html><script>addEventListener("message",function(e){var m=e.data||{};if(typeof m.q!=="string")return;var cb="c"+m.id,s=document.createElement("script"),t;function done(d){clearTimeout(t);delete window[cb];s.remove();parent.postMessage({dz:1,id:m.id,d:d},"*")}window[cb]=function(d){done(d)};s.onerror=function(){done(null)};t=setTimeout(function(){done(null)},8000);s.src="https://api.deezer.com/search/artist?limit=6&output=jsonp&callback="+cb+"&q="+encodeURIComponent(m.q);document.head.appendChild(s)});parent.postMessage({dz:1,ready:1},"*")<\/script>`;
+    addEventListener("message", e => { if (!fr || e.source !== fr.contentWindow || !e.data?.dz) return; if (e.data.ready) return res(); const w = wait.get(e.data.id); if (w) { wait.delete(e.data.id); w(e.data.d); } });
+    document.body.append(fr); });
+  return async q => { await Promise.race([boot(), new Promise((_, rej) => setTimeout(() => rej(new Error("frame")), 6000))]); const id = ++n;
+    return new Promise(res => { wait.set(id, res); fr.contentWindow.postMessage({ id, q }, "*"); setTimeout(() => { if (wait.has(id)) { wait.delete(id); res(null); } }, 10000); }); }; })();
+const PICK = "thatgood-artist-pics"; let PIC = {}; try { PIC = JSON.parse(localStorage.getItem(PICK) || "{}"); } catch {}
+const picOf = name => { const c = PIC[norm(name)]; return c && c[0] ? c[0] : null; };
+const picFresh = name => { const c = PIC[norm(name)]; return c && Date.now() - c[1] < (c[0] ? 30 : 7) * DAY; };
+const bare = s => norm(s).replace(/^the /, "");
+const PICQ = new Set(); let picBusy = 0;
+const pumpPics = () => { while (picBusy < 3 && PICQ.size) { const name = PICQ.values().next().value; PICQ.delete(name); picBusy++;
+  deezer(name).then(d => { const list = Array.isArray(d?.data) ? d.data : null; if (!list) return; const hit = list.find(x => norm(x.name) === norm(name)) ?? list.find(x => bare(x.name) === bare(name));
+    const url = hit && /^https:\/\/[a-z0-9.-]+\.dzcdn\.net\/images\/artist\/[0-9a-f]{20,}\//.test(hit.picture_xl || "") ? hit.picture_xl : "";
+    PIC[norm(name)] = [url, Date.now()]; try { localStorage.setItem(PICK, JSON.stringify(PIC)); } catch {} if (url) paintPic(name); }, () => {}).finally(() => { picBusy--; pumpPics(); }); } };
+const picImg = url => `<img class="dz" src="${esc(url)}" alt="" loading="lazy" decoding="async">`;
+const paintPic = name => { const url = picOf(name); if (!url) return; for (const el of document.querySelectorAll("[data-pic]")) if (norm(el.dataset.pic) === norm(name) && !el.querySelector("img.dz")) el.insertAdjacentHTML("beforeend", picImg(url)); };
+const fillPics = () => { for (const el of document.querySelectorAll("[data-pic]:not([data-pf])")) { el.dataset.pf = 1; const name = el.dataset.pic; if (!name) continue;
+  const url = picOf(name); if (url && !el.querySelector("img.dz")) el.insertAdjacentHTML("beforeend", picImg(url)); if (!picFresh(name)) PICQ.add(name); } pumpPics(); };
+let picT = 0; new MutationObserver(() => { clearTimeout(picT); picT = setTimeout(fillPics, 30); }).observe(document.body, { childList: true, subtree: true });
+// A photo that fails to load falls back to the cover or the initial underneath
+document.addEventListener("error", e => { const im = e.target; if (im?.classList?.contains("dz")) { const n = im.closest("[data-pic]")?.dataset.pic; if (n) PIC[norm(n)] = ["", Date.now()]; im.remove(); } }, true);
+
 // ---------- artists: follow them, read their whole discography, see what's new ----------
 const DLXT = /[(\[][^)\]]*(deluxe|edition|version|remaster|expanded|bonus|anniversary|extended)[^)\]]*[)\]]/i;
 const KINDS = [["Album", "Albums"], ["EP", "EPs"], ["Single", "Singles"], ["Live", "Live albums"], ["Compilation", "Compilations & remixes"], ["Appears on", "Appears on"]];
@@ -662,7 +695,7 @@ const markSeen = () => { const list = feedItems().filter(isNew); if (!list.lengt
 let newKind = "all", fq = "", fRes = null, fBusy = false, fT = 0;
 const KTAB = [["all", "All"], ["Album", "Albums"], ["EP", "EPs"], ["Single", "Singles"], ["other", "Other"]];
 const kindMatch = (k, f) => f === "all" || (f === "other" ? k === "Live" || k === "Compilation" : k === f);
-const avatar = (art, name) => art ? `<span class="av"><img src="${esc(sizedArt(art, 200))}" alt="" loading="lazy"></span>` : `<span class="av">${esc(String(name).trim().charAt(0).toUpperCase())}</span>`;
+const avatar = (art, name, cls = "") => `<span class="av ${cls}" data-pic="${esc(name)}">${art ? `<img src="${esc(sizedArt(art, 200))}" alt="" loading="lazy">` : esc(String(name).trim().charAt(0).toUpperCase())}</span>`;
 const artistList = (term, res, busy) => { if (term.trim().length < 2) return ""; if (busy && !res) return `<p class="muted" style="margin:12px 2px">Searching Apple Music…</p>`;
   if (res === "err") return `<p class="muted" style="margin:12px 2px">Couldn't reach Apple Music. Check your connection.</p>`;
   if (!res?.length) return `<p class="muted" style="margin:12px 2px">No artists called “${esc(term)}”.</p>`;
@@ -689,7 +722,7 @@ const newTab = () => { const fl = follows(), sg = fl.length ? [] : suggest();
   <input id="fq" type="search" placeholder="Find an artist to follow" value="${esc(fq)}" autocomplete="off" aria-label="Find an artist to follow"></label>
   <div id="fres">${fresHtml()}</div>
   ${fl.length ? `<h2>Following <small>${fl.length}</small></h2><div class="follows">${fl.map(([id, v]) => `<button class="fol" data-artist="${id}" data-name="${esc(v.name)}">${avatar(v.art, v.name)}<span>${esc(v.name)}</span></button>`).join("")}</div>`
-    : sg.length ? `<h2>From your crate</h2><p class="muted" style="margin:-6px 0 10px">Artists you rated highly. Tap one to see their discography and follow.</p><div class="follows">${sg.map(a => `<button class="fol" data-aname="${esc(a.artist)}" data-a2="${a.i}">${a.art ? `<span class="av"><img src="${esc(src(a))}" alt="" loading="lazy"></span>` : avatar("", a.artist)}<span>${esc(a.artist)}</span></button>`).join("")}</div>` : ""}
+    : sg.length ? `<h2>From your crate</h2><p class="muted" style="margin:-6px 0 10px">Artists you rated highly. Tap one to see their discography and follow.</p><div class="follows">${sg.map(a => `<button class="fol" data-aname="${esc(a.artist)}" data-a2="${a.i}"><span class="av" data-pic="${esc(a.artist)}">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy">` : esc(a.artist.charAt(0))}</span><span>${esc(a.artist)}</span></button>`).join("")}</div>` : ""}
   <div id="feed">${feedHtml()}</div><footer>Build ${BUILD}</footer>`; };
 const paintFeed = () => { if (tabOf() === "new" && $("feed")) $("feed").innerHTML = feedHtml(); };
 // The artist page
@@ -700,7 +733,7 @@ const artistPage = () => { const v = artistOf, d = v.id ? DISC.get(String(v.id))
   const avg = rated.length ? (rated.reduce((x, b) => x + mine(b).stars, 0) / rated.length).toFixed(1) : null, count = k => items.filter(x => x.kind === k).length;
   return `<div class="grab" id="grab" role="button" tabindex="0" aria-label="${$("sheet").classList.contains("full") ? "Shrink to half page" : "Expand to full page"}"></div>
   ${v.from ? `<button class="backlink" id="backalb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>${esc(v.from.title)}</button>` : ""}
-  <div class="ahead">${newest ? `<span class="av big"><img src="${esc(src(newest.a))}" alt=""></span>` : crate[0]?.art ? `<span class="av big"><img src="${esc(src(crate[0]))}" alt=""></span>` : avatar("", name).replace('class="av"', 'class="av big"')}
+  <div class="ahead"><span class="av big" data-pic="${esc(name)}">${newest ? `<img src="${esc(src(newest.a))}" alt="">` : crate[0]?.art ? `<img src="${esc(src(crate[0]))}" alt="">` : esc(name.charAt(0))}</span>
   <div><p class="rank">Artist</p><p class="ht" style="font-size:28px">${esc(name)}</p></div></div>
   <div class="chips" style="margin-top:12px">${d ? KINDS.slice(0, 3).map(([k, l]) => count(k) ? `<span class="chip">${count(k)} ${count(k) === 1 ? l.slice(0, -1) : l}</span>` : "").join("") : ""}${crate.length ? `<span class="chip">${crate.length} in your crate</span>` : ""}${avg ? `<span class="chip">you: ${avg} ★ avg</span>` : ""}</div>
   <div class="sacts" style="margin-top:16px"><button class="btn ${on ? "on" : "pri"}" id="afollow" ${v.id ? "" : "disabled"}>${on ? "Following" : "Follow"}</button>
@@ -726,7 +759,7 @@ const loadTracks = async a => { const cid = cidOf(a); if (!cid || TRK.has(a.k)) 
 // ---------- album sheet ----------
 let open = null;
 const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queueMicrotask(() => loadTracks(a));
-  return `<div class="grab" id="grab" role="button" tabindex="0" aria-label="${$("sheet").classList.contains("full") ? "Shrink to half page" : "Expand to full page"}"></div><span class="swipehint">Swipe up for the full page</span><div class="sh">${cover(a)}<div><p class="ht" style="font-size:24px">${esc(a.title)}</p><button class="artistlink" id="artist" aria-label="More by ${esc(a.artist)}">${esc(a.artist)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+  return `<div class="grab" id="grab" role="button" tabindex="0" aria-label="${$("sheet").classList.contains("full") ? "Shrink to half page" : "Expand to full page"}"></div><span class="swipehint">Swipe up for the full page</span><div class="sh">${cover(a)}<div><p class="ht" style="font-size:24px">${esc(a.title)}</p><button class="artistlink" id="artist" aria-label="More by ${esc(a.artist)}"><span class="av xs" data-pic="${esc(a.artist)}"></span>${esc(a.artist)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
   <div class="stars" id="rate" role="slider" tabindex="0" aria-label="Your rating" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${m.stars ?? 0}" aria-valuetext="${m.stars ? m.stars + " stars" : "Not rated"}">${starsRow(m.stars ?? 0)}</div>
   <p class="muted" style="margin:0" id="ratehint">${m.stars ? starIcons(m.stars) + " · " + m.stars + " stars · tap the same spot to clear" : "Tap or slide · halves count · it shapes your picks and For you"}</p>
   <div class="sacts"><button class="btn ${m.logged ? "on" : ""}" id="log">${m.logged ? "Logged " + esc(sayDay(dayOf(new Date(m.logged)), { month: "short", day: "numeric" })) : "Log listen"}</button>
@@ -976,6 +1009,8 @@ $("scrim").addEventListener("pointercancel", () => { rating = null; if (open) $(
 addEventListener("keydown", e => { if (e.key === "Escape" && open) closeSheet();
   if (open && document.activeElement?.id === "rate" && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { e.preventDefault(); const v = Math.max(0.5, Math.min(5, (mine(open).stars ?? 0) + (e.key === "ArrowRight" ? 0.5 : -0.5))); setRate(v); $("rate")?.focus(); } });
 addEventListener("claude:export", e => e.detail.setRows("#view", ALL().filter(a => S.albums[a.k]).map(a => ({ Album: a.title, Artist: a.artist, Stars: mine(a).stars ?? "", "Listen later": mine(a).later ? "yes" : "", Logged: mine(a).logged ? new Date(mine(a).logged).toLocaleDateString() : "" }))));
+// No pinch or double-tap zoom: it should feel like an app, not a web page
+for (const ev of ["gesturestart", "gesturechange"]) document.addEventListener(ev, e => e.preventDefault(), { passive: false });
 render();
 refreshFeed(); addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refreshFeed(); });
 }

@@ -5,7 +5,7 @@ import pathlib
 here = pathlib.Path(__file__).parent
 s = (here / "page.html").read_text()
 data = (here / "albums.json").read_text().replace("<", "\\u003c")
-head = """<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+head = """<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,7 +14,7 @@ head = """<meta name="viewport" content="width=device-width, initial-scale=1, vi
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">"""
-old = '<meta name="viewport" content="width=device-width, initial-scale=1">'
+old = '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">'
 assert old in s
 s = s.replace(old, head).replace("__DATA__", data)
 import re
