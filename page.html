@@ -507,6 +507,19 @@ h1.wordmark span{background:linear-gradient(180deg,#ffffff 0%,#e9ebee 38%,#a9aeb
 .logmini svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
 .logmini:active{background:var(--tint)}
 .logmini.on{color:var(--soft)}.logmini.on svg{opacity:1;color:var(--acc)}
+
+/* cover viewer */
+.zoom{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.zbg{position:absolute;inset:0;background:color-mix(in srgb,#000 82%,transparent);backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%)}
+.zstage{position:relative;width:min(94vw,calc(100vh - 220px),640px);aspect-ratio:1}
+.zstage img{display:block;width:100%;height:100%;object-fit:cover;border-radius:14px;box-shadow:0 30px 80px -20px #000;transform-origin:center;will-change:transform}
+.zoom.zoomed .zstage img{border-radius:4px}
+.zx{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#ffffff1f;color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.zx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.zcap{position:absolute;left:0;right:0;bottom:max(28px,calc(env(safe-area-inset-bottom) + 16px));margin:0;text-align:center;color:#fff;padding:0 24px;transition:opacity .25s}
+.zcap b{display:block;font-size:18px;letter-spacing:-.02em}.zcap span{display:block;color:#ffffffb3;font-size:14px;margin-top:2px}.zcap small{display:block;color:#ffffff66;font-size:12px;margin-top:8px}
+.zoom.zoomed .zcap,.zoom.zoomed .zx{opacity:0;pointer-events:none}
+.sh .cv{cursor:zoom-in}
 @media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
 </style>
 </head>
@@ -529,7 +542,7 @@ h1.wordmark span{background:linear-gradient(180deg,#ffffff 0%,#e9ebee 38%,#a9aeb
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 34;
+const BUILD = 35;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Punk & rock", "Electronic"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99"];
@@ -1294,6 +1307,7 @@ const endDrag = e => { const d = drag; if (!d || e.pointerId !== d.id) return; d
 $("view").addEventListener("pointerup", endDrag); $("view").addEventListener("pointercancel", endDrag); $("view").addEventListener("lostpointercapture", e => { if (drag && e.pointerId === drag.id) endDrag(e); });
 $("view").addEventListener("contextmenu", e => { if (e.target.closest(".top5")) e.preventDefault(); });
 $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return dismissSheet();
+  const cvz = e.target.closest(".sh .cv"); if (cvz && open && !artistOf) return openZoom(open, cvz);
   if (e.target.id === "grab" || e.target.classList.contains("swipehint")) return setFull(!sheetEl.classList.contains("full"));
   const tl = e.target.closest(".tile[data-a]"); if (tl) { flushReview(); openSheet(albumAt(tl.dataset.a), true); sheetEl.scrollTo({ top: 0, behavior: "smooth" }); return; }
   const el = e.target.closest("button"); if (!el) return;
@@ -1320,6 +1334,56 @@ const popLater = () => requestAnimationFrame(() => { const b = $("later"); if (!
     sp.style.background = sp.style.color = cols[i % 4]; if (i % 3 === 0) sp.classList.add("st"); box.append(sp);
     sp.animate([{ transform: "translate(-50%,-50%) scale(.4)", opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(ang) * d}px),calc(-50% + ${Math.sin(ang) * d * .7}px)) scale(1)`, opacity: .9, offset: .6 }, { transform: `translate(calc(-50% + ${Math.cos(ang) * d * 1.15}px),calc(-50% + ${Math.sin(ang) * d * .8 + 8}px)) scale(.2)`, opacity: 0 }], { duration: 650 + Math.random() * 200, easing: "cubic-bezier(.2,.7,.3,1)", fill: "forwards" }); }
   setTimeout(() => box.remove(), 1200); });
+
+// ---------- Cover viewer: tap a cover to see it big; pinch, double-tap or drag to zoom; swipe down or tap to close
+let zoomEl = null;
+const bigArt = a => { const u = src(a); return /mzstatic\.com/.test(u) ? u.replace(/\/\d+x\d+[a-z]*\.(jpg|png|webp)(\?.*)?$/, "/1200x1200bb.jpg") : u; };
+const openZoom = (a, from) => { if (zoomEl || !a.art) return;
+  const z = document.createElement("div"); z.className = "zoom"; z.setAttribute("role", "dialog"); z.setAttribute("aria-label", `Cover of ${a.title}`);
+  z.innerHTML = `<div class="zbg"></div><div class="zstage"><img src="${esc(src(a))}" alt="Cover of ${esc(a.title)} by ${esc(a.artist)}" draggable="false"></div>
+  <button class="zx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <p class="zcap"><b>${esc(a.title)}</b><span>${esc(a.artist)}${a.year ? " · " + esc(a.year) : ""}</span><small>Pinch or double-tap to zoom</small></p>`;
+  document.body.append(z); zoomEl = z;
+  const img = z.querySelector("img"), bg = z.querySelector(".zbg"), cap = z.querySelector(".zcap"), xb = z.querySelector(".zx");
+  const hi = new Image(); hi.onload = () => { if (zoomEl === z) img.src = hi.src; }; hi.src = bigArt(a);
+  const E = "cubic-bezier(.32,.72,0,1)", flip = el => { const r0 = el.getBoundingClientRect(), r1 = img.getBoundingClientRect(); return `translate(${r0.left - r1.left}px,${r0.top - r1.top}px) scale(${r0.width / r1.width})`; };
+  img.animate([{ transform: flip(from), borderRadius: "10px" }, { transform: "none", borderRadius: "14px" }], { duration: 460, easing: E });
+  bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease-out" }); [cap, xb].forEach(el => el.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 360, delay: 120, easing: E, fill: "backwards" }));
+  let s = 1, tx = 0, ty = 0, g = null, lastTap = 0, tapT = 0, closing = false;
+  const W = () => img.offsetWidth, H = () => img.offsetHeight;
+  const paint = (ease = false) => { img.style.transition = ease ? `transform .32s ${E}` : "none"; img.style.transform = `translate(${tx}px,${ty}px) scale(${s})`; z.classList.toggle("zoomed", s > 1.01); };
+  const bound = () => { const mx = Math.max(0, (W() * s - innerWidth) / 2 + 20, (W() * s - W()) / 2), my = Math.max(0, (H() * s - innerHeight) / 2 + 20, (H() * s - H()) / 2); tx = Math.max(-mx, Math.min(mx, tx)); ty = Math.max(-my, Math.min(my, ty)); };
+  const zoomAt = (ns, px, py, ease) => { const r = z.querySelector(".zstage").getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, ux = (px - cx - tx) / s, uy = (py - cy - ty) / s;
+    s = Math.max(1, Math.min(5, ns)); tx = px - cx - ux * s; ty = py - cy - uy * s; if (s <= 1.01) { s = 1; tx = ty = 0; } else bound(); paint(ease); };
+  const close = () => { if (closing) return; closing = true; clearTimeout(tapT); const back = from.isConnected && from.getBoundingClientRect().width ? from : null;
+    const cur = getComputedStyle(img).transform; img.style.transition = "none";
+    const T = { duration: 380, easing: E, fill: "forwards" };
+    if (back) { img.style.transform = "none"; const to = flip(back); img.style.transform = cur === "none" ? "" : cur; img.animate([{ transform: cur === "none" ? "none" : cur, borderRadius: "14px" }, { transform: to, borderRadius: "10px" }], T); }
+    else img.animate([{ opacity: 1 }, { opacity: 0, transform: `${cur === "none" ? "" : cur} scale(.9)` }], T);
+    bg.animate([{ opacity: getComputedStyle(bg).opacity }, { opacity: 0 }], T); [cap, xb].forEach(el => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: "forwards" }));
+    setTimeout(() => { z.remove(); if (zoomEl === z) zoomEl = null; }, 390); };
+  z.addEventListener("touchstart", e => { e.preventDefault(); clearTimeout(tapT);
+    if (e.touches.length === 2) { const [p, q] = e.touches; g = { k: "pinch", d0: Math.hypot(q.clientX - p.clientX, q.clientY - p.clientY), s0: s, mx: (p.clientX + q.clientX) / 2, my: (p.clientY + q.clientY) / 2 }; return; }
+    if (e.touches.length === 1) { const t = e.touches[0]; g = { k: "one", x0: t.clientX, y0: t.clientY, tx0: tx, ty0: ty, moved: false, t0: Date.now(), onX: !!e.target.closest(".zx") }; } }, { passive: false });
+  z.addEventListener("touchmove", e => { e.preventDefault(); if (!g) return;
+    if (g.k === "pinch" && e.touches.length === 2) { const [p, q] = e.touches, d = Math.hypot(q.clientX - p.clientX, q.clientY - p.clientY), mx = (p.clientX + q.clientX) / 2, my = (p.clientY + q.clientY) / 2;
+      const r = z.querySelector(".zstage").getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, ux = (g.mx - cx - tx) / s, uy = (g.my - cy - ty) / s;
+      s = Math.max(.85, Math.min(5, g.s0 * d / g.d0)); tx = mx - cx - ux * s; ty = my - cy - uy * s; g.mx = mx; g.my = my; g.s0 = s; g.d0 = d; paint(); return; }
+    if (g.k === "one" && e.touches.length === 1) { const t = e.touches[0], dx = t.clientX - g.x0, dy = t.clientY - g.y0; if (Math.hypot(dx, dy) > 8) g.moved = true; if (!g.moved) return;
+      if (s > 1.01) { tx = g.tx0 + dx; ty = g.ty0 + dy; paint(); }
+      else { ty = Math.max(0, dy) * .9; tx = dx * .25; img.style.transition = "none"; img.style.transform = `translate(${tx}px,${ty}px) scale(${1 - Math.min(.2, ty / 1400)})`; bg.style.opacity = String(Math.max(.15, 1 - ty / 380)); cap.style.opacity = xb.style.opacity = String(Math.max(0, 1 - ty / 120)); } } }, { passive: false });
+  z.addEventListener("touchend", e => { e.preventDefault(); if (!g) return; const was = g;
+    if (was.k === "pinch") { if (e.touches.length === 1) { const t = e.touches[0]; g = { k: "one", x0: t.clientX, y0: t.clientY, tx0: tx, ty0: ty, moved: true, t0: Date.now() }; } else g = null; if (s < 1) { s = 1; tx = ty = 0; } else bound(); paint(true); return; }
+    g = null; if (e.touches.length) return;
+    if (was.moved) { if (s > 1.01) { bound(); paint(true); return; } if (ty > 110) return close(); tx = ty = 0; paint(true); bg.style.opacity = ""; cap.style.opacity = xb.style.opacity = ""; return; }
+    if (was.onX) return close();
+    const t = e.changedTouches[0], now = Date.now();
+    if (now - lastTap < 300) { lastTap = 0; return zoomAt(s > 1.01 ? 1 : 2.6, t.clientX, t.clientY, true); }
+    lastTap = now; const onImg = !!e.target.closest("img"); tapT = setTimeout(() => { if (s <= 1.01 || !onImg) close(); }, 300); }, { passive: false });
+  z.addEventListener("click", e => { if (e.pointerType === "touch" || e.detail === 0 && "ontouchstart" in window) return; if (e.target.closest("img") && s <= 1.01) return zoomAt(2.6, e.clientX, e.clientY, true); close(); });
+  z.addEventListener("dblclick", e => e.preventDefault());
+  z._close = close; xb.focus({ preventScroll: true }); };
+addEventListener("keydown", e => { if (e.key === "Escape" && zoomEl) { e.stopImmediatePropagation(); zoomEl._close(); } }, true);
 // Rating: tap or slide across the stars; the left half of a star is a half
 const rateAt = x => { const r = $("rate").getBoundingClientRect(); return Math.max(0.5, Math.min(5, Math.ceil(((x - r.left) / r.width) * 10) / 2)); };
 const setRate = v => { flushReview(); const a = open, m = mine(a); if (!a) return; if (v === m.stars) { setMine(a, { stars: null, on: null }); toast("Rating cleared"); } else { setMine(a, { stars: v, on: today(), logged: m.logged ?? Date.now() }); toast("Rated " + starsTxt(v)); } $("sheet").innerHTML = sheet(a); };
