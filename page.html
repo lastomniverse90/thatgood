@@ -710,6 +710,35 @@ h2.shh{display:flex;align-items:center;gap:6px}
 @keyframes lland{0%{transform:scale(.94);box-shadow:0 0 0 0 #ff8a3d00}40%{transform:scale(1.03);box-shadow:0 0 0 2px #ff8a3d99,0 0 24px -4px #ff8a3d}100%{transform:none;box-shadow:0 0 0 0 #ff8a3d00}}
 .fysorts{margin:12px -18px 14px;padding:0 18px;gap:8px}.fysorts .kpill{min-height:32px;padding:0 14px;font-size:13.5px}
 .libout{display:inline-flex;align-items:center;gap:6px;margin:14px 0 0;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#ff7a7a;background:color-mix(in srgb,#ff5a5a 10%,transparent);border:1px solid color-mix(in srgb,#ff5a5a 30%,transparent)}.libout svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* XP and ranks */
+.rankc{--tc:var(--bronze);display:flex;align-items:center;gap:16px;margin:18px 0 4px;padding:16px 18px;border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 13%,var(--card)),var(--card) 62%);border:1px solid color-mix(in srgb,var(--tc) 34%,var(--line))}
+.t-bronze{--tc:var(--bronze)}.t-silver{--tc:var(--silver)}.t-gold{--tc:var(--gold)}.t-platinum{--tc:#a6e4e0}.t-ultra{--tc:#8ccfff}
+.rkb{position:relative;flex:none;display:grid;place-items:center;width:30px;height:33px}.rkb.big{width:54px;height:60px}
+.rkb>svg:first-child{position:absolute;inset:0;width:100%;height:100%}.rkf{fill:#0b0b0d;stroke:var(--tc);stroke-width:2.6;stroke-linejoin:round}
+.rkb.big .rkf{stroke-width:2.2}.rkb.big>svg:first-child{overflow:visible;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--tc) 50%,transparent))}
+.rkb i{position:relative;display:flex;gap:2.5px;margin-top:-2px}.rkb i em{display:block;width:3px;height:11px;border-radius:2px;background:var(--tc);box-shadow:0 0 0 .5px #fff8}.rkb.big i{gap:4px}.rkb.big i em{width:5px;height:19px;border-radius:3px}
+.rku{position:relative;width:15px;height:15px;margin-top:-2px;fill:#fff;filter:drop-shadow(0 0 4px #8ccfff)}.rkb.big .rku{width:26px;height:26px}
+.t-ultra .rkf{stroke:#8ccfff}.t-ultra.rankc{background:linear-gradient(135deg,#8ccfff1f,#ff8a3d14 55%,var(--card) 80%);border-color:#8ccfff55}
+.rkm{flex:1;min-width:0}.rkl{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.rkq{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;border:1px solid var(--soft);color:var(--ink);font-size:11.5px;font-weight:800;letter-spacing:0;background:transparent;padding:0;line-height:1}.rkq:active{transform:scale(.88)}
+.rkn{display:block;margin:2px 0 8px;font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--tc)}.t-ultra .rkn{background:linear-gradient(90deg,#8ccfff,#fff 55%,#ff9a4a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rkbar{height:6px;border-radius:999px;background:#ffffff14;overflow:hidden}.rkbar i{display:block;height:100%;border-radius:inherit;background:var(--tc);box-shadow:0 0 10px color-mix(in srgb,var(--tc) 60%,transparent);transition:width .8s var(--ease)}
+.t-ultra .rkbar i{background:linear-gradient(90deg,#8ccfff,#ff8a3d)}
+.rkxp{display:block;margin-top:7px;font-size:12.5px;color:var(--soft)}.rkxp b{color:var(--ink);font-weight:700}
+#xpdlg{padding:0;border:0;background:transparent;max-width:min(420px,calc(100vw - 28px));width:100%;max-height:min(82vh,720px);color:var(--ink);overflow:visible}
+#xpdlg::backdrop{background:#000a;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#xpdlg[open]{animation:xpIn .34s cubic-bezier(.2,.9,.25,1.1)}#xpdlg[open]::backdrop{animation:fadein .3s ease}#xpdlg.out{animation:xpOut .22s ease-in forwards}#xpdlg.out::backdrop{animation:fadeout .22s ease-in forwards}
+@keyframes xpIn{from{opacity:0;transform:translateY(14px) scale(.96)}}@keyframes xpOut{to{opacity:0;transform:translateY(10px) scale(.97)}}@keyframes fadeout{to{opacity:0}}
+.xph{max-height:min(82vh,720px);overflow-y:auto;overscroll-behavior:contain;padding:18px 20px 20px;border-radius:24px;background:color-mix(in srgb,var(--card) 94%,transparent);border:1px solid #ffffff1f;box-shadow:0 30px 80px -20px #000}
+.xphh{display:flex;align-items:center;justify-content:space-between}.xphh b{font-size:20px;letter-spacing:-.02em}.xpx{width:32px;height:32px;border-radius:50%;border:0;background:#ffffff14;color:var(--ink);font-size:14px}
+.xpme{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:#ffffff0a;font-size:15px}.xpme small{color:var(--soft);font-size:12.5px}
+.xph h3{margin:18px 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.xpl,.xpn,.xpr{list-style:none;margin:0;padding:0}.xpl li{display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}.xpl li b{color:var(--acc)}.xpl li small{grid-column:1/-1;color:var(--dim);font-size:12px}
+.xpn li{position:relative;padding:4px 0 4px 16px;font-size:13.5px;color:var(--soft);line-height:1.4}.xpn li::before{content:"";position:absolute;left:3px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--dim)}
+.xpr li{display:flex;align-items:center;gap:12px;padding:7px 8px;border-radius:12px;font-size:14.5px}.xpr li>span:not(.rkb){flex:1}.xpr li .rkb{flex:none}.xpr li small{display:block;color:var(--dim);font-size:11.5px}.xpr li b{font-variant-numeric:tabular-nums;color:var(--soft);font-weight:600;font-size:13.5px}
+.xpr li.done{opacity:.55}.xpr li.cur{background:color-mix(in srgb,var(--tc,#fff) 12%,transparent);box-shadow:inset 0 0 0 1px #ffffff1f}.xpr li.cur span{font-weight:700}
+.xpfoot{margin:14px 0 0;font-size:12px;color:var(--dim);line-height:1.4}
 </style>
 </head>
 <body>
@@ -733,7 +762,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 70;
+const BUILD = 71;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1159,6 +1188,41 @@ const restoreBackup = async () => { const j = bkPending; bkPending = null; if (!
   if (j.photo) { try { const assets = await window.claude?.use?.("assets"); if (assets) { const up = await assets.upload(await (await fetch(j.photo)).blob()); S.profile.photo = up.id; } else S.profile.local = j.photo; } catch { S.profile.local = j.photo; } }
   keep(); saveMeta(); for (const k of new Set([...old, ...Object.keys(S.albums)])) { const a = BYK.get(k); if (a) saveAlbum(a); }
   RANKS.clear(); toast("Backup restored"); render(); };
+// ---------- XP and ranks ----------
+// Worked out from what's in your crate, so it survives backups and restores, and taking something back takes its XP back too.
+// Daily limits keep it about steady digging over time, not one big binge.
+const XPV = { rate: 500, review: 500, later: 50, listened: 50, follow: 100, day: 250 };
+const TIERS = [["Bronze", "I", 0], ["Bronze", "II", 2500], ["Bronze", "III", 5500], ["Silver", "I", 10000], ["Silver", "II", 15000], ["Silver", "III", 22000], ["Gold", "I", 40000], ["Gold", "II", 60000], ["Gold", "III", 85000], ["Platinum", "I", 120000], ["Platinum", "II", 160000], ["Platinum", "III", 210000], ["Ultra", "", 300000]];
+const TIER_TIME = { Bronze: "Day one", Silver: "About a week of steady digging", Gold: "About a month", Platinum: "About 3 months", Ultra: "About 6 months of steady digging" };
+const tierName = t => t[0] + (t[1] ? " " + t[1] : "");
+const xpOf = () => { const day = new Map(), bump = (d, k) => { let o = day.get(d); if (!o) day.set(d, o = { rate: 0, rev: 0, later: 0, log: 0, fol: 0 }); return ++o[k]; }, p = { rate: 0, review: 0, later: 0, listened: 0, follow: 0, days: 0 };
+  for (const v of Object.values(S.albums ?? {})) {
+    if (v.stars && v.on != null) { const n = bump(v.on, "rate"); p.rate += n <= 5 ? XPV.rate : n <= 10 ? XPV.rate / 2 : 25; }
+    if ((v.review ?? "").trim().length >= 40) { const n = bump(v.reviewed ? dayTs(v.reviewed) : v.on ?? -1, "rev"); p.review += n <= 3 ? XPV.review : 100; }
+    if (v.later) { const d = v.later === true ? -1 : dayTs(v.later), n = bump(d, "later"); if (d < 0 || n <= 10) p.later += XPV.later; }
+    if (v.logged && !v.stars) { const n = bump(dayTs(v.logged), "log"); if (n <= 10) p.listened += XPV.listened; } }
+  for (const f of Object.values(S.follow ?? {})) { const d = f.at ? dayTs(f.at) : -1, n = bump(d, "fol"); if (d < 0 || n <= 10) p.follow += XPV.follow; }
+  for (const [d, o] of day) if (d >= 0 && (o.rate || o.rev)) p.days += XPV.day;
+  const xp = p.rate + p.review + p.later + p.listened + p.follow + p.days; let i = 0; while (i < TIERS.length - 1 && xp >= TIERS[i + 1][2]) i++;
+  return { xp, p, i, t: TIERS[i], next: TIERS[i + 1] ?? null }; };
+const fmtXp = n => Math.round(n).toLocaleString("en-US");
+const ROMAN = { I: 1, II: 2, III: 3 };
+const rankBadge = (t, big = false) => `<span class="rkb t-${t[0].toLowerCase()}${big ? " big" : ""}" aria-hidden="true"><svg viewBox="0 0 40 44"><path class="rkf" d="M20 2.5 36 9v13.2c0 9.6-6.6 16.6-16 19.3C10.6 38.8 4 31.8 4 22.2V9z"/></svg>${t[0] === "Ultra" ? `<svg class="rku" viewBox="0 0 24 24"><path d="M12 3.2 14.6 9l6.2.6-4.7 4.1 1.4 6.1L12 16.6l-5.5 3.2 1.4-6.1-4.7-4.1L9.4 9z"/></svg>` : `<i>${"".padStart(ROMAN[t[1]], "|").split("").map(() => "<em></em>").join("")}</i>`}</span>`;
+const rankCard = () => { const r = xpOf(), lo = r.t[2], f = r.next ? Math.min(1, (r.xp - lo) / (r.next[2] - lo)) : 1;
+  return `<div class="rankc t-${r.t[0].toLowerCase()}">${rankBadge(r.t, true)}<div class="rkm"><span class="rkl">Current rank<button class="rkq" id="xphelp" aria-label="How XP and ranks work">?</button></span><b class="rkn">${tierName(r.t)}</b>
+    <div class="rkbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f * 100)}" aria-label="Progress to next rank"><i style="width:${(f * 100).toFixed(1)}%"></i></div>
+    <span class="rkxp"><b>${fmtXp(r.xp)} XP</b>${r.next ? ` · ${fmtXp(r.next[2] - r.xp)} to ${tierName(r.next)}` : " · top rank"}</span></div></div>`; };
+const xpHelpHtml = () => { const r = xpOf(), row = (l, v, k) => `<li><span>${l}</span><b>${v}</b>${k != null ? `<small>${fmtXp(k)} so far</small>` : ""}</li>`;
+  return `<div class="xph"><div class="xphh"><b>XP & ranks</b><button class="xpx" data-xpx aria-label="Close">✕</button></div>
+  <p class="xpme">${rankBadge(r.t)}<span><b>${tierName(r.t)}</b> · ${fmtXp(r.xp)} XP${r.next ? `<br><small>${fmtXp(r.next[2] - r.xp)} XP to ${tierName(r.next)}</small>` : ""}</span></p>
+  <h3>How you earn XP</h3><ul class="xpl">${row("Rate an album", "+500", r.p.rate)}${row("Write a review (40+ characters)", "+500", r.p.review)}${row("Add to your listen list", "+50", r.p.later)}${row("Mark as listened", "+50", r.p.listened)}${row("Follow an artist", "+100", r.p.follow)}${row("Each day you rate or review", "+250", r.p.days)}</ul>
+  <h3>Keeping it fair</h3><ul class="xpn"><li>Your first 5 ratings each day earn full XP, the next 5 earn half, and after that it's 25 each.</li><li>Your first 3 reviews each day earn full XP, then 100 each.</li><li>Listen list adds, listens and follows count up to 10 a day.</li><li>Unrating, deleting a review or unfollowing takes that XP back off.</li></ul>
+  <h3>Ranks</h3><ol class="xpr">${TIERS.map((t, i) => `<li class="t-${t[0].toLowerCase()} ${i === r.i ? "cur" : i < r.i ? "done" : ""}">${rankBadge(t)}<span>${tierName(t)}${t[1] === "I" || t[0] === "Ultra" ? `<small>${TIER_TIME[t[0]]}</small>` : ""}</span><b>${fmtXp(t[2])}</b></li>`).join("")}</ol>
+  <p class="xpfoot">Times assume a couple of ratings and a review every few days. Ultra takes months of steady digging.</p></div>`; };
+const xpHelp = () => { let d = $("xpdlg"); if (!d) { d = document.createElement("dialog"); d.id = "xpdlg"; d.setAttribute("aria-label", "XP and ranks"); document.body.append(d);
+    d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-xpx]")) xpClose(); }); d.addEventListener("cancel", e => { e.preventDefault(); xpClose(); }); }
+  d.innerHTML = xpHelpHtml(); d.classList.remove("out"); d.showModal(); d.querySelector(".xph").scrollTop = 0; };
+const xpClose = () => { const d = $("xpdlg"); if (!d?.open || d.classList.contains("out")) return; if (still.matches) return d.close(); d.classList.add("out"); setTimeout(() => { d.close(); d.classList.remove("out"); }, 220); };
 const profile = () => { if (pView) return libPage(); const rated = ALL().filter(a => mine(a).stars), logged = ALL().filter(a => mine(a).logged), later = ALL().filter(a => mine(a).later);
   const avg = rated.length ? (rated.reduce((s, a) => s + mine(a).stars, 0) / rated.length).toFixed(1) : "–";
   const dist = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5].map(n => [n, rated.filter(a => mine(a).stars === n).length]), top = Math.max(1, ...dist.map(d => d[1]));
@@ -1176,6 +1240,7 @@ const profile = () => { if (pView) return libPage(); const rated = ALL().filter(
   return `<div class="me"><div class="av" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div><div style="flex:1"><h1 style="margin:0">${esc(P.name || "Your crate")}</h1><p class="sub since">Digging since,<b>${esc(sayDay(S.start, { month: "long", day: "numeric", year: "numeric" }))}</b></p></div>
   <button class="btn" id="editp" style="min-height:40px;padding:0 16px;font-size:15px">${editing ? "Done" : "Edit"}</button></div>
   ${P.bio && !editing ? `<p class="bio">${esc(P.bio)}</p>` : ""}
+  ${editing ? "" : rankCard()}
   ${editing ? `<div class="edit"><div class="photo"><div class="av">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div><label class="btn" for="pfile">Choose photo</label>${pic ? `<button class="btn" id="nophoto">Remove</button>` : ""}<input id="pfile" type="file" accept="image/*" hidden></div>
   <label class="fl" for="pname">Name</label><input id="pname" maxlength="40" value="${esc(P.name ?? "")}" placeholder="Your crate" autocomplete="off">
   <label class="fl" for="pbio">Bio</label><textarea id="pbio" maxlength="160" rows="3" placeholder="What you dig, in a line or two">${esc(P.bio ?? "")}</textarea><p class="muted" style="margin:4px 0 0">Saves as you type.</p></div>` : ""}
@@ -1728,6 +1793,7 @@ let editing = false, noClick = false, drag = null, typeT = 0;
 $("view").addEventListener("click", e => {
   if (noClick) { noClick = false; e.preventDefault(); return; }
   const el = e.target.closest("button"); if (!el) return;
+  if (el.id === "xphelp") return xpHelp();
   if (el.id === "editp") { editing = !editing; return render(); }
   if (el.id === "mylib" || el.id === "myart" || el.id === "myunr" || el.id === "mylisten") return openView({ mylib: "albums", myart: "artists", myunr: "unrated", mylisten: "listen" }[el.id]);
   if (el.id === "pback") return leaveView();

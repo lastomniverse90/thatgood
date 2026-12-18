@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 71 · Dec 18, 2026
+- XP and 13-tier ranks on the profile, with an explainer popup
+
 ## Build 70 · Dec 18, 2026
 - Recommendations lean hardest on your last 3 weeks of ratings, with a note on For you
 
