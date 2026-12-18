@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 49 · Dec 18, 2026
+- Cloud backups go to a folder per profile with a readable summary and photo
+
 ## Build 48 · Dec 18, 2026
 - Automatic cloud backup to a private GitHub repo; fix Restore refresh; build list
 

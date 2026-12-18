@@ -625,6 +625,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .bk.cloud{margin-top:12px;border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
 .cstat{margin:8px 0 0;font-size:13.5px;font-weight:600;color:var(--acc)}.cstat.bad{color:#ff8a7a}
 .bk.cloud input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.cpick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 @media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
 </style>
 </head>
@@ -647,7 +648,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 48;
+const BUILD = 49;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -983,16 +984,32 @@ const CLOUD_EVERY = 12 * 3600e3;
 const gh = (path, opt = {}) => fetch(`https://api.github.com/repos/${cloud.repo}${path}`, { ...opt, cache: "no-store", headers: { Authorization: `Bearer ${cloud.token}`, Accept: opt.raw ? "application/vnd.github.raw+json" : "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opt.body ? { "Content-Type": "application/json" } : {}) } });
 const b64 = t => { const u = new TextEncoder().encode(t); let s = ""; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
 const hashOf = t => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
-const ghPut = async (path, text, msg) => { const head = await gh(`/contents/${path}`); const sha = head.ok ? (await head.json()).sha : undefined;
-  const r = await gh(`/contents/${path}`, { method: "PUT", body: JSON.stringify({ message: msg, content: b64(text), ...(sha ? { sha } : {}) }) });
+const ghPut = async (path, text, msg, raw64 = null) => { const head = await gh(`/contents/${path}`); const sha = head.ok ? (await head.json()).sha : undefined;
+  const r = await gh(`/contents/${path}`, { method: "PUT", body: JSON.stringify({ message: msg, content: raw64 ?? b64(text), ...(sha ? { sha } : {}) }) });
   if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "key" : r.status === 404 ? "repo" : "net"); };
 const cloudWhy = e => e?.message === "key" ? "GitHub refused the key. It may have expired or lack Contents: Read and write." : e?.message === "repo" ? "Repo not found. Check the name and that the key can reach it." : "Couldn't reach GitHub. It will try again next time you open the app.";
+// Each person gets their own folder, named after their profile: profiles/<name>-<id>/ holds latest.json, a dated
+// history, a readable profile.md and their photo. The id keeps two people with the same name apart, and the folder
+// stays put if the name changes later.
+const slug = t => String(t || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 32) || "user";
+const profFolder = () => { const P = S.profile; if (!P.folder) { P.uid ??= Math.random().toString(36).slice(2, 6); P.folder = `${slug(P.name)}-${P.uid}`; saveMeta(); } return P.folder; };
+const profileMd = () => { const P = S.profile, rows = Object.entries(S.albums), nm = k => { const [ar, ...t] = k.split("|"); return `${t.join("|")} — ${ar}`; };
+  const rated = rows.filter(([, v]) => v.stars), avg = rated.length ? (rated.reduce((x, [, v]) => x + v.stars, 0) / rated.length).toFixed(2) : "–", st = n => "★".repeat(Math.floor(n)) + (n % 1 ? "½" : "");
+  const recent = rated.slice().sort((a, b) => (b[1].logged ?? 0) - (a[1].logged ?? 0)).slice(0, 15);
+  return [`# ${P.name || "Unnamed profile"}`, "", P.bio ? `> ${P.bio}` : "", "",
+    `- Folder: \`${P.folder}\``, `- Digging since: ${S.start != null ? dateOf(S.start).toLocaleDateString("en-US", { dateStyle: "long" }) : "–"}`, `- Last backup: ${new Date().toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}`, `- App build: ${BUILD}`, "",
+    "## Stats", "", `- Rated: ${rated.length} (average ${avg} stars)`, `- Reviews: ${rows.filter(([, v]) => v.review).length}`, `- Listen list: ${rows.filter(([, v]) => v.later).length}`, `- My Albums: ${rows.filter(([, v]) => v.saved).length}`, `- Following: ${Object.keys(S.follow ?? {}).length} artists`, "",
+    "## Top 5", "", ...(S.top.length ? S.top.map((k, i) => `${i + 1}. ${nm(k)}`) : ["_None pinned_"]), "",
+    "## Recently rated", "", ...(recent.length ? recent.map(([k, v]) => `- ${st(v.stars)} ${nm(k)}${v.review ? ` · “${String(v.review).slice(0, 80).replace(/\s+/g, " ")}${String(v.review).length > 80 ? "…" : ""}”` : ""}`) : ["_Nothing yet_"]), ""].join("\n"); };
 const cloudBackup = async (manual = false) => { if (!cloud.repo || !cloud.token || cloudBusy) return; cloudBusy = true;
-  try { const text = await backupText(), h = hashOf(text.replace(/"saved":"[^"]*",?/, ""));
+  try { profFolder(); const text = await backupText(), h = hashOf(text.replace(/"saved":"[^"]*",?/, ""));
     if (!manual && h === cloud.hash) { cloud.checked = Date.now(); saveCloud(); return; }
     const d = new Date(), day = d.toLocaleDateString("en-CA"), half = d.getHours() < 12 ? "am" : "pm", n = Object.values(S.albums).filter(v => v.stars).length;
     const msg = `${manual ? "Backup" : "Auto-backup"} ${day} ${half}: ${n} ratings`;
-    await ghPut(`backups/${day.slice(0, 4)}/${day}-${half}.json`, text, msg); await ghPut("backups/latest.json", text, msg);
+    const dir = `profiles/${profFolder()}`, who = S.profile.name || S.profile.folder, m2 = `${who}: ${msg}`, body = text;
+    await ghPut(`${dir}/history/${day.slice(0, 4)}/${day}-${half}.json`, body, m2); await ghPut(`${dir}/latest.json`, body, m2); await ghPut(`${dir}/profile.md`, profileMd(), m2);
+    const ph = JSON.parse(body).photo, phh = ph ? hashOf(ph) : null;
+    if (ph && phh !== cloud.photo && /^data:image\/\w+;base64,/.test(ph)) { await ghPut(`${dir}/photo.jpg`, "", `${who}: profile picture`, ph.split(",")[1]); cloud.photo = phh; }
     Object.assign(cloud, { last: Date.now(), checked: Date.now(), hash: h, err: null }); saveCloud(); if (manual) toast("Backed up to GitHub");
   } catch (e) { cloud.err = cloudWhy(e); saveCloud(); if (manual) toast("Cloud backup failed"); }
   finally { cloudBusy = false; if (tabOf() === "profile" && !viewOf()) { const y = scrollY; render(); scrollTo(0, y); } } };
@@ -1005,14 +1022,20 @@ const cloudConnect = async (repo, token) => { repo = repo.trim().replace(/^https
     if (!j.private) { cloudBusy = false; render(); return toast("That repo is public. Use a private one so only you can see your backups"); }
     cloud = { repo, token }; cloudForm = false; saveCloud(); cloudBusy = false; await cloudBackup(true);
   } catch (e) { cloudBusy = false; toast(cloudWhy(e)); render(); } };
-const cloudRestore = async () => { if (cloudBusy) return; cloudBusy = true;
-  try { const r = await gh("/contents/backups/latest.json", { raw: true }); if (!r.ok) throw new Error(r.status === 404 ? "none" : r.status === 401 || r.status === 403 ? "key" : "net"); cloudBusy = false; readBackup(await r.text()); }
+let cloudPick = null; // profiles to choose from when this phone has no profile folder yet
+const cloudRestore = async (folder = S.profile.folder) => { if (cloudBusy) return; cloudBusy = true; cloudPick = null;
+  try { if (!folder) { const l = await gh("/contents/profiles"); const dirs = l.ok ? (await l.json()).filter(x => x.type === "dir").map(x => x.name) : [];
+      if (dirs.length > 1) { cloudBusy = false; cloudPick = dirs; const y = scrollY; render(); scrollTo(0, y); return; } folder = dirs[0]; }
+    let r = folder ? await gh(`/contents/profiles/${folder}/latest.json`, { raw: true }) : null;
+    if (!r || r.status === 404) r = await gh("/contents/backups/latest.json", { raw: true });
+    if (!r.ok) throw new Error(r.status === 404 ? "none" : r.status === 401 || r.status === 403 ? "key" : "net"); cloudBusy = false; readBackup(await r.text()); }
   catch (e) { cloudBusy = false; toast(e.message === "none" ? "No cloud backup yet" : cloudWhy(e)); render(); } };
 const cloudCard = () => { const when = t => new Date(t).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
   if (cloud.repo && cloud.token) return `<div class="bk cloud"><p class="bkt"><b>Cloud backup is on</b> · saves to <b>${esc(cloud.repo)}</b> twice a day when something changed.</p>
     <p class="cstat${cloud.err ? " bad" : ""}">${cloudBusy ? "Backing up…" : cloud.err ? esc(cloud.err) : cloud.last ? `Last cloud backup ${esc(when(cloud.last))}` : "No cloud backup yet"}</p>
     <div class="bka"><button class="btn pri" id="cl-now"${cloudBusy ? " disabled" : ""}>Back up now</button><button class="btn" id="cl-get"${cloudBusy ? " disabled" : ""}>Restore from cloud</button></div>
-    <p class="muted" style="font-size:13px;margin:10px 0 0">Every backup is kept by date in the repo's backups folder. <button class="linkb" id="cl-off">Disconnect</button></p></div>`;
+    ${cloudPick ? `<p class="bkt" style="margin-top:12px"><b>Which profile?</b></p><div class="cpick">${cloudPick.map(f => `<button class="kpill" data-clp="${esc(f)}">${esc(f)}</button>`).join("")}</div>` : ""}
+    <p class="muted" style="font-size:13px;margin:10px 0 0">Saved in <b>profiles/${esc(S.profile.folder || slug(S.profile.name) + "-…")}</b>, with every backup kept by date. <button class="linkb" id="cl-off">Disconnect</button></p></div>`;
   return `<div class="bk cloud"><p class="bkt"><b>Cloud backup</b> · automatically save everything to your own private GitHub repo, twice a day.</p>
     ${cloudForm ? `<label class="fl" for="cl-repo">Private repo</label><input id="cl-repo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="your-name/thatgood-backup" value="${esc(cloud.repo ?? "")}">
     <label class="fl" for="cl-key">GitHub key</label><input id="cl-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
@@ -1417,6 +1440,7 @@ $("view").addEventListener("click", e => {
   if (el.id === "cl-go") return cloudConnect($("cl-repo").value, $("cl-key").value);
   if (el.id === "cl-now") return cloudBackup(true);
   if (el.id === "cl-get") return cloudRestore();
+  if (el.dataset.clp) return cloudRestore(el.dataset.clp);
   if (el.id === "cl-off") { if (confirm("Stop cloud backups on this phone? Backups already in your repo stay there.")) { cloud = { repo: cloud.repo }; saveCloud(); const y = scrollY; render(); scrollTo(0, y); } return; }
   if (el.id === "bk-yes") return restoreBackup();
   if (el.id === "bk-save") { (async () => { const text = await backupText(), name = `THATGOOD-backup-${new Date().toLocaleDateString("en-CA")}.json`, done = () => { S.lastBackup = Date.now(); keep(); saveMeta(); render(); };
