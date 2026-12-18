@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 57 · Dec 18, 2026
+- Smooth follow on artist pages, slower flourish, New opens collapsed on Suggested
+
 ## Build 56 · Dec 18, 2026
 - Live tab switching while sliding, bigger dock magnify, swipe-right back, steadier thumb cursor, smoother artist tabs, Deezer fans on artist pages
 
