@@ -184,7 +184,7 @@ html.locked body{position:fixed;left:0;right:0;overflow:hidden;overscroll-behavi
 .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
 .sh{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:end}
 .stars{display:flex;gap:2px;margin:18px 0 4px}
-.stars{touch-action:none;user-select:none;-webkit-user-select:none;width:max-content}
+.stars{touch-action:pan-y;user-select:none;-webkit-user-select:none;width:max-content}
 .star{width:48px;height:48px;display:grid;place-items:center;color:transparent;position:relative}
 .star svg{width:34px;height:34px;fill:currentColor;display:block;stroke:var(--star-line);stroke-width:1.4;stroke-linejoin:round}
 .star .fill{position:absolute;left:7px;top:7px;height:34px;overflow:hidden;color:var(--star)}
@@ -349,6 +349,13 @@ html{overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adjust:100%;text-siz
 .addlib{position:absolute;top:0;right:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s var(--ease),background .2s}
 .addlib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .addlib:active{transform:scale(.88)}.addlib.on{background:var(--acc);color:#04121f;box-shadow:none}
+/* sheet morph, My Artists spacing */
+.sheet.morph{overflow:hidden;transition:transform .5s var(--ease)}
+.libstack,.libav{width:100px}
+.libav{display:flex;align-items:center;height:72px;padding-left:2px}
+.libav .av{width:32px;height:32px;font-size:13px;margin-right:-10px}
+.libav .av:last-child{margin-right:0}
+.lib{gap:16px}
 @media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
 </style>
 </head>
@@ -371,7 +378,7 @@ html{overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adjust:100%;text-siz
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 21;
+const BUILD = 22;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Punk & rock", "Electronic"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99"];
@@ -816,9 +823,19 @@ const starsRow = v => [1, 2, 3, 4, 5].map(n => `<span class="star">${STAR}<span 
 let sheetY = 0;
 const lockPage = () => { if (document.documentElement.classList.contains("locked")) return; sheetY = scrollY; document.body.style.top = -sheetY + "px"; document.documentElement.classList.add("locked"); };
 const unlockPage = () => { if (!document.documentElement.classList.contains("locked")) return; document.documentElement.classList.remove("locked"); document.body.style.top = ""; scrollTo({ top: sheetY, behavior: "instant" }); };
-const openSheet = (a, full) => { open = a; artistOf = null; const sh = $("sheet"); if (!full) sh.classList.remove("full"); sh.innerHTML = sheet(a); $("scrim").hidden = false; lockPage(); sh.scrollTop = 0; sh.style.transform = ""; sh.querySelector(".star")?.focus({ preventScroll: true }); };
+const openSheet = (a, full) => { sheetAt = Date.now(); open = a; artistOf = null; const sh = $("sheet"); if (!full) sh.classList.remove("full"); sh.innerHTML = sheet(a); $("scrim").hidden = false; lockPage(); sh.scrollTop = 0; sh.style.transform = ""; sh.querySelector(".star")?.focus({ preventScroll: true }); };
 const closeSheet = () => { flushReview(); open = null; artistOf = null; swapOpen = false; $("scrim").hidden = true; $("sheet").classList.remove("full"); $("sheet").style.transform = ""; render(); unlockPage(); };
-const setFull = on => { const sh = $("sheet"); sh.classList.toggle("full", on); sh.style.transform = ""; $("grab")?.setAttribute("aria-label", on ? "Shrink to half page" : "Expand to full page"); if (!on) sh.scrollTop = 0; };
+// Going full page (and back) glides: the sheet grows to the top while the cover slides and scales into place
+const setFull = on => { const sh = $("sheet"), was = sh.classList.contains("full"); sh.style.transform = "";
+  if (was === on || still.matches || !sh.animate) { sh.classList.toggle("full", on); $("grab")?.setAttribute("aria-label", on ? "Shrink to half page" : "Expand to full page"); if (!on) sh.scrollTop = 0; return; }
+  sh.getAnimations().forEach(a => a.cancel()); const r0 = sh.getBoundingClientRect(), cv = sh.querySelector(".sh .cv"), c0 = cv?.getBoundingClientRect();
+  sh.classList.add("morph"); sh.classList.toggle("full", on); if (!on) sh.scrollTop = 0; $("grab")?.setAttribute("aria-label", on ? "Shrink to half page" : "Expand to full page");
+  const r1 = sh.getBoundingClientRect(), T = { duration: 520, easing: "cubic-bezier(.32,.72,0,1)" };
+  sh.animate([{ height: r0.height + "px", maxHeight: "none", borderRadius: was ? "0px" : "24px 24px 0 0" }, { height: r1.height + "px", maxHeight: "none", borderRadius: on ? "0px" : "24px 24px 0 0" }], T).finished.then(() => sh.classList.remove("morph"), () => sh.classList.remove("morph"));
+  if (cv && c0) { const c1 = cv.getBoundingClientRect(), dx = c0.left - c1.left, dy = (c0.top - r0.top) - (c1.top - r1.top), k = c0.width / Math.max(1, c1.width);
+    cv.animate([{ transform: `translate(${dx}px,${dy}px) scale(${k})`, transformOrigin: "0 0" }, { transform: "none", transformOrigin: "0 0" }], T); }
+  for (const el of sh.children) if (!el.classList.contains("sh") && !el.classList.contains("grab")) el.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { ...T, duration: 420, delay: 60, fill: "backwards" });
+  sh.querySelector(".sh .shx")?.animate([{ opacity: .2 }, { opacity: 1 }], { ...T, duration: 380 }); };
 // Reviews save as you type
 let revT = 0, revFor = null;
 const flushReview = () => { if (!revFor) return; clearTimeout(revT); const { a, text } = revFor; revFor = null; const t = text.trim(), m = mine(a);
@@ -828,9 +845,9 @@ $("scrim").addEventListener("focusout", e => { if (e.target.id === "review") flu
 // Swipe the sheet: up opens the full page, down shrinks it or closes it
 let sw = null;
 const sheetEl = $("sheet");
-sheetEl.addEventListener("touchstart", e => { if (e.touches.length !== 1 || e.target.closest("#rate,textarea")) { sw = null; return; } sw = { y0: e.touches[0].clientY, t0: Date.now(), dy: 0, top: sheetEl.scrollTop <= 0, mode: null }; }, { passive: true });
+sheetEl.addEventListener("touchstart", e => { if (e.touches.length !== 1 || e.target.closest("textarea")) { sw = null; return; } sw = { x0: e.touches[0].clientX, y0: e.touches[0].clientY, t0: Date.now(), dy: 0, top: sheetEl.scrollTop <= 0, mode: null }; }, { passive: true });
 sheetEl.addEventListener("touchmove", e => { if (!sw) return; const dy = e.touches[0].clientY - sw.y0; sw.dy = dy; const full = sheetEl.classList.contains("full");
-  if (!sw.mode) { if (Math.abs(dy) < 6) return; sw.mode = dy < 0 && !full && sw.top ? "up" : dy > 0 && sw.top && sheetEl.scrollTop <= 0 ? "down" : "scroll"; }
+  if (!sw.mode) { const dx = e.touches[0].clientX - sw.x0; if (Math.abs(dy) < 6 && Math.abs(dx) < 6) return; if (Math.abs(dx) >= Math.abs(dy)) { sw = null; return; } if (rating?.live) { sw = null; return; } sw.mode = dy < 0 && !full && sw.top ? "up" : dy > 0 && sw.top && sheetEl.scrollTop <= 0 ? "down" : "scroll"; }
   if (sw.mode === "scroll") return; e.preventDefault(); sheetEl.classList.add("dragging");
   sheetEl.style.transform = sw.mode === "down" ? `translateY(${Math.max(0, dy)}px)` : `translateY(${Math.max(-60, dy * .35)}px)`; }, { passive: false });
 const swEnd = () => { if (!sw) return; const { mode, dy, t0 } = sw; sw = null; sheetEl.classList.remove("dragging"); const fast = Math.abs(dy) / Math.max(1, Date.now() - t0) > .5;
@@ -1042,10 +1059,18 @@ $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return 
 const rateAt = x => { const r = $("rate").getBoundingClientRect(); return Math.max(0.5, Math.min(5, Math.ceil(((x - r.left) / r.width) * 10) / 2)); };
 const setRate = v => { flushReview(); const a = open, m = mine(a); if (!a) return; if (v === m.stars) { setMine(a, { stars: null, on: null }); toast("Rating cleared"); } else { setMine(a, { stars: v, on: today(), logged: m.logged ?? Date.now() }); toast("Rated " + starsTxt(v)); } $("sheet").innerHTML = sheet(a); };
 let rating = null;
-$("scrim").addEventListener("pointerdown", e => { if (!e.target.closest("#rate")) return; rating = { id: e.pointerId, v: rateAt(e.clientX) }; $("rate").innerHTML = starsRow(rating.v); try { $("rate").setPointerCapture(e.pointerId); } catch {} });
-$("scrim").addEventListener("pointermove", e => { if (!rating || e.pointerId !== rating.id) return; rating.v = rateAt(e.clientX); $("rate").innerHTML = starsRow(rating.v); $("ratehint").innerHTML = starIcons(rating.v) + " · " + rating.v + " stars"; });
-$("scrim").addEventListener("pointerup", e => { if (!rating || e.pointerId !== rating.id) return; const v = rating.v; rating = null; setRate(v); });
-$("scrim").addEventListener("pointercancel", () => { rating = null; if (open) $("sheet").innerHTML = sheet(open); });
+// Stars only count a clear tap or a sideways slide: a touch that moves up or down is a swipe of the page, and touches in the first moment after an album opens are ignored
+let sheetAt = 0;
+const paintRate = v => { $("rate").innerHTML = starsRow(v); $("ratehint").innerHTML = starIcons(v) + " · " + v + " stars"; };
+$("scrim").addEventListener("pointerdown", e => { if (!e.target.closest("#rate") || !e.isPrimary) return; rating = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t0: Date.now(), v: rateAt(e.clientX), live: false }; });
+$("scrim").addEventListener("pointermove", e => { if (!rating || e.pointerId !== rating.id) return; const dx = e.clientX - rating.x0, dy = e.clientY - rating.y0;
+  if (!rating.live) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { rating = null; return; } if (Math.abs(dx) < 14) return; rating.live = true; try { $("rate").setPointerCapture(e.pointerId); } catch {} }
+  rating.v = rateAt(e.clientX); paintRate(rating.v); });
+$("scrim").addEventListener("pointerup", e => { if (!rating || e.pointerId !== rating.id) return; const r = rating; rating = null;
+  if (r.live) return setRate(r.v);
+  const still2 = Math.hypot(e.clientX - r.x0, e.clientY - r.y0) < 10, quick = Date.now() - r.t0 < 450, settled = r.t0 - sheetAt > 500;
+  if (still2 && quick && settled) setRate(r.v); });
+$("scrim").addEventListener("pointercancel", e => { if (!rating || e.pointerId !== rating.id) return; const live = rating.live; rating = null; if (live && open) $("rate").innerHTML = starsRow(mine(open).stars ?? 0); });
 addEventListener("keydown", e => { if (e.key === "Escape" && open) closeSheet();
   if (open && document.activeElement?.id === "rate" && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { e.preventDefault(); const v = Math.max(0.5, Math.min(5, (mine(open).stars ?? 0) + (e.key === "ArrowRight" ? 0.5 : -0.5))); setRate(v); $("rate")?.focus(); } });
 addEventListener("claude:export", e => e.detail.setRows("#view", ALL().filter(a => S.albums[a.k]).map(a => ({ Album: a.title, Artist: a.artist, Stars: mine(a).stars ?? "", "Listen later": mine(a).later ? "yes" : "", Logged: mine(a).logged ? new Date(mine(a).logged).toLocaleDateString() : "" }))));
