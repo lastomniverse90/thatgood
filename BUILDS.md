@@ -1,0 +1,109 @@
+# THATGOOD build list
+
+Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
+
+## Build 48 · Dec 18, 2026
+- Automatic cloud backup to a private GitHub repo; fix Restore refresh; build list
+
+## Build 47 · Dec 18, 2026
+- Short thick horns on the icon, thumb highlight on subgenre chips
+- Icon: black background, horns curl inward from the stems
+- Icon: close the right horn gap and tilt it inward
+- Icon: smaller right horn, tilted further inward
+
+## Build 46 · Dec 18, 2026
+- Top 5 as big No. 1 beside a 2x2 cube, smoother genre animations
+- New app icon: white beamed note with devil horns
+
+## Build 45 · Dec 18, 2026
+- Big No. 1 in Top 5 with 2D drag, Listen list first, Your sounds tab first
+
+## Build 44 · Dec 18, 2026
+- Weight the last 2 weeks, consistent For you heading, outlined genre bars
+
+## Build 43 · Dec 18, 2026
+- AOTY scores across For you, Top rated genre tabs
+
+## Build 42 · Dec 18, 2026
+- Your sounds niche tabs, genre browser, shelf arrows, correct rating count
+
+## Build 41 · Dec 18, 2026
+- Show AOTY score on every Top rated album
+
+## Build 40 · Dec 18, 2026
+- For you built only from your taste; gold Top rated tab; daily update note
+
+## Build 39 · Dec 18, 2026
+- Grow the catalog to 5,000+ AOTY albums with covers, new sound families and genre tabs
+
+## Build 38 · Dec 18, 2026
+- Half card shows only essentials, with a subtle swipe-up arrow
+
+## Build 37 · Dec 18, 2026
+- Album card opens at half the screen
+
+## Build 36 · Dec 18, 2026
+- Short swipe down from the full page returns to the card
+
+## Build 35 · Dec 18, 2026
+- Tap an album cover to view it full screen with pinch and double-tap zoom
+
+## Build 34 · Dec 18, 2026
+- Dice no longer reloads the Big 3; tiny Mark as listened; subtler sparkle
+
+## Build 33 · Dec 18, 2026
+- Silver wordmark, taste-profile hint, sparkle always plays
+
+## Build 32 · Dec 18, 2026
+- One-line star hint; listen list pop and sparkle
+
+## Build 31 · Dec 18, 2026
+- New THATGOOD wordmark; smoother swipe-down close
+
+## Build 30 · Dec 18, 2026
+- Album sheet: centred stars, small orange listen list pill with clock icon
+
+## Build 29 · Dec 18, 2026
+- Opening an album no longer moves the page or the tab bar
+
+## Build 28 · Dec 18, 2026
+- Keep the tab bar fixed in place on short pages
+
+## Build 27 · Dec 18, 2026
+- Profile pages: swipe back returns to profile, sorting everywhere, listen list re-adds go to top
+
+## Build 26 · Dec 18, 2026
+- Profile: two-up library cards, Listen list, pill tabs; Home shelves start aligned
+
+## Build 25 · Dec 18, 2026
+- Big 3 carousel with details, Added-not-rated shelf, pill filters on New
+
+## Build 24 · Dec 18, 2026
+- Home: Big 3 of the day with calendar; For you top 3 squares; one shared ranking
+
+## Build 23 · Dec 18, 2026
+- For you: genre tabs, top 50 heading, rank numbers, tidier captions
+
+## Build 22 · Dec 18, 2026
+- Deliberate star rating, smooth full-page animation, My Artists spacing
+
+## Build 21 · Dec 18, 2026
+- My Albums collection with + button, My Artists list
+
+## Build 20 · Dec 18, 2026
+- Artist photos; vertical-only scrolling, no zoom
+
+## Build 19 · Dec 18, 2026
+- Artist search in Search; re-tapping a tab resets it; tab bar stays put
+
+## Build 18 · Dec 18, 2026
+- Follow artists, New releases tab, full discographies and tracklists
+
+## Build 17 · Dec 18, 2026
+- Make updates reach installed phones
+
+## Build 16 · Dec 18, 2026
+- Keep scroll position behind albums; 1080p covers
+
+## Build 15 · Dec 18, 2026
+- THATGOOD: Home Screen web app

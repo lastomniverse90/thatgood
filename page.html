@@ -622,6 +622,9 @@ h2.shh{display:flex;align-items:center;gap:6px}
 @keyframes sgIn{from{opacity:0;transform:translateY(10px)}}
 .sg.open .sgsub.thumb{background:color-mix(in srgb,var(--c1) 34%,transparent);box-shadow:inset 0 0 0 1.5px var(--c1),0 6px 16px -8px var(--c1);transform:scale(1.06);transition:transform .18s cubic-bezier(.3,1.5,.5,1),background .12s,box-shadow .12s;transition-delay:0s}
 .sg.open .sgsub.thumb i{color:#fff;opacity:1}
+.bk.cloud{margin-top:12px;border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
+.cstat{margin:8px 0 0;font-size:13.5px;font-weight:600;color:var(--acc)}.cstat.bad{color:#ff8a7a}
+.bk.cloud input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
 @media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
 </style>
 </head>
@@ -644,7 +647,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 47;
+const BUILD = 48;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -971,11 +974,56 @@ const backupText = async () => { const P = S.profile; let photo = P.local ?? nul
   return JSON.stringify({ app: "THATGOOD", v: 1, saved: new Date().toISOString(), data: { ...S, profile: prof }, photo }); };
 const readBackup = text => { try { const j = JSON.parse(text); if (j?.app !== "THATGOOD" || !j.data || typeof j.data.albums !== "object") throw 0; bkPending = j; bkPaste = false; render(); $("view").querySelector(".bk")?.scrollIntoView({ block: "center", behavior: "smooth" }); }
   catch { toast("That is not a THATGOOD backup"); } };
+// Cloud backup: a copy of everything goes to your own private GitHub repo, at most twice a day and only when
+// something changed. The key lives only on this phone (never in a backup file, never in the app's code).
+const CK = "thatgood-cloud";
+let cloud = (() => { try { return JSON.parse(localStorage.getItem(CK)) ?? {}; } catch { return {}; } })(), cloudForm = false, cloudBusy = false;
+const saveCloud = () => { try { localStorage.setItem(CK, JSON.stringify(cloud)); } catch {} };
+const CLOUD_EVERY = 12 * 3600e3;
+const gh = (path, opt = {}) => fetch(`https://api.github.com/repos/${cloud.repo}${path}`, { ...opt, cache: "no-store", headers: { Authorization: `Bearer ${cloud.token}`, Accept: opt.raw ? "application/vnd.github.raw+json" : "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opt.body ? { "Content-Type": "application/json" } : {}) } });
+const b64 = t => { const u = new TextEncoder().encode(t); let s = ""; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
+const hashOf = t => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
+const ghPut = async (path, text, msg) => { const head = await gh(`/contents/${path}`); const sha = head.ok ? (await head.json()).sha : undefined;
+  const r = await gh(`/contents/${path}`, { method: "PUT", body: JSON.stringify({ message: msg, content: b64(text), ...(sha ? { sha } : {}) }) });
+  if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? "key" : r.status === 404 ? "repo" : "net"); };
+const cloudWhy = e => e?.message === "key" ? "GitHub refused the key. It may have expired or lack Contents: Read and write." : e?.message === "repo" ? "Repo not found. Check the name and that the key can reach it." : "Couldn't reach GitHub. It will try again next time you open the app.";
+const cloudBackup = async (manual = false) => { if (!cloud.repo || !cloud.token || cloudBusy) return; cloudBusy = true;
+  try { const text = await backupText(), h = hashOf(text.replace(/"saved":"[^"]*",?/, ""));
+    if (!manual && h === cloud.hash) { cloud.checked = Date.now(); saveCloud(); return; }
+    const d = new Date(), day = d.toLocaleDateString("en-CA"), half = d.getHours() < 12 ? "am" : "pm", n = Object.values(S.albums).filter(v => v.stars).length;
+    const msg = `${manual ? "Backup" : "Auto-backup"} ${day} ${half}: ${n} ratings`;
+    await ghPut(`backups/${day.slice(0, 4)}/${day}-${half}.json`, text, msg); await ghPut("backups/latest.json", text, msg);
+    Object.assign(cloud, { last: Date.now(), checked: Date.now(), hash: h, err: null }); saveCloud(); if (manual) toast("Backed up to GitHub");
+  } catch (e) { cloud.err = cloudWhy(e); saveCloud(); if (manual) toast("Cloud backup failed"); }
+  finally { cloudBusy = false; if (tabOf() === "profile" && !viewOf()) { const y = scrollY; render(); scrollTo(0, y); } } };
+const cloudTick = () => { if (cloud.repo && cloud.token && Date.now() - Math.max(cloud.last ?? 0, cloud.checked ?? 0) >= CLOUD_EVERY) cloudBackup(); };
+const cloudConnect = async (repo, token) => { repo = repo.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\.git$|\/$/g, ""); token = token.trim();
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !token) return toast("Enter the repo as name/repo and paste the key");
+  cloud.repo = repo; cloudBusy = true; render();
+  try { const r = await fetch(`https://api.github.com/repos/${repo}`, { cache: "no-store", headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } });
+    if (!r.ok) throw new Error(r.status === 401 ? "key" : "repo"); const j = await r.json();
+    if (!j.private) { cloudBusy = false; render(); return toast("That repo is public. Use a private one so only you can see your backups"); }
+    cloud = { repo, token }; cloudForm = false; saveCloud(); cloudBusy = false; await cloudBackup(true);
+  } catch (e) { cloudBusy = false; toast(cloudWhy(e)); render(); } };
+const cloudRestore = async () => { if (cloudBusy) return; cloudBusy = true;
+  try { const r = await gh("/contents/backups/latest.json", { raw: true }); if (!r.ok) throw new Error(r.status === 404 ? "none" : r.status === 401 || r.status === 403 ? "key" : "net"); cloudBusy = false; readBackup(await r.text()); }
+  catch (e) { cloudBusy = false; toast(e.message === "none" ? "No cloud backup yet" : cloudWhy(e)); render(); } };
+const cloudCard = () => { const when = t => new Date(t).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  if (cloud.repo && cloud.token) return `<div class="bk cloud"><p class="bkt"><b>Cloud backup is on</b> · saves to <b>${esc(cloud.repo)}</b> twice a day when something changed.</p>
+    <p class="cstat${cloud.err ? " bad" : ""}">${cloudBusy ? "Backing up…" : cloud.err ? esc(cloud.err) : cloud.last ? `Last cloud backup ${esc(when(cloud.last))}` : "No cloud backup yet"}</p>
+    <div class="bka"><button class="btn pri" id="cl-now"${cloudBusy ? " disabled" : ""}>Back up now</button><button class="btn" id="cl-get"${cloudBusy ? " disabled" : ""}>Restore from cloud</button></div>
+    <p class="muted" style="font-size:13px;margin:10px 0 0">Every backup is kept by date in the repo's backups folder. <button class="linkb" id="cl-off">Disconnect</button></p></div>`;
+  return `<div class="bk cloud"><p class="bkt"><b>Cloud backup</b> · automatically save everything to your own private GitHub repo, twice a day.</p>
+    ${cloudForm ? `<label class="fl" for="cl-repo">Private repo</label><input id="cl-repo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="your-name/thatgood-backup" value="${esc(cloud.repo ?? "")}">
+    <label class="fl" for="cl-key">GitHub key</label><input id="cl-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+    <p class="muted" style="font-size:13px;margin:8px 0 0">Make one at <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Settings → Fine-grained tokens</a>: Only select repositories → your backup repo, then Permissions → Contents → Read and write. The key stays on this phone.</p>
+    <div class="bka"><button class="btn" id="cl-cancel">Cancel</button><button class="btn pri" id="cl-go"${cloudBusy ? " disabled" : ""}>${cloudBusy ? "Checking…" : "Connect"}</button></div>`
+    : `<div class="bka"><button class="btn pri" id="cl-set">Connect GitHub</button></div>`}</div>`; };
 const restoreBackup = async () => { const j = bkPending; bkPending = null; if (!j) return; const old = Object.keys(S.albums);
   S = { ...blank(), ...j.data, profile: { ...(j.data.profile ?? {}) } };
   if (j.photo) { try { const assets = await window.claude?.use?.("assets"); if (assets) { const up = await assets.upload(await (await fetch(j.photo)).blob()); S.profile.photo = up.id; } else S.profile.local = j.photo; } catch { S.profile.local = j.photo; } }
   keep(); saveMeta(); for (const k of new Set([...old, ...Object.keys(S.albums)])) { const a = BYK.get(k); if (a) saveAlbum(a); }
-  MEMO.clear(); toast("Backup restored"); render(); };
+  RANKS.clear(); toast("Backup restored"); render(); };
 const profile = () => { if (pView) return libPage(); const rated = ALL().filter(a => mine(a).stars), logged = ALL().filter(a => mine(a).logged), later = ALL().filter(a => mine(a).later);
   const avg = rated.length ? (rated.reduce((s, a) => s + mine(a).stars, 0) / rated.length).toFixed(1) : "–";
   const dist = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5].map(n => [n, rated.filter(a => mine(a).stars === n).length]), top = Math.max(1, ...dist.map(d => d[1]));
@@ -1026,6 +1074,7 @@ const profile = () => { if (pView) return libPage(); const rated = ALL().filter(
     <div class="bka"><button class="btn pri" id="bk-save">${IN_CLAUDE ? "Copy backup" : "Save backup"}</button><label class="btn" for="bkfile">Restore</label><input id="bkfile" type="file" accept=".json,application/json,text/plain" hidden></div>
     <p class="muted" style="font-size:13px;margin:10px 0 0">${IN_CLAUDE ? "Copies your backup as text. Paste it into Notes or a file to keep it." : "Opens the share sheet: pick Save to Files to keep it in iCloud Drive, or send it anywhere."} <button class="linkb" id="bk-paste">${bkPaste ? "Hide paste box" : "Restore from pasted text"}</button></p>
     ${bkPaste ? `<textarea class="review" id="bktext" placeholder="Paste a THATGOOD backup here" style="min-height:90px;margin-top:10px"></textarea><div class="bka"><button class="btn" id="bk-load">Check backup</button></div>` : ""}`}</div>
+  ${IN_CLAUDE ? "" : cloudCard()}
   <footer>Build ${BUILD} · ${IN_CLAUDE ? "saved privately to your account" : "saved on this phone"}</footer>`; };
 
 // ---------- Activity: a dot for each day, darker the more you log and rate ----------
@@ -1363,6 +1412,12 @@ $("view").addEventListener("click", e => {
   if (el.id === "bk-paste") { bkPaste = !bkPaste; return render(); }
   if (el.id === "bk-load") return readBackup($("bktext")?.value ?? "");
   if (el.id === "bk-no") { bkPending = null; return render(); }
+  if (el.id === "cl-set") { cloudForm = true; const y = scrollY; render(); scrollTo(0, y); setTimeout(() => $("cl-repo")?.focus(), 50); return; }
+  if (el.id === "cl-cancel") { cloudForm = false; const y = scrollY; render(); scrollTo(0, y); return; }
+  if (el.id === "cl-go") return cloudConnect($("cl-repo").value, $("cl-key").value);
+  if (el.id === "cl-now") return cloudBackup(true);
+  if (el.id === "cl-get") return cloudRestore();
+  if (el.id === "cl-off") { if (confirm("Stop cloud backups on this phone? Backups already in your repo stay there.")) { cloud = { repo: cloud.repo }; saveCloud(); const y = scrollY; render(); scrollTo(0, y); } return; }
   if (el.id === "bk-yes") return restoreBackup();
   if (el.id === "bk-save") { (async () => { const text = await backupText(), name = `THATGOOD-backup-${new Date().toLocaleDateString("en-CA")}.json`, done = () => { S.lastBackup = Date.now(); keep(); saveMeta(); render(); };
     if (!IN_CLAUDE) { try { const f = new File([text], name, { type: "application/json" }); if (navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f], title: "THATGOOD backup" }); toast("Backup saved"); return done(); } } catch (err) { if (err?.name === "AbortError") return; }
@@ -1608,7 +1663,8 @@ for (const ev of ["gesturestart", "gesturechange"]) document.addEventListener(ev
 // the taste model changed (Build 40): rebuild today's Big 3 with it once; earlier days keep theirs
 if (S.algo !== 2) { if (S.days) delete S.days[today()]; S.algo = 2; saveMeta(); }
 render();
-refreshFeed(); addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refreshFeed(); });
+refreshFeed(); addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { refreshFeed(); setTimeout(cloudTick, 2500); } });
+setTimeout(cloudTick, 4000); setInterval(cloudTick, 20 * 60e3);
 }
 </script>
 </body>
