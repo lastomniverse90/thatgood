@@ -1,0 +1,53 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000"><canvas id="c" width="1024" height="1024" style="width:512px;height:512px"></canvas>
+<script>
+const c = document.getElementById("c"), x = c.getContext("2d"), S = 1024; x.scale(2, 2); // draw in 512 units
+// 1 navy background
+let g = x.createRadialGradient(256, 262, 20, 256, 262, 380); g.addColorStop(0, "#14307e"); g.addColorStop(.55, "#0a1a55"); g.addColorStop(1, "#040924"); x.fillStyle = g; x.fillRect(0, 0, 512, 512);
+// 1b a blurred version of the flame's rainbow, so warm colour spills out behind it against the blue
+{ x.save(); x.filter = "blur(34px)"; x.globalAlpha = .7; const gg = x.createConicGradient(.6, 256, 262);
+  [[0, "#ff7a2f"], [.14, "#ff5fb8"], [.3, "#8a5cff"], [.45, "#ffb347"], [.6, "#ff6a3d"], [.75, "#e05cff"], [.9, "#ffcf70"], [1, "#ff7a2f"]].forEach(([o, c2]) => gg.addColorStop(o, c2));
+  x.fillStyle = gg; x.beginPath(); x.arc(256, 262, 168, 0, 7); x.fill(); x.restore(); }
+// 2 halftone dot halo, as in the blue ring of dots
+for (let ring = 0; ring < 9; ring++) { const r = 150 + ring * 11, n = Math.round(2 * Math.PI * r / 10.5), size = 2.6 * Math.sin(Math.PI * (ring + .5) / 9);
+  for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI + ring * .17, px = 256 + Math.cos(a) * r, py = 262 + Math.sin(a) * r;
+    const fade = .45 + .55 * Math.abs(Math.sin(a * 1.5 + 1)); x.fillStyle = `rgba(70,160,255,${.8 * fade})`; x.beginPath(); x.arc(px, py, size * (0.6 + 0.4 * fade), 0, 7); x.fill(); } }
+// 3 the flame, in CD silver with rainbow streaks
+const L = document.createElement("canvas"); L.width = L.height = 1024; const y = L.getContext("2d"); y.scale(2, 2);
+const flame = new Path2D("M128,16 C142,40 160,62 166,94 C180,84 190,72 196,56 C212,82 216,114 216,144 A88,88 0 0 1 40,144 C40,114 44,82 60,56 C66,72 76,84 90,94 C96,62 114,40 128,16 Z");
+y.save(); y.translate(256, 258); y.scale(1.48, 1.48); y.translate(-128, -124);
+y.save(); y.clip(flame);
+const cx = 128, cy = 150; const cg = y.createConicGradient(-.4, cx, cy);
+[[0, "#d8d8e6"], [.06, "#8fe3ff"], [.11, "#4f7dff"], [.17, "#9a8cd8"], [.22, "#ff8a3d"], [.27, "#ffb347"], [.31, "#ff7ad9"], [.37, "#c9b2ff"], [.42, "#ffcf70"], [.46, "#ff7a2f"], [.5, "#f2f2f8"], [.56, "#7fd6ff"], [.62, "#5b4bd6"], [.68, "#f06bd0"], [.72, "#ff9a40"], [.76, "#ffc35c"], [.8, "#6e7cc8"], [.87, "#8ff0e0"], [.93, "#c0b8e8"], [1, "#d8d8e6"]].forEach(([o, col]) => cg.addColorStop(o, col));
+y.fillStyle = cg; y.fillRect(0, 0, 256, 256);
+for (let r = 30; r < 130; r += 3.2) { y.strokeStyle = `rgba(255,255,255,${.05 + .04 * Math.sin(r)})`; y.lineWidth = .6; y.beginPath(); y.arc(cx, cy, r, 0, 7); y.stroke(); }
+let em = y.createLinearGradient(0, 232, 0, 120); em.addColorStop(0, "rgba(255,110,30,.55)"); em.addColorStop(1, "rgba(255,110,30,0)"); y.fillStyle = em; y.fillRect(0, 0, 256, 256);
+let sh = y.createLinearGradient(40, 20, 216, 232); sh.addColorStop(0, "rgba(255,255,255,.35)"); sh.addColorStop(.45, "rgba(255,255,255,0)"); sh.addColorStop(1, "rgba(40,30,90,.25)"); y.fillStyle = sh; y.fillRect(0, 0, 256, 256);
+y.restore();
+y.lineWidth = 2.6; y.lineJoin = "round"; y.strokeStyle = "#e8c46a"; y.stroke(flame); // gold rim
+y.restore();
+// 4 the pixel beamed note, knocked out so the night and the dots show through; it breaks out at the bottom and the right
+const px = new Set(); const put = (i, j) => px.add(i + "," + j);
+for (let i = 5; i <= 16; i++) { const top = Math.round(2.2 - (i - 5) * 2.2 / 11); for (let j = top; j <= top + 2; j++) put(i, j); }
+for (let j = 3; j <= 12; j++) { put(5, j); put(6, j); } for (let j = 1; j <= 10; j++) { put(15, j); put(16, j); }
+const head = (hx, hy) => { for (let i = -4; i <= 4; i++) for (let j = -3; j <= 3; j++) if (((i + .5) / 3.3) ** 2 + ((j) / 2.4) ** 2 <= 1) put(Math.round(hx + i), Math.round(hy + j)); };
+head(4, 13); head(14, 11);
+y.save(); y.fillStyle = "#050505"; const u = 10, cells = [...px].map(k => k.split(",").map(Number)), mnx = Math.min(...cells.map(c => c[0])), mxx = Math.max(...cells.map(c => c[0])) + 1, mny = Math.min(...cells.map(c => c[1])), mxy = Math.max(...cells.map(c => c[1])) + 1;
+const ox = 256 - (mnx + mxx) / 2 * u, oy = 300 - (mny + mxy) / 2 * u;
+for (const k of px) { const [i, j] = k.split(",").map(Number); y.fillRect(ox + i * u - .4, oy + j * u - .4, u + .8, u + .8); }
+y.restore();
+x.drawImage(L, 0, 0, 512, 512);
+// 5 a gold pixel edge where the cut meets the metal reads too busy; instead two small gold notes ride the halo
+const goldNote = (gx, gy, s, rot) => { x.save(); x.translate(gx, gy); x.rotate(rot); x.fillStyle = "#e8c46a"; for (const k of px) { const [i, j] = k.split(",").map(Number); x.fillRect(i * s, j * s, s + .3, s + .3); } x.restore(); };
+const one = new Set(); for (let j = 0; j <= 10; j++) { one.add("5," + j); one.add("6," + j); } [[7,0],[7,1],[8,1],[8,2],[9,2],[9,3],[10,3],[10,4],[10,5],[9,6],[7,2],[8,3],[9,4],[9,5]].forEach(([i,j]) => one.add(i + "," + j));
+    for (let i = -4; i <= 4; i++) for (let j = -3; j <= 3; j++) if (((i + .5) / 3.3) ** 2 + (j / 2.4) ** 2 <= 1) one.add(Math.round(4 + i) + "," + Math.round(11 + j));
+    const drawSet = (set, gx, gy, s, rot, a) => { x.save(); x.translate(gx, gy); x.rotate(rot); x.globalAlpha = a; x.fillStyle = "#ff8a2a"; for (const k of set) { const [i, j] = k.split(",").map(Number); x.fillRect(i * s, j * s, s + .3, s + .3); } x.restore(); };
+    const fp = new Path2D(); fp.addPath(flame, new DOMMatrix().translate(256, 258).scale(1.48).translate(-128, -124));
+    let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, placed = [];
+    for (let t = 0; t < 4000 && placed.length < 22; t++) { const a = rnd() * 2 * Math.PI, r = 150 + rnd() * 100, sz = 1.4 + rnd() * 1.3, w = 19 * sz, h = 17 * sz;
+      const gx = 256 + Math.cos(a) * r - w / 2, gy = 262 + Math.sin(a) * r - h / 2;
+      if (gx < 14 || gy < 14 || gx + w > 498 || gy + h > 498) continue;
+      const pts = []; for (let qi = 0; qi <= 4; qi++) for (let qj = 0; qj <= 4; qj++) pts.push([gx - 12 + (w + 24) * qi / 4, gy - 12 + (h + 24) * qj / 4]);
+      if (pts.some(([qx, qy]) => x.isPointInPath(fp, qx * 2, qy * 2))) continue;
+      if (placed.some(q => Math.hypot(q.cx - (gx + w / 2), q.cy - (gy + h / 2)) < (q.w + w) / 2 + 12)) continue;
+      placed.push({ cx: gx + w / 2, cy: gy + h / 2, w }); drawSet(rnd() < .5 ? px : one, gx, gy, sz, (rnd() - .5) * .6, .7 + rnd() * .3); }
+</script></body></html>
