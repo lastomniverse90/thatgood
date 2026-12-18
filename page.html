@@ -719,7 +719,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 58;
+const BUILD = 59;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1428,6 +1428,18 @@ const paintFeed = () => { if (tabOf() === "new" && $("feed")) $("feed").innerHTM
 let artistOf = null, swapOpen = false;
 // Pages opened inside a sheet stack up: album → artist → album. Swiping one away goes back a single step
 const SHSTACK = [];
+// iOS's own swipe from the left edge goes "back" in the browser history. An open album or artist page holds one history
+// entry, so that gesture also takes you back a single step (and never jumps to an earlier tab). Our own swipe handles the
+// edge first where iOS allows it
+let histArmed = false, ignorePop = 0;
+const armHist = () => { if (histArmed) return; history.pushState({ tgSheet: 1 }, ""); histArmed = true; };
+const disarmHist = () => { if (!histArmed) return; histArmed = false; ignorePop++; history.back(); };
+addEventListener("popstate", () => { if (ignorePop) { ignorePop--; return; } if (!histArmed || $("scrim").hidden) return; histArmed = false;
+  if (!SHSTACK.length) return dismissSheet();
+  const u = underOn(), W = innerWidth, T = { duration: 320, easing: "cubic-bezier(.25,.8,.3,1)" };
+  if (u && sheetEl.animate && !still.matches) { u.animate([{ transform: "translateX(-26%)" }, { transform: "translateX(0)" }], T); sheetEl.animate([{ transform: "translateX(0)" }, { transform: `translateX(${W}px)` }], T).finished.catch(() => {}).then(() => { popSheet(0); armHist(); }); }
+  else { popSheet(0); armHist(); } });
+document.addEventListener("touchstart", e => { if (!$("scrim").hidden && e.touches[0].clientX < 24) e.preventDefault(); }, { passive: false });
 const pushSheet = () => SHSTACK.push({ open, artist: artistOf, top: $("sheet").scrollTop, full: $("sheet").classList.contains("full"), html: $("sheet").innerHTML });
 // The page underneath: while you swipe the top page away, the previous one is already there behind it, exactly as you left it
 let UNDER = null;
@@ -1453,7 +1465,7 @@ const artistPage = () => { const v = artistOf, d = v.id ? DISC.get(String(v.id))
       return `<h2>${l} <small>${g.length}</small></h2><div class="grid">${(all ? g : g.slice(0, lim)).map(discTile).join("")}</div>${g.length > lim ? `<button class="btn wide more" data-more="${k}" style="width:100%;margin-top:14px">${all ? "Show fewer" : `Show all ${g.length}`}</button>` : ""}`; }).join("") || `<div class="empty" style="margin-top:22px">Apple Music has no releases listed for ${esc(name)}.</div>`}`; };
 const paintArtist = v => { if (artistOf !== v || $("scrim").hidden) return; const y = sheetEl.scrollTop; $("sheet").innerHTML = artistPage(); sheetEl.scrollTop = y; };
 const showArtist = async v => { try { if (!v.id) { v.id = await artistIdFor(v.name, v.from ?? v.hint); paintArtist(v); } if (!v.id) throw new Error("no artist"); await loadDisc(v.id); v.err = false; } catch { v.err = true; } paintArtist(v); };
-const openArtist = v => { if ($("scrim").hidden) SHSTACK.length = 0; flushReview(); open = null; artistOf = v; swapOpen = false; const sh = $("sheet"); sh.classList.add("full"); sh.innerHTML = artistPage(); $("scrim").hidden = false; lockPage(); sh.scrollTop = 0; sh.style.transform = ""; showArtist(v); };
+const openArtist = v => { if ($("scrim").hidden) { SHSTACK.length = 0; armHist(); } flushReview(); open = null; artistOf = v; swapOpen = false; const sh = $("sheet"); sh.classList.add("full"); sh.innerHTML = artistPage(); $("scrim").hidden = false; lockPage(); sh.scrollTop = 0; sh.style.transform = ""; showArtist(v); };
 // Tracklists, from Apple Music, on the full album page
 const TRK = new Map(), TRKP = new Set();
 const trackHtml = a => { const t = TRK.get(a.k); if (!t) return `<li class="muted">Loading tracks…</li>`; if (t === "err") return `<li class="muted">Couldn't load the tracklist.</li>`; if (!t.length) return `<li class="muted">No tracklist on Apple Music.</li>`;
@@ -1498,7 +1510,7 @@ let sheetY = 0;
 // the page behind an open album never moves (moving it made iPhone shift the tab bar); touches are kept inside the sheet instead
 const lockPage = () => { sheetY = scrollY; document.documentElement.classList.add("locked"); };
 const unlockPage = () => { document.documentElement.classList.remove("locked"); if (Math.abs(scrollY - sheetY) > 2) scrollTo({ top: sheetY, behavior: "instant" }); };
-const openSheet = (a, full) => { if ($("sheet").dataset.closing) { closeTok++; delete $("sheet").dataset.closing; $("sheet").getAnimations().forEach(x => x.cancel()); $("scrim").getAnimations().forEach(x => x.cancel()); $("sheet").style.transition = ""; $("sheet").style.transform = ""; } sheetAt = Date.now(); if ($("scrim").hidden) SHSTACK.length = 0; open = a; artistOf = null; const sh = $("sheet"); if (!full) sh.classList.remove("full"); sh.innerHTML = sheet(a); $("scrim").hidden = false; lockPage(); sh.scrollTop = 0; sh.style.transform = ""; sh.querySelector(".star")?.focus({ preventScroll: true }); };
+const openSheet = (a, full) => { if ($("sheet").dataset.closing) { closeTok++; delete $("sheet").dataset.closing; $("sheet").getAnimations().forEach(x => x.cancel()); $("scrim").getAnimations().forEach(x => x.cancel()); $("sheet").style.transition = ""; $("sheet").style.transform = ""; } sheetAt = Date.now(); if ($("scrim").hidden) { SHSTACK.length = 0; armHist(); } open = a; artistOf = null; const sh = $("sheet"); if (!full) sh.classList.remove("full"); sh.innerHTML = sheet(a); $("scrim").hidden = false; lockPage(); sh.scrollTop = 0; sh.style.transform = ""; sh.querySelector(".star")?.focus({ preventScroll: true }); };
 // Swipe-down, tapping outside and Escape glide the sheet off the bottom while the dim fades, then close
 let closeTok = 0;
 const dismissSheet = (fromY = 0) => { const sh = $("sheet"), sc = $("scrim"); if (sc.hidden || sh.dataset.closing) return; if (still.matches || !sh.animate) return SHSTACK.length ? popSheet(0) : closeSheet();
@@ -1515,7 +1527,7 @@ const popSheet = h => { const v = SHSTACK.pop(), sh = $("sheet"); flushReview();
   if (artistOf && !DISC.get(String(artistOf.id))) showArtist(artistOf);
   underOff(); if (h && sh.animate && !still.matches) { sh.style.transform = ""; sh.animate([{ transform: `translateY(${h}px)` }, { transform: "translateY(0)" }], { duration: 480, easing: "cubic-bezier(.32,.72,0,1)" }).finished.catch(() => {}).then(() => { sh.style.transition = ""; }); }
   else { sh.style.transform = ""; sh.style.transition = ""; } };
-const closeSheet = () => { underOff(); SHSTACK.length = 0; flushReview(); artKeep.clear(); open = null; artistOf = null; swapOpen = false; $("scrim").hidden = true; $("sheet").classList.remove("full"); $("sheet").style.transform = ""; render(); unlockPage(); };
+const closeSheet = () => { disarmHist(); underOff(); SHSTACK.length = 0; flushReview(); artKeep.clear(); open = null; artistOf = null; swapOpen = false; $("scrim").hidden = true; $("sheet").classList.remove("full"); $("sheet").style.transform = ""; render(); unlockPage(); };
 // Going full page (and back) glides: the sheet grows to the top while the cover slides and scales into place
 const setFull = (on, fromDy = 0) => { const sh = $("sheet"), was = sh.classList.contains("full"); sh.style.transition = "none"; sh.style.transform = ""; void sh.offsetHeight; sh.style.transition = "";
   if (was === on || still.matches || !sh.animate) { sh.classList.toggle("full", on); $("grab")?.setAttribute("aria-label", on ? "Shrink to half page" : "Expand to full page"); if (!on) sh.scrollTop = 0; return; }
@@ -1597,7 +1609,7 @@ bar.addEventListener("pointermove", e => { if (!tdrag || e.pointerId !== tdrag.i
   // slide along the bar and the page follows, switching as you pass over each tab
   tdrag.lx = e.clientX; if (b !== tdrag.over) { tdrag.over = b; clearTimeout(navT); if (b && tdrag.moved && b.dataset.tab !== tabOf()) navT = setTimeout(() => { if (tdrag && tabAt(tdrag.lx) === b && b.dataset.tab !== tabOf()) goTab(b.dataset.tab); }, 60); } });
 let navT = 0;
-const goTab = t => { if (!$("scrim").hidden) closeSheet(); location.replace("#" + t); };
+const goTab = t => { histArmed = false; if (!$("scrim").hidden) closeSheet(); location.replace("#" + t); };
 // Like the Dock: icons near your finger swell and lift, the nearest most, and spring back with a little overshoot when you let go.
 // A soft sheen follows your finger across the glass
 const TBTN = [...document.querySelectorAll(".tab")], MAG = TBTN.map(() => ({ m: 0, v: 0, t: 0 })); let magRaf = 0, magHeld = false;
@@ -1642,7 +1654,7 @@ const render = () => { if (drag?.moved) { renderLater = true; return; } const t 
   const img = document.querySelector("#hero img"); if (img) { const tint = () => { try { const c = document.createElement("canvas"); c.width = c.height = 8; const x = c.getContext("2d"); x.drawImage(img, 0, 0, 8, 8);
       const p = x.getImageData(0, 0, 8, 8).data; let r = 0, g = 0, b = 0; for (let i = 0; i < p.length; i += 4) { r += p[i]; g += p[i + 1]; b += p[i + 2]; }
       $("hero").style.setProperty("--hero", `rgb(${r / 64 | 0},${g / 64 | 0},${b / 64 | 0})`); } catch {} }; img.complete ? tint() : img.addEventListener("load", tint, { once: true }); } };
-addEventListener("hashchange", () => { artKeep.clear(); artList = null; if (!$("scrim").hidden) closeSheet(); pView = viewOf(); if (!pView) pPushed = false; window.scrollTo(0, 0); render(); if (tabOf() === "profile" && !pView && pScroll != null) { window.scrollTo(0, pScroll); pScroll = null; } else if (tabOf() !== "profile") pScroll = null; const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; });
+addEventListener("hashchange", () => { artKeep.clear(); artList = null; histArmed = false; if (!$("scrim").hidden) closeSheet(); pView = viewOf(); if (!pView) pPushed = false; window.scrollTo(0, 0); render(); if (tabOf() === "profile" && !pView && pScroll != null) { window.scrollTo(0, pScroll); pScroll = null; } else if (tabOf() !== "profile") pScroll = null; const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; });
 document.querySelector(".tabs").addEventListener("click", e => { if (skipTab) return; const b = e.target.closest(".tab"); if (b) { if (tabOf() === b.dataset.tab) retap(); else location.hash = b.dataset.tab; } });
 let editing = false, noClick = false, drag = null, typeT = 0;
 $("view").addEventListener("click", e => {

@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 59 · Dec 18, 2026
+- Edge swipe goes back one step, never to an earlier tab
+
 ## Build 58 · Dec 18, 2026
 - Spring-driven tab icons, stacked pages for swipe back, rebuilt thumb highlight
 
