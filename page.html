@@ -482,7 +482,7 @@ body{min-height:100%}
 
 /* album sheet: centred stars, small orange listen list pill */
 .stars{margin:20px auto 4px}
-#ratehint{margin:0;text-align:center}
+#ratehint{margin:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
 .llrow{display:flex;justify-content:center;margin-top:14px}
 .ll{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 14px 0 11px;border-radius:999px;font-size:14px;font-weight:700;color:#ffad66;background:linear-gradient(135deg,#ff9a4a29,#ff5f2e1f);border:1px solid #ff8a3d73;transition:transform .2s var(--ease),background .3s,color .2s}
 .ll svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
@@ -501,6 +501,10 @@ h1.wordmark span{display:inline-block;-webkit-background-clip:text;background-cl
 h1.wordmark .wm1{background-image:linear-gradient(176deg,#ffffff 8%,#bfe6ff 38%,#62b8ff 72%,#2f86ff);filter:drop-shadow(0 3px 0 #0b2a55) drop-shadow(0 10px 22px #3a9bff40)}
 h1.wordmark .wm2{background-image:linear-gradient(176deg,#fff3d6 6%,#ffc06b 36%,#ff8a3d 66%,#f2582c);filter:drop-shadow(0 3px 0 #5a1d08) drop-shadow(0 10px 22px #ff7a2f40);margin-left:.04em}
 @media (max-width:360px){h1.wordmark{font-size:54px}}
+
+.sparks{position:fixed;width:0;height:0;z-index:30;pointer-events:none}
+.sparks i{position:absolute;left:0;top:0;width:8px;height:8px;border-radius:50%;box-shadow:0 0 10px 1px currentColor}
+.sparks i.st{width:14px;height:14px;box-shadow:none;border-radius:0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 @media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
 </style>
 </head>
@@ -523,7 +527,7 @@ h1.wordmark .wm2{background-image:linear-gradient(176deg,#fff3d6 6%,#ffc06b 36%,
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 31;
+const BUILD = 32;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Punk & rock", "Electronic"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99"];
@@ -1031,7 +1035,7 @@ let open = null;
 const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queueMicrotask(() => loadTracks(a));
   return `<div class="grab" id="grab" role="button" tabindex="0" aria-label="${$("sheet").classList.contains("full") ? "Shrink to half page" : "Expand to full page"}"></div><span class="swipehint">Swipe up for the full page</span><div class="sh">${cover(a)}<div class="shx"><button class="addlib ${m.saved ? "on" : ""}" id="addlib" aria-pressed="${!!m.saved}" aria-label="${m.saved ? "In My Albums. Tap to remove" : "Add to My Albums"}"><svg viewBox="0 0 24 24" aria-hidden="true">${m.saved ? '<path d="m5 12.5 4.5 4.5L19 7.5"/>' : '<path d="M12 5v14M5 12h14"/>'}</svg></button><p class="ht" style="font-size:24px">${esc(a.title)}</p><button class="artistlink" id="artist" aria-label="More by ${esc(a.artist)}"><span class="av xs" data-pic="${esc(a.artist)}"></span>${esc(a.artist)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
   <div class="stars" id="rate" role="slider" tabindex="0" aria-label="Your rating" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${m.stars ?? 0}" aria-valuetext="${m.stars ? m.stars + " stars" : "Not rated"}">${starsRow(m.stars ?? 0)}</div>
-  <p class="muted" id="ratehint">${m.stars ? starIcons(m.stars) + " · " + m.stars + " stars · tap the same spot to clear" : "Tap or slide to rate · halves count"}</p>
+  <p class="muted" id="ratehint">${m.stars ? starIcons(m.stars) + " · " + m.stars + (m.stars === 1 ? " star" : " stars") : "Tap or slide to rate"}</p>
   <div class="llrow"><button class="ll ${m.later ? "on" : ""}" id="later" aria-pressed="${!!m.later}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>${m.later ? "On your listen list" : "Add to listen list"}</span></button></div>
   <div class="sacts"><button class="btn wide ${m.logged ? "on" : ""}" id="log">${m.logged ? "Logged " + esc(sayDay(dayOf(new Date(m.logged)), { month: "short", day: "numeric" })) : "Log listen"}</button>
   ${S.top.includes(a.k) && S.top.length > 1 ? `<button class="btn" id="movel" ${S.top.indexOf(a.k) === 0 ? "disabled" : ""}>Move up</button><button class="btn" id="mover" ${S.top.indexOf(a.k) === S.top.length - 1 ? "disabled" : ""}>Move down</button>` : ""}
@@ -1298,14 +1302,24 @@ $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return 
   if (el.id === "artist" || el.id === "artistall") { artistOf = { name: a.artist, id: a.x ? a.artistId : AID[a.artist] ?? null, from: a, more: {} }; swapOpen = false; setFull(true); $("sheet").innerHTML = sheet(a); sheetEl.scrollTop = 0; showArtist(artistOf); return; }
   if (el.id === "addlib") { setMine(a, { saved: m.saved ? null : Date.now() }); { const n = ALL().filter(b => mine(b).saved).length; toast(m.saved ? "Removed from My Albums" : `Added to My Albums · ${n} album${n === 1 ? "" : "s"}`); } }
   if (el.id === "later") { setMine(a, { later: m.later ? 0 : Date.now() }); toast(m.later ? "Removed from your listen list" : "Added to your listen list"); }
-  $("sheet").innerHTML = sheet(a); });
+  $("sheet").innerHTML = sheet(a); if (el.id === "later" && !m.later) popLater(); });
+// Adding to the listen list: the pill pops and throws a few sparks
+const popLater = () => { const b = $("later"); if (!b || still.matches || !b.animate) return;
+  b.animate([{ transform: "scale(1)" }, { transform: "scale(1.16)", offset: .35 }, { transform: "scale(.96)", offset: .7 }, { transform: "scale(1)" }], { duration: 520, easing: "cubic-bezier(.3,1.5,.5,1)" });
+  b.querySelector("svg")?.animate([{ transform: "rotate(0)" }, { transform: "rotate(-360deg)" }], { duration: 640, easing: "cubic-bezier(.3,.8,.3,1)" });
+  const r = b.getBoundingClientRect(), box = document.createElement("div"); box.className = "sparks"; box.style.left = r.left + r.width / 2 + "px"; box.style.top = r.top + r.height / 2 + "px"; document.body.append(box);
+  const cols = ["#ffd27a", "#ff9a4a", "#ff6a2e", "#fff3d6"];
+  for (let i = 0; i < 12; i++) { const sp = document.createElement("i"), ang = (i / 12) * Math.PI * 2 + Math.random() * .4, d = 40 + Math.random() * 34 + (i % 2 ? r.width * .25 : 0);
+    sp.style.background = sp.style.color = cols[i % 4]; if (i % 3 === 0) sp.classList.add("st"); box.append(sp);
+    sp.animate([{ transform: "translate(-50%,-50%) scale(.4)", opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(ang) * d}px),calc(-50% + ${Math.sin(ang) * d * .7}px)) scale(1.35)`, opacity: 1, offset: .65 }, { transform: `translate(calc(-50% + ${Math.cos(ang) * d * 1.15}px),calc(-50% + ${Math.sin(ang) * d * .8 + 8}px)) scale(.2)`, opacity: 0 }], { duration: 850 + Math.random() * 250, easing: "cubic-bezier(.2,.7,.3,1)", fill: "forwards" }); }
+  setTimeout(() => box.remove(), 1200); };
 // Rating: tap or slide across the stars; the left half of a star is a half
 const rateAt = x => { const r = $("rate").getBoundingClientRect(); return Math.max(0.5, Math.min(5, Math.ceil(((x - r.left) / r.width) * 10) / 2)); };
 const setRate = v => { flushReview(); const a = open, m = mine(a); if (!a) return; if (v === m.stars) { setMine(a, { stars: null, on: null }); toast("Rating cleared"); } else { setMine(a, { stars: v, on: today(), logged: m.logged ?? Date.now() }); toast("Rated " + starsTxt(v)); } $("sheet").innerHTML = sheet(a); };
 let rating = null;
 // Stars only count a clear tap or a sideways slide: a touch that moves up or down is a swipe of the page, and touches in the first moment after an album opens are ignored
 let sheetAt = 0;
-const paintRate = v => { $("rate").innerHTML = starsRow(v); $("ratehint").innerHTML = starIcons(v) + " · " + v + " stars"; };
+const paintRate = v => { $("rate").innerHTML = starsRow(v); $("ratehint").innerHTML = starIcons(v) + " · " + v + (v === 1 ? " star" : " stars"); };
 $("scrim").addEventListener("pointerdown", e => { if (!e.target.closest("#rate") || !e.isPrimary) return; rating = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t0: Date.now(), v: rateAt(e.clientX), live: false }; });
 $("scrim").addEventListener("pointermove", e => { if (!rating || e.pointerId !== rating.id) return; const dx = e.clientX - rating.x0, dy = e.clientY - rating.y0;
   if (!rating.live) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { rating = null; return; } if (Math.abs(dx) < 14) return; rating.live = true; try { $("rate").setPointerCapture(e.pointerId); } catch {} }
