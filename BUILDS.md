@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 50 · Dec 18, 2026
+- Launch animation: icon swirl and top-to-bottom curtain; Digging since date on its own line
+
 ## Build 49 · Dec 18, 2026
 - Cloud backups go to a folder per profile with a readable summary and photo
 

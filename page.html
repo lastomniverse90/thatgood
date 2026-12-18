@@ -626,10 +626,25 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .cstat{margin:8px 0 0;font-size:13.5px;font-weight:600;color:var(--acc)}.cstat.bad{color:#ff8a7a}
 .bk.cloud input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
 .cpick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+
+.since b{display:block;color:var(--ink);font-weight:700;margin-top:1px}
+#splash{position:fixed;inset:0;z-index:9999;background:#000;display:grid;place-items:center;animation:spCurtain .52s cubic-bezier(.75,0,.2,1) .86s forwards;will-change:clip-path}
+.spl{position:relative;width:104px;height:104px;animation:spLift .52s cubic-bezier(.75,0,.2,1) .86s forwards}
+.spt{position:absolute;inset:0;border-radius:24px;background:linear-gradient(#1c1c1e,#000);box-shadow:0 0 0 1px #ffffff14,0 20px 50px -20px #8fd3ff55;display:grid;place-items:center;overflow:hidden;animation:spTile .7s cubic-bezier(.2,.9,.25,1) both}
+.spt svg{width:100%;height:100%;animation:spNote .78s cubic-bezier(.2,.9,.25,1) .05s both}
+.spr{position:absolute;inset:-20px;border-radius:50%;background:conic-gradient(from 0deg,#0000 0 52%,#8fd3ff66 78%,#fff 100%);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(closest-side,#0000 calc(100% - 3px),#000 calc(100% - 2.5px));animation:spSwirl .82s cubic-bezier(.45,.05,.25,1) both}
+@keyframes spTile{from{transform:scale(.72);opacity:0;border-radius:52px}to{transform:none;opacity:1;border-radius:24px}}
+@keyframes spNote{from{transform:rotate(-160deg) scale(.45);opacity:0;filter:blur(6px)}60%{opacity:1;filter:blur(0)}to{transform:none;opacity:1;filter:none}}
+@keyframes spSwirl{0%{transform:rotate(-90deg) scale(.82);opacity:0}25%{opacity:1}75%{opacity:1}100%{transform:rotate(450deg) scale(1.04);opacity:0}}
+@keyframes spLift{to{transform:translateY(-34px) scale(.94);opacity:0}}
+@keyframes spCurtain{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(100% 0 0 0)}}
+@media(prefers-reduced-motion:reduce){#splash{animation:spFade .35s ease .45s forwards}.spl,.spt,.spt svg,.spr{animation:none}.spr{display:none}@keyframes spFade{to{opacity:0}}}
 @media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="spl"><span class="spr"></span><span class="spt"><svg viewBox="0 0 512 512"><g transform="translate(4 26)"><g fill="#fff"><path d="M196 182 L196 168 C192 132 204 106 240 92 C228 112 226 138 240 170 Z"/><path d="M392 150 L392 130 C392 100 374 80 330 70 C346 86 348 110 341 150 Z"/><path d="M196 170 L392 128 L392 182 L196 224 Z"/><rect x="196" y="190" width="22" height="182"/><rect x="370" y="150" width="22" height="182"/><ellipse cx="166" cy="376" rx="56" ry="42" transform="rotate(-22 166 376)"/><ellipse cx="340" cy="336" rx="56" ry="42" transform="rotate(-22 340 336)"/></g></g></svg></span></div></div>
+<script>(() => { const el = document.getElementById("splash"), done = () => el.remove(); el.addEventListener("animationend", e => { if (e.target === el) done(); }); setTimeout(done, 2600); })();</script>
 <main id="view" aria-live="polite"><h1 class="wordmark" aria-label="THATGOOD"><span class="wm1">THAT</span><span class="wm2">GOOD</span></h1><p class="sub">Loading your crate…</p></main>
 <nav class="tabs" aria-label="Sections"><div><span class="lens" aria-hidden="true"></span>
 <button class="tab" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
@@ -648,7 +663,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 49;
+const BUILD = 50;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1061,7 +1076,7 @@ const profile = () => { if (pView) return libPage(); const rated = ALL().filter(
     body = rv.length ? rv.map(a => `<button class="row" data-a="${a.i}" style="align-items:flex-start;grid-template-columns:72px minmax(0,1fr)">${cover(a)}<div><p class="rt">${esc(a.title)}</p><p class="ra">${esc(a.artist)}${mine(a).stars ? " · " + starIcons(mine(a).stars) : ""}</p><p class="quote" style="-webkit-line-clamp:4">“${esc(mine(a).review)}”</p></div></button>`).join("") : `<div class="empty">No reviews yet. Open an album and write your thoughts under Your review.</div>`; }
   if (pTab === "later") body = later.length ? `<div class="grid">${sortBy("later", later).map(a => tile(a)).join("")}</div>` : `<div class="empty">Your listen list is empty. Tap <b>Listen list</b> on any album to save it here.</div>`;
   const P = S.profile, pic = P.photo ? "/_blob/" + encodeURIComponent(P.photo) : P.local;
-  return `<div class="me"><div class="av" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div><div style="flex:1"><h1 style="margin:0">${esc(P.name || "Your crate")}</h1><p class="sub">Digging since ${esc(sayDay(S.start, { month: "long", day: "numeric", year: "numeric" }))}</p></div>
+  return `<div class="me"><div class="av" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div><div style="flex:1"><h1 style="margin:0">${esc(P.name || "Your crate")}</h1><p class="sub since">Digging since,<b>${esc(sayDay(S.start, { month: "long", day: "numeric", year: "numeric" }))}</b></p></div>
   <button class="btn" id="editp" style="min-height:40px;padding:0 16px;font-size:15px">${editing ? "Done" : "Edit"}</button></div>
   ${P.bio && !editing ? `<p class="bio">${esc(P.bio)}</p>` : ""}
   ${editing ? `<div class="edit"><div class="photo"><div class="av">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div><label class="btn" for="pfile">Choose photo</label>${pic ? `<button class="btn" id="nophoto">Remove</button>` : ""}<input id="pfile" type="file" accept="image/*" hidden></div>
