@@ -719,7 +719,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 61;
+const BUILD = 62;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1831,7 +1831,8 @@ addEventListener("touchend", dropChip, { passive: true }); addEventListener("tou
 const tcur = Object.assign(document.createElement("div"), { className: "tcur" }); tcur.setAttribute("aria-hidden", "true"); document.body.append(tcur);
 let tXY = null, tEl = null, tRaf = 0, tCell = null;
 const T_SEL = "button, a[href], .tile, [data-a], [data-day], [data-aname]";
-const tTarget = (x, y) => { const el = document.elementFromPoint(x, y); if (!el || el.closest(".tabs, .tcur, .stars, .grab, input, textarea, .sg.open .sgsub, .hg3")) return null;
+const THUMB_CURSOR = false; // shelved in Build 62: the button highlight is off, the calendar trail stays
+const tTarget = (x, y) => { if (!THUMB_CURSOR) return null; const el = document.elementFromPoint(x, y); if (!el || el.closest(".tabs, .tcur, .stars, .grab, input, textarea, .sg.open .sgsub, .hg3")) return null;
   const t = el.closest(T_SEL); if (!t || !t.closest("#view, #sheet")) return null; const r = t.getBoundingClientRect(); return r.height > 460 || r.width < 8 ? null : t; };
 // Rebuilt (Build 58): the glow is glued to its target every frame, so it moves exactly with the page as you scroll. Moving to a
 // new target, it glides there by easing out an offset (no CSS transitions to restart, which made it bounce up and down).
@@ -1851,8 +1852,8 @@ const tPaint = () => { tRaf = 0; if (!tXY) return; const [x, y] = tXY, now = per
     if (!tShown) { tShown = true; tcur.classList.add("on"); } }
   else if (tShown) { tShown = false; tEl = null; tcur.classList.remove("on"); }
   tRaf = requestAnimationFrame(tPaint); };
-const tStart = e => { tXY = [e.touches[0].clientX, e.touches[0].clientY]; tLastT = 0; tNullAt = 0; if (!tRaf) tRaf = requestAnimationFrame(tPaint); };
-const tMove = e => { tXY = [e.touches[0].clientX, e.touches[0].clientY]; if (!tRaf) tRaf = requestAnimationFrame(tPaint); };
+const tStart = e => { if (!THUMB_CURSOR && !e.target.closest?.(".cal")) return; tXY = [e.touches[0].clientX, e.touches[0].clientY]; tLastT = 0; tNullAt = 0; if (!tRaf) tRaf = requestAnimationFrame(tPaint); };
+const tMove = e => { if (!tXY) return; tXY = [e.touches[0].clientX, e.touches[0].clientY]; if (!tRaf) tRaf = requestAnimationFrame(tPaint); };
 const tEnd = () => { tXY = null; tCell = null; cancelAnimationFrame(tRaf); tRaf = 0; tEl = null; tShown = false; tcur.classList.remove("on"); };
 document.addEventListener("touchstart", e => e.touches.length === 1 ? tStart(e) : tEnd(), { passive: true }); document.addEventListener("touchmove", e => e.touches.length === 1 && tMove(e), { passive: true });
 document.addEventListener("touchend", tEnd, { passive: true }); document.addEventListener("touchcancel", tEnd, { passive: true });
