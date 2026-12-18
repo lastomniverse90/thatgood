@@ -1,0 +1,5 @@
+1 403 5314 https://www.albumoftheyear.org/releases/this-week/
+2 403 5272 https://www.albumoftheyear.org/releases/
+3 403 5358 https://www.albumoftheyear.org/search/albums/?q=abominable
+4 403 5312 https://www.albumoftheyear.org/artist/1012-jeezy/
+5 403 5291 https://www.albumoftheyear.org/2026/releases/
