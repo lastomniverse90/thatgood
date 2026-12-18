@@ -719,7 +719,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 59;
+const BUILD = 60;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1431,13 +1431,14 @@ const SHSTACK = [];
 // iOS's own swipe from the left edge goes "back" in the browser history. An open album or artist page holds one history
 // entry, so that gesture also takes you back a single step (and never jumps to an earlier tab). Our own swipe handles the
 // edge first where iOS allows it
-let histArmed = false, ignorePop = 0;
-const armHist = () => { if (histArmed) return; history.pushState({ tgSheet: 1 }, ""); histArmed = true; };
-const disarmHist = () => { if (!histArmed) return; histArmed = false; ignorePop++; history.back(); };
-addEventListener("popstate", () => { if (ignorePop) { ignorePop--; return; } if (!histArmed || $("scrim").hidden) return; histArmed = false;
+let histArmed = false, ignorePop = 0, pendingArm = false;
+// (a "back" we started is still on its way: wait for it before adding the new entry, so the two never cross)
+const armHist = () => { if (histArmed) return; histArmed = true; if (ignorePop) pendingArm = true; else history.pushState({ tgSheet: 1 }, ""); };
+const disarmHist = () => { if (!histArmed) return; histArmed = false; if (pendingArm) { pendingArm = false; return; } ignorePop++; history.back(); };
+addEventListener("popstate", () => { if (ignorePop) { ignorePop--; if (!ignorePop && pendingArm) { pendingArm = false; history.pushState({ tgSheet: 1 }, ""); } return; } if (!histArmed || $("scrim").hidden) return; histArmed = false;
   if (!SHSTACK.length) return dismissSheet();
   const u = underOn(), W = innerWidth, T = { duration: 320, easing: "cubic-bezier(.25,.8,.3,1)" };
-  if (u && sheetEl.animate && !still.matches) { u.animate([{ transform: "translateX(-26%)" }, { transform: "translateX(0)" }], T); sheetEl.animate([{ transform: "translateX(0)" }, { transform: `translateX(${W}px)` }], T).finished.catch(() => {}).then(() => { popSheet(0); armHist(); }); }
+  if (u && sheetEl.animate && !still.matches) { u.animate([{ transform: "translateX(-26%)" }, { transform: "translateX(0)" }], T); sheetEl.animate([{ transform: "translateX(0)" }, { transform: `translateX(${W}px)` }], T).finished.catch(() => {}).then(() => { if ($("scrim").hidden) return underOff(); if (SHSTACK.length) { popSheet(0); armHist(); } else closeSheet(); }); }
   else { popSheet(0); armHist(); } });
 document.addEventListener("touchstart", e => { if (!$("scrim").hidden && e.touches[0].clientX < 24) e.preventDefault(); }, { passive: false });
 const pushSheet = () => SHSTACK.push({ open, artist: artistOf, top: $("sheet").scrollTop, full: $("sheet").classList.contains("full"), html: $("sheet").innerHTML });
@@ -1522,7 +1523,7 @@ const dismissSheet = (fromY = 0) => { const sh = $("sheet"), sc = $("scrim"); if
   if (SHSTACK.length) { sc.getAnimations().forEach(a => a.cancel()); underOn(); }
   go.finished.catch(() => {}).then(() => { if (tok !== closeTok) return; if (SHSTACK.length) { delete sh.dataset.closing; sh.getAnimations().forEach(a => a.cancel()); sh.style.transform = ""; return popSheet(0); } closeSheet(); sh.getAnimations().forEach(a => a.cancel()); sc.getAnimations().forEach(a => a.cancel()); sh.style.transition = ""; sh.style.transform = ""; delete sh.dataset.closing; }); };
 // Back one step: the previous page rises back into place where you left it
-const popSheet = h => { const v = SHSTACK.pop(), sh = $("sheet"); flushReview(); swapOpen = false; open = v.open; artistOf = v.artist;
+const popSheet = h => { const v = SHSTACK.pop(), sh = $("sheet"); if (!v) return closeSheet(); flushReview(); swapOpen = false; open = v.open; artistOf = v.artist;
   sh.style.transition = "none"; sh.classList.toggle("full", v.full); sh.innerHTML = artistOf ? artistPage() : sheet(open); sh.scrollTop = v.top;
   if (artistOf && !DISC.get(String(artistOf.id))) showArtist(artistOf);
   underOff(); if (h && sh.animate && !still.matches) { sh.style.transform = ""; sh.animate([{ transform: `translateY(${h}px)` }, { transform: "translateY(0)" }], { duration: 480, easing: "cubic-bezier(.32,.72,0,1)" }).finished.catch(() => {}).then(() => { sh.style.transition = ""; }); }

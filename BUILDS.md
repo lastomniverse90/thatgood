@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 60 · Dec 18, 2026
+- Fix history race when closing and reopening quickly
+
 ## Build 59 · Dec 18, 2026
 - Edge swipe goes back one step, never to an earlier tab
 
