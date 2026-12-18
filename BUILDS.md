@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 76 · Dec 18, 2026
+- Unique vibrant rank icons for every tier and step
+
 ## Build 75 · Dec 18, 2026
 - Red ring and warning after XP loss; daily loss now based on activity
 
