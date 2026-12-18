@@ -326,7 +326,7 @@ footer{color:var(--dim);font-size:13px;text-align:center;margin-top:36px}
 /* the tab bar stays reachable over open album and artist pages */
 .tabs{z-index:11}.sheet{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 /* app-like: only vertical scrolling, no zoom; artist photos sit over the cover or initial */
-html{overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{min-height:100%;overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .sheet,#view{touch-action:pan-y}
 .shelf,.fams,.hs,.follows{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
 .av{position:relative}.av img.dz{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fadein .35s ease}
@@ -475,6 +475,10 @@ html{overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adjust:100%;text-siz
 
 .sorts{margin-top:14px;gap:6px}.sorts .kpill{min-height:34px;padding:0 13px;font-size:13px}
 .sorts .kpill[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 22%,var(--card));color:var(--ink);border-color:color-mix(in srgb,var(--acc) 55%,transparent)}
+
+/* every page fills at least the whole screen, so the fixed tab bar sits in the same spot on short pages */
+body{min-height:100%}
+#view{box-sizing:border-box;min-height:100vh;min-height:100lvh}
 @media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
 </style>
 </head>
@@ -497,7 +501,7 @@ html{overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adjust:100%;text-siz
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 27;
+const BUILD = 28;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Punk & rock", "Electronic"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99"];
