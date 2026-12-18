@@ -499,8 +499,14 @@ h1.wordmark{font-size:40px;font-weight:900;letter-spacing:-.05em;line-height:1;m
 h1.wordmark span{background:linear-gradient(180deg,#ffffff 0%,#e9ebee 38%,#a9aeb6 52%,#d7dadf 68%,#f4f5f7 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 .sparks{position:fixed;width:0;height:0;z-index:30;pointer-events:none}
-.sparks i{position:absolute;left:0;top:0;width:8px;height:8px;border-radius:50%;box-shadow:0 0 10px 1px currentColor}
-.sparks i.st{width:14px;height:14px;box-shadow:none;border-radius:0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.sparks i{position:absolute;left:0;top:0;width:6px;height:6px;border-radius:50%;box-shadow:0 0 10px 1px currentColor}
+.sparks i.st{width:10px;height:10px;box-shadow:none;border-radius:0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+
+.logrow{display:flex;justify-content:center;margin-top:8px}
+.logmini{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;color:var(--dim);transition:color .2s,background .2s}
+.logmini svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+.logmini:active{background:var(--tint)}
+.logmini.on{color:var(--soft)}.logmini.on svg{opacity:1;color:var(--acc)}
 @media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
 </style>
 </head>
@@ -523,7 +529,7 @@ h1.wordmark span{background:linear-gradient(180deg,#ffffff 0%,#e9ebee 38%,#a9aeb
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 33;
+const BUILD = 34;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Punk & rock", "Electronic"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99"];
@@ -629,11 +635,18 @@ let rolls = []; try { const r = JSON.parse(sessionStorage.getItem(SESSION) || "n
 const keepRolls = () => { try { sessionStorage.setItem(SESSION, JSON.stringify({ day: today(), list: rolls })); } catch {} };
 let look = null, calOpen = false, homeMonth = null;   // a past day being viewed, and the calendar under the date
 // The dice: three wildcards from outside your Top 50 that you haven't rated or logged
+const diceCard = () => { const roll3 = rolls.length ? rolls[rolls.length - 1].map(k => BYK.get(k)).filter(Boolean) : [];
+  return `<div class="dicecard"><div class="dch"><div><b>Roll the dice</b><span>${roll3.length ? "Wildcards from outside your Top 50" : "Three wildcards from outside your Top 50"}</span></div>
+  <div class="dcb">${rolls.length > 1 ? `<button class="ib" id="back" aria-label="Previous roll"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>` : ""}${roll3.length ? `<button class="ib" id="fresh" aria-label="Clear the dice"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>` : ""}
+  <button class="btn pri" id="roll"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>${roll3.length ? "Again" : "Roll"}</button></div></div>
+  ${roll3.length ? `<div class="grid g3">${roll3.map(a => tile(a, a.genre)).join("")}</div>` : ""}</div>`; };
+// Rolling only repaints the dice card, so the Big 3 above it stays perfectly still
+const paintDice = () => { const c = tabOf() === "home" && $("view").querySelector(".dicecard"); if (!c) return render(); c.outerHTML = diceCard(); };
 const roll = () => { const d = today(), top = new Set(rankOn(d).slice(0, 50).map(a => a.k)), avoid = new Set([...top, ...S.seen]);
   for (const [k, v] of Object.entries(S.albums)) if (v.stars || v.logged) avoid.add(k);
   let pool = A.filter(a => !avoid.has(a.k)); if (pool.length < 6) pool = A.filter(a => !top.has(a.k) && !S.albums[a.k]?.stars);
   const out = draw3(pool, pool.map(() => 1), Math.random, 3);
-  rolls.push(out.map(a => a.k)); keepRolls(); S.seen = [...S.seen, ...out.map(a => a.k)].slice(-90); saveMeta(); render(); };
+  rolls.push(out.map(a => a.k)); keepRolls(); S.seen = [...S.seen, ...out.map(a => a.k)].slice(-90); saveMeta(); paintDice(); };
 const MEDAL = ["gold", "silver", "bronze"];
 // The three side by side, overlapping like a fanned hand: No. 1 in front and center
 const stack3 = list => { const d = look ?? today(), liked = A.filter(a => before(mine(a), d).stars >= 4);
@@ -681,10 +694,7 @@ const home = () => { const d = today(), on = look ?? d, b3 = big3On(on), long = 
   </section>
   ${look != null ? `<h2>What you rated that day <small>${dayList.length || ""}</small></h2>${dayList.length ? dayList.map(a => row(a, mine(a).stars ? `<span class="mine">${starIcons(mine(a).stars)}</span>` : `<p class="ra" style="font-size:14px;color:var(--dim)">Logged</p>`)).join("") : `<div class="empty">Nothing rated or logged on this day.</div>`}` : `
   <div class="hstats"><div><b>${wk}</b><span>Rated this week</span></div><div><b>${avg}</b><span>Avg stars</span></div><div><b>${streak}</b><span>Day streak</span></div></div>
-  <div class="dicecard"><div class="dch"><div><b>Roll the dice</b><span>${roll3.length ? "Wildcards from outside your Top 50" : "Three wildcards from outside your Top 50"}</span></div>
-  <div class="dcb">${rolls.length > 1 ? `<button class="ib" id="back" aria-label="Previous roll"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>` : ""}${roll3.length ? `<button class="ib" id="fresh" aria-label="Clear the dice"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>` : ""}
-  <button class="btn pri" id="roll"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>${roll3.length ? "Again" : "Roll"}</button></div></div>
-  ${roll3.length ? `<div class="grid g3">${roll3.map(a => tile(a, a.genre)).join("")}</div>` : ""}</div>
+  ${diceCard()}
   ${fresh.length ? `<h2>New from artists you follow <a class="hmore" href="#new">See all</a></h2><div class="shelf">${fresh.map(x => tile(x.a, `${x.kind} · ${sayDate(x.date)}`)).join("")}</div>` : ""}
   <h2>Recently rated <small>${rated.length ? "" : ""}</small></h2>
   ${rated.length ? `<div class="shelf">${rated.map(a => tile(a)).join("")}</div>` : `<div class="empty">Albums you rate show up here. Open any album and tap the stars.</div>`}
@@ -798,7 +808,7 @@ const profile = () => { if (pView) return libPage(); const rated = ALL().filter(
   if (pTab === "diary") { const list = sortBy("diary", logged), flat = pSorts.diary === "az" || pSorts.diary === "za"; let m = "";
     body = list.length ? list.map(a => { const dt = new Date(mine(a).logged), mm = dt.toLocaleDateString(undefined, { month: "long", year: "numeric" }), head = !flat && mm !== m ? `<p class="month">${esc(mm)}</p>` : ""; m = mm;
       return head + `<button class="row drow" data-a="${a.i}"><div class="dd">${dt.getDate()}<small>${esc(dt.toLocaleDateString(undefined, { weekday: "short" }))}</small></div>${cover(a)}<div><p class="rt">${esc(a.title)}</p><p class="ra">${esc(a.artist)}</p>${mine(a).review ? `<p class="quote">“${esc(mine(a).review)}”</p>` : ""}</div><span class="mine">${starIcons(mine(a).stars)}</span></button>`; }).join("")
-      : `<div class="empty">Your diary is empty. Open an album and tap Log listen.</div>`; }
+      : `<div class="empty">Your diary is empty. Rate an album, or open one and tap Mark as listened.</div>`; }
   if (pTab === "ratings") body = rated.length ? `<div class="grid">${sortBy("ratings", rated).map(a => tile(a)).join("")}</div>` : `<div class="empty">No ratings yet. Tap the stars on any album.</div>`;
   if (pTab === "reviews") { const rv = sortBy("reviews", ALL().filter(a => mine(a).review));
     body = rv.length ? rv.map(a => `<button class="row" data-a="${a.i}" style="align-items:flex-start;grid-template-columns:72px minmax(0,1fr)">${cover(a)}<div><p class="rt">${esc(a.title)}</p><p class="ra">${esc(a.artist)}${mine(a).stars ? " · " + starIcons(mine(a).stars) : ""}</p><p class="quote" style="-webkit-line-clamp:4">“${esc(mine(a).review)}”</p></div></button>`).join("") : `<div class="empty">No reviews yet. Open an album and write your thoughts under Your review.</div>`; }
@@ -1033,7 +1043,8 @@ const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queue
   <div class="stars" id="rate" role="slider" tabindex="0" aria-label="Your rating" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${m.stars ?? 0}" aria-valuetext="${m.stars ? m.stars + " stars" : "Not rated"}">${starsRow(m.stars ?? 0)}</div>
   <p class="muted" id="ratehint">${m.stars ? starIcons(m.stars) + " · " + m.stars + (m.stars === 1 ? " star" : " stars") : "Tap or slide · this will affect your taste profile"}</p>
   <div class="llrow"><button class="ll ${m.later ? "on" : ""}" id="later" aria-pressed="${!!m.later}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>${m.later ? "On your listen list" : "Add to listen list"}</span></button></div>
-  <div class="sacts"><button class="btn wide ${m.logged ? "on" : ""}" id="log">${m.logged ? "Logged " + esc(sayDay(dayOf(new Date(m.logged)), { month: "short", day: "numeric" })) : "Log listen"}</button>
+  <div class="logrow"><button class="logmini ${m.logged ? "on" : ""}" id="log" aria-pressed="${!!m.logged}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>${m.logged ? "Listened " + esc(sayDay(dayOf(new Date(m.logged)), { month: "short", day: "numeric" })) : "Mark as listened"}</button></div>
+  <div class="sacts">
   ${S.top.includes(a.k) && S.top.length > 1 ? `<button class="btn" id="movel" ${S.top.indexOf(a.k) === 0 ? "disabled" : ""}>Move up</button><button class="btn" id="mover" ${S.top.indexOf(a.k) === S.top.length - 1 ? "disabled" : ""}>Move down</button>` : ""}
   <button class="btn wide ${S.top.includes(a.k) ? "on" : ""}" id="pin">${S.top.includes(a.k) ? "Pinned to top 5 · No. " + (S.top.indexOf(a.k) + 1) : S.top.length >= 5 ? (swapOpen ? "Cancel swap" : "Sub out one of your top 5") : "Pin to top 5"}</button>
   ${swapOpen && !S.top.includes(a.k) ? `<div class="swap wide" id="swapbox"><p class="swaphead">Tap the album ${esc(a.title)} replaces. It takes that spot.</p>
@@ -1190,8 +1201,8 @@ $("view").addEventListener("click", e => {
   const d = today();
   switch (el.id) {
     case "roll": return roll();
-    case "back": rolls.pop(); keepRolls(); return render();
-    case "fresh": rolls = []; keepRolls(); toast("Dice cleared"); return render();
+    case "back": rolls.pop(); keepRolls(); return paintDice();
+    case "fresh": rolls = []; keepRolls(); toast("Dice cleared"); return paintDice();
     case "cal": calOpen = !calOpen; homeMonth = null; return render();
     case "hmprev": case "hmnext": { const [y, mo] = homeMonth, t2 = new Date(y, mo + (el.id === "hmprev" ? -1 : 1), 1); homeMonth = [t2.getFullYear(), t2.getMonth()]; const x = scrollY; render(); scrollTo(0, x); return; }
     case "now": look = null; calOpen = false; render(); return window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1301,13 +1312,13 @@ $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return 
   $("sheet").innerHTML = sheet(a); if (el.id === "later" && !m.later) popLater(); });
 // Adding to the listen list: the pill pops and throws a few sparks
 const popLater = () => requestAnimationFrame(() => { const b = $("later"); if (!b || !b.animate) return;
-  b.animate([{ transform: "scale(1)" }, { transform: "scale(1.16)", offset: .35 }, { transform: "scale(.96)", offset: .7 }, { transform: "scale(1)" }], { duration: 520, easing: "cubic-bezier(.3,1.5,.5,1)" });
+  b.animate([{ transform: "scale(1)" }, { transform: "scale(1.08)", offset: .35 }, { transform: "scale(.98)", offset: .7 }, { transform: "scale(1)" }], { duration: 520, easing: "cubic-bezier(.3,1.5,.5,1)" });
   b.querySelector("svg")?.animate([{ transform: "rotate(0)" }, { transform: "rotate(-360deg)" }], { duration: 640, easing: "cubic-bezier(.3,.8,.3,1)" });
   const r = b.getBoundingClientRect(), box = document.createElement("div"); box.className = "sparks"; box.style.left = r.left + r.width / 2 + "px"; box.style.top = r.top + r.height / 2 + "px"; document.body.append(box);
   const cols = ["#ffd27a", "#ff9a4a", "#ff6a2e", "#fff3d6"];
-  for (let i = 0; i < 12; i++) { const sp = document.createElement("i"), ang = (i / 12) * Math.PI * 2 + Math.random() * .4, d = 40 + Math.random() * 34 + (i % 2 ? r.width * .25 : 0);
+  for (let i = 0; i < 10; i++) { const sp = document.createElement("i"), ang = (i / 10) * Math.PI * 2 + Math.random() * .4, d = 18 + Math.random() * 14 + (i % 2 ? r.width * .12 : 0);
     sp.style.background = sp.style.color = cols[i % 4]; if (i % 3 === 0) sp.classList.add("st"); box.append(sp);
-    sp.animate([{ transform: "translate(-50%,-50%) scale(.4)", opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(ang) * d}px),calc(-50% + ${Math.sin(ang) * d * .7}px)) scale(1.35)`, opacity: 1, offset: .65 }, { transform: `translate(calc(-50% + ${Math.cos(ang) * d * 1.15}px),calc(-50% + ${Math.sin(ang) * d * .8 + 8}px)) scale(.2)`, opacity: 0 }], { duration: 850 + Math.random() * 250, easing: "cubic-bezier(.2,.7,.3,1)", fill: "forwards" }); }
+    sp.animate([{ transform: "translate(-50%,-50%) scale(.4)", opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(ang) * d}px),calc(-50% + ${Math.sin(ang) * d * .7}px)) scale(1)`, opacity: .9, offset: .6 }, { transform: `translate(calc(-50% + ${Math.cos(ang) * d * 1.15}px),calc(-50% + ${Math.sin(ang) * d * .8 + 8}px)) scale(.2)`, opacity: 0 }], { duration: 650 + Math.random() * 200, easing: "cubic-bezier(.2,.7,.3,1)", fill: "forwards" }); }
   setTimeout(() => box.remove(), 1200); });
 // Rating: tap or slide across the stars; the left half of a star is a half
 const rateAt = x => { const r = $("rate").getBoundingClientRect(); return Math.max(0.5, Math.min(5, Math.ceil(((x - r.left) / r.width) * 10) / 2)); };
