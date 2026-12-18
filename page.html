@@ -569,16 +569,23 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .sa:active{transform:scale(.9);color:var(--ink)}
 .sgs{display:flex;flex-direction:column;gap:10px;margin-top:6px}
 .sg{border-radius:22px;border:1.5px solid transparent;background:linear-gradient(120deg,color-mix(in srgb,var(--c1) 9%,var(--card)),var(--card) 70%) padding-box,linear-gradient(120deg,var(--c1),var(--c2)) border-box;position:relative;overflow:hidden;transition:box-shadow .3s}
-.sg.open{background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 12%,var(--bg)),var(--bg) 80%) padding-box,linear-gradient(120deg,var(--c1),var(--c2)) border-box;box-shadow:0 14px 30px -22px var(--c1)}
+.sg::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 10%,var(--bg)),var(--bg) 85%);opacity:0;transition:opacity .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.sg.open::after{opacity:1}.sg>*{position:relative;z-index:1}
+.sg{transition:box-shadow .45s cubic-bezier(.2,.8,.2,1)}.sg.open{box-shadow:0 14px 30px -22px var(--c1)}
+.sgx{display:grid;grid-template-rows:0fr;transition:grid-template-rows .46s cubic-bezier(.22,.8,.24,1)}
+.sg.open .sgx{grid-template-rows:1fr}
+.sgin{min-height:0;overflow:hidden}
+.sgsub{opacity:0;transform:translateY(-6px) scale(.97);transition:opacity .22s ease,transform .3s cubic-bezier(.2,.8,.2,1),background .2s}
+.sg.open .sgsub{opacity:1;transform:none;transition-delay:calc(var(--j,0) * 14ms + 60ms)}
 .sgbar{display:flex;align-items:center;position:relative}
 .sgname{flex:1;min-width:0;text-align:left;padding:17px 18px 15px;color:var(--ink);display:flex;flex-direction:column;gap:3px}
 .sgname b{font-size:24px;font-weight:850;letter-spacing:-.025em;line-height:1.05}
 .sgname small{font-size:12.5px;font-weight:600;color:color-mix(in srgb,var(--c1) 55%,var(--dim))}
 .sgplus{width:40px;height:40px;margin-right:14px;flex:none;border-radius:999px;display:grid;place-items:center;background:color-mix(in srgb,var(--c1) 10%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c1) 70%,transparent);color:color-mix(in srgb,var(--c1) 60%,#fff)}
 .sgplus svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
-.sg.open .sgplus svg{transform:rotate(45deg)}
+.sg.open .sgplus svg{transform:rotate(45deg)}.sgplus{transition:transform .2s,background .3s}.sg.open .sgplus{background:color-mix(in srgb,var(--c1) 22%,transparent)}
 .sgplus:active{transform:scale(.9)}
-.sgsubs{position:relative;display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 16px;animation:nIn .3s cubic-bezier(.2,.8,.2,1)}
+.sgsubs{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 16px}
 .sgsub{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;background:#ffffff08;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c1) 55%,transparent);color:var(--ink);font-size:13px;font-weight:600}
 .sgsub i{font-style:normal;font-size:11px;font-weight:700;color:color-mix(in srgb,var(--c1) 60%,#fff);opacity:.85}
 .sgsub.all{background:color-mix(in srgb,var(--c1) 22%,transparent);box-shadow:inset 0 0 0 1.5px var(--c1);color:var(--ink)}
@@ -592,19 +599,27 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .fyctx{display:flex;align-items:center;gap:7px;margin:0 0 14px;font-size:13px;font-weight:650;color:var(--acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fyctx span{color:var(--dim);font-weight:600}.fyctx span::after{content:"·";margin-left:7px}
 .fyctx.top{color:var(--gold)}
-.top5{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 10px}
-.top5>:first-child{grid-column:1/-1;justify-self:center;width:min(62%,250px)}
+.top5{grid-template-columns:minmax(0,1fr) calc((100% - 27px) / 4) calc((100% - 27px) / 4);grid-template-rows:auto auto;gap:9px;align-items:start}
+.top5>:first-child{grid-row:1/3}
+.top5 .tile .pw{margin:0}.top5 .tile .cv{border-radius:12px;overflow:hidden}
+.top5 .tile .t,.top5 .tile .a{display:none}
+.top5 .plaque{left:6px;top:6px;bottom:auto;transform:none;width:22px;height:22px;font-size:11px}
 .top5>.tile:first-child .cv{border-radius:16px}
-.top5>.tile:first-child .t{font-size:17px;font-weight:800;text-align:center;margin-top:20px;letter-spacing:-.02em}
-.top5>.tile:first-child .a{display:block;text-align:center;font-size:14px;color:var(--dim);margin:2px 0 0}
-.top5>.tile:first-child .plaque{width:34px;height:34px;bottom:-16px;font-size:16px}
-.top5>.tile:first-child .pw{margin-bottom:6px}
-.top5>.tile:first-child.m1 .cv{box-shadow:0 0 0 3px var(--onyx),0 0 0 4.5px var(--gold),0 22px 44px -18px color-mix(in srgb,var(--gold) 60%,transparent)}
+.top5>.tile:first-child .plaque{left:9px;top:9px;width:30px;height:30px;font-size:15px}
+.top5>.tile:first-child .t,.top5>.tile:first-child .a{display:block;position:absolute;left:12px;right:12px;margin:0;color:#fff;text-align:left;z-index:2;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px #0009}
+.top5>.tile:first-child .t{bottom:28px;font-size:15px;font-weight:800;letter-spacing:-.02em}
+.top5>.tile:first-child .a{bottom:11px;font-size:12.5px;color:#ffffffc4}
+.top5>.tile:first-child .pw::after{content:"";position:absolute;inset:0;border-radius:16px;background:linear-gradient(180deg,#0000 52%,#000000c4);pointer-events:none}
+.top5>.tile:first-child.m1 .cv{box-shadow:0 0 0 2px var(--onyx),0 0 0 3.5px var(--gold),0 18px 36px -18px color-mix(in srgb,var(--gold) 60%,transparent)}
 .top5>.slot:first-child{font-size:30px;border-radius:16px}
+.top5 .slot{border-radius:12px}
 .slot{text-decoration:none}
 .top5 .tile.lift{transition:none}
 .top5.sorting .tile .t,.top5.sorting .tile .a{opacity:0;transition:opacity .15s}
-.top5 .plaque{transition:transform .35s var(--ease)}.top5 .tile.lift .plaque{transition:none}
+.top5 .plaque{transition:transform .35s var(--ease);transform-origin:0 0}.top5 .tile.lift .plaque{transition:none}
+.sgpage,.sgpage~h2,.sgpage~.grid,.sgpage~p{animation:sgIn .42s cubic-bezier(.2,.8,.2,1) both}.sgpage~h2{animation-delay:30ms}.sgpage~p{animation-delay:50ms}.sgpage~.grid{animation-delay:70ms}
+.sgs{animation:sgIn .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sgIn{from{opacity:0;transform:translateY(10px)}}
 @media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
 </style>
 </head>
@@ -627,7 +642,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 45;
+const BUILD = 46;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -903,10 +918,10 @@ const search = () => `<h1>Search</h1><label class="search"><svg viewBox="0 0 24 
 const results = () => { const s = q.trim().toLowerCase();
   const gl = sgList(), G = gl.find(g => g.k === sG);
   if (!s && !G) return `<h2>Browse by genre <small>Most popular first</small></h2><div class="sgs">${gl.map((g, i) => { const c1 = sgColor(i / Math.max(1, gl.length - 1)), c2 = sgColor(Math.min(1, (i + 1.2) / Math.max(1, gl.length - 1))), open = sOpen.has(g.k);
-    return `<div class="sg${open ? " open" : ""}" style="--c1:${c1};--c2:${c2}"><div class="sgbar"><button class="sgname" data-sg="${g.k}"><b>${esc(g.l)}</b><small>${g.n.toLocaleString()} albums${g.subs.length ? ` · ${g.subs.length} subgenres` : ""}</small></button>${g.subs.length ? `<button class="sgplus" data-sgo="${g.k}" aria-expanded="${open}" aria-label="${open ? "Hide" : "Show"} ${esc(g.l)} subgenres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>` : ""}</div>${open ? `<div class="sgsubs"><button class="sgsub all" data-sg="${g.k}">All ${esc(g.l)}<i>${g.n}</i></button>${g.subs.map(([f, n]) => `<button class="sgsub" data-sg="${g.k}" data-sub="${esc(f)}">${esc(titleCase(f))}<i>${n}</i></button>`).join("")}</div>` : ""}</div>`; }).join("")}</div>`;
+    return `<div class="sg${open ? " open" : ""}" style="--c1:${c1};--c2:${c2}"><div class="sgbar"><button class="sgname" data-sg="${g.k}"><b>${esc(g.l)}</b><small>${g.n.toLocaleString()} albums${g.subs.length ? ` · ${g.subs.length} subgenres` : ""}</small></button>${g.subs.length ? `<button class="sgplus" data-sgo="${g.k}" aria-expanded="${open}" aria-label="${open ? "Hide" : "Show"} ${esc(g.l)} subgenres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>` : ""}</div>${g.subs.length ? `<div class="sgx"><div class="sgin"><div class="sgsubs"><button class="sgsub all" data-sg="${g.k}" tabindex="${open ? 0 : -1}">All ${esc(g.l)}<i>${g.n}</i></button>${g.subs.map(([f, n], j) => `<button class="sgsub" style="--j:${Math.min(j + 1, 14)}" data-sg="${g.k}" data-sub="${esc(f)}" tabindex="${open ? 0 : -1}">${esc(titleCase(f))}<i>${n}</i></button>`).join("")}</div></div></div>` : ""}</div>`; }).join("")}</div>`;
   const list = A.filter(a => (!G || inSG(a, G.k)) && (!sSub || featOf(a).includes(sSub)) && (!s || hay(a).includes(s))).sort((a, b) => b.r - a.r);
   const genres = G && !sSub ? G.subs.slice(0, 8).map(x => titleCase(x[0])) : [];
-  return `<div id="sart">${!G ? sartHtml() : ""}</div>${G ? `<div class="sghead" style="--c1:${sgColor(gl.indexOf(G) / Math.max(1, gl.length - 1))}"><button class="sgback" data-sgback="1" aria-label="Back to all genres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${sSub ? esc(G.l) : "All genres"}</button></div>` : ""}<h2>${G ? esc(sSub ? titleCase(sSub) : G.l) : q.trim().length >= 2 ? "In your crate" : "Results"} <small>${list.length} albums</small></h2>${genres.length > 1 ? `<p class="muted" style="margin-top:-6px">${esc(genres.join(" · "))}</p>` : ""}
+  return `<div id="sart">${!G ? sartHtml() : ""}</div>${G ? `<div class="sghead sgpage" style="--c1:${sgColor(gl.indexOf(G) / Math.max(1, gl.length - 1))}"><button class="sgback" data-sgback="1" aria-label="Back to all genres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${sSub ? esc(G.l) : "All genres"}</button></div>` : ""}<h2>${G ? esc(sSub ? titleCase(sSub) : G.l) : q.trim().length >= 2 ? "In your crate" : "Results"} <small>${list.length} albums</small></h2>${genres.length > 1 ? `<p class="muted" style="margin-top:-6px">${esc(genres.join(" · "))}</p>` : ""}
   ${list.length ? `<div class="grid">${list.slice(0, sLim).map(a => tile(a, "AOTY " + a.r)).join("")}</div>${list.length > sLim ? `<button class="btn wide" id="smore" style="width:100%;margin-top:18px">Show more · ${list.length - sLim} left</button>` : ""}` : `<div class="empty">Nothing in the crate matches “${esc(q)}”.</div>`}`; };
 
 // ---------- Profile ----------
@@ -1363,7 +1378,9 @@ $("view").addEventListener("click", e => {
   if (el.dataset.fyg) { const x = $("view").querySelector(".fytabs")?.scrollLeft ?? 0, nx = $("view").querySelector(".nichetabs")?.scrollLeft ?? 0; fyGenre = el.dataset.fyg; fyNiche = fyGenre.startsWith("n:"); requestAnimationFrame(() => { const nt = $("view").querySelector(".nichetabs"); if (nt) nt.scrollLeft = nx; }); render(); const tb = $("view").querySelector(".fytabs"); if (tb) tb.scrollLeft = x; window.scrollTo({ top: 0, behavior: "smooth" }); return; }
   if (el.id === "frefresh") { refreshFeed(true); return; }
   if (el.dataset.a != null) return openSheet(albumAt(el.dataset.a));
-  if (el.dataset.sgo) { const k = el.dataset.sgo; sOpen.has(k) ? sOpen.delete(k) : sOpen.add(k); const y = scrollY; $("results").innerHTML = results(); scrollTo(0, y); return; }
+  if (el.dataset.sgo) { const k = el.dataset.sgo, on = !sOpen.has(k), card = el.closest(".sg"); on ? sOpen.add(k) : sOpen.delete(k);
+    card.classList.toggle("open", on); el.setAttribute("aria-expanded", on); el.setAttribute("aria-label", `${on ? "Hide" : "Show"} subgenres`); card.querySelectorAll(".sgsub").forEach(b => b.tabIndex = on ? 0 : -1);
+    if (on) setTimeout(() => { const r = card.getBoundingClientRect(), lim = innerHeight - 110; if (r.bottom > lim) scrollBy({ top: Math.min(r.bottom - lim, r.top - 90), behavior: "smooth" }); }, 200); return; }
   if (el.dataset.sg) { sG = el.dataset.sg; sSub = el.dataset.sub || null; sLim = 90; sBrowseY = scrollY; render(); scrollTo(0, 0); return; }
   if (el.dataset.sgback) { if (sSub) { sSub = null; sLim = 90; render(); scrollTo(0, 0); } else { sG = null; sSub = null; sLim = 90; render(); scrollTo(0, sBrowseY); } return; }
   if (el.id === "smore") { sLim += 90; const y = scrollY; render(); scrollTo(0, y); return; }
@@ -1438,7 +1455,7 @@ const orderFor = d => { const o = S.top.slice(); const [k] = o.splice(d.from, 1)
 // each spot keeps its own size, so an album moving into No. 1 grows and the one leaving it shrinks
 const spotT = (R, i, ni) => ni < 0 || ni === i ? "" : `translate(${R[ni].left - R[i].left}px,${R[ni].top - R[i].top}px) scale(${R[ni].width / R[i].width})`;
 // keep the number badge its real size while the album around it grows or shrinks
-const plaqueT = (i, ni, s) => { const want = ni === 0 ? 34 : 24, own = i === 0 ? 34 : 24; return `translateX(-50%) scale(${(want / own / s).toFixed(3)})`; };
+const plaqueT = (i, ni, s) => { const want = ni === 0 ? 30 : 22, own = i === 0 ? 30 : 22; return `scale(${(want / own / s).toFixed(3)})`; };
 const paintT5 = d => { const o = orderFor(d);
   d.tiles.forEach((el, i) => { const k = S.top[i], ni = o.indexOf(k), pl = el.querySelector(".plaque");
     for (let m = 1; m <= 5; m++) el.classList.toggle("m" + m, ni === m - 1);
