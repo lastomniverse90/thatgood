@@ -329,7 +329,8 @@ footer{color:var(--dim);font-size:13px;text-align:center;margin-top:36px}
 html{min-height:100%;overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .sheet,#view{touch-action:pan-y}
 .shelf,.fams,.hs,.follows{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
-.av{position:relative}.av img.dz{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fadein .35s ease}
+.acount{margin:14px 0 0;font-size:12px;color:var(--soft);letter-spacing:.02em}.amore{display:flex;justify-content:center;gap:6px;padding:22px 0 8px}.amore span{width:6px;height:6px;border-radius:50%;background:var(--soft);opacity:.35;animation:amore 1s ease-in-out infinite}.amore span:nth-child(2){animation-delay:.15s}.amore span:nth-child(3){animation-delay:.3s}@keyframes amore{50%{opacity:1;transform:translateY(-3px)}}
+.av{position:relative}.av img.dz{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:fadein .35s ease}.av img.dz.in{animation:none}
 @keyframes fadein{from{opacity:0}}
 .av.xs{width:24px;height:24px;font-size:0;margin-right:7px;box-shadow:0 0 0 1px var(--line)}.av.xs:not(:has(img)){display:none}
 /* My Albums and My Artists */
@@ -671,7 +672,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 51;
+const BUILD = 52;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1170,27 +1171,46 @@ const actTab = () => { const m = activity(), d = today(), begin = Math.min(d, S.
 // Deezer only answers web pages through JSONP (a script), so its script runs in a sealed frame that can't see this app or its saved data; only the search results come back
 const deezer = (() => { let fr = null, ready = null, n = 0; const wait = new Map();
   const boot = () => ready ??= new Promise(res => { fr = document.createElement("iframe"); fr.setAttribute("sandbox", "allow-scripts"); fr.hidden = true; fr.setAttribute("aria-hidden", "true"); fr.tabIndex = -1;
-    fr.srcdoc = `<!DOCTYPE html><script>addEventListener("message",function(e){var m=e.data||{};if(typeof m.q!=="string")return;var cb="c"+m.id,s=document.createElement("script"),t;function done(d){clearTimeout(t);delete window[cb];s.remove();parent.postMessage({dz:1,id:m.id,d:d},"*")}window[cb]=function(d){done(d)};s.onerror=function(){done(null)};t=setTimeout(function(){done(null)},8000);s.src="https://api.deezer.com/search/artist?limit=6&output=jsonp&callback="+cb+"&q="+encodeURIComponent(m.q);document.head.appendChild(s)});parent.postMessage({dz:1,ready:1},"*")<\/script>`;
+    fr.srcdoc = `<!DOCTYPE html><script>addEventListener("message",function(e){var m=e.data||{};if(typeof m.q!=="string")return;var k=m.k==="album"?"album":"artist";var cb="c"+m.id,s=document.createElement("script"),t;function done(d){clearTimeout(t);delete window[cb];s.remove();parent.postMessage({dz:1,id:m.id,d:d},"*")}window[cb]=function(d){done(d)};s.onerror=function(){done(null)};t=setTimeout(function(){done(null)},8000);s.src="https://api.deezer.com/search/"+k+"?limit=6&output=jsonp&callback="+cb+"&q="+encodeURIComponent(m.q);document.head.appendChild(s)});parent.postMessage({dz:1,ready:1},"*")<\/script>`;
     addEventListener("message", e => { if (!fr || e.source !== fr.contentWindow || !e.data?.dz) return; if (e.data.ready) return res(); const w = wait.get(e.data.id); if (w) { wait.delete(e.data.id); w(e.data.d); } });
     document.body.append(fr); });
-  return async q => { await Promise.race([boot(), new Promise((_, rej) => setTimeout(() => rej(new Error("frame")), 6000))]); const id = ++n;
-    return new Promise(res => { wait.set(id, res); fr.contentWindow.postMessage({ id, q }, "*"); setTimeout(() => { if (wait.has(id)) { wait.delete(id); res(null); } }, 10000); }); }; })();
+  return async (q, k = "artist") => { await Promise.race([boot(), new Promise((_, rej) => setTimeout(() => rej(new Error("frame")), 6000))]); const id = ++n;
+    return new Promise(res => { wait.set(id, res); fr.contentWindow.postMessage({ id, q, k }, "*"); setTimeout(() => { if (wait.has(id)) { wait.delete(id); res(null); } }, 10000); }); }; })();
 const PICK = "thatgood-artist-pics"; let PIC = {}; try { PIC = JSON.parse(localStorage.getItem(PICK) || "{}"); } catch {}
+// Build 52: forget old "no photo" answers once, since many came from lookups that failed or were rate limited
+if (!localStorage.getItem("thatgood-pics-v2")) { for (const k in PIC) if (!PIC[k][0]) delete PIC[k]; try { localStorage.setItem(PICK, JSON.stringify(PIC)); localStorage.setItem("thatgood-pics-v2", "1"); } catch {} }
+const keepPics = () => { try { localStorage.setItem(PICK, JSON.stringify(PIC)); } catch {} };
 const picOf = name => { const c = PIC[norm(name)]; return c && c[0] ? c[0] : null; };
-const picFresh = name => { const c = PIC[norm(name)]; return c && Date.now() - c[1] < (c[0] ? 30 : 7) * DAY; };
+const picFresh = name => { const c = PIC[norm(name)]; return c && Date.now() - c[1] < (c[0] ? 30 : 3) * DAY; };
 const bare = s => norm(s).replace(/^the /, "");
-const PICQ = new Set(); let picBusy = 0;
-const pumpPics = () => { while (picBusy < 3 && PICQ.size) { const name = PICQ.values().next().value; PICQ.delete(name); picBusy++;
-  deezer(name).then(d => { const list = Array.isArray(d?.data) ? d.data : null; if (!list) return; const hit = list.find(x => norm(x.name) === norm(name)) ?? list.find(x => bare(x.name) === bare(name));
-    const url = hit && /^https:\/\/[a-z0-9.-]+\.dzcdn\.net\/images\/artist\/[0-9a-f]{20,}\//.test(hit.picture_xl || "") ? hit.picture_xl : "";
-    PIC[norm(name)] = [url, Date.now()]; try { localStorage.setItem(PICK, JSON.stringify(PIC)); } catch {} if (url) paintPic(name); }, () => {}).finally(() => { picBusy--; pumpPics(); }); } };
-const picImg = url => `<img class="dz" src="${esc(url)}" alt="" loading="lazy" decoding="async">`;
-const paintPic = name => { const url = picOf(name); if (!url) return; for (const el of document.querySelectorAll("[data-pic]")) if (norm(el.dataset.pic) === norm(name) && !el.querySelector("img.dz")) el.insertAdjacentHTML("beforeend", picImg(url)); };
+const DZPIC = /^https:\/\/[a-z0-9.-]+\.dzcdn\.net\/images\/artist\/[0-9a-f]{20,}\//;
+const PICQ = new Set(), PTRY = new Map(), PBAD = new Set(); let picBusy = 0, picLast = 0;
+// Find a photo: the artist search first (also under an alias in brackets), then their best album, which names the artist
+const findPic = async name => { const alias = name.match(/\[([^\]]+)\]/)?.[1], tries = [...new Set([name, alias, name.replace(/\s*\[[^\]]*\]/, "")].filter(Boolean))];
+  let answered = false;
+  for (const q of tries) { const d = await deezer(q); if (!Array.isArray(d?.data)) continue; answered = true;
+    const hit = d.data.find(x => norm(x.name) === norm(q)) ?? d.data.find(x => bare(x.name) === bare(q)); if (hit && DZPIC.test(hit.picture_xl || "")) return hit.picture_xl; }
+  const best = artists().find(v => norm(v.name) === norm(name))?.best;
+  if (best) { const d = await deezer(`${name} ${best.title}`, "album"); if (Array.isArray(d?.data)) { answered = true; const n = bare(name);
+    const hit = d.data.map(x => x.artist).find(x => x && (bare(x.name) === n || bare(x.name).startsWith(n + " ") || n.startsWith(bare(x.name) + " ")));
+    if (hit && DZPIC.test(hit.picture_xl || "")) return hit.picture_xl; } }
+  if (!answered) throw new Error("dz"); return ""; };
+// Three lookups at a time, spaced out so Deezer never rate limits us; a failed lookup tries again (up to 4 times) instead of giving up
+const pumpPics = () => { while (picBusy < 3 && PICQ.size) { const wait = picLast + 220 - Date.now(); if (wait > 0) { setTimeout(pumpPics, wait); return; }
+  const name = PICQ.values().next().value; PICQ.delete(name); picBusy++; picLast = Date.now();
+  findPic(name).then(url => { PIC[norm(name)] = [url, Date.now()]; keepPics(); if (url) paintPic(name); },
+    () => { const n = (PTRY.get(name) ?? 0) + 1; PTRY.set(name, n); if (n < 4) setTimeout(() => { PICQ.add(name); pumpPics(); }, 1500 * n); })
+    .finally(() => { picBusy--; pumpPics(); }); } };
+const picUrl = url => url.replace("/1000x1000-", "/500x500-");
+// A photo we already know goes in at once (no fade, decoded before paint) so coming back to a page never flickers; one that arrives later fades in
+const picImg = (url, now) => `<img class="dz${now ? " in" : ""}" src="${esc(picUrl(url))}" alt="" decoding="${now ? "sync" : "async"}"${now ? "" : ` loading="lazy"`}>`;
+const paintPic = name => { const url = picOf(name); if (!url || PBAD.has(url)) return; for (const el of document.querySelectorAll("[data-pic]")) if (norm(el.dataset.pic) === norm(name) && !el.querySelector("img.dz")) el.insertAdjacentHTML("beforeend", picImg(url)); };
 const fillPics = () => { for (const el of document.querySelectorAll("[data-pic]:not([data-pf])")) { el.dataset.pf = 1; const name = el.dataset.pic; if (!name) continue;
-  const url = picOf(name); if (url && !el.querySelector("img.dz")) el.insertAdjacentHTML("beforeend", picImg(url)); if (!picFresh(name)) PICQ.add(name); } pumpPics(); };
-let picT = 0; new MutationObserver(() => { clearTimeout(picT); picT = setTimeout(fillPics, 30); }).observe(document.body, { childList: true, subtree: true });
-// A photo that fails to load falls back to the cover or the initial underneath
-document.addEventListener("error", e => { const im = e.target; if (im?.classList?.contains("dz")) { const n = im.closest("[data-pic]")?.dataset.pic; if (n) PIC[norm(n)] = ["", Date.now()]; im.remove(); } }, true);
+  const url = picOf(name); if (url && !el.querySelector("img.dz") && !PBAD.has(url)) el.insertAdjacentHTML("beforeend", picImg(url, true)); if (!picFresh(name) && !PTRY.has(name)) PICQ.add(name); } pumpPics(); };
+// Runs as a microtask right after any render, before the screen paints
+let picQ = false; new MutationObserver(() => { if (picQ) return; picQ = true; queueMicrotask(() => { picQ = false; fillPics(); }); }).observe(document.body, { childList: true, subtree: true });
+// A photo that fails to load falls back to the cover underneath for now, and is looked up again next time
+document.addEventListener("error", e => { const im = e.target; if (im?.classList?.contains("dz")) { const n = im.closest("[data-pic]")?.dataset.pic; const c = n && PIC[norm(n)]; if (c?.[0]) { PBAD.add(c[0]); c[1] = 0; keepPics(); } im.remove(); } }, true);
 
 // ---------- artists: follow them, read their whole discography, see what's new ----------
 const DLXT = /[(\[][^)\]]*(deluxe|edition|version|remaster|expanded|bonus|anniversary|extended)[^)\]]*[)\]]/i;
@@ -1273,15 +1293,18 @@ const artists = () => ARTS ??= (() => { const m = new Map(); for (const a of A) 
   for (const v of m.values()) { v.albums.sort((x, y) => y.r - x.r); v.best = v.albums[0]; v.cover = v.albums.find(a => a.art) ?? null; } return [...m.values()]; })();
 const followedName = name => { const n = norm(name), id = AID[name]; return !!(id && S.follow?.[id]) || Object.values(S.follow ?? {}).some(v => norm(v.name) === n); };
 const followIdOf = name => { const id = AID[name]; if (id && S.follow?.[id]) return id; const n = norm(name); return Object.entries(S.follow ?? {}).find(([, v]) => norm(v.name) === n)?.[0] ?? null; };
+// Artists you follow leave these lists, except ones you followed on the page you're looking at: they stay, marked Following, until you leave it
+const artKeep = new Set();
+const showArt = v => !followedName(v.name) || artKeep.has(norm(v.name));
 // Top artists: the strongest catalogues by AOTY user score, a deep run of great albums counting for more than one hit
 const topArtists = () => artists().map(v => { const r = v.albums.slice(0, 3).map(a => a.r), avg = r.reduce((x, y) => x + y, 0) / r.length; return { ...v, score: avg + 1.6 * Math.min(v.albums.length, 5), avg: Math.round(avg) }; })
   .filter(v => v.cover).sort((x, y) => y.score - x.score);
 // Suggested: artists your ratings point to (last 2 weeks counting most), plus ones you rated highly but don't follow yet
 const suggestedArtists = () => { const t = tasteOf(today() + 1), liked = new Map();
   for (const [k, v] of Object.entries(S.albums)) if (v.stars >= 4 || v.saved || v.later) { const a = BYK.get(k); if (a) liked.set(norm(a.artist), Math.max(liked.get(norm(a.artist)) ?? 0, v.stars ?? 3.5)); }
-  if (!t.mass) return topArtists().filter(v => !followedName(v.name)).map(v => ({ ...v, why: `AOTY ${v.avg} average` }));
+  if (!t.mass) return topArtists().filter(showArt).map(v => ({ ...v, why: `AOTY ${v.avg} average` }));
   const g = Object.entries(t.g).filter(([, w]) => w > 0).sort((x, y) => y[1] - x[1]).map(([f]) => f);
-  return artists().filter(v => v.cover && !followedName(v.name)).map(v => { const w = Math.max(...v.albums.slice(0, 4).map(a => weightOf(t, a))), mine2 = liked.get(norm(v.name));
+  return artists().filter(v => v.cover && showArt(v)).map(v => { const w = Math.max(...v.albums.slice(0, 4).map(a => weightOf(t, a))), mine2 = liked.get(norm(v.name));
       const share = g.find(f => v.albums.some(a => featOf(a).includes(f))); return { ...v, score: w + (mine2 ? .25 + mine2 / 20 : 0) + .02 * (v.best.r - 80) / 10, why: mine2 ? `You rated them ${starsTxt(mine2)}` : share ? `Because you like ${titleCase(share)}` : "Fits your taste" }; })
     .filter(v => v.score > 0).sort((x, y) => y.score - x.score); };
 const artCard = (v, why) => { const on = followedName(v.name); return `<div class="acard"><button class="acv" data-aname="${esc(v.name)}" data-ahint="${v.best.i}" aria-label="${esc(v.name)}: discography"><span class="av" data-pic="${esc(v.name)}">${v.cover ? `<img src="${esc(src(v.cover))}" alt="" loading="lazy">` : esc(v.name.charAt(0))}</span></button>
@@ -1289,17 +1312,24 @@ const artCard = (v, why) => { const on = followedName(v.name); return `<div clas
 const artRow = (v, why, n) => { const on = followedName(v.name); return `<div class="arow">${n ? `<span class="arank">${n}</span>` : ""}<button class="aname" data-aname="${esc(v.name)}" data-ahint="${v.best.i}">${avatar(v.cover ? src(v.cover) : "", v.name)}<span><b>${esc(v.name)}</b><small>${esc(why)}</small></span></button><button class="fbtn ${on ? "on" : ""}" data-fname="${esc(v.name)}" data-fa="${v.best.i}">${on ? "Following" : "Follow"}</button></div>`; };
 const ART_VIEWS = { suggested: ["Suggested artists", "Picked from your ratings, with the last 2 weeks counting most. Follow to get their new releases here."], top: ["Top artists", "The strongest catalogues by AOTY user score: a run of great albums counts for more than one hit."] };
 const newView = () => { const [t, v] = location.hash.slice(1).split("/"); return t === "new" && ART_VIEWS[v] ? v : null; };
-const artShelves = () => { const sg = suggestedArtists().slice(0, 14), tp = topArtists().slice(0, 14), more = h => `<a class="hmore" href="#new/${h}">View all</a>`;
+const artShelves = () => { const sg = suggestedArtists().slice(0, 14), tp = topArtists().filter(showArt).slice(0, 14), more = h => `<a class="hmore" href="#new/${h}">View all</a>`;
   return `${sg.length ? `<h2>Suggested artists ${more("suggested")}</h2><div class="ashelf">${sg.map(v => artCard(v, v.why)).join("")}</div>` : ""}
   <h2>Top artists ${more("top")}</h2><div class="ashelf">${tp.map((v, i) => artCard(v, `No. ${i + 1} · AOTY ${v.avg}`)).join("")}</div>`; };
-const artViewPage = v => { const [title, sub] = ART_VIEWS[v], list = (v === "top" ? topArtists().map((x, i) => [x, `${x.albums.length} album${x.albums.length === 1 ? "" : "s"} · AOTY ${x.avg}`, i + 1]) : suggestedArtists().map(x => [x, x.why, 0])).slice(0, 100);
+// View all: every artist, no cap. Rows come in 40 at a time as you scroll toward the end
+const ART_PAGE = 40; let artList = null;
+const artBuild = v => v === "top" ? topArtists().filter(showArt).map((x, i) => [x, `${x.albums.length} album${x.albums.length === 1 ? "" : "s"} · AOTY ${x.avg}`, i + 1]) : suggestedArtists().map(x => [x, x.why, 0]);
+const artViewPage = v => { const [title, sub] = ART_VIEWS[v], list = artBuild(v); artList = { v, list, n: Math.min(list.length, artList?.v === v ? artList.n : ART_PAGE) };
   return `<button class="backlink" id="artback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>New</button><h1 style="margin-top:6px">${title}</h1><p class="muted" style="margin:-4px 0 0">${sub}</p>
-  <div class="alist" style="margin-top:16px">${list.map(([x, why, n]) => artRow(x, why, n)).join("")}</div><footer>Build ${BUILD}</footer>`; };
+  <p class="acount">${list.length.toLocaleString()} artists</p><div class="alist" id="alist">${list.slice(0, artList.n).map(([x, why, n]) => artRow(x, why, n)).join("")}</div>${artList.n < list.length ? `<div class="amore" id="amore" aria-hidden="true"><span></span><span></span><span></span></div>` : ""}<footer>Build ${BUILD}</footer>`; };
+const artMore = () => { const box = $("alist"); if (!box || !artList) return; const { list, n } = artList, next = list.slice(n, n + ART_PAGE);
+  box.insertAdjacentHTML("beforeend", next.map(([x, why, k]) => artRow(x, why, k)).join("")); artList.n = n + next.length; if (artList.n >= list.length) { $("amore")?.remove(); $("amore-btn")?.remove(); } };
+const artIO = "IntersectionObserver" in window ? new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { artMore(); const el = $("amore"); if (el) { artIO.unobserve(el); requestAnimationFrame(() => artIO.observe(el)); } } }, { rootMargin: "0px 0px 900px 0px" }) : null;
+const armArtMore = () => { const el = $("amore"); if (el) artIO ? artIO.observe(el) : el.replaceWith(Object.assign(document.createElement("button"), { className: "fbtn", id: "amore-btn", textContent: "Show more" })); };
 let followBusy = new Set();
 const followByName = async (name, a, btn) => { if (followBusy.has(name)) return; const cur = followIdOf(name);
   if (cur) { toggleFollow(cur, S.follow[cur].name, ""); return paintFollow(name); }
   followBusy.add(name); document.querySelectorAll(`[data-fname="${CSS.escape(name)}"]`).forEach(b => { b.textContent = "…"; b.disabled = true; });
-  try { const id = await artistIdFor(name, a); if (!id) throw 0; toggleFollow(id, name, a?.art && !a.x ? "" : a?.art ?? ""); }
+  try { const id = await artistIdFor(name, a); if (!id) throw 0; artKeep.add(norm(name)); toggleFollow(id, name, a?.art && !a.x ? "" : a?.art ?? ""); }
   catch { toast("Couldn't find " + name + " on Apple Music"); }
   finally { followBusy.delete(name); paintFollow(name); } };
 const paintFollow = name => { const on = followedName(name); document.querySelectorAll(`[data-fname="${CSS.escape(name)}"]`).forEach(b => { b.disabled = false; b.classList.toggle("on", on); b.textContent = on ? "Following" : "Follow"; }); };
@@ -1389,7 +1419,7 @@ const dismissSheet = (fromY = 0) => { const sh = $("sheet"), sc = $("scrim"); if
   const go = sh.animate([{ transform: `translateY(${from}px)` }, { transform: `translateY(${h}px)` }], T);
   sc.animate([{ backgroundColor: getComputedStyle(sc).backgroundColor }, { backgroundColor: "rgba(0,0,0,0)" }], T);
   go.finished.catch(() => {}).then(() => { if (tok !== closeTok) return; closeSheet(); sh.getAnimations().forEach(a => a.cancel()); sc.getAnimations().forEach(a => a.cancel()); sh.style.transition = ""; sh.style.transform = ""; delete sh.dataset.closing; }); };
-const closeSheet = () => { flushReview(); open = null; artistOf = null; swapOpen = false; $("scrim").hidden = true; $("sheet").classList.remove("full"); $("sheet").style.transform = ""; render(); unlockPage(); };
+const closeSheet = () => { flushReview(); artKeep.clear(); open = null; artistOf = null; swapOpen = false; $("scrim").hidden = true; $("sheet").classList.remove("full"); $("sheet").style.transform = ""; render(); unlockPage(); };
 // Going full page (and back) glides: the sheet grows to the top while the cover slides and scales into place
 const setFull = (on, fromDy = 0) => { const sh = $("sheet"), was = sh.classList.contains("full"); sh.style.transition = "none"; sh.style.transform = ""; void sh.offsetHeight; sh.style.transition = "";
   if (was === on || still.matches || !sh.animate) { sh.classList.toggle("full", on); $("grab")?.setAttribute("aria-label", on ? "Shrink to half page" : "Expand to full page"); if (!on) sh.scrollTop = 0; return; }
@@ -1475,12 +1505,12 @@ addEventListener("focusout", e => { if (e.target.matches?.("input,textarea")) se
 let shownTab = null;
 const render = () => { if (drag?.moved) { renderLater = true; return; } const t = tabOf(); const cx = t === shownTab ? $("car")?.scrollLeft ?? 0 : 0; $("view").classList.toggle("enter", t !== shownTab); shownTab = t; $("view").innerHTML = TABS[t](); const car = $("car"); if (car) { car.scrollLeft = cx; carSync(car); }
   document.querySelectorAll(".tab").forEach(b => b.dataset.tab === t ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")); moveLens();
-  const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth;
+  const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; armArtMore();
   if (t === "new") { setTimeout(markSeen, 1500); if (!Object.keys(REL).length || Object.values(REL).some(v => Date.now() - v.t > 36e5)) refreshFeed(); } badge();
   const img = document.querySelector("#hero img"); if (img) { const tint = () => { try { const c = document.createElement("canvas"); c.width = c.height = 8; const x = c.getContext("2d"); x.drawImage(img, 0, 0, 8, 8);
       const p = x.getImageData(0, 0, 8, 8).data; let r = 0, g = 0, b = 0; for (let i = 0; i < p.length; i += 4) { r += p[i]; g += p[i + 1]; b += p[i + 2]; }
       $("hero").style.setProperty("--hero", `rgb(${r / 64 | 0},${g / 64 | 0},${b / 64 | 0})`); } catch {} }; img.complete ? tint() : img.addEventListener("load", tint, { once: true }); } };
-addEventListener("hashchange", () => { if (!$("scrim").hidden) closeSheet(); pView = viewOf(); if (!pView) pPushed = false; window.scrollTo(0, 0); render(); if (tabOf() === "profile" && !pView && pScroll != null) { window.scrollTo(0, pScroll); pScroll = null; } else if (tabOf() !== "profile") pScroll = null; const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; });
+addEventListener("hashchange", () => { artKeep.clear(); artList = null; if (!$("scrim").hidden) closeSheet(); pView = viewOf(); if (!pView) pPushed = false; window.scrollTo(0, 0); render(); if (tabOf() === "profile" && !pView && pScroll != null) { window.scrollTo(0, pScroll); pScroll = null; } else if (tabOf() !== "profile") pScroll = null; const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; });
 document.querySelector(".tabs").addEventListener("click", e => { if (skipTab) return; const b = e.target.closest(".tab"); if (b) { if (tabOf() === b.dataset.tab) retap(); else location.hash = b.dataset.tab; } });
 let editing = false, noClick = false, drag = null, typeT = 0;
 $("view").addEventListener("click", e => {
@@ -1511,6 +1541,7 @@ $("view").addEventListener("click", e => {
   if (el.dataset.follow) { const y = scrollY; toggleFollow(el.dataset.follow, el.dataset.name, ""); render(); scrollTo(0, y); return; }
   if (el.dataset.artist) return openArtist({ name: el.dataset.name, id: el.dataset.artist, from: null, more: {} });
   if (el.dataset.fname) return followByName(el.dataset.fname, el.dataset.fa != null ? albumAt(el.dataset.fa) : null, el);
+  if (el.id === "amore-btn") return artMore();
   if (el.id === "artback") { if (history.length > 1) history.back(); else location.replace("#new"); return; }
   if (el.dataset.aname && el.dataset.ahint != null) return openArtist({ name: el.dataset.aname, id: AID[el.dataset.aname] ?? null, from: null, hint: albumAt(el.dataset.ahint), more: {} });
   if (el.dataset.aname) return openArtist({ name: el.dataset.aname, id: AID[el.dataset.aname] ?? null, from: el.dataset.a2 != null ? albumAt(el.dataset.a2) : null, more: {} });

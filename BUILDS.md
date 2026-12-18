@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 52 · Dec 18, 2026
+- Endless artist lists, followed artists leave lists, no photo flicker, reliable artist photos
+
 ## Build 51 · Dec 18, 2026
 - Suggested and Top artists on New, with View all lists and one-tap follow
 
