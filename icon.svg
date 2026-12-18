@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5b5b"/>
+      <stop offset="1" stop-color="#c4122f"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g fill="#fff" transform="translate(4 26)">
+    <!-- horns -->
+    <path d="M197 172 C176 152 162 128 162 92 C182 116 210 140 240 162 Z"/>
+    <path d="M392 132 C412 110 424 86 426 52 C408 80 380 106 350 138 Z"/>
+    <!-- beam -->
+    <path d="M196 170 L392 128 L392 182 L196 224 Z"/>
+    <!-- stems -->
+    <rect x="196" y="190" width="22" height="182"/>
+    <rect x="370" y="150" width="22" height="182"/>
+    <!-- heads -->
+    <ellipse cx="166" cy="376" rx="56" ry="42" transform="rotate(-22 166 376)"/>
+    <ellipse cx="340" cy="336" rx="56" ry="42" transform="rotate(-22 340 336)"/>
+  </g>
+</svg>
