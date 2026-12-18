@@ -667,7 +667,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .mini span:not(.av){font-size:10.5px;font-weight:600;color:var(--soft);max-width:56px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mall .av{background:transparent;border:1.5px dashed var(--line);box-shadow:none;color:var(--soft);font-size:22px;font-weight:500}
 .mplus{position:absolute;top:28px;right:2px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:15px;font-weight:800;line-height:1;box-shadow:0 0 0 2px var(--card);transition:transform .15s,background .2s}
-.mplus::before{content:"+"}.mplus.on{background:var(--acc);color:var(--acc-ink)}.mplus.on::before{content:"✓";font-size:11px}.mplus:active{transform:scale(.85)}
+.mplus::before{content:"+"}.mplus.on{background:var(--acc);color:var(--acc-ink)}.mplus.on::before{content:"✓";font-size:11px}.mplus:active{transform:scale(.85)}.mplus.busy{animation:mbusy .8s ease-in-out infinite}@keyframes mbusy{50%{transform:scale(.8);opacity:.6}}
 .adock .ashelf{margin:10px 0 0;padding:0 14px 4px;scroll-padding-inline:14px;animation:fadein .25s ease}
 .adock .acard{background:var(--bg)}
 .dmore{display:block;text-align:center;margin:8px 0 2px;font-size:13px}
@@ -689,6 +689,13 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .hg3 .c.lit{animation:trail .9s cubic-bezier(.2,.7,.3,1);z-index:1}
 @keyframes trail{0%{background-color:var(--acc);box-shadow:0 0 0 1.5px var(--acc),0 0 16px 2px color-mix(in srgb,var(--acc) 80%,transparent);transform:scale(1.22)}35%{box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 70%,transparent),0 0 12px color-mix(in srgb,var(--acc) 45%,transparent);transform:scale(1.08)}}
 @media(prefers-reduced-motion:reduce){.tcur,.tab svg{transition:opacity .2s}.hg3 .c.lit{animation:none}}
+
+/* follow flourish */
+.ffx{position:fixed;z-index:30;width:0;height:0;pointer-events:none}
+.ffx .ring{position:absolute;left:calc(var(--w) / -2);top:calc(var(--h) / -2);width:var(--w);height:var(--h);border-radius:var(--rr);box-shadow:0 0 0 2px var(--acc);animation:ffring .6s cubic-bezier(.2,.7,.3,1) forwards}
+.ffx .spk{position:absolute;left:-2.5px;top:-2.5px;width:5px;height:5px;border-radius:50%;background:var(--acc);animation:ffspk .55s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes ffring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.35,1.6)}}
+@keyframes ffspk{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--h) / -2 - 16px)) scale(.4)}}
 </style>
 </head>
 <body>
@@ -712,11 +719,11 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 54;
+const BUILD = 55;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
-const A = RAW.map(([title, artist, year, r, n, genre, sound, fam, link, tags, art], i) => ({ i, title, artist, year, r, n, genre, sound, fam: Math.min(fam, 19), link, art, g: String(genre).toLowerCase(), words: String(tags).split(",").map(s => s.trim().toLowerCase()).filter(Boolean), k: artist + "|" + title }));
+const A = RAW.map(([title, artist, year, r, n, genre, sound, fam, link, tags, art, fans], i) => ({ i, title, artist, year, r, n, genre, sound, fam: Math.min(fam, 19), link, art, fans: fans || 0, g: String(genre).toLowerCase(), words: String(tags).split(",").map(s => s.trim().toLowerCase()).filter(Boolean), k: artist + "|" + title }));
 const BYK = new Map(A.map(a => [a.k, a]));
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -1276,9 +1283,18 @@ const artistIdFor = async (name, a) => { if (a?.x && a.artist === name && a.arti
 // Following
 const follows = () => Object.entries(S.follow ?? {}).sort((x, y) => x[1].name.localeCompare(y[1].name));
 const toggleFollow = (id, name, art) => { id = String(id); S.follow = { ...(S.follow ?? {}) };
-  if (S.follow[id]) { delete S.follow[id]; delete REL[id]; keepRel(); toast("Unfollowed " + name); }
-  else { S.follow[id] = { name, at: Date.now(), art: art || "" }; toast("Following " + name + " · their new releases go to New"); refreshFeed(true, [id]); }
-  saveMeta(); badge(); };
+  const on = !S.follow[id];
+  if (!on) { delete S.follow[id]; delete REL[id]; keepRel(); }
+  else { S.follow[id] = { name, at: Date.now(), art: art || "" }; refreshFeed(true, [id]); }
+  saveMeta(); badge(); tick(); requestAnimationFrame(() => followFx(id, name, on)); };
+// Following someone: no message, just a little flourish on the button. It pops, a ring ripples out with a few sparks,
+// and on iPhone you feel a light tap. Unfollowing gives a small, quiet dip
+const tick = (() => { let l = null; return () => { try { if (navigator.vibrate) return navigator.vibrate(8); if (!l) { l = document.createElement("label"); l.hidden = true; const i = document.createElement("input"); i.type = "checkbox"; i.setAttribute("switch", ""); i.tabIndex = -1; l.append(i); document.body.append(l); } l.click(); } catch {} }; })();
+const followFx = (id, name, on) => { if (still.matches) return; const sel = [`[data-fname="${CSS.escape(name)}"]`, `[data-follow="${CSS.escape(String(id))}"]`, artistOf && String(artistOf.id) === String(id) ? "#afollow" : null].filter(Boolean).join(",");
+  for (const b of document.querySelectorAll(sel)) { const r = b.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) continue;
+    b.animate(on ? [{ transform: "scale(1)" }, { transform: "scale(.84)", offset: .2 }, { transform: "scale(1.12)", offset: .55 }, { transform: "scale(.97)", offset: .8 }, { transform: "scale(1)" }] : [{ transform: "scale(1)" }, { transform: "scale(.9)", offset: .4 }, { transform: "scale(1)" }], { duration: on ? 520 : 280, easing: "cubic-bezier(.3,1.4,.5,1)" });
+    if (!on) continue; const fx = document.createElement("div"); fx.className = "ffx"; fx.style.left = r.left + r.width / 2 + "px"; fx.style.top = r.top + r.height / 2 + "px"; fx.style.setProperty("--w", r.width + "px"); fx.style.setProperty("--h", r.height + "px"); fx.style.setProperty("--rr", getComputedStyle(b).borderTopLeftRadius);
+    fx.innerHTML = `<i class="ring"></i>` + Array.from({ length: 6 }, (_, k) => `<i class="spk" style="--a:${k * 60 + 30}deg"></i>`).join(""); document.body.append(fx); setTimeout(() => fx.remove(), 800); } };
 // New releases from the artists you follow: checked when the app opens, kept on this phone
 const RELK = "thatgood-releases"; let REL = {}; try { REL = JSON.parse(localStorage.getItem(RELK) || "{}"); } catch {}
 const keepRel = () => { try { localStorage.setItem(RELK, JSON.stringify(REL)); } catch {} };
@@ -1330,19 +1346,22 @@ const suggest = () => { const seen = new Set(), out = [];
 // Artists to discover: one entry per artist in the crate, ranked two ways
 let ARTS = null;
 const artists = () => ARTS ??= (() => { const m = new Map(); for (const a of A) { if (!a.artist || /various artists/i.test(a.artist)) continue; const k = norm(a.artist); if (!m.has(k)) m.set(k, { name: a.artist, albums: [] }); m.get(k).albums.push(a); }
-  for (const v of m.values()) { v.albums.sort((x, y) => y.r - x.r); v.best = v.albums[0]; v.cover = v.albums.find(a => a.art) ?? null; } return [...m.values()]; })();
+  for (const v of m.values()) { v.albums.sort((x, y) => y.r - x.r); v.best = v.albums[0]; v.cover = v.albums.find(a => a.art) ?? null; v.fans = v.albums[0].fans; } return [...m.values()]; })();
 const followedName = name => { const n = norm(name), id = AID[name]; return !!(id && S.follow?.[id]) || Object.values(S.follow ?? {}).some(v => norm(v.name) === n); };
 const followIdOf = name => { const id = AID[name]; if (id && S.follow?.[id]) return id; const n = norm(name); return Object.entries(S.follow ?? {}).find(([, v]) => norm(v.name) === n)?.[0] ?? null; };
 // Artists you follow leave these lists, except ones you followed on the page you're looking at: they stay, marked Following, until you leave it
 const artKeep = new Set();
 const showArt = v => !followedName(v.name) || artKeep.has(norm(v.name));
-// Top artists: the strongest catalogues by AOTY user score, a deep run of great albums counting for more than one hit
-const topArtists = () => artists().map(v => { const r = v.albums.slice(0, 3).map(a => a.r), avg = r.reduce((x, y) => x + y, 0) / r.length; return { ...v, score: avg + 1.6 * Math.min(v.albums.length, 5), avg: Math.round(avg) }; })
-  .filter(v => v.cover).sort((x, y) => y.score - x.score);
+// Top artists: the most popular, by fans on Deezer (the same artist under two spellings counts once)
+const fansTxt = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "") + "M fans" : n >= 1e3 ? Math.round(n / 1e3) + "K fans" : n + " fans";
+let TOPS = null;
+const topArtists = () => TOPS ??= (() => { const seen = new Set(); return artists().filter(v => v.cover && v.fans > 0).sort((x, y) => y.fans - x.fans || y.best.r - x.best.r)
+  .filter(v => { const k = bare(v.name); if (seen.has(k)) return false; seen.add(k); return true; })
+  .map(v => { const r = v.albums.slice(0, 3).map(a => a.r); return { ...v, avg: Math.round(r.reduce((x, y) => x + y, 0) / r.length) }; }); })();
 // Suggested: artists your ratings point to (last 2 weeks counting most), plus ones you rated highly but don't follow yet
 const suggestedArtists = () => { const t = tasteOf(today() + 1), liked = new Map();
   for (const [k, v] of Object.entries(S.albums)) if (v.stars >= 4 || v.saved || v.later) { const a = BYK.get(k); if (a) liked.set(norm(a.artist), Math.max(liked.get(norm(a.artist)) ?? 0, v.stars ?? 3.5)); }
-  if (!t.mass) return topArtists().filter(showArt).map(v => ({ ...v, why: `AOTY ${v.avg} average` }));
+  if (!t.mass) return topArtists().filter(showArt).map(v => ({ ...v, why: fansTxt(v.fans) }));
   const g = Object.entries(t.g).filter(([, w]) => w > 0).sort((x, y) => y[1] - x[1]).map(([f]) => f);
   return artists().filter(v => v.cover && showArt(v)).map(v => { const w = Math.max(...v.albums.slice(0, 4).map(a => weightOf(t, a))), mine2 = liked.get(norm(v.name));
       const share = g.find(f => v.albums.some(a => featOf(a).includes(f))); return { ...v, score: w + (mine2 ? .25 + mine2 / 20 : 0) + .02 * (v.best.r - 80) / 10, why: mine2 ? `You rated them ${starsTxt(mine2)}` : share ? `Because you like ${titleCase(share)}` : "Fits your taste" }; })
@@ -1350,14 +1369,14 @@ const suggestedArtists = () => { const t = tasteOf(today() + 1), liked = new Map
 const artCard = (v, why) => { const on = followedName(v.name); return `<div class="acard"><button class="acv" data-aname="${esc(v.name)}" data-ahint="${v.best.i}" aria-label="${esc(v.name)}: discography"><span class="av" data-pic="${esc(v.name)}">${v.cover ? `<img src="${esc(src(v.cover))}" alt="" loading="lazy">` : esc(v.name.charAt(0))}</span></button>
   <b>${esc(v.name)}</b><small>${esc(why)}</small><button class="fpill ${on ? "on" : ""}" data-fname="${esc(v.name)}" data-fa="${v.best.i}">${on ? "Following" : "Follow"}</button></div>`; };
 const artRow = (v, why, n) => { const on = followedName(v.name); return `<div class="arow">${n ? `<span class="arank">${n}</span>` : ""}<button class="aname" data-aname="${esc(v.name)}" data-ahint="${v.best.i}">${avatar(v.cover ? src(v.cover) : "", v.name)}<span><b>${esc(v.name)}</b><small>${esc(why)}</small></span></button><button class="fbtn ${on ? "on" : ""}" data-fname="${esc(v.name)}" data-fa="${v.best.i}">${on ? "Following" : "Follow"}</button></div>`; };
-const ART_VIEWS = { suggested: ["Suggested artists", "Picked from your ratings, with the last 2 weeks counting most. Follow to get their new releases here."], top: ["Top artists", "The strongest catalogues by AOTY user score: a run of great albums counts for more than one hit."] };
+const ART_VIEWS = { suggested: ["Suggested artists", "Picked from your ratings, with the last 2 weeks counting most. Follow to get their new releases here."], top: ["Top artists", "The most popular artists, by their fans on Deezer."] };
 const newView = () => { const [t, v] = location.hash.slice(1).split("/"); return t === "new" && ART_VIEWS[v] ? v : null; };
 const artShelves = () => { const sg = suggestedArtists().slice(0, 14), tp = topArtists().filter(showArt).slice(0, 14), more = h => `<a class="hmore" href="#new/${h}">View all</a>`;
   return `${sg.length ? `<h2>Suggested artists ${more("suggested")}</h2><div class="ashelf">${sg.map(v => artCard(v, v.why)).join("")}</div>` : ""}
   <h2>Top artists ${more("top")}</h2><div class="ashelf">${tp.map((v, i) => artCard(v, `No. ${i + 1} · AOTY ${v.avg}`)).join("")}</div>`; };
 // View all: every artist, no cap. Rows come in 40 at a time as you scroll toward the end
 const ART_PAGE = 40; let artList = null;
-const artBuild = v => v === "top" ? topArtists().filter(showArt).map((x, i) => [x, `${x.albums.length} album${x.albums.length === 1 ? "" : "s"} · AOTY ${x.avg}`, i + 1]) : suggestedArtists().map(x => [x, x.why, 0]);
+const artBuild = v => v === "top" ? topArtists().filter(showArt).map((x, i) => [x, fansTxt(x.fans), i + 1]) : suggestedArtists().map(x => [x, x.why, 0]);
 const artViewPage = v => { const [title, sub] = ART_VIEWS[v], list = artBuild(v); artList = { v, list, n: Math.min(list.length, artList?.v === v ? artList.n : ART_PAGE) };
   return `<button class="backlink" id="artback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>New</button><h1 style="margin-top:6px">${title}</h1><p class="muted" style="margin:-4px 0 0">${sub}</p>
   <p class="acount">${list.length.toLocaleString()} artists</p><div class="alist" id="alist">${list.slice(0, artList.n).map(([x, why, n]) => artRow(x, why, n)).join("")}</div>${artList.n < list.length ? `<div class="amore" id="amore" aria-hidden="true"><span></span><span></span><span></span></div>` : ""}<footer>Build ${BUILD}</footer>`; };
@@ -1372,7 +1391,7 @@ const DOCKS = [["following", "Following"], ["suggested", "Suggested"], ["top", "
 const dockHtml = () => { const fl = follows(); if (aDock === "following" && !fl.length || !aDock) aDock = fl.length ? "following" : "suggested";
   const seg = DOCKS.filter(([k]) => k !== "following" || fl.length).map(([k, l]) => `<button class="adk" data-adk="${k}" aria-pressed="${aDock === k}">${l}${k === "following" ? `<small>${fl.length}</small>` : ""}</button>`).join("");
   const list = aDock === "following" ? null : (aDock === "top" ? topArtists().filter(showArt) : suggestedArtists()).slice(0, aBig ? 14 : 20);
-  const why = (v, i) => aDock === "top" ? `No. ${i + 1} · AOTY ${v.avg}` : v.why;
+  const why = (v, i) => aDock === "top" ? `No. ${i + 1} · ${fansTxt(v.fans)}` : v.why;
   const all = aDock === "following" ? "" : `<a class="mini mall" href="#new/${aDock}"><span class="av">›</span><span>View all</span></a>`;
   const body = aDock === "following"
     ? aBig ? `<div class="fgrid">${fl.map(([id, v]) => `<button class="fol" data-artist="${id}" data-name="${esc(v.name)}">${avatar(v.art, v.name)}<span>${esc(v.name)}</span></button>`).join("")}</div>`
@@ -1385,11 +1404,11 @@ const paintDock = () => { const d = $("adock"); if (!d) return; d.outerHTML = do
 let followBusy = new Set();
 const followByName = async (name, a, btn) => { if (followBusy.has(name)) return; const cur = followIdOf(name);
   if (cur) { toggleFollow(cur, S.follow[cur].name, ""); return paintFollow(name); }
-  followBusy.add(name); document.querySelectorAll(`[data-fname="${CSS.escape(name)}"]`).forEach(b => { b.textContent = "…"; b.disabled = true; });
+  followBusy.add(name); document.querySelectorAll(`[data-fname="${CSS.escape(name)}"]`).forEach(b => { if (b.classList.contains("mplus")) b.classList.add("busy"); else b.textContent = "…"; b.disabled = true; });
   try { const id = await artistIdFor(name, a); if (!id) throw 0; artKeep.add(norm(name)); toggleFollow(id, name, a?.art && !a.x ? "" : a?.art ?? ""); }
   catch { toast("Couldn't find " + name + " on Apple Music"); }
   finally { followBusy.delete(name); paintFollow(name); } };
-const paintFollow = name => { const on = followedName(name); document.querySelectorAll(`[data-fname="${CSS.escape(name)}"]`).forEach(b => { b.disabled = false; b.classList.toggle("on", on); if (b.classList.contains("mplus")) { b.textContent = ""; b.setAttribute("aria-label", (on ? "Following " : "Follow ") + name); } else b.textContent = on ? "Following" : "Follow"; }); };
+const paintFollow = name => { const on = followedName(name); document.querySelectorAll(`[data-fname="${CSS.escape(name)}"]`).forEach(b => { b.disabled = false; b.classList.remove("busy"); b.classList.toggle("on", on); if (b.classList.contains("mplus")) { b.textContent = ""; b.setAttribute("aria-label", (on ? "Following " : "Follow ") + name); } else b.textContent = on ? "Following" : "Follow"; }); };
 const newTab = () => { if (newView()) return artViewPage(newView()); const fl = follows();
   return `<h1>New</h1><p class="muted" style="margin:-4px 0 0">${fl.length ? `Releases from the ${fl.length} artist${fl.length === 1 ? "" : "s"} you follow` : "Follow artists and their new albums, EPs and singles land here the day they drop."}</p>
   <label class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>

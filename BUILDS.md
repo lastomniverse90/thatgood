@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 55 · Dec 18, 2026
+- Top artists by popularity, follow flourish instead of toast
+
 ## Build 54 · Dec 18, 2026
 - Living tab bar, thumb cursor and calendar light trail, one-step-back sheets
 
