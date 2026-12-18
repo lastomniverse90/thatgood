@@ -649,6 +649,29 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .arank{width:22px;flex:none;text-align:center;font-weight:800;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){#splash{animation:spFade .35s ease .45s forwards}.spl,.spt,.spt svg,.spr{animation:none}.spr{display:none}@keyframes spFade{to{opacity:0}}}
 @media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
+
+/* Artists strip on New: compact by default */
+.adock{margin:16px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 0 10px}
+.adh{display:flex;align-items:center;gap:8px;padding:0 8px 0 14px}
+.adt{font-size:13px;font-weight:700;letter-spacing:.01em;color:var(--soft)}
+.adseg{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.adseg::-webkit-scrollbar{display:none}
+.adk{min-height:26px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;color:var(--dim);background:transparent;white-space:nowrap;display:flex;align-items:center;gap:4px;transition:background .2s,color .2s}
+.adk small{font-size:11px;opacity:.7}.adk[aria-pressed="true"]{background:var(--tint);color:var(--ink)}
+.adx{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--soft)}.adx:active{transform:scale(.9)}
+.adx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s cubic-bezier(.32,.72,0,1)}
+.adock.big .adx svg{transform:rotate(180deg)}
+.mrow{display:flex;gap:12px;overflow-x:auto;padding:10px 14px 0;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:14px;overscroll-behavior-x:contain;animation:fadein .25s ease}.mrow::-webkit-scrollbar{display:none}
+.mini{position:relative;flex:none;width:56px;scroll-snap-align:start;text-decoration:none;color:inherit}
+.mini>button.acv,.mini.mall,button.mini{display:flex;flex-direction:column;align-items:center;gap:5px;width:56px}
+.mini .av{width:46px;height:46px;font-size:18px}
+.mini span:not(.av){font-size:10.5px;font-weight:600;color:var(--soft);max-width:56px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mall .av{background:transparent;border:1.5px dashed var(--line);box-shadow:none;color:var(--soft);font-size:22px;font-weight:500}
+.mplus{position:absolute;top:28px;right:2px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:15px;font-weight:800;line-height:1;box-shadow:0 0 0 2px var(--card);transition:transform .15s,background .2s}
+.mplus::before{content:"+"}.mplus.on{background:var(--acc);color:var(--acc-ink)}.mplus.on::before{content:"✓";font-size:11px}.mplus:active{transform:scale(.85)}
+.adock .ashelf{margin:10px 0 0;padding:0 14px 4px;scroll-padding-inline:14px;animation:fadein .25s ease}
+.adock .acard{background:var(--bg)}
+.dmore{display:block;text-align:center;margin:8px 0 2px;font-size:13px}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;padding:12px 14px 2px;animation:fadein .25s ease}.fgrid .fol{width:auto}.fgrid .fol>span:last-child{max-width:100%}
 </style>
 </head>
 <body>
@@ -672,7 +695,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 52;
+const BUILD = 53;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1325,6 +1348,23 @@ const artMore = () => { const box = $("alist"); if (!box || !artList) return; co
   box.insertAdjacentHTML("beforeend", next.map(([x, why, k]) => artRow(x, why, k)).join("")); artList.n = n + next.length; if (artList.n >= list.length) { $("amore")?.remove(); $("amore-btn")?.remove(); } };
 const artIO = "IntersectionObserver" in window ? new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { artMore(); const el = $("amore"); if (el) { artIO.unobserve(el); requestAnimationFrame(() => artIO.observe(el)); } } }, { rootMargin: "0px 0px 900px 0px" }) : null;
 const armArtMore = () => { const el = $("amore"); if (el) artIO ? artIO.observe(el) : el.replaceWith(Object.assign(document.createElement("button"), { className: "fbtn", id: "amore-btn", textContent: "Show more" })); };
+// The artists strip on New: small by default so new releases stay the focus. Following, Suggested or Top, one row of
+// small photos with a + to follow; the arrow opens it up into big cards
+let aDock = localStorage.getItem("thatgood-adock") || "", aBig = localStorage.getItem("thatgood-abig") === "1";
+const DOCKS = [["following", "Following"], ["suggested", "Suggested"], ["top", "Top"]];
+const dockHtml = () => { const fl = follows(); if (aDock === "following" && !fl.length || !aDock) aDock = fl.length ? "following" : "suggested";
+  const seg = DOCKS.filter(([k]) => k !== "following" || fl.length).map(([k, l]) => `<button class="adk" data-adk="${k}" aria-pressed="${aDock === k}">${l}${k === "following" ? `<small>${fl.length}</small>` : ""}</button>`).join("");
+  const list = aDock === "following" ? null : (aDock === "top" ? topArtists().filter(showArt) : suggestedArtists()).slice(0, aBig ? 14 : 20);
+  const why = (v, i) => aDock === "top" ? `No. ${i + 1} · AOTY ${v.avg}` : v.why;
+  const all = aDock === "following" ? "" : `<a class="mini mall" href="#new/${aDock}"><span class="av">›</span><span>View all</span></a>`;
+  const body = aDock === "following"
+    ? aBig ? `<div class="fgrid">${fl.map(([id, v]) => `<button class="fol" data-artist="${id}" data-name="${esc(v.name)}">${avatar(v.art, v.name)}<span>${esc(v.name)}</span></button>`).join("")}</div>`
+      : `<div class="mrow">${fl.map(([id, v]) => `<button class="mini" data-artist="${id}" data-name="${esc(v.name)}">${avatar(v.art, v.name)}<span>${esc(v.name)}</span></button>`).join("")}</div>`
+    : aBig ? `<div class="ashelf">${list.map((v, i) => artCard(v, why(v, i))).join("")}</div><a class="hmore dmore" href="#new/${aDock}">View all ${aDock === "top" ? "top" : "suggested"} artists</a>`
+      : `<div class="mrow">${list.map(v => `<div class="mini"><button class="acv" data-aname="${esc(v.name)}" data-ahint="${v.best.i}" aria-label="${esc(v.name)}: discography">${avatar(v.cover ? src(v.cover) : "", v.name)}<span>${esc(v.name)}</span></button><button class="mplus ${followedName(v.name) ? "on" : ""}" data-fname="${esc(v.name)}" data-fa="${v.best.i}" aria-label="Follow ${esc(v.name)}"></button></div>`).join("")}${all}</div>`;
+  return `<section class="adock${aBig ? " big" : ""}" id="adock"><div class="adh"><span class="adt">Artists</span><div class="adseg" role="group" aria-label="Artists">${seg}</div>
+    <button class="adx" id="adx" aria-expanded="${aBig}" aria-label="${aBig ? "Show less" : "Show more"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>${body}</section>`; };
+const paintDock = () => { const d = $("adock"); if (!d) return; d.outerHTML = dockHtml(); };
 let followBusy = new Set();
 const followByName = async (name, a, btn) => { if (followBusy.has(name)) return; const cur = followIdOf(name);
   if (cur) { toggleFollow(cur, S.follow[cur].name, ""); return paintFollow(name); }
@@ -1332,15 +1372,13 @@ const followByName = async (name, a, btn) => { if (followBusy.has(name)) return;
   try { const id = await artistIdFor(name, a); if (!id) throw 0; artKeep.add(norm(name)); toggleFollow(id, name, a?.art && !a.x ? "" : a?.art ?? ""); }
   catch { toast("Couldn't find " + name + " on Apple Music"); }
   finally { followBusy.delete(name); paintFollow(name); } };
-const paintFollow = name => { const on = followedName(name); document.querySelectorAll(`[data-fname="${CSS.escape(name)}"]`).forEach(b => { b.disabled = false; b.classList.toggle("on", on); b.textContent = on ? "Following" : "Follow"; }); };
-const newTab = () => { if (newView()) return artViewPage(newView()); const fl = follows(), sg = [];
+const paintFollow = name => { const on = followedName(name); document.querySelectorAll(`[data-fname="${CSS.escape(name)}"]`).forEach(b => { b.disabled = false; b.classList.toggle("on", on); if (b.classList.contains("mplus")) { b.textContent = ""; b.setAttribute("aria-label", (on ? "Following " : "Follow ") + name); } else b.textContent = on ? "Following" : "Follow"; }); };
+const newTab = () => { if (newView()) return artViewPage(newView()); const fl = follows();
   return `<h1>New</h1><p class="muted" style="margin:-4px 0 0">${fl.length ? `Releases from the ${fl.length} artist${fl.length === 1 ? "" : "s"} you follow` : "Follow artists and their new albums, EPs and singles land here the day they drop."}</p>
   <label class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
   <input id="fq" type="search" placeholder="Find an artist to follow" value="${esc(fq)}" autocomplete="off" aria-label="Find an artist to follow"></label>
   <div id="fres">${fresHtml()}</div>
-  ${artShelves()}
-  ${fl.length ? `<h2>Following <small>${fl.length}</small></h2><div class="follows">${fl.map(([id, v]) => `<button class="fol" data-artist="${id}" data-name="${esc(v.name)}">${avatar(v.art, v.name)}<span>${esc(v.name)}</span></button>`).join("")}</div>`
-    : sg.length ? `<h2>From your crate</h2><p class="muted" style="margin:-6px 0 10px">Artists you rated highly. Tap one to see their discography and follow.</p><div class="follows">${sg.map(a => `<button class="fol" data-aname="${esc(a.artist)}" data-a2="${a.i}"><span class="av" data-pic="${esc(a.artist)}">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy">` : esc(a.artist.charAt(0))}</span><span>${esc(a.artist)}</span></button>`).join("")}</div>` : ""}
+  ${dockHtml()}
   <div id="feed">${feedHtml()}</div><footer>Build ${BUILD}</footer>`; };
 const paintFeed = () => { if (tabOf() === "new" && $("feed")) $("feed").innerHTML = feedHtml(); };
 // The artist page
@@ -1542,6 +1580,8 @@ $("view").addEventListener("click", e => {
   if (el.dataset.artist) return openArtist({ name: el.dataset.name, id: el.dataset.artist, from: null, more: {} });
   if (el.dataset.fname) return followByName(el.dataset.fname, el.dataset.fa != null ? albumAt(el.dataset.fa) : null, el);
   if (el.id === "amore-btn") return artMore();
+  if (el.dataset.adk) { aDock = el.dataset.adk; try { localStorage.setItem("thatgood-adock", aDock); } catch {} return paintDock(); }
+  if (el.id === "adx") { aBig = !aBig; try { localStorage.setItem("thatgood-abig", aBig ? "1" : ""); } catch {} return paintDock(); }
   if (el.id === "artback") { if (history.length > 1) history.back(); else location.replace("#new"); return; }
   if (el.dataset.aname && el.dataset.ahint != null) return openArtist({ name: el.dataset.aname, id: AID[el.dataset.aname] ?? null, from: null, hint: albumAt(el.dataset.ahint), more: {} });
   if (el.dataset.aname) return openArtist({ name: el.dataset.aname, id: AID[el.dataset.aname] ?? null, from: el.dataset.a2 != null ? albumAt(el.dataset.a2) : null, more: {} });
