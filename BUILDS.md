@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 72 · Dec 18, 2026
+- Remove starter-picks text from For you
+
 ## Build 71 · Dec 18, 2026
 - XP and 13-tier ranks on the profile, with an explainer popup
 
