@@ -786,7 +786,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 78;
+const BUILD = 79;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1224,7 +1224,7 @@ const tierName = t => t[0] + (t[1] ? " " + t[1] : "");
 const xpOf = () => { const day = new Map(), bump = (d, k) => { let o = day.get(d); if (!o) day.set(d, o = { rate: 0, rev: 0, later: 0, log: 0, fol: 0 }); return ++o[k]; }, p = { rate: 0, review: 0, later: 0, listened: 0, follow: 0, days: 0 }, c = { rate: 0, review: 0, later: 0, listened: 0, follow: 0, days: 0 };
   for (const v of Object.values(S.albums ?? {})) {
     if (v.stars && v.on != null) { c.rate++; const n = bump(v.on, "rate"); p.rate += n <= 5 ? XPV.rate : n <= 10 ? XPV.rate / 2 : 25; }
-    if ((v.review ?? "").trim().length >= 40) { c.review++; const n = bump(v.reviewed ? dayTs(v.reviewed) : v.on ?? -1, "rev"); p.review += n <= 3 ? XPV.review : 100; }
+    if ((v.review ?? "").trim().length >= 20) { c.review++; const n = bump(v.reviewed ? dayTs(v.reviewed) : v.on ?? -1, "rev"); p.review += n <= 3 ? XPV.review : 100; }
     if (v.later || v.laterXp) { c.later++; const lt = v.later || v.laterXp, d = lt === true ? -1 : dayTs(lt), n = bump(d, "later"); if (d < 0 || n <= 10) p.later += XPV.later; }
     if (v.logged && !v.stars) { c.listened++; const n = bump(dayTs(v.logged), "log"); if (n <= 10) p.listened += XPV.listened; } }
   for (const f of Object.values(S.follow ?? {})) { c.follow++; const d = f.at ? dayTs(f.at) : -1, n = bump(d, "fol"); if (d < 0 || n <= 10) p.follow += XPV.follow; }
@@ -1287,7 +1287,7 @@ const xpHelpHtml = () => { const r = xpOf(), pl = (n, one, many = one + "s") => 
   <p class="xpme">${rankBadge(r.t)}<span><b>${tierName(r.t)}</b> · ${fmtXp(r.xp)} XP${r.next ? `<br><small>${fmtXp(r.next[2] - r.xp)} XP to ${tierName(r.next)}</small>` : ""}</span></p>
   <h3>Earn</h3><ul class="xpl">${row("Rate an album", "+500", pl(r.c.rate, "album rated", "albums rated"), r.p.rate)}${row("Write a review", "+500", pl(r.c.review, "review"), r.p.review)}${row("Add to listen list", "+50", pl(r.c.later, "album added", "albums added"), r.p.later)}${row("Mark as listened", "+50", pl(r.c.listened, "album logged", "albums logged"), r.p.listened)}${row("Follow an artist", "+100", pl(r.c.follow, "artist followed", "artists followed"), r.p.follow)}${row("Active day bonus", "+250", pl(r.c.days, "active day"), r.p.days)}</ul>
   <h3>Lose</h3><ul class="xpl"><li class="neg"><span>Each day with no activity</span><b>−250</b><small>${r.p.away ? `${pl(r.p.away, "day")} missed · −${fmtXp(r.p.awayXp)} XP` : "No days missed"}</small></li></ul>
-  <h3>Good to know</h3><ul class="xpn"><li>Rating, logging, reviewing, adding or following keeps the day active.</li><li>Full XP for your first 5 ratings and 3 reviews a day. Reviews need 40+ characters.</li><li>Undo something and its XP comes back off.</li></ul>
+  <h3>Good to know</h3><ul class="xpn"><li>Full XP for your first 5 ratings and 3 reviews a day. Reviews need at least 20 characters.</li><li>Undoing an action takes back the XP it earned.</li></ul>
   <h3>Ranks</h3><ol class="xpr">${TIERS.map((t, i) => `<li class="t-${t[0].toLowerCase()} ${i === r.i ? "cur" : i < r.i ? "done" : ""}">${rankBadge(t)}<span>${tierName(t)}${t[1] === "I" || t[0] === "Ultra" ? `<small>${TIER_TIME[t[0]]}</small>` : ""}</span><b>${fmtXp(t[2])}</b></li>`).join("")}</ol></div>`; };
 const xpHelp = () => { let d = $("xpdlg"); if (!d) { d = document.createElement("dialog"); d.id = "xpdlg"; d.setAttribute("aria-label", "XP and ranks"); document.body.append(d);
     d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-xpx]")) xpClose(); }); d.addEventListener("cancel", e => { e.preventDefault(); xpClose(); });

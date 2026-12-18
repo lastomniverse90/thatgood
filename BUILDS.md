@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 79 · Dec 18, 2026
+- Shorter Good to know, reviews count from 20 characters
+
 ## Build 78 · Dec 18, 2026
 - XP page shows counts and XP, shorter notes, missed day costs 250
 
