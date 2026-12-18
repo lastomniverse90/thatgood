@@ -713,28 +713,33 @@ h2.shh{display:flex;align-items:center;gap:6px}
 
 /* XP and ranks */
 .rankc{--tc:var(--bronze);display:flex;align-items:center;gap:16px;margin:18px 0 4px;padding:16px 18px;border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 13%,var(--card)),var(--card) 62%);border:1px solid color-mix(in srgb,var(--tc) 34%,var(--line))}
-.t-bronze{--tc:var(--bronze)}.t-silver{--tc:var(--silver)}.t-gold{--tc:var(--gold)}.t-platinum{--tc:#a6e4e0}.t-ultra{--tc:#8ccfff}
-.rkb{position:relative;flex:none;display:grid;place-items:center;width:30px;height:33px}.rkb.big{width:54px;height:60px}
-.rkb>svg:first-child{position:absolute;inset:0;width:100%;height:100%}.rkf{fill:#0b0b0d;stroke:var(--tc);stroke-width:2.6;stroke-linejoin:round}
-.rkb.big .rkf{stroke-width:2.2}.rkb.big>svg:first-child{overflow:visible;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--tc) 50%,transparent))}
-.rkb i{position:relative;display:flex;gap:2.5px;margin-top:-2px}.rkb i em{display:block;width:3px;height:11px;border-radius:2px;background:var(--tc);box-shadow:0 0 0 .5px #fff8}.rkb.big i{gap:4px}.rkb.big i em{width:5px;height:19px;border-radius:3px}
-.rku{position:relative;width:15px;height:15px;margin-top:-2px;fill:#fff;filter:drop-shadow(0 0 4px #8ccfff)}.rkb.big .rku{width:26px;height:26px}
-.t-ultra .rkf{stroke:#8ccfff}.t-ultra.rankc{background:linear-gradient(135deg,#8ccfff1f,#ff8a3d14 55%,var(--card) 80%);border-color:#8ccfff55}
+.t-bronze{--tc:var(--bronze)}.t-silver{--tc:var(--silver)}.t-gold{--tc:var(--gold)}.t-platinum{--tc:#c38bff}.t-ultra{--tc:#9fd8ff}
+.rkb{position:relative;flex:none;display:grid;place-items:center;width:32px;height:35px}.rkb.big{width:60px;height:66px}.rkb.big.t-ultra{width:74px;height:80px}
+.rkb>svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 3px #0009)}
+.rkb.big>svg{filter:drop-shadow(0 4px 8px #000a) drop-shadow(0 0 10px color-mix(in srgb,var(--tc) 45%,transparent))}
+.rkb.big.t-ultra>svg{filter:drop-shadow(0 4px 10px #000a) drop-shadow(0 0 12px #ff6fb580) drop-shadow(0 0 18px #4dc3ff70);animation:rkGlow 4s ease-in-out infinite}
+.rkglint{opacity:0}.rkb.big .rkglint{animation:rkSweep 4.5s cubic-bezier(.4,0,.2,1) infinite}.t-ultra .rkglint{opacity:1;animation:rkSweep 2.8s cubic-bezier(.4,0,.2,1) infinite}
+.rkspk path{transform-box:fill-box;transform-origin:center;animation:rkTw 2.2s ease-in-out infinite}.rkspk path:nth-child(2){animation-delay:.7s}.rkspk path:nth-child(3){animation-delay:1.4s}
+@keyframes rkSweep{0%,55%{transform:skewX(-18deg) translateX(0);opacity:0}60%{opacity:1}100%{transform:skewX(-18deg) translateX(110px);opacity:0}}
+@keyframes rkTw{0%,100%{transform:scale(.4);opacity:.3}50%{transform:scale(1.15);opacity:1}}
+@keyframes rkGlow{50%{filter:drop-shadow(0 4px 10px #000a) drop-shadow(0 0 14px #ffe45c80) drop-shadow(0 0 20px #9a6bff80)}}
+@media(prefers-reduced-motion:reduce){.rkglint,.rkspk path,.rkb.big.t-ultra>svg{animation:none!important}}
+.t-ultra.rankc{background:linear-gradient(135deg,#ff6fb51a,#4dc3ff17 45%,#9a6bff14 70%,var(--card));border-color:#c9a6ff66}
 .rkm{flex:1;min-width:0}.rkl{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
 .rkq{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;border:1px solid var(--soft);color:var(--ink);font-size:11.5px;font-weight:800;letter-spacing:0;background:transparent;padding:0;line-height:1}.rkq:active{transform:scale(.88)}
-.rkn{display:block;margin:2px 0 8px;font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--tc)}.t-ultra .rkn{background:linear-gradient(90deg,#8ccfff,#fff 55%,#ff9a4a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rkn{display:block;margin:2px 0 8px;font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--tc)}.t-ultra .rkn{background:linear-gradient(90deg,#ff6fb5,#ffb04d 25%,#ffe45c 45%,#4dffb5 62%,#4dc3ff 80%,#9a6bff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .rkbar{height:6px;border-radius:999px;background:#ffffff14;overflow:hidden}.rkbar i{display:block;height:100%;border-radius:inherit;background:var(--tc);box-shadow:0 0 10px color-mix(in srgb,var(--tc) 60%,transparent);transition:width .8s var(--ease)}
-.t-ultra .rkbar i{background:linear-gradient(90deg,#8ccfff,#ff8a3d)}
+.t-ultra .rkbar i{background:linear-gradient(90deg,#ff6fb5,#ffe45c,#4dffb5,#4dc3ff,#9a6bff)}
 .rkxp{display:block;margin-top:7px;font-size:12.5px;color:var(--soft)}.rkxp b{color:var(--ink);font-weight:700}
 #xpdlg{padding:0;border:0;background:transparent;max-width:min(420px,calc(100vw - 28px));width:100%;max-height:min(82vh,720px);color:var(--ink);overflow:visible}
-#xpdlg::backdrop{background:#000a;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#xpdlg::backdrop{opacity:var(--xpb,1);background:#000a;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 #xpdlg[open]{animation:xpIn .34s cubic-bezier(.2,.9,.25,1.1)}#xpdlg[open]::backdrop{animation:fadein .3s ease}#xpdlg.out{animation:xpOut .22s ease-in forwards}#xpdlg.out::backdrop{animation:fadeout .22s ease-in forwards}
 @keyframes xpIn{from{opacity:0;transform:translateY(14px) scale(.96)}}@keyframes xpOut{to{opacity:0;transform:translateY(10px) scale(.97)}}@keyframes fadeout{to{opacity:0}}
 .xph{max-height:min(82vh,720px);overflow-y:auto;overscroll-behavior:contain;padding:18px 20px 20px;border-radius:24px;background:color-mix(in srgb,var(--card) 94%,transparent);border:1px solid #ffffff1f;box-shadow:0 30px 80px -20px #000}
-.xphh{display:flex;align-items:center;justify-content:space-between}.xphh b{font-size:20px;letter-spacing:-.02em}.xpx{width:32px;height:32px;border-radius:50%;border:0;background:#ffffff14;color:var(--ink);font-size:14px}
+.xpgrab{display:block;width:38px;height:5px;margin:-6px auto 12px;border-radius:999px;background:#ffffff40}.xphh{display:flex;align-items:center;justify-content:space-between}#xpdlg.drop::backdrop{transition:opacity .26s;opacity:0}.xphh b{font-size:20px;letter-spacing:-.02em}.xpx{width:32px;height:32px;border-radius:50%;border:0;background:#ffffff14;color:var(--ink);font-size:14px}
 .xpme{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:#ffffff0a;font-size:15px}.xpme small{color:var(--soft);font-size:12.5px}
 .xph h3{margin:18px 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
-.xpl,.xpn,.xpr{list-style:none;margin:0;padding:0}.xpl li{display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}.xpl li b{color:var(--acc)}.xpl li small{grid-column:1/-1;color:var(--dim);font-size:12px}
+.xpl,.xpn,.xpr{list-style:none;margin:0;padding:0}.xpl li{display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}.xpl li b{color:var(--acc)}.xpl li.neg b{color:#ff7a7a}.xpl li small{grid-column:1/-1;color:var(--dim);font-size:12px}
 .xpn li{position:relative;padding:4px 0 4px 16px;font-size:13.5px;color:var(--soft);line-height:1.4}.xpn li::before{content:"";position:absolute;left:3px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--dim)}
 .xpr li{display:flex;align-items:center;gap:12px;padding:7px 8px;border-radius:12px;font-size:14.5px}.xpr li>span:not(.rkb){flex:1}.xpr li .rkb{flex:none}.xpr li small{display:block;color:var(--dim);font-size:11.5px}.xpr li b{font-variant-numeric:tabular-nums;color:var(--soft);font-weight:600;font-size:13.5px}
 .xpr li.done{opacity:.55}.xpr li.cur{background:color-mix(in srgb,var(--tc,#fff) 12%,transparent);box-shadow:inset 0 0 0 1px #ffffff1f}.xpr li.cur span{font-weight:700}
@@ -762,7 +767,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 72;
+const BUILD = 73;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1191,7 +1196,7 @@ const restoreBackup = async () => { const j = bkPending; bkPending = null; if (!
 // ---------- XP and ranks ----------
 // Worked out from what's in your crate, so it survives backups and restores, and taking something back takes its XP back too.
 // Daily limits keep it about steady digging over time, not one big binge.
-const XPV = { rate: 500, review: 500, later: 50, listened: 50, follow: 100, day: 250 };
+const XPV = { rate: 500, review: 500, later: 50, listened: 50, follow: 100, day: 250, away: 100 };
 const TIERS = [["Bronze", "I", 0], ["Bronze", "II", 2500], ["Bronze", "III", 5500], ["Silver", "I", 10000], ["Silver", "II", 15000], ["Silver", "III", 22000], ["Gold", "I", 40000], ["Gold", "II", 60000], ["Gold", "III", 85000], ["Platinum", "I", 120000], ["Platinum", "II", 160000], ["Platinum", "III", 210000], ["Ultra", "", 300000]];
 const TIER_TIME = { Bronze: "Day one", Silver: "About a week of steady digging", Gold: "About a month", Platinum: "About 3 months", Ultra: "About 6 months of steady digging" };
 const tierName = t => t[0] + (t[1] ? " " + t[1] : "");
@@ -1203,24 +1208,47 @@ const xpOf = () => { const day = new Map(), bump = (d, k) => { let o = day.get(d
     if (v.logged && !v.stars) { const n = bump(dayTs(v.logged), "log"); if (n <= 10) p.listened += XPV.listened; } }
   for (const f of Object.values(S.follow ?? {})) { const d = f.at ? dayTs(f.at) : -1, n = bump(d, "fol"); if (d < 0 || n <= 10) p.follow += XPV.follow; }
   for (const [d, o] of day) if (d >= 0 && (o.rate || o.rev)) p.days += XPV.day;
-  const xp = p.rate + p.review + p.later + p.listened + p.follow + p.days; let i = 0; while (i < TIERS.length - 1 && xp >= TIERS[i + 1][2]) i++;
+  // a small cost for each full day the app wasn't opened (counted from when XP began; today never counts)
+  const seen = new Set(S.open ?? []), t0 = S.xpFrom ?? today(); let away = 0; for (let d = t0; d < today(); d++) if (!seen.has(d)) away++; p.away = away; p.awayXp = away * XPV.away;
+  const xp = Math.max(0, p.rate + p.review + p.later + p.listened + p.follow + p.days - p.awayXp); let i = 0; while (i < TIERS.length - 1 && xp >= TIERS[i + 1][2]) i++;
   return { xp, p, i, t: TIERS[i], next: TIERS[i + 1] ?? null }; };
 const fmtXp = n => Math.round(n).toLocaleString("en-US");
+const markOpen = () => { const d = today(); S.open ??= []; if (S.xpFrom == null) S.xpFrom = d; if (!S.open.includes(d)) { S.open.push(d); if (S.open.length > 900) S.open.splice(0, S.open.length - 900); keep(); } };
 const ROMAN = { I: 1, II: 2, III: 3 };
-const rankBadge = (t, big = false) => `<span class="rkb t-${t[0].toLowerCase()}${big ? " big" : ""}" aria-hidden="true"><svg viewBox="0 0 40 44"><path class="rkf" d="M20 2.5 36 9v13.2c0 9.6-6.6 16.6-16 19.3C10.6 38.8 4 31.8 4 22.2V9z"/></svg>${t[0] === "Ultra" ? `<svg class="rku" viewBox="0 0 24 24"><path d="M12 3.2 14.6 9l6.2.6-4.7 4.1 1.4 6.1L12 16.6l-5.5 3.2 1.4-6.1-4.7-4.1L9.4 9z"/></svg>` : `<i>${"".padStart(ROMAN[t[1]], "|").split("").map(() => "<em></em>").join("")}</i>`}</span>`;
+// Glossy chrome shields: a polished metal rim, a deep colored core with a glassy shine, raised marks for I / II / III; Ultra gets a prism core, a star, sparkles and a moving glint
+const SHO = "M24 2 44 9.6V25c0 12-8.6 20.6-20 24.6C12.6 45.6 4 37 4 25V9.6z", SHI = "M24 7.2 39.2 12.9V25c0 9.4-6.6 16.2-15.2 19.4C15.4 41.2 8.8 34.4 8.8 25V12.9z", SHG = "M8.8 12.9 24 7.2l15.2 5.7v8.6c-9.6 3.4-20.8 3.4-30.4 0z";
+const BADGE_C = { bronze: ["#ffe2c2", "#e59a5c", "#9a5222", "#4a2008", "#ffd0a3"], silver: ["#ffffff", "#dfe6ee", "#8f9aa7", "#3c4550", "#f4f8fb"], gold: ["#fff6c7", "#ffd23f", "#c78a00", "#5e3d00", "#ffe98a"], platinum: ["#f4e4ff", "#c88dff", "#7b2fe0", "#2c0a63", "#e6c8ff"], ultra: ["#ffffff", "#ff6fb5", "#7c5cff", "#120a3a", "#bff3ff"] };
+const badgeDefs = () => { if ($("rkdefs")) return; const g = (id, stops, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(([o, c, op = 1]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${op}"/>`).join("")}</linearGradient>`;
+  let d = ""; for (const [k, c] of Object.entries(BADGE_C)) { d += g(`rk-${k}-rim`, [[0, c[0]], [.28, c[2]], [.5, c[4]], [.72, c[3]], [1, c[1]]], 1, 1) + g(`rk-${k}-core`, [[0, c[1]], [.55, c[2]], [1, c[3]]]); }
+  d += g("rk-ultra-prism", [[0, "#ff2e93"], [.2, "#ff8a1f"], [.4, "#ffe02e"], [.6, "#22f5a0"], [.8, "#1fb4ff"], [1, "#8a4dff"]], 1, 1) + g("rk-ultra-deep", [[0, "#7a3cff"], [.25, "#1fa8ff"], [.5, "#10d98c"], [.75, "#ff7a1a"], [1, "#e0167a"]], 0, 1) + g("rk-gloss", [[0, "#fff", .85], [1, "#fff", .05]]) + g("rk-mark", [[0, "#ffffff"], [1, "#d9dde3"]]) + g("rk-glint", [[0, "#fff", 0], [.5, "#fff", .75], [1, "#fff", 0]], 1, 0);
+  document.body.insertAdjacentHTML("beforeend", `<svg id="rkdefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${d}<clipPath id="rk-clip"><path d="${SHI}"/></clipPath><clipPath id="rk-clipo"><path d="${SHO}"/></clipPath></defs></svg>`); };
+const rankBadge = (t, big = false) => { badgeDefs(); const k = t[0].toLowerCase(), n = ROMAN[t[1]] ?? 0, w = 4.2, gap = 2.6, x0 = 24 - (n * w + (n - 1) * gap) / 2;
+  const marks = k === "ultra" ? `<path d="M24 14.2l2.9 6 6.6.7-4.9 4.5 1.4 6.5L24 28.6l-6 3.3 1.4-6.5-4.9-4.5 6.6-.7z" fill="url(#rk-mark)" stroke="#fff" stroke-width=".8" stroke-linejoin="round"/>`
+    : Array.from({ length: n }, (_, i) => `<rect x="${(x0 + i * (w + gap)).toFixed(2)}" y="17" width="${w}" height="15" rx="2.1" fill="url(#rk-mark)" stroke="#0005" stroke-width=".6"/>`).join("");
+  return `<span class="rkb t-${k}${big ? " big" : ""}" aria-hidden="true"><svg viewBox="-4 -4 56 60"><path d="${SHO}" fill="url(#rk-${k === "ultra" ? "ultra-prism" : k + "-rim"})" stroke="#fff" stroke-opacity=".95" stroke-width="${k === "ultra" ? 1.4 : 1}"/><path d="${SHI}" fill="url(#rk-${k === "ultra" ? "ultra-deep" : k + "-core"})" stroke="${k === "ultra" ? "#fff" : "#0006"}" stroke-opacity="${k === "ultra" ? .7 : 1}" stroke-width=".7"/>
+    <g clip-path="url(#rk-clip)"><path d="${SHG}" fill="url(#rk-gloss)"/>${marks}<rect class="rkglint" x="-30" y="0" width="16" height="52" fill="url(#rk-glint)" transform="skewX(-18)"/></g>
+    ${k === "ultra" ? `<g class="rkspk" fill="#fff"><path d="M45 3l1 2.6 2.6 1-2.6 1L45 10l-1-2.4-2.6-1 2.6-1z"/><path d="M3 34l.8 2 2 .8-2 .8L3 39.6l-.8-2-2-.8 2-.8z"/><path d="M42 42l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></g>` : ""}</svg></span>`; };
 const rankCard = () => { const r = xpOf(), lo = r.t[2], f = r.next ? Math.min(1, (r.xp - lo) / (r.next[2] - lo)) : 1;
   return `<div class="rankc t-${r.t[0].toLowerCase()}">${rankBadge(r.t, true)}<div class="rkm"><span class="rkl">Current rank<button class="rkq" id="xphelp" aria-label="How XP and ranks work">?</button></span><b class="rkn">${tierName(r.t)}</b>
     <div class="rkbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f * 100)}" aria-label="Progress to next rank"><i style="width:${(f * 100).toFixed(1)}%"></i></div>
     <span class="rkxp"><b>${fmtXp(r.xp)} XP</b>${r.next ? ` · ${fmtXp(r.next[2] - r.xp)} to ${tierName(r.next)}` : " · top rank"}</span></div></div>`; };
 const xpHelpHtml = () => { const r = xpOf(), row = (l, v, k) => `<li><span>${l}</span><b>${v}</b>${k != null ? `<small>${fmtXp(k)} so far</small>` : ""}</li>`;
-  return `<div class="xph"><div class="xphh"><b>XP & ranks</b><button class="xpx" data-xpx aria-label="Close">✕</button></div>
+  return `<div class="xph"><span class="xpgrab" aria-hidden="true"></span><div class="xphh"><b>XP & ranks</b><button class="xpx" data-xpx aria-label="Close">✕</button></div>
   <p class="xpme">${rankBadge(r.t)}<span><b>${tierName(r.t)}</b> · ${fmtXp(r.xp)} XP${r.next ? `<br><small>${fmtXp(r.next[2] - r.xp)} XP to ${tierName(r.next)}</small>` : ""}</span></p>
-  <h3>How you earn XP</h3><ul class="xpl">${row("Rate an album", "+500", r.p.rate)}${row("Write a review (40+ characters)", "+500", r.p.review)}${row("Add to your listen list", "+50", r.p.later)}${row("Mark as listened", "+50", r.p.listened)}${row("Follow an artist", "+100", r.p.follow)}${row("Each day you rate or review", "+250", r.p.days)}</ul>
-  <h3>Keeping it fair</h3><ul class="xpn"><li>Your first 5 ratings each day earn full XP, the next 5 earn half, and after that it's 25 each.</li><li>Your first 3 reviews each day earn full XP, then 100 each.</li><li>Listen list adds, listens and follows count up to 10 a day.</li><li>Unrating, deleting a review or unfollowing takes that XP back off.</li></ul>
+  <h3>How you earn XP</h3><ul class="xpl">${row("Rate an album", "+500", r.p.rate)}${row("Write a review (40+ characters)", "+500", r.p.review)}${row("Add to your listen list", "+50", r.p.later)}${row("Mark as listened", "+50", r.p.listened)}${row("Follow an artist", "+100", r.p.follow)}${row("Each day you rate or review", "+250", r.p.days)}<li class="neg"><span>Each day you don't open the app</span><b>−100</b><small>${r.p.away ? `${r.p.away} day${r.p.away === 1 ? "" : "s"} away · −${fmtXp(r.p.awayXp)} so far` : "No days missed"}</small></li></ul>
+  <h3>Keeping it fair</h3><ul class="xpn"><li>Your first 5 ratings each day earn full XP, the next 5 earn half, and after that it's 25 each.</li><li>Your first 3 reviews each day earn full XP, then 100 each.</li><li>Listen list adds, listens and follows count up to 10 a day.</li><li>Unrating, deleting a review or unfollowing takes that XP back off.</li><li>Each full day you don't open the app costs 100 XP. Just opening it keeps you safe for the day, today never counts against you, and XP never drops below 0.</li></ul>
   <h3>Ranks</h3><ol class="xpr">${TIERS.map((t, i) => `<li class="t-${t[0].toLowerCase()} ${i === r.i ? "cur" : i < r.i ? "done" : ""}">${rankBadge(t)}<span>${tierName(t)}${t[1] === "I" || t[0] === "Ultra" ? `<small>${TIER_TIME[t[0]]}</small>` : ""}</span><b>${fmtXp(t[2])}</b></li>`).join("")}</ol>
   <p class="xpfoot">Times assume a couple of ratings and a review every few days. Ultra takes months of steady digging.</p></div>`; };
 const xpHelp = () => { let d = $("xpdlg"); if (!d) { d = document.createElement("dialog"); d.id = "xpdlg"; d.setAttribute("aria-label", "XP and ranks"); document.body.append(d);
-    d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-xpx]")) xpClose(); }); d.addEventListener("cancel", e => { e.preventDefault(); xpClose(); }); }
+    d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-xpx]")) xpClose(); }); d.addEventListener("cancel", e => { e.preventDefault(); xpClose(); });
+    // pull it down from the top to put it away
+    let g = null; d.addEventListener("touchstart", e => { const h = d.querySelector(".xph"); if (!h || e.touches.length !== 1) return; g = { y0: e.touches[0].clientY, t0: Date.now(), dy: 0, on: false, top: h.scrollTop <= 0 }; }, { passive: true });
+    d.addEventListener("touchmove", e => { if (!g) return; const h = d.querySelector(".xph"), dy = e.touches[0].clientY - g.y0; if (!g.on) { if (Math.abs(dy) < 6) return; if (dy < 0 || !g.top || h.scrollTop > 0) { g = null; return; } g.on = true; }
+      e.preventDefault(); g.dy = dy; const y = dy > 0 ? dy : dy * .25; h.style.transition = "none"; h.style.transform = `translateY(${y}px)`; d.style.setProperty("--xpb", String(Math.max(.15, 1 - dy / 400))); }, { passive: false });
+    const end = () => { if (!g) return; const { dy, t0, on } = g; g = null; if (!on) return; const h = d.querySelector(".xph"), fast = dy / Math.max(1, Date.now() - t0) > .5;
+      if (dy > 110 || (fast && dy > 40)) { h.style.transition = "transform .26s cubic-bezier(.4,0,1,1)"; h.style.transform = `translateY(${innerHeight}px)`; d.classList.add("drop"); setTimeout(() => { d.close(); d.classList.remove("drop"); h.style.transition = h.style.transform = ""; d.style.removeProperty("--xpb"); }, 260); }
+      else { h.style.transition = "transform .42s cubic-bezier(.2,.9,.25,1.15)"; h.style.transform = ""; d.style.removeProperty("--xpb"); } };
+    d.addEventListener("touchend", end); d.addEventListener("touchcancel", end); }
   d.innerHTML = xpHelpHtml(); d.classList.remove("out"); d.showModal(); d.querySelector(".xph").scrollTop = 0; };
 const xpClose = () => { const d = $("xpdlg"); if (!d?.open || d.classList.contains("out")) return; if (still.matches) return d.close(); d.classList.add("out"); setTimeout(() => { d.close(); d.classList.remove("out"); }, 220); };
 const profile = () => { if (pView) return libPage(); const rated = ALL().filter(a => mine(a).stars), logged = ALL().filter(a => mine(a).logged), later = ALL().filter(a => mine(a).later);
@@ -2095,7 +2123,7 @@ for (const ev of ["gesturestart", "gesturechange"]) document.addEventListener(ev
 // the taste model changed (Build 40): rebuild today's Big 3 with it once; earlier days keep theirs
 if (S.algo !== 2) { if (S.days) delete S.days[today()]; S.algo = 2; saveMeta(); }
 render();
-refreshFeed(); addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { refreshFeed(); setTimeout(cloudTick, 2500); } });
+markOpen(); refreshFeed(); addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { markOpen(); refreshFeed(); setTimeout(cloudTick, 2500); } });
 setTimeout(cloudTick, 4000); setInterval(cloudTick, 20 * 60e3);
 }
 </script>
