@@ -76,6 +76,7 @@ h2 small{font-size:14px;color:var(--dim);font-weight:500;margin-left:auto}
 .btn.pri{background:var(--ink);color:var(--bg);flex:1}
 .btn.acc{background:var(--acc);color:var(--acc-ink)}
 .btn.on{background:var(--acc);color:var(--acc-ink)}
+#afollow.on{background:#050506;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc),0 0 18px -6px #8ccfffaa}
 .btn[hidden]{display:none}.btn[disabled]{opacity:.4;pointer-events:none}
 .mode{font-size:13px;font-weight:700;color:var(--acc);margin:16px 0 0}
 /* shelves and grids */
@@ -844,7 +845,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 93;
+const BUILD = 94;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1069,14 +1070,14 @@ const explainOf = (a, d) => { const t = tasteOf(d), fa = featOf(a), aoty = a.r >
   const fallback = a.r ? `A standout ${titleCase(a.genre)} pick: AOTY users rate it ${a.r}.` : "";
   if (!t.mass || !t.sig?.length) return fallback;
   const src = t.sig.map(([b, w, age, kind]) => ({ b, w, age, kind, c: w * (fa.reduce((x, f) => x + featW(b, f) * featW(a, f), 0) + (b.fam === a.fam && a.fam >= 0 ? .55 : 0) + (b.artist === a.artist ? .8 : 0) + (decOf(b) === decOf(a) ? .2 : 0)) }));
-  const pos = src.filter(x => x.c > 0).sort((x, y) => y.c - x.c), sum = pos.reduce((x, y) => x + y.c, 0);
+  const pos = src.filter(x => x.c > 0 && (x.b !== a || x.kind === "later")).sort((x, y) => y.c - x.c), sum = pos.reduce((x, y) => x + y.c, 0);
   if (!pos.length) return fallback;
   const top = pos[0], share = top.c / sum, recent = top.age <= 21, st = top.kind === "rated" ? " " + starsTxt(mine(top.b).stars) : "";
   const lead = "We think you'll like this because ";
   if (top.kind === "rated" && (top.b.artist === a.artist || share >= .5))
   { const sh = fa.filter(f => featW(top.b, f)).sort((x, y) => featW(top.b, y) * featW(a, y) - featW(top.b, x) * featW(a, x)).slice(0, 2).map(titleCase).join(" and ");
     return lead + `you ${recent ? "recently " : ""}rated ${top.b.artist === a.artist ? "their album " + top.b.title : top.b.title + " by " + top.b.artist}${st}${sh && top.b.artist !== a.artist ? `, and it shares that ${sh} sound` : ""}.`.replace(/\.\.$/, ".") + aoty; }
-  if (top.b === a) return lead + (top.kind === "later" ? "you added it to your listen list." : top.kind === "logged" ? "you marked it as listened." : "you saved it to your albums.") + aoty;
+  if (top.b === a) return lead + "you added it to your listen list." + aoty;
   if (top.kind !== "rated" && share >= .5)
     return lead + (top.kind === "later" ? `${top.b.artist === a.artist ? "their album " + top.b.title : top.b.title + " by " + top.b.artist} is on your listen list.` : top.kind === "logged" ? `you listened to ${top.b.title} by ${top.b.artist}.` : `${top.b.title} by ${top.b.artist} is in your albums.`) + aoty;
   // otherwise it's the sound: the genres this album shares with what you like, and whether that's a recent thing
@@ -1116,8 +1117,11 @@ const nichesOf = () => { const t = tasteOf(today() + 1); if (!t.mass) return [];
 // Today's picks you've rated or reviewed get a green check: done
 const doneMark = a => { const m = mine(a); return m.stars || (m.review ?? "").trim() ? `<span class="dn" role="img" aria-label="Done: ${m.stars ? "rated" : "reviewed"}"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5"/><path d="m15 24.8 6.2 6.2L33.5 18"/></svg></span>` : ""; };
 // The album's main genre on its cover, with a dot in that genre family's color
-const gTag = a => { if (!a.genre) return ""; const b = broadOf(a)[0], i = BROAD.findIndex(x => x[0] === b);
-  return `<span class="gtag"><i style="background:${i < 0 ? "var(--soft)" : sgColor(i / (BROAD.length - 1))}"></i><em>${esc(gShort(titleCase(a.genre)))}</em></span>`; };
+const GSHORT = { electronic: "Electronic", pop: "Pop", hiphop: "Rap", rnb: "R&B", funk: "Funk", rock: "Rock", metal: "Metal", jazz: "Jazz", folk: "Folk", experimental: "Experimental", ambient: "Ambient", classical: "Classical" };
+const gKey = a => mainBroad(a)[0] ?? broadOf(a)[0] ?? null;
+const gBroad = a => GSHORT[gKey(a)] ?? titleCase(a.genre || "Other");
+const gTag = a => { if (!a.genre) return ""; const i = BROAD.findIndex(x => x[0] === gKey(a));
+  return `<span class="gtag"><i style="background:${i < 0 ? "var(--soft)" : sgColor(i / (BROAD.length - 1))}"></i><em>${esc(gBroad(a))}</em></span>`; };
 const gShort = g => g.length <= 14 ? g : g.replace(/\bInstrumental\b/, "Instr.").replace(/\bProgressive\b/, "Prog").replace(/\bAlternative\b/, "Alt").replace(/\bContemporary\b/, "Contemp.").replace(/\bPsychedelic\b/, "Psych").replace(/\bExperimental\b/, "Exp.").replace(/\bTraditional\b/, "Trad.");
 const fyTile = (a, why, cls = "", tag = "") => { const m = mine(a); return `<button class="tile ${cls}" data-a="${a.i}"><div class="cv">${a.art ? `<img src="${esc(src(a))}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}${tag}${gTag(a)}${m.stars ? `<span class="badge">${starIcons(m.stars)}</span>` : ""}${doneMark(a)}</div><div class="cap"><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p>${why ? `<p class="why">${esc(why)}</p>` : ""}</div></button>`; };
 const forYou = () => { const d = today(); BIG = bigOn(d); const t = tasteOf(d), liked = A.filter(a => before(mine(a), d).stars >= 4), g = GENRES.find(x => x[0] === fyGenre);
@@ -1184,23 +1188,27 @@ const pSorts = { albums: "new", unrated: "new", listen: "new", artists: "az", di
 const whenOf = { albums: a => mine(a).saved ?? 0, unrated: a => mine(a).saved ?? 0, listen: a => laterAt(a), later: a => laterAt(a), diary: a => mine(a).logged ?? 0, ratings: a => (mine(a).on ?? 0) * 864e5 + (mine(a).logged ?? 0) % 864e5, reviews: a => mine(a).reviewed ?? 0 };
 const laterAt = a => { const v = mine(a).later; return v === true ? 0 : v ?? 0; };
 const sortBy = (key, list) => { const k = pSorts[key], w = whenOf[key];
-  const cmp = { new: (a, b) => w(b) - w(a), old: (a, b) => w(a) - w(b), az: (a, b) => a.artist.localeCompare(b.artist) || a.title.localeCompare(b.title), za: (a, b) => b.artist.localeCompare(a.artist) || a.title.localeCompare(b.title), top: (a, b) => (mine(b).stars ?? 0) - (mine(a).stars ?? 0) || b.r - a.r }[k];
+  const cmp = { new: (a, b) => w(b) - w(a), old: (a, b) => w(a) - w(b), az: (a, b) => a.artist.localeCompare(b.artist) || a.title.localeCompare(b.title), za: (a, b) => b.artist.localeCompare(a.artist) || a.title.localeCompare(b.title), top: (a, b) => (mine(b).stars ?? 0) - (mine(a).stars ?? 0) || b.r - a.r,
+    yn: (a, b) => (+b.year || 0) - (+a.year || 0) || w(b) - w(a), yo: (a, b) => (+a.year || 9999) - (+b.year || 9999) || w(b) - w(a),
+    gen: (a, b) => gBroad(a).localeCompare(gBroad(b)) || String(a.genre).localeCompare(String(b.genre)) || a.artist.localeCompare(b.artist) }[k] ?? ((a, b) => w(b) - w(a));
   return list.slice().sort(cmp); };
-const sortBar = (key, top = false, artists = false) => { const opts = [["new", artists ? "Newest followed" : "Newest"], ["old", "Oldest"], ["az", artists ? "A–Z" : "Artist A–Z"], ["za", artists ? "Z–A" : "Artist Z–A"]]; if (top) opts.unshift(["top", "Top rated"]);
+const sortBar = (key, top = false, artists = false) => { const opts = artists ? [["new", "Newest followed"], ["old", "Oldest"], ["az", "A–Z"], ["za", "Z–A"]]
+    : [["new", "Recently added"], ["old", "First added"], ["yn", "Year: newest"], ["yo", "Year: oldest"], ["gen", "Genre"], ["az", "Artist A–Z"], ["za", "Artist Z–A"]]; if (top) opts.unshift(["top", "Top rated"]);
   return `<div class="kpills sorts" role="group" aria-label="Sort">${opts.map(([v, l]) => `<button class="kpill" data-sort="${key}:${v}" aria-pressed="${pSorts[key] === v}">${l}</button>`).join("")}</div>`; };
 // Listen list dice: can't pick what to play next? Roll, the covers spin like a slot machine and land on one.
 // Every album comes up once before any repeats
-let lPick = null, lBag = [];
+let lPick = null, lBag = [], lJust = false;
 const lrollCard = (spin = null) => { const list = ALL().filter(a => mine(a).later); if (lPick && !mine(BYK.get(lPick) ?? {}).later) lPick = null; const a = spin ?? (lPick ? BYK.get(lPick) : null);
   return `<div class="lroll" id="lroll"><div class="dch"><div><b>Roll the dice</b><span>${a ? (spin ? "Rolling…" : "Tonight's listen") : `Can't decide? Let the dice pick from your ${list.length}`}</span></div>
   <button class="btn lrbtn${spin ? " spinning" : ""}" id="lrbtn" ${list.length < 1 || spin ? "disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>${lPick ? "Again" : "Roll"}</button></div>
-  ${a ? `<button class="lpick${spin ? " spin" : " land"}" data-a="${a.i}">${cover(a)}<span><b>${esc(a.title)}</b><small>${esc(a.artist)}</small><em>${esc([a.year, a.genre].filter(Boolean).join(" · "))}</em></span>${spin ? "" : `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`}</button>` : ""}</div>`; };
+  ${a ? `<button class="lpick${spin ? " spin" : lJust ? " land" : ""}" data-a="${a.i}">${cover(a)}<span><b>${esc(a.title)}</b><small>${esc(a.artist)}</small><em>${esc([a.year, a.genre].filter(Boolean).join(" · "))}</em></span>${spin ? "" : `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`}</button>` : ""}</div>`; };
 const lroll = () => { const list = ALL().filter(a => mine(a).later); if (!list.length) return; lBag = lBag.filter(k => list.some(a => a.k === k));
   if (!lBag.length) { lBag = list.map(a => a.k).sort(() => Math.random() - .5); if (lBag.length > 1 && lBag[lBag.length - 1] === lPick) lBag.unshift(lBag.pop()); }
   const pick = lBag.pop(), paint = h => { const c = $("lroll"); if (c) c.outerHTML = h; };
-  if (still.matches || list.length < 2) { lPick = pick; return paint(lrollCard()); }
+  const land = () => { lPick = pick; lJust = true; paint(lrollCard()); lJust = false; };
+  if (still.matches || list.length < 2) return land();
   const waits = [55, 60, 65, 75, 85, 100, 120, 145, 175]; let i = 0;
-  const step = () => { if (i < waits.length) { paint(lrollCard(list[Math.floor(Math.random() * list.length)])); setTimeout(step, waits[i++]); } else { lPick = pick; paint(lrollCard()); tick(); } }; step(); };
+  const step = () => { if (i < waits.length) { paint(lrollCard(list[Math.floor(Math.random() * list.length)])); setTimeout(step, waits[i++]); } else { land(); tick(); } }; step(); };
 const libAlbums = () => ALL().filter(a => mine(a).saved);
 const unrated = () => libAlbums().filter(a => !mine(a).stars).sort((a, b) => mine(b).saved - mine(a).saved);
 const libPage = () => { const back = `<button class="backlink" id="pback" style="margin-top:4px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Profile</button>`;

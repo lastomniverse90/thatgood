@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 94 · Dec 19, 2026
+- Fix pick reasons and listen list dice replay, year and genre sorts, broad genre tags, black Following button
+
 ## Build 93 · Dec 19, 2026
 - Less like this, genre tags on For you, artist genre filters, XP next-rank wording
 
