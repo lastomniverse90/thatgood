@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 109 · Dec 19, 2026
+- Small round Top 5 pin, slideable song stars, no hint text
+
 ## Build 108 · Dec 19, 2026
 - Black/orange listen list button, trash icon delete, white Daily max reached
 
