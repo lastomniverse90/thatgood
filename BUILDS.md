@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 128 · Dec 19, 2026
+- Brighter accents, punchier light bases
+
 ## Build 127 · Dec 19, 2026
 - Darker light gray, white Big 3 cards on light bases
 
