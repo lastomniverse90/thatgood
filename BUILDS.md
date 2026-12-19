@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 113 · Dec 19, 2026
+- Fans also like + smarter Sounds like this; album-identical song stars; swipe dead zone
+
 ## Build 112 · Dec 19, 2026
 - Off streaming tab on artist pages (MusicBrainz); remembered sort choices
 
