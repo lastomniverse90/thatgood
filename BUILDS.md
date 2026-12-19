@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 142 · Dec 19, 2026
+- Lower obsession tile, gear under avatar
+
 ## Build 141 · Dec 19, 2026
 - Current obsession on your profile, settings gear on avatar
 
