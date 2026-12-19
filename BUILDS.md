@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 136 · Dec 19, 2026
+- Cloud restore finds your real backup on a fresh install
+
 ## Build 135 · Dec 19, 2026
 - Chrome app icon with shine and shading
 

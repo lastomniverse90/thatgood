@@ -1186,7 +1186,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 135;
+const BUILD = 136;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1831,7 +1831,8 @@ const profileMd = () => { const P = S.profile, rows = Object.entries(S.albums), 
     "## Stats", "", `- Rated: ${rated.length} (average ${avg} stars)`, `- Reviews: ${rows.filter(([, v]) => v.review).length}`, `- Listen list: ${rows.filter(([, v]) => v.later).length}`, `- My Albums: ${rows.filter(([, v]) => v.saved).length}`, `- Following: ${Object.keys(S.follow ?? {}).length} artists`, "",
     "## Top 5", "", ...(S.top.length ? S.top.map((k, i) => `${i + 1}. ${nm(k)}`) : ["_None pinned_"]), "",
     "## Recently rated", "", ...(recent.length ? recent.map(([k, v]) => `- ${st(v.stars)} ${nm(k)}${v.review ? ` · “${String(v.review).slice(0, 80).replace(/\s+/g, " ")}${String(v.review).length > 80 ? "…" : ""}”` : ""}`) : ["_Nothing yet_"]), ""].join("\n"); };
-const cloudBackup = async (manual = false) => { if (!cloud.repo || !cloud.token || cloudBusy) return; cloudBusy = true;
+const hasData = () => Object.keys(S.albums ?? {}).length > 0 || (S.top ?? []).length > 0;
+const cloudBackup = async (manual = false) => { if (!cloud.repo || !cloud.token || cloudBusy) return; if (!hasData()) { if (manual) toast("Nothing to back up yet"); return; } cloudBusy = true;
   try { profFolder(); const text = await backupText(), h = hashOf(text.replace(/"saved":"[^"]*",?/, ""));
     if (!manual && h === cloud.hash) { cloud.checked = Date.now(); saveCloud(); return; }
     const d = new Date(), day = d.toLocaleDateString("en-CA"), half = d.getHours() < 12 ? "am" : "pm", n = Object.values(S.albums).filter(v => v.stars).length;
@@ -1850,21 +1851,27 @@ const cloudConnect = async (repo, token) => { repo = repo.trim().replace(/^https
   try { const r = await fetch(`https://api.github.com/repos/${repo}`, { cache: "no-store", headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } });
     if (!r.ok) throw new Error(r.status === 401 ? "key" : "repo"); const j = await r.json();
     if (!j.private) { cloudBusy = false; render(); return toast("That repo is public. Use a private one so only you can see your backups"); }
-    cloud = { repo, token }; cloudForm = false; saveCloud(); cloudBusy = false; await cloudBackup(true);
+    cloud = { repo, token }; cloudForm = false; saveCloud(); cloudBusy = false; if (hasData()) await cloudBackup(true); else { toast("Connected. Looking for your backup…"); await cloudRestore(); }
   } catch (e) { cloudBusy = false; toast(cloudWhy(e)); render(); } };
 let cloudPick = null; // profiles to choose from when this phone has no profile folder yet
-const cloudRestore = async (folder = S.profile.folder) => { if (cloudBusy) return; cloudBusy = true; cloudPick = null;
-  try { if (!folder) { const l = await gh("/contents/profiles"); const dirs = l.ok ? (await l.json()).filter(x => x.type === "dir").map(x => x.name) : [];
-      if (dirs.length > 1) { cloudBusy = false; cloudPick = dirs; const y = scrollY; render(); scrollTo(0, y); return; } folder = dirs[0]; }
-    let r = folder ? await gh(`/contents/profiles/${folder}/latest.json`, { raw: true }) : null;
-    if (!r || r.status === 404) r = await gh("/contents/backups/latest.json", { raw: true });
-    if (!r.ok) throw new Error(r.status === 404 ? "none" : r.status === 401 || r.status === 403 ? "key" : "net"); cloudBusy = false; readBackup(await r.text()); }
-  catch (e) { cloudBusy = false; toast(e.message === "none" ? "No cloud backup yet" : cloudWhy(e)); render(); } };
+const cloudInfo = async f => { try { const r = await gh(`/contents/profiles/${f}/latest.json`, { raw: true }); if (!r.ok) return null; const t = await r.text(), j = JSON.parse(t), al = Object.values(j?.data?.albums ?? {});
+  return { f, t, n: al.length, rated: al.filter(v => v.stars).length, saved: j.saved, name: j.data?.profile?.name || f }; } catch { return null; } };
+const cloudRestore = async folder => { if (cloudBusy) return; cloudBusy = true; cloudPick = null;
+  try { let pick = folder ? await cloudInfo(folder) : null;
+    if (!folder) { const own = S.profile.folder ? await cloudInfo(S.profile.folder) : null;
+      if (own?.n) pick = own;
+      else { const l = await gh("/contents/profiles"); const dirs = l.ok ? (await l.json()).filter(x => x.type === "dir" && x.name !== S.profile.folder).map(x => x.name) : [];
+        const all = (await Promise.all(dirs.map(cloudInfo))).filter(x => x?.n).sort((a, b) => String(b.saved).localeCompare(String(a.saved)));
+        if (all.length > 1) { cloudBusy = false; cloudPick = all.map(x => ({ f: x.f, label: `${x.name} · ${x.rated} rating${x.rated === 1 ? "" : "s"}` })); const y = scrollY; render(); scrollTo(0, y); return; }
+        pick = all[0] ?? null; } }
+    if (!pick?.n) { const r = await gh("/contents/backups/latest.json", { raw: true }); if (!r.ok) throw new Error(r.status === 404 ? "none" : r.status === 401 || r.status === 403 ? "key" : "net"); cloudBusy = false; return readBackup(await r.text()); }
+    cloudBusy = false; readBackup(pick.t); }
+  catch (e) { cloudBusy = false; toast(e.message === "none" ? "No cloud backup with your albums yet" : cloudWhy(e)); render(); } };
 const cloudCard = () => { const when = t => new Date(t).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
   if (cloud.repo && cloud.token) return `<div class="bk cloud"><p class="bkt"><b>Cloud backup is on</b> · saves to <b>${esc(cloud.repo)}</b> twice a day when something changed.</p>
     <p class="cstat${cloud.err ? " bad" : ""}">${cloudBusy ? "Backing up…" : cloud.err ? esc(cloud.err) : cloud.last ? `Last cloud backup ${esc(when(cloud.last))}` : "No cloud backup yet"}</p>
     <div class="bka"><button class="btn pri" id="cl-now"${cloudBusy ? " disabled" : ""}>Back up now</button><button class="btn" id="cl-get"${cloudBusy ? " disabled" : ""}>Restore from cloud</button></div>
-    ${cloudPick ? `<p class="bkt" style="margin-top:12px"><b>Which profile?</b></p><div class="cpick">${cloudPick.map(f => `<button class="kpill" data-clp="${esc(f)}">${esc(f)}</button>`).join("")}</div>` : ""}
+    ${cloudPick ? `<p class="bkt" style="margin-top:12px"><b>Which profile?</b></p><div class="cpick">${cloudPick.map(x => `<button class="kpill" data-clp="${esc(x.f)}">${esc(x.label)}</button>`).join("")}</div>` : ""}
     <p class="muted" style="font-size:13px;margin:10px 0 0">Saved in <b>profiles/${esc(S.profile.folder || slug(S.profile.name) + "-…")}</b>, with every backup kept by date. <button class="linkb" id="cl-off">Disconnect</button></p></div>`;
   return `<div class="bk cloud"><p class="bkt"><b>Cloud backup</b> · automatically save everything to your own private GitHub repo, twice a day.</p>
     ${cloudForm ? `<label class="fl" for="cl-repo">Private repo</label><input id="cl-repo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="your-name/thatgood-backup" value="${esc(cloud.repo ?? "")}">
