@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 144 · Dec 19, 2026
+- Gear beside rank help, medal-colored orbit on Big 3
+
 ## Build 143 · Dec 19, 2026
 - Chrome Your taste, tighter Top 5, pulsing listen list, rank shine
 

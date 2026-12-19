@@ -69,8 +69,8 @@ html.lkfade,html.lkfade *{transition:background-color .45s ease,color .45s ease,
 .cdir{width:13px;height:13px;margin-left:5px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.34,1.3,.5,1);vertical-align:-2px}
 .cdir.rev{transform:rotate(180deg)}
 .avw{position:relative;flex:none}
-.gear{position:absolute;right:-12px;top:calc(100% + 1px);z-index:2;display:grid;place-items:center;width:26px;height:26px;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:var(--soft);cursor:pointer;transition:transform .5s cubic-bezier(.34,1.3,.5,1),color .2s}
-.gear svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.gear{flex:none;margin-left:-6px;display:grid;place-items:center;width:22px;height:26px;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:var(--soft);cursor:pointer;transition:transform .5s cubic-bezier(.34,1.3,.5,1),color .2s}
+.gear svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .gear:active{transform:rotate(60deg) scale(.9);color:var(--ink)}
 .obs{flex:none;margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:5px;width:84px;padding:0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;transition:transform .3s var(--ease)}
 .obs:active{transform:scale(.94)}
@@ -730,6 +730,16 @@ html{min-height:100%;overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adju
 :root:is([data-base=white],[data-base=light]) .tastebtn b{background-image:linear-gradient(180deg,#5c6470,#22272e)}
 :root:is([data-base=white],[data-base=light]) .tastebtn .chev{stroke:#6b737e}
 h2.t5h{margin-top:16px}
+/* Build 144: chrome light orbiting the Big 3 covers */
+@property --csang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.csc::after{content:"";position:absolute;inset:-5px;border-radius:21px;padding:3px;pointer-events:none;z-index:3;
+  background:conic-gradient(from var(--csang),transparent 0 58%,color-mix(in srgb,var(--m) 50%,transparent) 68%,color-mix(in srgb,var(--m) 55%,#fff) 77%,#fff 80%,color-mix(in srgb,var(--m) 55%,#fff) 83%,color-mix(in srgb,var(--m) 50%,transparent) 90%,transparent 96% 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:csOrbit 6s linear infinite;filter:drop-shadow(0 0 5px var(--m)) drop-shadow(0 0 2px var(--m))}
+.cs.silver .csc::after{animation-delay:-2s}.cs.bronze .csc::after{animation-delay:-4s}
+@keyframes csOrbit{to{--csang:360deg}}
+:root:is([data-base=white],[data-base=light]) .csc::after{background:conic-gradient(from var(--csang),transparent 0 60%,var(--m) 73%,color-mix(in srgb,var(--m) 60%,#000) 80%,var(--m) 87%,transparent 92% 100%);filter:none}
+@media (prefers-reduced-motion:reduce){.csc::after{animation:none;opacity:.5}}
 @keyframes llRing{0%{transform:scale(.92);opacity:0}25%{opacity:1}100%{transform:scale(1.22);opacity:0}}
 .lsi::before,.lsi::after{animation:llRing 2.6s cubic-bezier(.2,.6,.3,1) infinite}
 .lsi::after{animation-delay:1.3s}
@@ -1275,7 +1285,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 143;
+const BUILD = 144;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2048,7 +2058,7 @@ const rankCard = () => { const r = xpOf(), lo = r.t[2], f = r.next ? Math.min(1,
     <div class="rkbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f * 100)}" aria-label="Progress to next rank"><i style="width:${(f * 100).toFixed(1)}%"></i></div>
     <span class="rkxp"><b>${fmtXp(r.xp)} XP</b>${r.next ? ` · ${fmtXp(r.next[2] - r.xp)} to ${tierName(r.next)}` : " · top rank"}</span></div></div>`; };
 const rankLine = r => { const lo = r.t[2], f = r.next ? Math.min(1, (r.xp - lo) / (r.next[2] - lo)) : 1, k = r.t[0].toLowerCase(), maxR = (r.now.rate ?? 0) >= 5, maxV = (r.now.rev ?? 0) >= 3;
-  return `<div class="rkline t-${k}"><button class="rkchip t-${k}" data-xp aria-label="Rank: ${tierName(r.t)}. How XP and ranks work">${rankBadge(r.t)}<span>${tierName(r.t)}</span></button><div class="rkmid"><span class="rkt"><b>${fmtXp(r.xp)} XP</b>${r.next ? ` · ${fmtXp(r.next[2] - r.xp)} to ${tierName(r.next)}` : " · top rank"}</span><span class="rkmini" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f * 100)}" aria-label="Progress to next rank"><i style="width:${(f * 100).toFixed(1)}%"></i></span>${maxR || maxV ? `<span class="rkmax"><b>Daily max reached</b> · ⅓ XP till midnight</span>` : ""}</div><button class="rkq" data-xp aria-label="How XP and ranks work">?</button></div>
+  return `<div class="rkline t-${k}"><button class="rkchip t-${k}" data-xp aria-label="Rank: ${tierName(r.t)}. How XP and ranks work">${rankBadge(r.t)}<span>${tierName(r.t)}</span></button><div class="rkmid"><span class="rkt"><b>${fmtXp(r.xp)} XP</b>${r.next ? ` · ${fmtXp(r.next[2] - r.xp)} to ${tierName(r.next)}` : " · top rank"}</span><span class="rkmini" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f * 100)}" aria-label="Progress to next rank"><i style="width:${(f * 100).toFixed(1)}%"></i></span>${maxR || maxV ? `<span class="rkmax"><b>Daily max reached</b> · ⅓ XP till midnight</span>` : ""}</div><button class="rkq" data-xp aria-label="How XP and ranks work">?</button><button class="gear" id="editp" aria-label="Edit profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
   ${r.p.run ? `<p class="rklost" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span><b>−${fmtXp(r.p.run * XPV.away)} XP</b> after ${r.p.run} day${r.p.run === 1 ? "" : "s"} away. Log or rate an album to prevent further XP loss.</span></p>` : ""}`; };
 const xpHelpHtml = () => { const r = xpOf(), pl = (n, one, many = one + "s") => `${fmtXp(n)} ${n === 1 ? one : many}`;
   const row = (l, v, n, xp) => `<li><span>${l}</span><b>${v}</b><small>${n} · ${fmtXp(xp)} XP</small></li>`;
@@ -2087,7 +2097,7 @@ const profile = () => { if (pView) return libPage(); const rated = ALL().filter(
   if (pTab === "later") body = later.length ? `<div class="grid">${sortBy("later", later).map(a => tile(a)).join("")}</div>` : `<div class="empty">Your listen list is empty. Tap <b>Listen list</b> on any album to save it here.</div>`;
   const P = S.profile, pic = P.photo ? "/_blob/" + encodeURIComponent(P.photo) : P.local;
   const RK = xpOf(), rk = RK.t[0].toLowerCase();
-  return `<div class="me"><div class="avw"><div class="avr t-${rk}${RK.p.run ? " lost" : ""}"><div class="av" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div></div>${editing ? "" : `<button class="gear" id="editp" aria-label="Edit profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>`}</div><div style="flex:1;min-width:0"><div class="pnrow"><h1 style="margin:0">${esc(P.name || "Your crate")}</h1></div><p class="sub since">Digging since,<b>${esc(sayDay(S.start, { month: "long", day: "numeric", year: "numeric" }))}</b></p></div>
+  return `<div class="me"><div class="avw"><div class="avr t-${rk}${RK.p.run ? " lost" : ""}"><div class="av" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div></div></div><div style="flex:1;min-width:0"><div class="pnrow"><h1 style="margin:0">${esc(P.name || "Your crate")}</h1></div><p class="sub since">Digging since,<b>${esc(sayDay(S.start, { month: "long", day: "numeric", year: "numeric" }))}</b></p></div>
   ${editing ? `<button class="btn" id="editp" style="min-height:40px;padding:0 16px;font-size:15px">Done</button>` : obsChip()}</div>
   ${P.bio && !editing ? `<p class="bio">${esc(P.bio)}</p>` : ""}
   ${editing ? "" : rankLine(RK)}
