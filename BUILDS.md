@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 121 · Dec 19, 2026
+- Tune tomorrow button: labeled pill with a pulsing plus
+
 ## Build 120 · Dec 19, 2026
 - Tune tomorrow: steer the next day's Big 3 and Top 50 with albums, sounds to lean into and sounds to skip
 
