@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 119 · Dec 19, 2026
+- Smoother open and close for Home's expandable lists
+
 ## Build 118 · Dec 19, 2026
 - Fix Apple Music button reloading the app on albums without a stored link; app opens fresh every launch
 
