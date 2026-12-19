@@ -66,6 +66,8 @@ html.lkfade,html.lkfade *{transition:background-color .45s ease,color .45s ease,
 .hcard.tap:active .hmc{opacity:1;filter:none}
 .hcard.tap.open .hmc:nth-child(1){transform:translate(-1px,-1px)}
 @media(prefers-reduced-motion:reduce){.hcard.tap .hq::after{animation:none}}
+.cdir{width:13px;height:13px;margin-left:5px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.34,1.3,.5,1);vertical-align:-2px}
+.cdir.rev{transform:rotate(180deg)}
 .cwheel{flex:none;width:34px;height:34px;border-radius:50%;border:0;padding:0;background:conic-gradient(#ff5f6d,#ffb070,#ffe45c,#7fe3a6,#8ccfff,#9a8cff,#ff9fcf,#ff5f6d);position:relative;box-shadow:0 0 0 1px var(--line);transition:transform .35s var(--ease)}
 .cwheel::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--acc)}
 .cwheel:active{transform:scale(.9) rotate(-30deg)}
@@ -1204,7 +1206,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 139;
+const BUILD = 140;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1747,11 +1749,11 @@ const laterAt = a => { const v = mine(a).later; return v === true ? 0 : v ?? 0; 
 const sortBy = (key, list) => { const k = pSorts[key], w = whenOf[key];
   const cmp = { new: (a, b) => w(b) - w(a), old: (a, b) => w(a) - w(b), az: (a, b) => a.artist.localeCompare(b.artist) || a.title.localeCompare(b.title), za: (a, b) => b.artist.localeCompare(a.artist) || a.title.localeCompare(b.title), top: (a, b) => (mine(b).stars ?? 0) - (mine(a).stars ?? 0) || b.r - a.r,
     yn: (a, b) => (+b.year || 0) - (+a.year || 0) || w(b) - w(a), yo: (a, b) => (+a.year || 9999) - (+b.year || 9999) || w(b) - w(a),
-    gen: (a, b) => gBroad(a).localeCompare(gBroad(b)) || String(a.genre).localeCompare(String(b.genre)) || a.artist.localeCompare(b.artist), color: (a, b) => colKey(a) - colKey(b) || a.artist.localeCompare(b.artist) }[k] ?? ((a, b) => w(b) - w(a));
+    gen: (a, b) => gBroad(a).localeCompare(gBroad(b)) || String(a.genre).localeCompare(String(b.genre)) || a.artist.localeCompare(b.artist), color: (a, b) => (colKey(a) - colKey(b)) * (pSorts[key + "Dir"] === -1 ? -1 : 1) || a.artist.localeCompare(b.artist) }[k] ?? ((a, b) => w(b) - w(a));
   return list.slice().sort(cmp); };
 const sortBar = (key, top = false, artists = false) => { const opts = artists ? [["new", "Newest followed"], ["old", "Oldest"], ["az", "A–Z"], ["za", "Z–A"]]
     : [["new", "Recently added"], ["old", "First added"], ["yn", "Year: newest"], ["yo", "Year: oldest"], ["gen", "Genre"], ["az", "Artist A–Z"], ["za", "Artist Z–A"]]; if (top) opts.unshift(["top", "Top rated"]); if (key === "albums") opts.splice(top ? 1 : 0, 0, ["color", "Color"]);
-  return `<div class="kpills sorts" role="group" aria-label="Sort">${opts.map(([v, l]) => `<button class="kpill${v === "color" ? " kcol" : ""}" data-sort="${key}:${v}" aria-pressed="${pSorts[key] === v}">${v === "color" ? `<i class="rbw" aria-hidden="true"></i>` : ""}${l}</button>`).join("")}</div>`; };
+  return `<div class="kpills sorts" role="group" aria-label="Sort">${opts.map(([v, l]) => `<button class="kpill${v === "color" ? " kcol" : ""}" data-sort="${key}:${v}" aria-pressed="${pSorts[key] === v}">${v === "color" ? `<i class="rbw" aria-hidden="true"></i>` : ""}${l}${v === "color" && pSorts[key] === "color" ? `<svg class="cdir${pSorts[key + "Dir"] === -1 ? " rev" : ""}" viewBox="0 0 24 24" aria-label="${pSorts[key + "Dir"] === -1 ? "Reversed" : "Rainbow order"}"><path d="M12 19V5M6 11l6-6 6 6"/></svg>` : ""}</button>`).join("")}</div>`; };
 // Listen list dice: can't pick what to play next? Roll, the covers spin like a slot machine and land on one.
 // Every album comes up once before any repeats
 let lPick = null, lBag = [], lJust = false;
@@ -2780,7 +2782,8 @@ $("view").addEventListener("click", e => {
   if (el.id === "editp") { editing = !editing; return render(); }
   if (el.id === "mylib" || el.id === "myart" || el.id === "myunr" || el.id === "mylisten" || el.id === "mysongs") return openView({ mylib: "albums", myart: "artists", myunr: "unrated", mylisten: "listen", mysongs: "songs" }[el.id]);
   if (el.id === "pback") return leaveView();
-  if (el.dataset.sort) { const [k, v] = el.dataset.sort.split(":"); pSorts[k] = v; try { localStorage.setItem(pSorts === HSORTS ? "thatgood-hsorts" : "thatgood-sorts", JSON.stringify(pSorts)); } catch {} const x = el.parentElement.scrollLeft; render(); const sb = $("view").querySelector(`[data-sort="${k}:${v}"]`)?.parentElement; if (sb) sb.scrollLeft = x; return; }
+  if (el.dataset.sort) { const [k, v] = el.dataset.sort.split(":"); if (v === "color" && pSorts[k] === "color") pSorts[k + "Dir"] = pSorts[k + "Dir"] === -1 ? 1 : -1; pSorts[k] = v; try { localStorage.setItem(pSorts === HSORTS ? "thatgood-hsorts" : "thatgood-sorts", JSON.stringify(pSorts)); } catch {} const x = el.parentElement.scrollLeft, flip = v === "color" && el.querySelector(".cdir"); render(); const sb = $("view").querySelector(`[data-sort="${k}:${v}"]`)?.parentElement; if (sb) sb.scrollLeft = x;
+    if (flip) { const r = pSorts[k + "Dir"] === -1; $("view").querySelector(".cdir")?.animate([{ transform: `rotate(${r ? 0 : 180}deg)` }, { transform: `rotate(${r ? 180 : 0}deg)` }], { duration: 450, easing: "cubic-bezier(.34,1.3,.5,1)" }); } return; }
   if (el.id === "findart") { location.hash = "new"; return; }
   if (el.id === "histx") { histPick = null; return render(); }
   if (el.id === "bk-paste") { bkPaste = !bkPaste; return render(); }

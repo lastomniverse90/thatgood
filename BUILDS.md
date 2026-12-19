@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 140 · Dec 19, 2026
+- Color sort flips direction with an arrow
+
 ## Build 139 · Dec 19, 2026
 - Separate sort memory for Home cards, Home keeps its scroll spot
 
