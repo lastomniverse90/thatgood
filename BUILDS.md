@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 130 · Dec 19, 2026
+- Apple Music: artist-based lookup, no Safari tab (Build 130, test)
+
 ## Build 129 · Dec 19, 2026
 - Apple Music opens the right album
 
