@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 102 · Dec 19, 2026
+- Tap profile and artist photos to view and zoom
+
 ## Build 101 · Dec 19, 2026
 - Revert nav bar pinning; Profile tab always opens at top
 

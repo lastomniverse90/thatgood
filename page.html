@@ -545,6 +545,10 @@ h1.wordmark span{background:linear-gradient(180deg,#ffffff 0%,#e9ebee 38%,#a9aeb
 .zstage{position:relative;width:min(94vw,calc(100vh - 220px),640px);aspect-ratio:1}
 .zstage img{display:block;width:100%;height:100%;object-fit:cover;border-radius:14px;box-shadow:0 30px 80px -20px #000;transform-origin:center;will-change:transform}
 .zoom.zoomed .zstage img{border-radius:4px}
+.zoom.round .zstage{width:min(84vw,calc(100vh - 240px),520px)}
+.zoom.round .zstage img{border-radius:50%;transition:border-radius .3s}
+.zoom.round.zoomed .zstage img{border-radius:4px}
+.me .av img,.ahead .av img{cursor:zoom-in}
 .zx{position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#ffffff1f;color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .zx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .zcap{position:absolute;left:0;right:0;bottom:max(28px,calc(env(safe-area-inset-bottom) + 16px));margin:0;text-align:center;color:#fff;padding:0 24px;transition:opacity .25s}
@@ -860,7 +864,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 101;
+const BUILD = 102;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2038,6 +2042,7 @@ document.querySelector(".tabs").addEventListener("click", e => { if (skipTab) re
 let editing = false, noClick = false, drag = null, typeT = 0;
 $("view").addEventListener("click", e => {
   if (noClick) { noClick = false; e.preventDefault(); return; }
+  { const mz = e.target.closest(".me .avr .av"), mi = mz?.querySelector("img"); if (mi && !editing) return openZoom({ art: 1, round: 1, title: S.profile?.name || "Your crate", artist: "Profile picture", _src: mi.currentSrc || mi.src, _hi: mi.src }, mz); }
   const el = e.target.closest("button"); if (!el) return;
   if (el.id === "xphelp" || el.dataset.xp != null) return xpHelp();
   if (el.id === "editp") { editing = !editing; return render(); }
@@ -2248,6 +2253,7 @@ document.addEventListener("touchend", tEnd, { passive: true }); document.addEven
 
 $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return dismissSheet();
   const cvz = e.target.closest(".sh .cv"); if (cvz && open && !artistOf) return openZoom(open, cvz);
+  const apz = e.target.closest(".ahead .av"), api = apz?.querySelector("img.dz"); if (api && artistOf) return openZoom({ art: 1, round: 1, title: artistOf.name || apz.dataset.pic || "", artist: "Artist photo", _src: api.currentSrc || api.src, _hi: api.src.replace(/\/\d+x\d+-/, "/1000x1000-") }, apz);
   if (e.target.id === "grab" || e.target.closest("#upcue") || e.target.classList.contains("swipehint")) return setFull(!sheetEl.classList.contains("full"));
   const tl = e.target.closest(".tile[data-a]"); if (tl) { flushReview(); pushSheet(); openSheet(albumAt(tl.dataset.a), true); sheetEl.scrollTo({ top: 0, behavior: "smooth" }); return; }
   const el = e.target.closest("button"); if (!el) return;
@@ -2278,16 +2284,16 @@ const popLater = () => requestAnimationFrame(() => { const b = $("later"); if (!
 // ---------- Cover viewer: tap a cover to see it big; pinch, double-tap or drag to zoom; swipe down or tap to close
 let zoomEl = null;
 const bigArt = a => { if (isDz(a)) return DZ(a.art, 1200); const u = src(a); return /mzstatic\.com/.test(u) ? u.replace(/\/\d+x\d+[a-z]*\.(jpg|png|webp)(\?.*)?$/, "/1200x1200bb.jpg") : u; };
-const openZoom = (a, from) => { if (zoomEl || !a.art) return;
-  const z = document.createElement("div"); z.className = "zoom"; z.setAttribute("role", "dialog"); z.setAttribute("aria-label", `Cover of ${a.title}`);
-  z.innerHTML = `<div class="zbg"></div><div class="zstage"><img src="${esc(src(a))}" alt="Cover of ${esc(a.title)} by ${esc(a.artist)}" draggable="false"></div>
+const openZoom = (a, from) => { if (zoomEl || !a.art) return; const rr = a.round ? "50%" : "10px", rr1 = a.round ? "50%" : "14px";
+  const z = document.createElement("div"); z.className = "zoom" + (a.round ? " round" : ""); z.setAttribute("role", "dialog"); z.setAttribute("aria-label", a.round ? `Photo of ${a.title}` : `Cover of ${a.title}`);
+  z.innerHTML = `<div class="zbg"></div><div class="zstage"><img src="${esc(a._src ?? src(a))}" alt="${a.round ? "Photo of " + esc(a.title) : `Cover of ${esc(a.title)} by ${esc(a.artist)}`}" draggable="false"></div>
   <button class="zx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   <p class="zcap"><b>${esc(a.title)}</b><span>${esc(a.artist)}${a.year ? " · " + esc(a.year) : ""}</span><small>Pinch or double-tap to zoom</small></p>`;
   document.body.append(z); zoomEl = z;
   const img = z.querySelector("img"), bg = z.querySelector(".zbg"), cap = z.querySelector(".zcap"), xb = z.querySelector(".zx");
-  const hi = new Image(); hi.onload = () => { if (zoomEl === z) img.src = hi.src; }; hi.src = bigArt(a);
+  const hi = new Image(); hi.onload = () => { if (zoomEl === z) img.src = hi.src; }; hi.src = a._hi ?? bigArt(a);
   const E = "cubic-bezier(.32,.72,0,1)", flip = el => { const r0 = el.getBoundingClientRect(), r1 = img.getBoundingClientRect(); return `translate(${r0.left - r1.left}px,${r0.top - r1.top}px) scale(${r0.width / r1.width})`; };
-  img.animate([{ transform: flip(from), borderRadius: "10px" }, { transform: "none", borderRadius: "14px" }], { duration: 460, easing: E });
+  img.animate([{ transform: flip(from), borderRadius: rr }, { transform: "none", borderRadius: rr1 }], { duration: 460, easing: E });
   bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease-out" }); [cap, xb].forEach(el => el.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 360, delay: 120, easing: E, fill: "backwards" }));
   let s = 1, tx = 0, ty = 0, g = null, lastTap = 0, tapT = 0, closing = false;
   const W = () => img.offsetWidth, H = () => img.offsetHeight;
@@ -2298,7 +2304,7 @@ const openZoom = (a, from) => { if (zoomEl || !a.art) return;
   const close = () => { if (closing) return; closing = true; clearTimeout(tapT); const back = from.isConnected && from.getBoundingClientRect().width ? from : null;
     const cur = getComputedStyle(img).transform; img.style.transition = "none";
     const T = { duration: 380, easing: E, fill: "forwards" };
-    if (back) { img.style.transform = "none"; const to = flip(back); img.style.transform = cur === "none" ? "" : cur; img.animate([{ transform: cur === "none" ? "none" : cur, borderRadius: "14px" }, { transform: to, borderRadius: "10px" }], T); }
+    if (back) { img.style.transform = "none"; const to = flip(back); img.style.transform = cur === "none" ? "" : cur; img.animate([{ transform: cur === "none" ? "none" : cur, borderRadius: rr1 }, { transform: to, borderRadius: rr }], T); }
     else img.animate([{ opacity: 1 }, { opacity: 0, transform: `${cur === "none" ? "" : cur} scale(.9)` }], T);
     bg.animate([{ opacity: getComputedStyle(bg).opacity }, { opacity: 0 }], T); [cap, xb].forEach(el => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: "forwards" }));
     setTimeout(() => { z.remove(); if (zoomEl === z) zoomEl = null; }, 390); };
