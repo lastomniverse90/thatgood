@@ -45,6 +45,7 @@ html.lkfade,html.lkfade *{transition:background-color .45s ease,color .45s ease,
 :is(html[data-base=light],html[data-base=white]) .sg::after{background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 22%,var(--card)),var(--card) 85%)}
 :is(html[data-base=light],html[data-base=white]) :is(.hcard,.hstats>div,.rankc,#tastebtn,.adock,.search,.listen,.lroll,.tsec){box-shadow:0 1px 2px #0000000d,0 10px 24px -16px #00000040}
 :is(html[data-base=light],html[data-base=white]) .listen{background:linear-gradient(120deg,color-mix(in srgb,#ff8a3d 30%,var(--card)),var(--card) 75%)}
+#sart>h2{margin-top:30px}
 .cwheel{flex:none;width:34px;height:34px;border-radius:50%;border:0;padding:0;background:conic-gradient(#ff5f6d,#ffb070,#ffe45c,#7fe3a6,#8ccfff,#9a8cff,#ff9fcf,#ff5f6d);position:relative;box-shadow:0 0 0 1px var(--line);transition:transform .35s var(--ease)}
 .cwheel::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--acc)}
 .cwheel:active{transform:scale(.9) rotate(-30deg)}
@@ -1162,7 +1163,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 131;
+const BUILD = 132;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1680,8 +1681,8 @@ const results = () => { const s = q.trim().toLowerCase();
     return `<div class="sg${open ? " open" : ""}" style="--c1:${c1};--c2:${c2}"><div class="sgbar"><button class="sgname" data-sg="${g.k}"><b>${esc(g.l)}</b><small>${g.n.toLocaleString()} albums${g.subs.length ? ` · ${g.subs.length} subgenres` : ""}</small></button>${g.subs.length ? `<button class="sgplus" data-sgo="${g.k}" aria-expanded="${open}" aria-label="${open ? "Hide" : "Show"} ${esc(g.l)} subgenres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>` : ""}</div>${g.subs.length ? `<div class="sgx"><div class="sgin"><div class="sgsubs"><button class="sgsub all" data-sg="${g.k}" tabindex="${open ? 0 : -1}">All ${esc(g.l)}<i>${g.n}</i></button>${g.subs.map(([f, n], j) => `<button class="sgsub" style="--j:${Math.min(j + 1, 14)}" data-sg="${g.k}" data-sub="${esc(f)}" tabindex="${open ? 0 : -1}">${esc(titleCase(f))}<i>${n}</i></button>`).join("")}</div></div></div>` : ""}</div>`; }).join("")}</div>`;
   const list = A.filter(a => (!G || inSG(a, G.k)) && (!sSub || featOf(a).includes(sSub)) && (!s || hay(a).includes(s))).sort((a, b) => b.r - a.r);
   const genres = G && !sSub ? G.subs.slice(0, 8).map(x => titleCase(x[0])) : [];
-  return `<div id="sart">${!G ? sartHtml() : ""}</div>${G ? `<div class="sghead sgpage" style="--c1:${sgColor(gl.indexOf(G) / Math.max(1, gl.length - 1))}"><button class="sgback" data-sgback="1" aria-label="Back to all genres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${sSub ? esc(G.l) : "All genres"}</button></div>` : ""}<h2>${G ? esc(sSub ? titleCase(sSub) : G.l) : q.trim().length >= 2 ? "In your crate" : "Results"} <small>${list.length} albums</small></h2>${genres.length > 1 ? `<p class="muted" style="margin-top:-6px">${esc(genres.join(" · "))}</p>` : ""}
-  ${list.length ? `<div class="grid">${list.slice(0, sLim).map(a => tile(a, "AOTY " + a.r)).join("")}</div>${list.length > sLim ? `<button class="btn wide" id="smore" style="width:100%;margin-top:18px">Show more · ${list.length - sLim} left</button>` : ""}` : `<div class="empty">Nothing in the crate matches “${esc(q)}”.</div>`}`; };
+  return `${G ? `<div class="sghead sgpage" style="--c1:${sgColor(gl.indexOf(G) / Math.max(1, gl.length - 1))}"><button class="sgback" data-sgback="1" aria-label="Back to all genres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${sSub ? esc(G.l) : "All genres"}</button></div>` : ""}<h2>${G ? esc(sSub ? titleCase(sSub) : G.l) : q.trim().length >= 2 ? "In your crate" : "Results"} <small>${list.length} albums</small></h2>${genres.length > 1 ? `<p class="muted" style="margin-top:-6px">${esc(genres.join(" · "))}</p>` : ""}
+  ${list.length ? `<div class="grid">${list.slice(0, sLim).map(a => tile(a, "AOTY " + a.r)).join("")}</div>${list.length > sLim ? `<button class="btn wide" id="smore" style="width:100%;margin-top:18px">Show more · ${list.length - sLim} left</button>` : ""}` : `<div class="empty">Nothing in the crate matches “${esc(q)}”.</div>`}<div id="sart">${!G ? sartHtml() : ""}</div>`; };
 
 // ---------- Profile ----------
 const PVIEWS = ["albums", "artists", "unrated", "listen", "songs"];
