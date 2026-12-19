@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 112 · Dec 19, 2026
+- Off streaming tab on artist pages (MusicBrainz); remembered sort choices
+
 ## Build 111 · Dec 19, 2026
 - Exact half-star song slider; artist page Discography / My crate tabs
 
