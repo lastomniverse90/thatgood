@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 149 · Dec 19, 2026
+- Flame icon on song rows for current obsession
+
 ## Build 148 · Dec 19, 2026
 - Smaller tracklist titles
 
