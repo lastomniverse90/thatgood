@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 86 · Dec 19, 2026
+- Top 5: subtle black trash can with dark red ring
+
 ## Build 85 · Dec 19, 2026
 - Top 5: move icon and drag-to-trash removal
 
