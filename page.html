@@ -445,7 +445,15 @@ html{min-height:100%;overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adju
 .lib{gap:16px}
 /* For you: tighter captions, genre tabs, rank numbers */
 .fysub{margin-top:4px;line-height:1.4;max-width:34ch;font-size:15px}
-.fytabs{margin-top:16px}
+.fytabs{margin-top:14px}
+.fyttl{white-space:nowrap}
+.fymeta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 14px;min-height:32px}
+.fytal{min-width:0;font-size:12.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fytal b{color:var(--ink);font-weight:700}
+.fysel{position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 30px 0 12px;border-radius:999px;background:#ffffff0a;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:600;color:var(--dim)}
+.fysel select{appearance:none;-webkit-appearance:none;border:0;background:none;font:inherit;color:var(--ink);padding:0;outline:none;cursor:pointer}
+.fysel select:focus-visible{text-decoration:underline}
+.fysel svg{position:absolute;right:11px;top:50%;width:13px;height:13px;margin-top:-6.5px;fill:none;stroke:var(--dim);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .fyh{margin-top:22px;flex-wrap:wrap;row-gap:2px}.fyh .fyg{color:var(--acc);font-weight:700}
 .bento .tile .cap{display:flex;flex-direction:column;gap:2px;margin-top:8px}
 .bento .tile .cap .t,.bento .tile .cap .a,.bento .tile .cap .why{margin:0}
@@ -600,6 +608,7 @@ h1.wordmark span{background:linear-gradient(180deg,#ffffff 0%,#e9ebee 38%,#a9aeb
 
 .logrow{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;margin-top:8px}
 .logmini svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.logmini.nope.on{color:#ff8f8f}
+.logmini.nope.on svg{color:#ff8f8f;opacity:1}
 .csno{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:30px;padding:0 12px 0 10px;border-radius:999px;font-size:12px;font-weight:600;color:var(--dim);background:#ffffff0a;box-shadow:inset 0 0 0 1px #ffffff12;transition:color .2s,background .2s}
 .csno svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .csno.on{color:#ff8f8f;background:#ff5a5a14;box-shadow:inset 0 0 0 1px #ff5a5a33}
@@ -946,7 +955,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 115;
+const BUILD = 116;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1037,9 +1046,10 @@ const dayTs = ts => typeof ts === "number" ? dayOf(new Date(ts)) : -Infinity;
 // the last 3 weeks count far more than anything older (about 3x for this week, easing to nearly 2x at three weeks); older ratings still shape the base
 const recW = age => age <= 21 ? 3 - 1.2 * Math.max(0, age - 1) / 20 : 1;
 const tasteOf = before => { const t = { g: {}, fam: {}, ar: {}, dec: {}, n: 0, recent: 0, soft: 0, mass: 0, rated: new Set() }, sig = [];
-  const rs = Object.entries(S.albums).filter(([k, v]) => BYK.has(k) && v.stars && v.on < before), mean = rs.length >= 3 ? rs.reduce((x, [, v]) => x + v.stars, 0) / rs.length : 3;
+  const nope = S.nope ?? {}, rs = Object.entries(S.albums).filter(([k, v]) => BYK.has(k) && v.stars && v.on < before && !nope[k]), mean = rs.length >= 3 ? rs.reduce((x, [, v]) => x + v.stars, 0) / rs.length : 3;
+  for (const [k, v] of Object.entries(S.albums)) if (v.stars && nope[k]) t.rated.add(k);
   for (const [k, v] of rs) { t.n++; t.rated.add(k); const age = before - v.on; if (age <= 21) t.recent++; sig.push([BYK.get(k), (.6 * (v.stars - 3) + .7 * (v.stars - mean)) * recW(age), age, "rated"]); }
-  for (const [k, v] of Object.entries(S.albums)) { const a = BYK.get(k); if (!a || (v.stars && v.on < before)) continue;
+  for (const [k, v] of Object.entries(S.albums)) { const a = BYK.get(k); if (!a || nope[k] || (v.stars && v.on < before)) continue;
     let w = 0; if (v.saved && dayTs(v.saved) < before) w += .6; if (v.later && (v.later === true || dayTs(v.later) < before)) w += .4; if (v.logged && dayTs(v.logged) < before) w += .3; if (w) { t.soft++; const ts = Math.max(v.saved ?? 0, v.later === true ? 0 : v.later ?? 0, v.logged ?? 0); sig.push([a, w * (ts ? recW(before - dayTs(ts)) : 1), ts ? before - dayTs(ts) : 999, v.later ? "later" : v.logged ? "logged" : "saved"]); } }
   for (const [k, n] of Object.entries(S.nope ?? {})) { const day = dayTs(n.at); if (day >= before) continue;
     const a = BYK.get(k) ?? { artist: n.artist, genre: n.genre, sound: n.sound, year: n.year, fam: n.fam ?? -1 }; sig.push([a, -.5 * recW(before - day), before - day, "nope"]); }
@@ -1076,6 +1086,9 @@ const rankOn = (d, gk = null) => { const key = d + "|" + gk + "|" + Object.keys(
   } else { // nothing rated yet: a spread of starter picks across every sound, so your first ratings teach it something
     const by = {}; for (const a of A.filter(ok).sort((x, y) => y.r - x.r)) (by[a.fam] ??= []).push(a);
     const fams = Object.values(by); list = []; for (let r = 0; fams.some(f => f.length > r); r++) for (const f of fams) if (f[r]) list.push(f[r]); }
+  // the Big 3 stays fresh: anything that was in a Big 3 in the last 45 days can't take a top 3 spot again (it can still sit lower down)
+  { const past = new Set(); for (const [k, f] of Object.entries(S.days ?? {})) if (+k < d && +k >= d - 45 && Array.isArray(f)) f.slice(0, 3).forEach(x => past.add(x));
+    if (past.size) { const head = []; for (const a of list) { if (head.length >= 3) break; if (!past.has(a.k)) head.push(a); } const hs = new Set(head); list = head.concat(list.filter(a => !hs.has(a))); } }
   // today's order is written down the first time it's worked out, so nothing you do during the day reshuffles it; a fresh one comes at midnight with Home's
   if (d === today()) { const fz = S.fyFreeze?.d === d ? S.fyFreeze : (S.fyFreeze = { d, l: {} }), fk = String(gk);
     if (fz.l[fk]) { const head = fz.l[fk].map(k => BYK.get(k)).filter(a => a && ok(a)), hs = new Set(head); list = head.concat(list.filter(a => !hs.has(a))); }
@@ -1083,7 +1096,10 @@ const rankOn = (d, gk = null) => { const key = d + "|" + gk + "|" + Object.keys(
   RANKS.set(key, list); return list; };
 const topRated = (d, gk = null) => A.filter(a => a.art && (!gk || broadOf(a).includes(gk))).sort((x, y) => y.r - x.r || parseFloat(y.n) * (/K/.test(y.n) ? 1000 : 1) - parseFloat(x.n) * (/K/.test(x.n) ? 1000 : 1));
 // A day's Big 3 is kept once seen, so a later star never rewrites a past day
-const big3On = on => { const f = S.days[on], d = today();
+// once: if today's Big 3 was saved before the freshness rule and repeats an earlier day, work today out again
+const fresh3 = d => { if (S.fresh3v === 1) return; S.fresh3v = 1; const f = S.days[d], past = new Set(); for (const [k, g] of Object.entries(S.days)) if (+k < d && +k >= d - 45 && Array.isArray(g)) g.slice(0, 3).forEach(x => past.add(x));
+  if (Array.isArray(f) && f.some(k => past.has(k))) { delete S.days[d]; if (S.fyFreeze?.d === d) S.fyFreeze = null; RANKS.clear(); } saveMeta(); };
+const big3On = on => { if (on === today()) fresh3(on); const f = S.days[on], d = today();
   if (Array.isArray(f) && f.length >= 3 && f.every(k => BYK.has(k)) && (f.length === 3 || on < d)) return f.slice(0, 3).map(k => BYK.get(k));
   const out = rankOn(on).slice(0, 3); if (on >= S.start && on <= d) { S.days[on] = out.map(a => a.k); for (const k of Object.keys(S.days)) if (+k < d - 400) delete S.days[k]; saveMeta(); } return out; };
 const freeze = () => { big3On(today()); };
@@ -1109,7 +1125,7 @@ const roll = () => { const d = today(), top = new Set(rankOn(d).slice(0, 50).map
   rolls.push(out.map(a => a.k)); keepRolls(); S.seen = [...S.seen, ...out.map(a => a.k)].slice(-90); saveMeta(); paintDice(); };
 const MEDAL = ["gold", "silver", "bronze"];
 // The three side by side, overlapping like a fanned hand: No. 1 in front and center
-const stack3 = list => { const d = look ?? today(), liked = A.filter(a => before(mine(a), d).stars >= 4);
+const stack3 = list => { const d = look ?? today(), liked = A.filter(a => before(mine(a), d).stars >= 4 && !S.nope?.[a.k]);
   return `<div class="car" id="car" aria-roledescription="carousel" aria-label="Your Big 3">${list.slice(0, 3).map((a, i) => { const m = mine(a), why = explainOf(a, d);
     return `<article class="cs ${MEDAL[i]}" aria-label="No. ${i + 1} of 3">
     <button class="csc" data-a="${a.i}" aria-label="Open ${esc(a.title)} by ${esc(a.artist)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="${i ? "lazy" : "eager"}" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}${doneMark(a)}</span><span class="s3n">${i + 1}</span></button>
@@ -1227,7 +1243,7 @@ const gTag = a => { if (!a.genre) return ""; const i = BROAD.findIndex(x => x[0]
   return `<span class="gtag"><i style="background:${i < 0 ? "var(--soft)" : sgColor(i / (BROAD.length - 1))}"></i><em>${esc(gBroad(a))}</em></span>`; };
 const gShort = g => g.length <= 14 ? g : g.replace(/\bInstrumental\b/, "Instr.").replace(/\bProgressive\b/, "Prog").replace(/\bAlternative\b/, "Alt").replace(/\bContemporary\b/, "Contemp.").replace(/\bPsychedelic\b/, "Psych").replace(/\bExperimental\b/, "Exp.").replace(/\bTraditional\b/, "Trad.");
 const fyTile = (a, why, cls = "", tag = "") => { const m = mine(a); return `<button class="tile ${cls}" data-a="${a.i}"><div class="cv">${a.art ? `<img src="${esc(src(a))}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}${tag}${gTag(a)}${m.stars ? `<span class="badge">${starIcons(m.stars)}</span>` : ""}${doneMark(a)}</div><div class="cap"><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p>${why ? `<p class="why">${esc(why)}</p>` : ""}</div></button>`; };
-const forYou = () => { const d = today(); BIG = bigOn(d); const t = tasteOf(d), liked = A.filter(a => before(mine(a), d).stars >= 4), g = GENRES.find(x => x[0] === fyGenre);
+const forYou = () => { const d = today(); BIG = bigOn(d); const t = tasteOf(d), liked = A.filter(a => before(mine(a), d).stars >= 4 && !S.nope?.[a.k]), g = GENRES.find(x => x[0] === fyGenre);
   const isTop = fyGenre === "top", niche = fyGenre.startsWith("n:") ? fyGenre.slice(2) : null, niches = nichesOf(), nOpen = fyNiche || !!niche;
   const tg = isTop ? GENRES.find(x => x[0] === fyTopG) : null;
   const b3 = !isTop && !niche && !g ? big3On(d) : null, pool = (isTop ? topRated(d, tg?.[0]) : niche ? rankOn(d, fyGenre) : b3 ? [...b3, ...rankOn(d).filter(a => !b3.includes(a))] : rankOn(d, g?.[0])).slice(0, 50).map((a, i) => ({ a, i }));
@@ -1235,15 +1251,12 @@ const forYou = () => { const d = today(); BIG = bigOn(d); const t = tasteOf(d), 
   const sc = a => a.r ? `<span class="aoty"><i>AOTY</i>${esc(a.r)}</span>` : "";
   const why = a => isTop ? (a.n ? `${a.n} ratings · ${a.year}` : String(a.year || "")) : t.mass ? reasonOf(a, liked) : "", n = pool.length;
   const rank = i => i < 10 ? `<span class="rk">${i + 1}</span>` : "";
-  return `<h1>For you</h1><p class="sub fysub">${isTop ? `The highest AOTY user scores${tg ? ` in ${esc(tg[1])}` : ""}. Same for everyone.` : niche ? `Your ${esc(titleCase(niche))} picks, ranked by your taste.` : t.n ? `Built from your ${pl(nAll)}.${nToday ? ` ${nToday} from today join at midnight.` : ""}` : nAll ? `Your ${pl(nAll)} from today shape tomorrow's picks.` : t.mass ? `Built from ${t.soft} saved and listen-listed album${t.soft === 1 ? "" : "s"}. Rate albums to sharpen it.` : ""}</p>
-  ${isTop ? "" : `<p class="fyinf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg>Most heavily influenced by your past 3 weeks of ratings</p>`}
-  <p class="fyupd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>${isTop ? "Updates once a day" : "Updates once a day at midnight"}</p>
+  const tally = isTop ? `AOTY user scores · same for everyone` : nAll ? `<b>${nAll}</b> rated · last 3 weeks count most` : t.mass ? `<b>${t.soft}</b> saved · rate albums to sharpen it` : "Rate a few albums to tune it";
+  return `<h1 class="fyttl">${isTop ? `Top ${n} rated` : `Top ${n} for you`}</h1>
   <div class="fams fytabs" role="tablist" aria-label="Genre">${[["all", "For you", null], ["niche", "Your sounds", null], ["top", "Top rated", null], ...GENRES].map(([k, l]) => k === "niche" ? `<button class="fam niche" data-fyn="1" aria-expanded="${nOpen}" aria-pressed="${!!niche}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/></svg>${l}<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` : `<button class="fam ${k === "top" ? "gold" : ""}" role="tab" data-fyg="${k}" aria-pressed="${fyGenre === k}" aria-selected="${fyGenre === k}">${esc(l)}</button>`).join("")}</div>
   ${isTop ? `<div class="fams nichetabs toptabs" aria-label="Top rated by genre">${[[null, "All genres"], ...GENRES].map(([k, l]) => `<button class="fam tfam" data-fyt="${k ?? ""}" aria-pressed="${(fyTopG ?? null) === k}">${esc(l)}</button>`).join("")}</div>` : ""}
   ${nOpen ? `<div class="fams nichetabs" aria-label="Your sounds">${niches.length ? niches.map(f => `<button class="fam nfam" data-fyg="n:${esc(f)}" aria-pressed="${niche === f}">${esc(titleCase(f))}</button>`).join("") : `<p class="nichenone">Rate a few albums and your own niche sounds show up here, like French house or jazz rap.</p>`}</div>` : ""}
-  <h2 class="fyh"><span class="fyt">${isTop ? `Top ${n} rated albums` : `Top ${n} recommended albums`}</span><small>${esc(sayDay(d))}</small></h2>
-  <p class="fyctx${isTop ? " top" : ""}"><span>${isTop ? "Top rated" : niche ? "Your sounds" : "For you"}</span>${esc(isTop ? (tg ? tg[1] : "All genres") : niche ? titleCase(niche) : g ? g[1] : "All sounds")}</p>
-  ${n ? `<div class="kpills sorts fysorts" role="group" aria-label="Sort">${FY_SORTS.map(([v, l]) => `<button class="kpill" data-fys="${v}" aria-pressed="${fySort === v}">${v === "match" && isTop ? "Rank" : l}</button>`).join("")}</div>` : ""}
+  <div class="fymeta"><span class="fytal">${tally}</span>${n ? `<label class="fysel"><span>Sort</span><select id="fysel" aria-label="Sort">${FY_SORTS.map(([v, l]) => `<option value="${v}"${fySort === v ? " selected" : ""}>${v === "match" && isTop ? "Rank" : l}</option>`).join("")}</select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>` : ""}</div>
   ${n && fySort !== "match" ? `<div class="grid">${fySorted(pool).map(({ a, i }) => fyTile(a, why(a), "", rank(i) + sc(a))).join("")}</div>`
     : n ? `<div class="top3">${pool.slice(0, 3).map(({ a }, i) => `<button class="t3 ${MEDAL[i]}" data-a="${a.i}" aria-label="No. ${i + 1}: ${esc(a.title)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}<span class="t3n">${i + 1}</span>${sc(a)}${gTag(a)}${doneMark(a)}</span><span class="t3t">${esc(a.title)}</span><span class="t3a">${esc(a.artist)}</span></button>`).join("")}</div>
   <div class="grid bento">${pool.slice(3).map(({ a }, j) => { const i = j + 3; return fyTile(a, why(a), BIG.get(i) ?? "", rank(i) + sc(a)); }).join("")}</div>`
@@ -1818,8 +1831,16 @@ const topArtists = () => TOPS ??= (() => { const seen = new Set(); return artist
   .map(v => { const r = v.albums.slice(0, 3).map(a => a.r); return { ...v, avg: Math.round(r.reduce((x, y) => x + y, 0) / r.length) }; }); })();
 // Suggested: artists your ratings point to (last 3 weeks counting most), plus ones you rated highly but don't follow yet
 // The reason shown is only ever an album you actually rated 4+ stars, or the genres you like that the artist shares
-const suggestedArtists = () => { const t = tasteOf(today() + 1), liked = new Map(), loved = new Map();
-  for (const [k, v] of Object.entries(S.albums)) { const a = BYK.get(k); if (!a) continue; const n = norm(a.artist);
+// Suggested artists turn over at midnight: the best fits stay in the running, reshuffled each day, and whoever led yesterday steps back
+const SUGVER = 2;
+const dayRand = (d, t) => { let h = (2166136261 ^ Math.imul(d, 2654435761)) >>> 0; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); h ^= h >>> 13; h = Math.imul(h, 1540483477); h ^= h >>> 15; return (h >>> 0) / 4294967296; };
+const dayRank = (pool, d) => pool.map((v, i) => [v, (1 - i / pool.length) * .55 + dayRand(d * 31 + SUGVER, norm(v.name)) * .45]).sort((x, y) => y[1] - x[1]).map(x => x[0]);
+const dailyArtists = list => { const d = today(), pool = list.slice(0, 90), yest = new Set(dayRank(pool, d - 1).slice(0, 14).map(v => norm(v.name)));
+  const ranked = pool.map((v, i) => [v, (1 - i / pool.length) * .55 + dayRand(d * 31 + SUGVER, norm(v.name)) * .45 - (yest.has(norm(v.name)) ? .3 : 0)]).sort((x, y) => y[1] - x[1]).map(x => x[0]);
+  return ranked.concat(list.slice(90)); };
+const suggestedArtists = () => dailyArtists(suggestedRaw());
+const suggestedRaw = () => { const t = tasteOf(today() + 1), liked = new Map(), loved = new Map();
+  for (const [k, v] of Object.entries(S.albums)) { const a = BYK.get(k); if (!a || S.nope?.[k]) continue; const n = norm(a.artist);
     if (v.stars >= 4 || v.saved || v.later) liked.set(n, Math.max(liked.get(n) ?? 0, v.stars ?? 3.5));
     if (v.stars >= 4) { const b = loved.get(n); if (!b || v.stars > b.s || (v.stars === b.s && (v.on ?? 0) > b.on)) loved.set(n, { a, s: v.stars, on: v.on ?? 0 }); } }
   if (!t.mass) return topArtists().filter(showArt).map(v => ({ ...v, why: fansTxt(v.fans) }));
@@ -2075,7 +2096,7 @@ const popSheet = h => { const v = SHSTACK.pop(), sh = $("sheet"); if (!v) return
 const closeSheet = () => { disarmHist(); underOff(); SHSTACK.length = 0; flushReview(); artKeep.clear(); open = null; artistOf = null; swapOpen = false; $("scrim").hidden = true; $("sheet").classList.remove("full"); $("sheet").style.transform = ""; render(); quietView(); unlockPage(); };
 // Closing an album redraws the page underneath in place: skip the little entrance effects so nothing seems to reload
 // For you tabs and sorts: the pill lights up at once, the list fades down, the new one rises in and its covers fade in as they arrive
-const FYB = ".fysub,.fyh,.fyctx,.fysorts,.top3,.bento,#view>.grid,#view>.empty";
+const FYB = ".fyttl,.fytal,.top3,.bento,#view>.grid,#view>.empty";
 let fyTok = 0;
 const fyIn = (rows = new Set()) => { if (still.matches) return; quietView(); const v = $("view"), list = [...v.querySelectorAll(FYB)];
   for (const r of v.querySelectorAll(".toptabs,.nichetabs")) if (!rows.has(r.className)) list.unshift(r);
@@ -2357,6 +2378,7 @@ $("vp").addEventListener("wheel", e => { if (!crop) return; e.preventDefault(); 
 $("zoom").addEventListener("input", e => crop && zoomTo(crop.min * +e.target.value));
 const closeCrop = () => { if (crop) URL.revokeObjectURL(crop.url); crop = null; $("cropper").hidden = true; };
 $("view").addEventListener("focusin", e => { if (e.target.id === "q") showRecent(); });
+$("view").addEventListener("change", e => { if (e.target.id !== "fysel") return; const v = e.target.value; fySwap(null, () => { const y = scrollY; fySort = v; render(); scrollTo(0, y); }); });
 $("view").addEventListener("focusout", e => { if (e.target.id === "q") setTimeout(showRecent, 0); });
 $("view").addEventListener("pointerdown", e => { if (e.target.closest("#recent")) e.preventDefault(); });
 $("view").addEventListener("keydown", e => { if (e.target.id === "q" && e.key === "Enter") { e.preventDefault(); addRecent(e.target.value); e.target.blur(); } });
