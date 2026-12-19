@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 98 · Dec 19, 2026
+- Pitch black background, genre tag under AOTY on big For you tiles
+
 ## Build 97 · Dec 19, 2026
 - Review Save button
 
