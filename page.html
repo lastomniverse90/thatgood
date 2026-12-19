@@ -353,14 +353,22 @@ footer{color:var(--dim);font-size:13px;text-align:center;margin-top:36px}
 .sstars i.on{background:var(--star)}
 .sstars i.half{background:linear-gradient(90deg,var(--star) 50%,#ffffff24 50%)}
 .sstars.sm i{width:13px;height:13px}
+.aseg{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:22px 0 2px;padding:4px;border-radius:999px;background:#ffffff0d;box-shadow:inset 0 0 0 1px var(--line)}
+.aseg button{position:relative;z-index:1;min-height:36px;border-radius:999px;font-size:14.5px;font-weight:700;color:var(--soft);transition:color .3s}
+.aseg button[aria-selected="true"]{color:var(--ink)}
+.aseg button small{font-size:12px;font-weight:600;color:var(--dim);margin-left:3px}
+.asegk{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:linear-gradient(180deg,#ffffff1f,#ffffff12);box-shadow:inset 0 0 0 1px #ffffff26,0 4px 14px -6px #000;transition:transform .42s cubic-bezier(.32,.72,0,1)}
+.asegk.r{transform:translateX(100%)}
+.atabp{animation:atabIn .38s var(--ease) both}
+@keyframes atabIn{from{opacity:0;transform:translateY(8px)}}
 .kpill .rbw{width:11px;height:11px;border-radius:50%;flex:none;background:conic-gradient(#ff4d4d,#ffa64d,#ffe14d,#5ee07a,#4dc3ff,#7a6bff,#ff5fd1,#ff4d4d)}
 .huewait{margin:12px 0 0;font-size:13px}
 .grid.rainbow>*{animation:rise .5s var(--ease) both}
 .sstars.ssl{gap:0;user-select:none;-webkit-user-select:none}
-.ss{position:relative;display:grid;place-items:center;width:36px;height:36px;color:transparent}
-.ss svg{width:27px;height:27px;fill:currentColor;display:block;stroke:var(--star-line);stroke-width:1.4;stroke-linejoin:round}
-.ss .fill{position:absolute;left:4.5px;top:4.5px;height:27px;max-width:27px;overflow:hidden;color:var(--star);transition:width .12s ease-out}
-.ss .fill svg{stroke:var(--star);max-width:none}
+.ss{position:relative;display:grid;place-items:center;width:38px;height:38px;color:transparent}
+.ss svg{width:28px;height:28px;fill:currentColor;display:block;stroke:var(--star-line);stroke-width:1.4;stroke-linejoin:round}
+.ss .fill{position:absolute;left:5px;top:5px;height:28px;overflow:hidden;color:var(--star);transition:width .16s cubic-bezier(.3,.7,.4,1)}
+.ss .fill svg{stroke:var(--star);max-width:none;width:28px;height:28px}
 .songs{display:grid;margin-top:18px}
 .srow{display:grid;grid-template-columns:26px 52px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}
 .srow:disabled{opacity:1}
@@ -910,7 +918,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 110;
+const BUILD = 111;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1870,15 +1878,24 @@ const artistPage = () => { const v = artistOf, d = v.id ? DISC.get(String(v.id))
   ${v.from ? `<button class="backlink" id="backalb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>${esc(v.from.title)}</button>` : ""}
   <div class="ahead"><span class="av big" data-pic="${esc(name)}">${newest ? `<img src="${esc(src(newest.a))}" alt="">` : crate[0]?.art ? `<img src="${esc(src(crate[0]))}" alt="">` : esc(name.charAt(0))}</span>
   <div><p class="rank">Artist</p><p class="ht" style="font-size:28px">${esc(name)}</p><p class="afans" data-n="${esc(norm(name))}">${fansOf(name) ? fansTxt(fansOf(name)) + " on Deezer" : (FASKED.has(name) || (FASKED.add(name), PICQ.add(name), queueMicrotask(pumpPics)), "")}</p></div></div>
-  <div class="chips" style="margin-top:12px">${d ? KINDS.slice(0, 3).map(([k, l]) => count(k) ? `<span class="chip">${count(k)} ${count(k) === 1 ? l.slice(0, -1) : l}</span>` : "").join("") : ""}${crate.length ? `<span class="chip">${crate.length} in your crate</span>` : ""}${avg ? `<span class="chip">you: ${avg} ★ avg</span>` : ""}</div>
+  <div class="chips" style="margin-top:12px">${d ? KINDS.slice(0, 3).map(([k, l]) => count(k) ? `<span class="chip">${count(k)} ${count(k) === 1 ? l.slice(0, -1) : l}</span>` : "").join("") : ""}${avg ? `<span class="chip">you: ${avg} ★ avg</span>` : ""}</div>
   <div class="sacts" style="margin-top:16px"><button class="btn ${on ? "on" : "pri"}" id="afollow" ${v.id ? "" : "disabled"}>${on ? "Following" : "Follow"}</button>
   <a class="btn" href="${esc(v.id ? "https://music.apple.com/us/artist/" + v.id : "https://music.apple.com/us/search?term=" + encodeURIComponent(name))}" target="_blank" rel="noopener">Apple Music</a></div>
   <p class="muted fnote" id="fnote" style="margin:10px 2px 0" ${on ? "" : "hidden"}>New releases from ${esc(name)} show up in the New tab.</p>
-  ${crate.length ? `<h2>In your crate</h2><div class="grid">${crate.map(b => tile(b, b.year + " · AOTY " + b.r)).join("")}</div>` : ""}
-  ${v.err ? `<div class="empty" style="margin-top:22px">Couldn't load the discography from Apple Music. <button class="linkbtn" id="aretry">Try again</button></div>`
+  ${(() => { const seen = new Set(), mineL = [...items.map(x => x.a), ...crate].filter(b => b && !seen.has(b.k) && seen.add(b.k)).filter(b => { const m = mine(b); return m.stars || m.saved || m.logged || m.later; }), songsL = Object.values(S.songs ?? {}).filter(x => norm(x.ar) === norm(name)).sort((x, y) => y.s - x.s || y.ts - x.ts), nMine = mineL.length + songsL.length;
+    const seg = `<div class="aseg" role="tablist"><button role="tab" data-atab="all" aria-selected="${v.tab !== "mine"}">Discography</button><button role="tab" data-atab="mine" aria-selected="${v.tab === "mine"}">My crate${nMine ? ` <small>${nMine}</small>` : ""}</button><i class="asegk${v.tab === "mine" ? " r" : ""}" aria-hidden="true"></i></div>`;
+    if (v.tab !== "mine") return seg + `<div class="atabp">${discList()}</div>`;
+    const big = u => String(u || "").replace(/\/\d+x\d+[a-z]*\.(jpg|png|webp)/, "/200x200bb.jpg");
+    const al = mineL.sort((x, y) => (mine(y).stars ?? 0) - (mine(x).stars ?? 0) || (+y.year || 0) - (+x.year || 0));
+    return seg + `<div class="atabp">${al.length ? `<h2>Albums <small>${al.length}</small></h2><div class="grid">${al.map(b => tile(b, [b.year, b.r ? "AOTY " + b.r : ""].filter(Boolean).join(" · "))).join("")}</div>` : ""}
+      ${songsL.length ? `<h2>Songs you rated <small>${songsL.length}</small></h2><div class="songs" style="margin-top:6px">${songsL.map((x, i) => { const a = albumByK(x.ak); return `<button class="srow"${a ? ` data-a="${a.i}"` : " disabled"}><span class="sk">${i + 1}</span><span class="sart">${x.art ? `<img src="${esc(big(x.art))}" alt="" loading="lazy">` : ""}</span><span><b>${esc(x.t)}</b><small>${esc(x.at)}</small></span><span class="srt">${x.s}${sStars(x.s, true)}</span></button>`; }).join("")}</div>` : ""}
+      ${nMine ? "" : `<div class="empty" style="margin-top:22px">Nothing saved from ${esc(name)} yet. Rate an album or song, mark it as listened, or add it to your listen list and it shows up here.</div>`}</div>`; })()}`; };
+const discList = () => { const v = artistOf, d = v.id ? DISC.get(String(v.id)) : null, name = d?.name || v.name, items = d?.items ?? [], crate = A.filter(b => b.artist === v.name || norm(b.artist) === norm(name)).sort((x, y) => y.year - x.year);
+  const fallback = crate.length ? `<h2>Albums <small>${crate.length}</small></h2><div class="grid">${crate.map(b => tile(b, [b.year, b.r ? "AOTY " + b.r : ""].filter(Boolean).join(" · "))).join("")}</div>` : "";
+  return `${v.err ? `${fallback}<div class="empty" style="margin-top:22px">Couldn't load the full discography from Apple Music. <button class="linkbtn" id="aretry">Try again</button></div>`
     : !d ? `<h2>Discography</h2><div class="empty">Loading from Apple Music…</div>`
     : KINDS.map(([k, l]) => { const g = items.filter(x => x.kind === k); if (!g.length) return ""; const lim = k === "Album" ? 24 : 9, all = v.more?.[k];
-      return `<h2>${l} <small>${g.length}</small></h2><div class="grid">${(all ? g : g.slice(0, lim)).map(discTile).join("")}</div>${g.length > lim ? `<button class="btn wide more" data-more="${k}" style="width:100%;margin-top:14px">${all ? "Show fewer" : `Show all ${g.length}`}</button>` : ""}`; }).join("") || `<div class="empty" style="margin-top:22px">Apple Music has no releases listed for ${esc(name)}.</div>`}`; };
+      return `<h2>${l} <small>${g.length}</small></h2><div class="grid">${(all ? g : g.slice(0, lim)).map(discTile).join("")}</div>${g.length > lim ? `<button class="btn wide more" data-more="${k}" style="width:100%;margin-top:14px">${all ? "Show fewer" : `Show all ${g.length}`}</button>` : ""}`; }).join("") || fallback || `<div class="empty" style="margin-top:22px">Apple Music has no releases listed for ${esc(name)}.</div>`}`; };
 const paintArtist = v => { if (artistOf !== v || $("scrim").hidden) return; const y = sheetEl.scrollTop; $("sheet").innerHTML = artistPage(); sheetEl.scrollTop = y; };
 const showArtist = async v => { try { if (!v.id) { v.id = await artistIdFor(v.name, v.from ?? v.hint); paintArtist(v); } if (!v.id) throw new Error("no artist"); await loadDisc(v.id); v.err = false; } catch { v.err = true; } paintArtist(v); };
 const openArtist = v => { if ($("scrim").hidden) { SHSTACK.length = 0; armHist(); } flushReview(); open = null; artistOf = v; swapOpen = false; const sh = $("sheet"); sh.classList.add("full"); sh.innerHTML = artistPage(); $("scrim").hidden = false; lockPage(); sh.scrollTop = 0; sh.style.transform = ""; showArtist(v); };
@@ -1893,9 +1910,10 @@ const trackHtml = a => { const t = TRK.get(a.k); if (!t) return `<li class="mute
 S.songs ??= {};
 let TOPEN = null;
 const songOf = id => (S.songs ??= {})[String(id)];
-const sStars = (v, sm) => sm ? `<span class="sstars sm">${[1, 2, 3, 4, 5].map(i => `<i class="${v >= i ? "on" : v >= i - .5 ? "half" : ""}"></i>`).join("")}</span>` : `<span class="sstars ssl" role="slider" aria-label="Rate this song" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${v}">${[1, 2, 3, 4, 5].map(n => `<span class="ss">${STAR}<span class="fill" style="width:${Math.max(0, Math.min(1, v - n + 1)) * 100}%">${STAR}</span></span>`).join("")}</span>`;
+const sStars = (v, sm) => sm ? `<span class="sstars sm">${[1, 2, 3, 4, 5].map(i => `<i class="${v >= i ? "on" : v >= i - .5 ? "half" : ""}"></i>`).join("")}</span>` : `<span class="sstars ssl" role="slider" aria-label="Rate this song" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${v}">${[1, 2, 3, 4, 5].map(n => `<span class="ss">${STAR}<span class="fill" style="width:${Math.max(0, Math.min(1, v - n + 1)) * SSW}px">${STAR}</span></span>`).join("")}</span>`;
 const songAt = (el, x) => { const r = el.getBoundingClientRect(); return Math.max(.5, Math.min(5, Math.ceil(((x - r.left) / r.width) * 10) / 2)); };
-const paintSong = (el, v) => el.querySelectorAll(".fill").forEach((f, i) => f.style.width = Math.max(0, Math.min(1, v - i)) * 100 + "%");
+const SSW = 28;
+const paintSong = (el, v) => { if (el.dataset.v === String(v)) return; el.dataset.v = v; el.setAttribute("aria-valuenow", v); el.querySelectorAll(".fill").forEach((f, i) => f.style.width = Math.max(0, Math.min(1, v - i)) * SSW + "px"); };
 const albumByK = k => BYK.get(k) ?? [...X.values()].find(x => x.k === k) ?? null;
 const rateSong = (a, id, x) => { const t = (TRK.get(a.k) || []).find(y => String(y.trackId) === id); if (!t) return;
   const cur = songOf(id)?.s; if (x === cur) { delete S.songs[id]; toast("Song rating cleared"); }
@@ -2358,10 +2376,11 @@ $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return 
   const trk = e.target.closest(".tracks li.trk"); if (trk && open) { TOPEN = TOPEN === trk.dataset.tid ? null : trk.dataset.tid; if ($("tracks")) $("tracks").innerHTML = trackHtml(open); return; }
   const apz = e.target.closest(".ahead .av"), api = apz?.querySelector("img.dz"); if (api && artistOf) return openZoom({ art: 1, round: 1, title: artistOf.name || apz.dataset.pic || "", artist: "Artist photo", _src: api.currentSrc || api.src, _hi: api.src.replace(/\/\d+x\d+-/, "/1000x1000-") }, apz);
   if (e.target.id === "grab" || e.target.closest("#upcue") || e.target.classList.contains("swipehint")) return setFull(!sheetEl.classList.contains("full"));
-  const tl = e.target.closest(".tile[data-a]"); if (tl) { flushReview(); pushSheet(); openSheet(albumAt(tl.dataset.a), true); sheetEl.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  const tl = e.target.closest(".tile[data-a], .srow[data-a]"); if (tl) { flushReview(); pushSheet(); openSheet(albumAt(tl.dataset.a), true); sheetEl.scrollTo({ top: 0, behavior: "smooth" }); return; }
   const el = e.target.closest("button"); if (!el) return;
   if (el.id === "afollow" && artistOf?.id) { const d2 = DISC.get(String(artistOf.id)), nw = d2?.items.find(x => x.kind === "Album") ?? d2?.items[0]; toggleFollow(artistOf.id, d2?.name || artistOf.name, nw?.r.artworkUrl100); const on = !!S.follow?.[artistOf.id]; el.classList.toggle("on", on); el.classList.toggle("pri", !on); el.textContent = on ? "Following" : "Follow"; const fn = $("fnote"); if (fn) fn.hidden = !on; return; }
   if (el.id === "aretry" && artistOf) { artistOf.err = false; paintArtist(artistOf); return showArtist(artistOf); }
+  if (el.dataset.atab && artistOf) { if ((artistOf.tab ?? "all") === el.dataset.atab) return; artistOf.tab = el.dataset.atab; const sg = sheetEl.querySelector(".aseg"); sg?.querySelectorAll("[data-atab]").forEach(b => b.setAttribute("aria-selected", String(b === el))); sg?.querySelector(".asegk")?.classList.toggle("r", artistOf.tab === "mine"); const y = sheetEl.scrollTop; setTimeout(() => { paintArtist(artistOf); sheetEl.scrollTop = Math.min(y, sheetEl.scrollTop + 9999); }, still.matches ? 0 : 160); return; }
   if (el.dataset.more && artistOf) { artistOf.more = { ...artistOf.more, [el.dataset.more]: !artistOf.more?.[el.dataset.more] }; return paintArtist(artistOf); }
   if (el.id === "backalb" && artistOf?.from) { const b = artistOf.from; artistOf = null; open = b; $("sheet").innerHTML = sheet(b); sheetEl.scrollTop = 0; return; }
   if (!open) return; flushReview(); const a = open, m = mine(a), d = today();

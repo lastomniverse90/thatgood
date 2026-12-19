@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 111 · Dec 19, 2026
+- Exact half-star song slider; artist page Discography / My crate tabs
+
 ## Build 110 · Dec 19, 2026
 - Tabs remember where you left them; Color sort for My Albums
 
