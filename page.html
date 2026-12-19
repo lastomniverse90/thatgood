@@ -48,6 +48,13 @@ html.lkfade,html.lkfade *{transition:background-color .45s ease,color .45s ease,
 #sart>h2{margin-top:30px}
 .vghost{position:fixed;margin:0;pointer-events:none;z-index:1;opacity:1;transform:none;filter:none;transition:opacity .34s ease,transform .42s cubic-bezier(.3,.6,.3,1),filter .34s ease;will-change:opacity,transform}
 .vghost.go{opacity:0;transform:translateX(var(--gx,0)) scale(.985);filter:blur(5px)}
+.hgo{flex:none;display:grid;place-items:center;width:30px;height:30px;margin-left:auto;border-radius:50%;background:#ffffff0d;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);transition:transform .35s var(--ease),background .3s}
+.hgo svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hcard.tap:active .hgo{transform:translateX(3px);background:color-mix(in srgb,var(--acc) 30%,transparent)}
+.hcard.tap .lbt{transition:opacity .4s ease,filter .4s ease}
+.hcard.tap:not(:active) .lbt{opacity:.8;filter:saturate(.85)}
+.hcard.tap .lbento{position:relative;border-radius:10px;overflow:hidden}
+.hcard.tap .lbento::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#ffffff26 48%,transparent 66%);transform:translateX(-120%);animation:hqShine 7s ease-in-out 3.5s infinite}
 .hcard.tap{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .25s,transform .28s var(--ease),box-shadow .3s}
 .hcard.tap:active{transform:scale(.975)}
 .hcard.tap .hq{position:relative;border-radius:10px;overflow:hidden}
@@ -1197,7 +1204,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 137;
+const BUILD = 138;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1431,11 +1438,11 @@ const home = () => { const d = today(), on = look ?? d, b3 = big3On(on), long = 
   ${look != null ? `<h2>What you rated that day <small>${dayList.length || ""}</small></h2>${dayList.length ? dayList.map(a => row(a, mine(a).stars ? `<span class="mine">${starIcons(mine(a).stars)}</span>` : `<p class="ra" style="font-size:14px;color:var(--dim)">Logged</p>`)).join("") : `<div class="empty">Nothing rated or logged on this day.</div>`}` : `
   <div class="hstats"><div><b>${wk}</b><span>Rated this week</span></div><div><b>${avg}</b><span>Avg stars</span></div><div><b>${streak}</b><span>Day streak</span></div></div>
   <div class="hduo">${hCard("fresh", "New releases", fresh.map(x => x.a), follows().length ? (fresh.length ? `From ${follows().length} artist${follows().length === 1 ? "" : "s"} you follow` : "Nothing new yet") : "Follow artists to fill this", follows().length ? "No new releases from artists you follow yet." : "Follow artists and their new releases land here.", "#new")}
-  ${hCard("rated", "Recently rated", rated, rated.length ? "Your latest ratings" : "Nothing rated yet", "Open any album and tap the stars.")}</div>
+  ${hCard("rated", "Recently rated", rated, rated.length ? "Your latest ratings" : "Nothing rated yet", "Open any album and tap the stars.", null, "#profile/albums")}</div>
   ${hExp === "fresh" || hExp === "rated" ? hExpHtml(hExp) : ""}
-  <div class="hcard hll${hExp === "later" ? " open" : ""}"><div class="hch"><b class="hct">Listen list</b>${later.length ? `<small>${later.length}</small>` : ""}</div>
+  <div class="hcard hll${later.length ? " tap" : ""}"${later.length ? ` data-hgo="#profile/listen" role="link" tabindex="0" aria-label="Open your listen list"` : ""}><div class="hch"><b class="hct">Listen list</b>${later.length ? `<small>${later.length}</small>` : ""}</div>
   ${later.length ? laterBento(later) : `<p class="hce">Albums you add to your listen list show up here.</p>`}
-  ${later.length ? `<div class="hcf"><span>${later.length > 9 ? `Showing 9 of ${later.length}` : "Waiting for a listen"}</span>${plusBtn("later", "Listen list")}</div>` : ""}</div>
+  ${later.length ? `<div class="hcf"><span>${later.length > 9 ? `Showing 9 of ${later.length}` : "Waiting for a listen"}</span><span class="hgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span></div>` : ""}</div>
   ${hExp === "later" ? hExpHtml("later") : ""}`}
   <footer>Build ${BUILD} · scores are Album of the Year user scores</footer>`; };
 
@@ -1445,13 +1452,15 @@ const PLUS = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12
 const plusBtn = (k, title) => `<button class="hplus" data-hexp="${k}" aria-expanded="${hExp === k}" aria-label="${hExp === k ? "Hide" : "Show all"} ${esc(title)}">${PLUS}</button>`;
 const miniCv = a => `<button class="hmc" data-a="${a.i}" aria-label="${esc(a.title)} by ${esc(a.artist)}">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span>${esc(a.title)}</span>`}</button>`;
 const miniPv = a => `<span class="hmc" aria-hidden="true">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span>${esc(a.title)}</span>`}</span>`;
-const hCard = (k, title, list, sub, empty, href) => `<div class="hcard${hExp === k ? " open" : ""}${list.length ? " tap" : ""}"${list.length ? ` data-hexp="${k}"` : ""}><div class="hch"><b class="hct">${esc(title)}</b></div>
+const homeGo = h => { if (h.startsWith("#profile/")) { pPushed = true; pScroll = null; if (h === "#profile/albums") pSorts.albums = "new"; }
+  location.hash = h.slice(1); if (h === "#new") setTimeout(() => { const f = $("feed"); if (f && f.getBoundingClientRect().top > innerHeight * .62) f.scrollIntoView({ behavior: "smooth", block: "start" }); }, 480); };
+const hCard = (k, title, list, sub, empty, href, go = href) => `<div class="hcard${list.length && go ? " tap" : ""}"${list.length && go ? ` data-hgo="${go}" role="link" tabindex="0" aria-label="Open ${esc(title)}"` : ""}><div class="hch"><b class="hct">${esc(title)}</b></div>
   ${list.length ? `<div class="hq">${list.slice(0, 4).map(miniPv).join("")}${'<span class="hq0"></span>'.repeat(Math.max(0, 4 - list.length))}</div>` : `<p class="hce">${esc(empty)}</p>`}
-  <div class="hcf"><span>${esc(sub)}</span>${list.length ? plusBtn(k, title) : href ? `<a class="hplus" href="${href}" aria-label="Go to ${esc(title)}">${PLUS}</a>` : ""}</div></div>`;
+  <div class="hcf"><span>${esc(sub)}</span>${list.length && go ? `<span class="hgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>` : href ? `<a class="hplus" href="${href}" aria-label="Go to ${esc(title)}">${PLUS}</a>` : ""}</div></div>`;
 const hExpand = (title, n, tiles, k) => `<section class="hexp"><h2 class="shh">${esc(title)} <small>${n}</small><button class="hmore hdone" data-hexp="${k}">Done</button></h2><div class="grid g3">${tiles.join("")}</div></section>`;
 // The listen list as a small mosaic: one big cover and small ones around it, like For you but pocket-sized
 const laterBento = list => { const n = list.length >= 9 ? 9 : list.length >= 5 ? 5 : list.length, big = n >= 5;
-  return `<div class="lbento${big ? "" : " flat"}">${list.slice(0, n).map((a, i) => `<button class="lbt${big && i === 0 ? " big" : ""}" data-a="${a.i}" aria-label="${esc(a.title)} by ${esc(a.artist)}">${a.art ? `<img src="${esc(big && i === 0 ? srcHi(a) : src(a))}" alt="" loading="lazy" decoding="async">` : `<span>${esc(a.title)}</span>`}</button>`).join("")}</div>`; };
+  return `<div class="lbento${big ? "" : " flat"}">${list.slice(0, n).map((a, i) => `<span class="lbt${big && i === 0 ? " big" : ""}" aria-hidden="true">${a.art ? `<img src="${esc(big && i === 0 ? srcHi(a) : src(a))}" alt="" loading="lazy" decoding="async">` : `<span>${esc(a.title)}</span>`}</span>`).join("")}</div>`; };
 // the full list under a card, built on its own so opening and closing can glide without redrawing the page
 const hExpHtml = k => { const d = today();
   if (k === "fresh") { const f = follows().length ? feedItems().slice(0, 40) : []; return f.length ? hExpand("New releases", f.length, f.map(x => tile(x.a, `${x.kind} · ${sayDate(x.date)}`)), k) : ""; }
@@ -2756,7 +2765,7 @@ $("view").addEventListener("click", e => {
   if (q.trim().length >= 2 && e.target.closest("#results button, #results a")) addRecent(q);
   if (noClick) { noClick = false; e.preventDefault(); return; }
   { const mz = e.target.closest(".me .avr .av"), mi = mz?.querySelector("img"); if (mi && !editing) return openZoom({ art: 1, round: 1, title: S.profile?.name || "Your crate", artist: "Profile picture", _src: mi.currentSrc || mi.src, _hi: mi.src }, mz); }
-  { const hc = e.target.closest(".hcard.tap[data-hexp]"); if (hc && !e.target.closest(".hplus")) { tick?.(); return toggleHExp(hc.dataset.hexp); } }
+  { const hc = e.target.closest(".hcard.tap[data-hgo]"); if (hc) { tick?.(); return homeGo(hc.dataset.hgo); } }
   const el = e.target.closest("button"); if (!el) return;
   if (el.id === "tunebtn") return tuneOpen();
   if (el.id === "tastebtn") return tasteOpen();
