@@ -510,6 +510,61 @@ html{min-height:100%;overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adju
 .sndx .v{transform-origin:center;transition:transform .45s cubic-bezier(.3,1.3,.5,1) .15s}
 .sndx[aria-expanded="true"]{background:var(--acc);color:var(--acc-ink);box-shadow:none}
 .sndx[aria-expanded="true"] .v{transform:scaleY(0)}
+.hdrow{display:flex;align-items:center;gap:8px}
+.hdrow .datebtn{min-width:0}
+.hdrow .datebtn b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tunebtn{flex:none;display:grid;place-items:center;margin-top:10px;padding:4px;border-radius:50%;border:0;cursor:pointer;background:color-mix(in srgb,var(--acc) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent),0 0 18px color-mix(in srgb,var(--acc) 22%,transparent);transition:transform .3s var(--ease)}
+.tunebtn:active{transform:scale(.96)}
+.tunebtn b{font-weight:650}
+.tpl{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--acc);color:var(--acc-ink)}
+.tpl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.tunex{position:fixed;inset:0;z-index:300;background:#000c;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);display:flex;align-items:flex-end;justify-content:center;opacity:0}
+.tunex[hidden]{display:none}
+.tunex.in{animation:tIn .42s cubic-bezier(.22,.9,.28,1) forwards}
+.tunex.out{animation:tOut .4s cubic-bezier(.4,0,.2,1) forwards}
+.tunex.in .tcard{animation:tUp .52s cubic-bezier(.22,.9,.28,1) both}
+.tunex.out .tcard{animation:tDown .4s cubic-bezier(.4,0,.2,1) both}
+@keyframes tIn{to{opacity:1}}@keyframes tOut{from{opacity:1}to{opacity:0}}
+@keyframes tUp{from{transform:translateY(60px)}}@keyframes tDown{to{transform:translateY(60px)}}
+.tcard{display:flex;flex-direction:column;width:100%;max-width:560px;height:min(92%,760px);background:var(--bg);border-radius:26px 26px 0 0;box-shadow:inset 0 1px 0 var(--line),0 -20px 60px #0008;padding:14px 18px calc(16px + env(safe-area-inset-bottom))}
+.thead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tib{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:0;padding:0;background:#ffffff0d;color:var(--ink);cursor:pointer}
+.tib svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tdots{display:flex;gap:6px}
+.tdots i{width:7px;height:7px;border-radius:4px;background:#ffffff22;transition:width .35s var(--ease),background .35s}
+.tdots i.past{background:color-mix(in srgb,var(--acc) 55%,transparent)}
+.tdots i.on{width:22px;background:var(--acc)}
+.tbody{flex:1;overflow-y:auto;overscroll-behavior:contain;margin:0 -18px;padding:6px 18px 12px}
+.tfoot{display:flex;gap:10px;padding-top:12px}
+.tfoot .btn{flex:1}
+.tintro{display:grid;justify-items:center;text-align:center;padding-top:9vh}
+.tintro h2{font-size:30px;letter-spacing:-.03em;margin:22px 0 10px;display:block}
+.tintro p{color:var(--soft);font-size:15.5px;line-height:1.45;max-width:30ch;margin:0}
+.tintro small{margin-top:14px;color:var(--dim);font-size:12.5px}
+.tbig{display:grid;place-items:center;width:86px;height:86px;border-radius:50%;background:var(--acc);color:var(--acc-ink);box-shadow:0 0 0 10px color-mix(in srgb,var(--acc) 14%,transparent),0 0 0 22px color-mix(in srgb,var(--acc) 6%,transparent);animation:tSwirl .9s cubic-bezier(.22,.9,.28,1) .1s both}
+.tbig svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+@keyframes tSwirl{from{transform:rotate(-180deg) scale(.4);opacity:0}}
+.tt{font-size:26px;letter-spacing:-.03em;margin:14px 0 4px;display:block}
+.tsub{color:var(--dim);font-size:14px;margin:0 0 14px}
+.tsec{margin:16px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.tchips{display:flex;flex-wrap:wrap;gap:8px}
+.tchip{min-height:34px;padding:0 14px;border-radius:999px;border:0;font:inherit;font-size:14px;font-weight:600;color:var(--soft);background:#ffffff0b;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s,transform .25s var(--ease);display:inline-flex;align-items:center}
+.tchip:active{transform:scale(.95)}
+.tchip.more[aria-pressed="true"]{color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 55%,transparent)}
+.tchip.less[aria-pressed="true"]{color:#ff8f8f;background:#ff5a5a14;box-shadow:inset 0 0 0 1px #ff5a5a55}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
+.tal{display:grid;gap:5px;text-align:left;border:0;padding:0;background:none;color:var(--ink);cursor:pointer;min-width:0}
+.tal .cv{position:relative;border-radius:12px;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
+.tal b{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tal small{line-height:1}
+.tal small .ms svg{width:10px;height:10px}
+.tck{position:absolute;inset:0;display:grid;place-items:center;background:#0008;opacity:0;transition:opacity .25s}
+.tck svg{width:30px;height:30px;padding:6px;border-radius:50%;background:var(--acc);fill:none;stroke:var(--acc-ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tal[aria-pressed="true"] .cv{transform:scale(.94);box-shadow:0 0 0 2px var(--acc)}
+.tal[aria-pressed="true"] .tck{opacity:1}
+.tsum{display:flex;gap:8px;flex-wrap:wrap}
+.tsum .cv{width:62px;border-radius:10px;overflow:hidden}
+.tnone{color:var(--dim)}
 .hduo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .hcard{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;min-width:0;transition:border-color .25s}
 .hcard.open{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
@@ -993,7 +1048,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 119;
+const BUILD = 120;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1112,6 +1167,20 @@ const tile = (a, why = "") => `<button class="tile" data-a="${a.i}"><div class="
 
 // ---------- one ranking for Home's Big 3 and the For you list ----------
 // Your stars from before the day shape it, and albums you rated or logged before then drop out, so it holds steady all day and turns over at midnight
+// "Tune tomorrow": albums to get more like, sounds to lean into and sounds to skip, for one day only.
+// It nudges the ranking (your taste still leads): close matches climb, skipped sounds sink out of sight
+const tuneHit = (a, f) => f.startsWith("b:") ? broadOf(a).includes(f.slice(2)) : featOf(a).includes(f.slice(2));
+const tuneSim = (a, b) => featOf(a).reduce((x, f) => x + featW(b, f) * featW(a, f), 0) + (b.fam === a.fam && a.fam >= 0 ? .3 : 0) + (b.artist === a.artist ? .4 : 0);
+const tuneScore = (a, tn) => { let x = 0; for (const f of tn.more ?? []) if (tuneHit(a, f)) x += .45; for (const f of tn.less ?? []) if (tuneHit(a, f)) x -= 1.5;
+  for (const k of tn.albums ?? []) { const b = BYK.get(k); if (b && b !== a) x += Math.min(.6, tuneSim(a, b) * .5); } return x; };
+const tuned = (list, tn) => { const out = list.map((a, i) => [a, 1 / (1 + i / 60) + tuneScore(a, tn)]).sort((x, y) => y[1] - x[1]).map(x => x[0]), skip = a => (tn.less ?? []).some(f => tuneHit(a, f));
+  // the top spots go round what you asked for: the best match for your albums, then for each sound, one artist each
+  const asks = [...((tn.albums ?? []).length ? [a => tn.albums.some(k => { const b = BYK.get(k); return b && b !== a && tuneSim(a, b) > .5; })] : []), ...(tn.more ?? []).map(f => a => tuneHit(a, f))], head = [];
+  for (let r = 0; r < 2 && head.length < 3; r++) for (const ok of asks) { if (head.length >= 3) break; const a = out.find(x => !head.includes(x) && !skip(x) && ok(x) && !head.some(h => h.artist === x.artist)); if (a) head.push(a); }
+  return head.concat(out.filter(a => !head.includes(a))); };
+const tuneLabel = f => f.startsWith("b:") ? (BROAD.find(b => b[0] === f.slice(2))?.[1] ?? f.slice(2)) : titleCase(f.slice(2));
+const tuneWhy = (a, d) => { const tn = S.tune; if (tn?.d !== d) return ""; const m = (tn.more ?? []).find(f => tuneHit(a, f)); if (m) return `You asked for more ${tuneLabel(m)} today.`;
+  let best = null, bs = .5; for (const k of tn.albums ?? []) { const b = BYK.get(k); if (!b || b === a) continue; const v = tuneSim(a, b); if (v > bs) { bs = v; best = b; } } return best ? `You asked for more like ${best.title} today.` : ""; };
 const RANKS = new Map();
 const rankOn = (d, gk = null) => { const key = d + "|" + gk + "|" + Object.keys(S.albums).length + "|" + Object.keys(S.nope ?? {}).length; if (RANKS.has(key)) return RANKS.get(key); if (RANKS.size > 30) RANKS.clear();
   const t = tasteOf(d), ok = a => { const v = before(mine(a), d); return a.art && !v.stars && !v.logged && !S.nope?.[a.k] && (!gk || (gk.startsWith("n:") ? featOf(a).includes(gk.slice(2)) : broadOf(a).includes(gk))); };
@@ -1124,6 +1193,7 @@ const rankOn = (d, gk = null) => { const key = d + "|" + gk + "|" + Object.keys(
   } else { // nothing rated yet: a spread of starter picks across every sound, so your first ratings teach it something
     const by = {}; for (const a of A.filter(ok).sort((x, y) => y.r - x.r)) (by[a.fam] ??= []).push(a);
     const fams = Object.values(by); list = []; for (let r = 0; fams.some(f => f.length > r); r++) for (const f of fams) if (f[r]) list.push(f[r]); }
+  if (S.tune?.d === d) list = tuned(list, S.tune);
   // the Big 3 stays fresh: anything that was in a Big 3 in the last 45 days can't take a top 3 spot again (it can still sit lower down)
   { const past = new Set(); for (const [k, f] of Object.entries(S.days ?? {})) if (+k < d && +k >= d - 45 && Array.isArray(f)) f.slice(0, 3).forEach(x => past.add(x));
     if (past.size) { const head = []; for (const a of list) { if (head.length >= 3) break; if (!past.has(a.k)) head.push(a); } const hs = new Set(head); list = head.concat(list.filter(a => !hs.has(a))); } }
@@ -1164,7 +1234,7 @@ const roll = () => { const d = today(), top = new Set(rankOn(d).slice(0, 50).map
 const MEDAL = ["gold", "silver", "bronze"];
 // The three side by side, overlapping like a fanned hand: No. 1 in front and center
 const stack3 = list => { const d = look ?? today(), liked = A.filter(a => before(mine(a), d).stars >= 4 && !S.nope?.[a.k]);
-  return `<div class="car" id="car" aria-roledescription="carousel" aria-label="Your Big 3">${list.slice(0, 3).map((a, i) => { const m = mine(a), why = explainOf(a, d);
+  return `<div class="car" id="car" aria-roledescription="carousel" aria-label="Your Big 3">${list.slice(0, 3).map((a, i) => { const m = mine(a), why = tuneWhy(a, d) || explainOf(a, d);
     return `<article class="cs ${MEDAL[i]}" aria-label="No. ${i + 1} of 3">
     <button class="csc" data-a="${a.i}" aria-label="Open ${esc(a.title)} by ${esc(a.artist)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="${i ? "lazy" : "eager"}" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}${doneMark(a)}</span><span class="s3n">${i + 1}</span></button>
     <div class="csi"><b class="cst">${esc(a.title)}</b><p class="csa">${esc(a.artist)} · ${esc(a.year)}</p>
@@ -1198,7 +1268,7 @@ const home = () => { const d = today(), on = look ?? d, b3 = big3On(on), long = 
   let streak = 0; for (let x = countOf(m.get(d)) ? d : d - 1; countOf(m.get(x)); x--) streak++;
   const roll3 = rolls.length ? rolls[rolls.length - 1].map(k => BYK.get(k)).filter(Boolean) : [], fresh = look == null && follows().length ? feedItems().slice(0, 40) : [];
   return `<h1 class="wordmark" aria-label="THATGOOD"><span class="wm1">THAT</span><span class="wm2">GOOD</span></h1>
-  <button class="datebtn ${calOpen ? "on" : ""}" id="cal" aria-expanded="${calOpen}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><b>${esc(sayDay(on, long))}</b><span>Day ${Math.max(1, on - S.start + 1)}</span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="hdrow"><button class="datebtn ${calOpen ? "on" : ""}" id="cal" aria-expanded="${calOpen}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><b>${esc(sayDay(on, long))}</b><span>Day ${Math.max(1, on - S.start + 1)}</span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${look == null ? `<button class="tunebtn${S.tune?.d === d + 1 ? " on" : ""}" id="tunebtn" aria-label="${S.tune?.d === d + 1 ? "Tomorrow is tuned. Edit" : "Tune tomorrow's picks"}"><span class="tpl"><svg viewBox="0 0 24 24" aria-hidden="true">${S.tune?.d === d + 1 ? '<path d="m5 12.5 4.5 4.5L19 7.5"/>' : '<path d="M12 5v14M5 12h14"/>'}</svg></span></button>` : ""}</div>
   ${calOpen ? homeCal() : ""}
   <section class="b3">
   <p class="b3k">${look == null ? "Today · tuned to your last 3 weeks" : "Looking back"}</p>
@@ -1261,6 +1331,50 @@ const toggleSnd = btn => { const box = $("sndbars"); if (!box) return; sndOpen =
   [...box.querySelectorAll(".bar")].forEach((r, i) => { const bar = r.querySelector("i"), w0 = oldW.get(r.dataset.g);
     if (w0 != null) { const w1 = bar.getBoundingClientRect().width; bar.animate([{ width: w0 + "px" }, { width: w1 + "px" }], { duration: 520, easing: "cubic-bezier(.25,.8,.25,1)" }); r.querySelector(".pct").animate([{ opacity: .3 }, { opacity: 1 }], { duration: 360 }); }
     else { r.animate([{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], { duration: 380, delay: 120 + (i - 5) * 45, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" }); bar.animate([{ width: "0px" }, { width: bar.getBoundingClientRect().width + "px" }], { duration: 520, delay: 160 + (i - 5) * 45, easing: "cubic-bezier(.25,.8,.25,1)", fill: "backwards" }); } }); };
+
+// ---------- Tune tomorrow: a few quick screens ----------
+let TN = null;
+const TSTEPS = 5;
+const tuneOpen = () => { const tn = S.tune?.d === today() + 1 ? S.tune : null; TN = { step: tn ? 4 : 0, albums: new Set(tn?.albums ?? []), more: new Set(tn?.more ?? []), less: new Set(tn?.less ?? []), had: !!tn };
+  let el = $("tunex"); if (!el) { el = document.createElement("div"); el.id = "tunex"; el.className = "tunex"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Tune tomorrow"); document.body.appendChild(el);
+    el.addEventListener("click", tuneClick); el.addEventListener("touchmove", e => { if (!e.target.closest(".tbody")) e.preventDefault(); }, { passive: false }); }
+  el.hidden = false; document.documentElement.classList.add("locked"); el.innerHTML = tuneHtml(); el.classList.remove("out"); void el.offsetWidth; el.classList.add("in"); tick(); };
+const tuneClose = () => { const el = $("tunex"); if (!el) return; el.classList.remove("in"); el.classList.add("out"); document.documentElement.classList.remove("locked"); setTimeout(() => { el.hidden = true; el.classList.remove("out"); }, still.matches ? 0 : 420); };
+const recentFeats = () => { const d = today(), sc = {}; let pool = ALL().filter(a => mine(a).stars && mine(a).on >= d - 21 && !S.nope?.[a.k]); if (pool.length < 3) pool = ALL().filter(a => mine(a).stars >= 3.5 && !S.nope?.[a.k]);
+  for (const a of pool) featOf(a).forEach((f, i) => sc[f] = (sc[f] ?? 0) + mine(a).stars * (i ? 1 : 1.4)); return Object.entries(sc).sort((x, y) => y[1] - x[1]).slice(0, 12).map(([f]) => f); };
+const tuneRecent = () => ALL().filter(a => mine(a).stars && !S.nope?.[a.k]).sort((a, b) => (mine(b).on ?? 0) - (mine(a).on ?? 0) || (mine(b).logged ?? 0) - (mine(a).logged ?? 0)).slice(0, 18);
+const tchip = (f, set, cls) => `<button class="tchip ${cls}" data-tf="${esc(f)}" aria-pressed="${set.has(f)}">${esc(tuneLabel(f))}</button>`;
+const tuneChips = (set, cls) => { const rf = recentFeats().map(f => "f:" + f), gs = GENRES.map(([k]) => "b:" + k);
+  return `${rf.length ? `<p class="tsec">Your sounds right now</p><div class="tchips">${rf.map(f => tchip(f, set, cls)).join("")}</div>` : ""}<p class="tsec">Genres</p><div class="tchips">${gs.map(f => tchip(f, set, cls)).join("")}</div>`; };
+const tuneHtml = () => { const st = TN.step, n = TN.albums.size + TN.more.size + TN.less.size, tom = sayDay(today() + 1, { weekday: "long" });
+  const head = `<div class="thead"><button class="tib" data-tact="${st ? "back" : "close"}" aria-label="${st ? "Back" : "Close"}"><svg viewBox="0 0 24 24" aria-hidden="true">${st ? '<path d="M15 5l-7 7 7 7"/>' : '<path d="M18 6 6 18M6 6l12 12"/>'}</svg></button><div class="tdots">${Array.from({ length: TSTEPS }, (_, i) => `<i class="${i === st ? "on" : i < st ? "past" : ""}"></i>`).join("")}</div><button class="tib" data-tact="close" aria-label="Close"${st ? "" : ' style="visibility:hidden"'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`;
+  let body = "", foot = "";
+  if (st === 0) { body = `<div class="tintro"><span class="tbig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><h2>Tune ${esc(tom)}</h2><p>Shape tomorrow's Big 3 and your Top 50. Pick albums you want more like, sounds to lean into, and anything you'd rather skip.</p><small>Just for one day. Your taste still leads.</small></div>`;
+    foot = `<button class="btn pri wide" data-tact="next">Start</button>`; }
+  if (st === 1) { const rl = tuneRecent(); body = `<h2 class="tt">More like these</h2><p class="tsub">Pick up to 5 recent ratings to steer ${esc(tom)}.</p>${rl.length ? `<div class="tgrid">${rl.map(a => `<button class="tal" data-ta="${a.k.replace(/"/g, "&quot;")}" aria-pressed="${TN.albums.has(a.k)}" aria-label="${esc(a.title)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}<span class="tck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span><b>${esc(a.title)}</b><small>${starIcons(mine(a).stars)}</small></button>`).join("")}</div>` : `<p class="tnone">Rate a few albums and they'll show up here.</p>`}`;
+    foot = `<button class="btn pri wide" data-tact="next">${TN.albums.size ? `Next · ${TN.albums.size} picked` : "Skip"}</button>`; }
+  if (st === 2) { body = `<h2 class="tt">Lean into</h2><p class="tsub">Sounds you want more of ${esc(tom)}.</p>${tuneChips(TN.more, "more")}`; foot = `<button class="btn pri wide" data-tact="next">${TN.more.size ? `Next · ${TN.more.size} picked` : "Skip"}</button>`; }
+  if (st === 3) { body = `<h2 class="tt">Less of</h2><p class="tsub">Anything you'd rather not see ${esc(tom)}.</p>${tuneChips(TN.less, "less")}`; foot = `<button class="btn pri wide" data-tact="next">${TN.less.size ? `Next · ${TN.less.size} picked` : "Skip"}</button>`; }
+  if (st === 4) { const al = [...TN.albums].map(k => BYK.get(k)).filter(Boolean);
+    body = `<h2 class="tt">${n ? `${esc(tom)}, tuned` : "Nothing picked yet"}</h2><p class="tsub">${n ? "Tomorrow's Big 3 and Top 50 lean this way. It resets the day after." : "Go back and pick something, or leave tomorrow to your taste."}</p>
+    ${al.length ? `<p class="tsec">More like</p><div class="tsum">${al.map(a => `<span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="${esc(a.title)}">` : ""}</span>`).join("")}</div>` : ""}
+    ${TN.more.size ? `<p class="tsec">Lean into</p><div class="tchips">${[...TN.more].map(f => `<span class="tchip more" aria-pressed="true">${esc(tuneLabel(f))}</span>`).join("")}</div>` : ""}
+    ${TN.less.size ? `<p class="tsec">Less of</p><div class="tchips">${[...TN.less].map(f => `<span class="tchip less" aria-pressed="true">${esc(tuneLabel(f))}</span>`).join("")}</div>` : ""}`;
+    foot = `${TN.had || n ? `<button class="btn wide" data-tact="clear">${TN.had ? "Clear tuning" : "Start over"}</button>` : ""}<button class="btn pri wide" data-tact="save">${n ? "Save" : "Done"}</button>`; }
+  return `<div class="tcard">${head}<div class="tbody s${st}">${body}</div><div class="tfoot">${foot}</div></div>`; };
+const tuneGo = (to, dir) => { const el = $("tunex"), b0 = el.querySelector(".tbody"); TN.step = to;
+  const swap = () => { el.innerHTML = tuneHtml(); const b1 = el.querySelector(".tbody"); if (!still.matches) b1.animate([{ opacity: 0, transform: `translateX(${dir * 28}px)` }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.22,.9,.28,1)" }); };
+  if (still.matches || !b0?.animate) return swap(); b0.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-dir * 22}px)` }], { duration: 160, easing: "ease-in", fill: "forwards" }).finished.then(swap, swap); };
+const tuneClick = e => { const el = e.target.closest("button"); if (!el) return; const ft = $("tunex").querySelector(".tfoot .btn.pri");
+  if (el.dataset.ta) { const k = el.dataset.ta, on = TN.albums.has(k); if (!on && TN.albums.size >= 5) return toast("Up to 5 albums"); on ? TN.albums.delete(k) : TN.albums.add(k); el.setAttribute("aria-pressed", String(!on)); tick(); if (ft) ft.textContent = TN.albums.size ? `Next · ${TN.albums.size} picked` : "Skip"; return; }
+  if (el.dataset.tf) { const f = el.dataset.tf, set = TN.step === 2 ? TN.more : TN.less, other = TN.step === 2 ? TN.less : TN.more, on = set.has(f); on ? set.delete(f) : (set.add(f), other.delete(f)); el.setAttribute("aria-pressed", String(!on)); tick(); if (ft) ft.textContent = set.size ? `Next · ${set.size} picked` : "Skip"; return; }
+  const act = el.dataset.tact; if (!act) return;
+  if (act === "close") return tuneClose();
+  if (act === "back") return tuneGo(Math.max(0, TN.step - 1), -1);
+  if (act === "next") return tuneGo(Math.min(TSTEPS - 1, TN.step + 1), 1);
+  if (act === "clear") { TN.albums.clear(); TN.more.clear(); TN.less.clear(); if (S.tune?.d === today() + 1) { delete S.tune; RANKS.clear(); saveMeta(); } TN.had = false; return tuneGo(1, -1); }
+  if (act === "save") { const n = TN.albums.size + TN.more.size + TN.less.size; if (n) { S.tune = { d: today() + 1, albums: [...TN.albums], more: [...TN.more], less: [...TN.less], at: Date.now() }; RANKS.clear(); saveMeta(); toast(`${sayDay(today() + 1, { weekday: "long" })}'s picks are tuned`); } tuneClose(); if (tabOf() === "home") { const y = scrollY; render(); quietView(); scrollTo(0, y); } } };
+addEventListener("keydown", e => { if (e.key === "Escape" && TN && !$("tunex")?.hidden) tuneClose(); });
 
 // ---------- For you ----------
 const reasonOf = (a, liked) => { const by = f => liked.filter(f).sort((x, y) => mine(y).stars - mine(x).stars)[0];
@@ -2369,6 +2483,7 @@ $("view").addEventListener("click", e => {
   if (noClick) { noClick = false; e.preventDefault(); return; }
   { const mz = e.target.closest(".me .avr .av"), mi = mz?.querySelector("img"); if (mi && !editing) return openZoom({ art: 1, round: 1, title: S.profile?.name || "Your crate", artist: "Profile picture", _src: mi.currentSrc || mi.src, _hi: mi.src }, mz); }
   const el = e.target.closest("button"); if (!el) return;
+  if (el.id === "tunebtn") return tuneOpen();
   if (el.dataset.hexp) return toggleHExp(el.dataset.hexp);
   if (el.id === "sndx") return toggleSnd(el);
   if (el.id === "xphelp" || el.dataset.xp != null) return xpHelp();
