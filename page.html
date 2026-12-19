@@ -315,9 +315,7 @@ footer{color:var(--dim);font-size:13px;text-align:center;margin-top:36px}
 .seg button{font-size:14px}
 .nrow{grid-template-columns:72px minmax(0,1fr) auto}
 .nmeta{color:var(--dim);font-size:13px;margin:2px 0 0}
-.hottag{display:inline-flex;align-items:center;gap:3px;vertical-align:2px;margin-right:7px;padding:1px 7px 1px 5px;border-radius:999px;background:linear-gradient(135deg,#ffc06b,#ff6a2e);color:#2a0c00;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
-.hottag svg{width:10px;height:10px;fill:currentColor}
-.aoty.dsc i{color:#ffb36b}.grow{color:#ffb36b;font-weight:600}.scnote{font-size:12px;color:var(--dim)}
+.aoty.dsc i{color:#ffb36b}.scnote{font-size:12px;color:var(--dim)}
 .newtag{display:inline-block;vertical-align:2px;margin-right:7px;padding:1px 7px;border-radius:999px;background:var(--acc);color:#04121f;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .linkbtn{color:var(--acc);font-weight:700;font-size:inherit;padding:4px 2px}
 .ahead{display:flex;align-items:center;gap:16px;margin-top:14px}
@@ -835,7 +833,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 89;
+const BUILD = 90;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1199,16 +1197,11 @@ let cloud = (() => { try { return JSON.parse(localStorage.getItem(CK)) ?? {}; } 
 const saveCloud = () => { try { localStorage.setItem(CK, JSON.stringify(cloud)); } catch {} };
 const CLOUD_EVERY = 12 * 3600e3;
 const gh = (path, opt = {}) => fetch(`https://api.github.com/repos/${cloud.repo}${path}`, { ...opt, cache: "no-store", headers: { Authorization: `Bearer ${cloud.token}`, Accept: opt.raw ? "application/vnd.github.raw+json" : "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opt.body ? { "Content-Type": "application/json" } : {}) } });
-// Live scores: a daily GitHub job in the backup repo saves Discogs ratings and Last.fm listeners for new releases
+// Live scores: a daily GitHub job in the backup repo saves Discogs ratings for new releases
 // from followed artists (scores/scores.json). Read with the cloud backup key, at most every 3 hours
 const SCK = "thatgood-scores"; let SC = { t: 0, items: {} }; try { SC = JSON.parse(localStorage.getItem(SCK)) ?? SC; } catch {}
 const liveOf = a => (a?.k && SC.items?.[a.k]) || null;
 const dscOf = a => { const d = liveOf(a)?.d; return d?.avg && d.n >= 3 ? d : null; };
-const kfmt = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "") + "M" : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, "") + "K" : String(n);
-// Last.fm growth: new listeners per day over the last week (or as far back as the history goes)
-const growOf = a => { const l = liveOf(a)?.l, h = l?.h; if (!h || h.length < 2) return null; const now = h[h.length - 1], wk = ymd(new Date(Date.now() - 7 * DAY));
-  const base = [...h].reverse().find(x => x[0] <= wk) ?? h[0], days = Math.max(1, Math.round((new Date(now[0]) - new Date(base[0])) / DAY)), gain = now[1] - base[1];
-  return { gain, days, perDay: gain / days }; };
 const loadScores = async (force = false) => { if (!cloud.token || !cloud.repo || (!force && Date.now() - SC.t < 3 * 36e5)) return;
   try { const r = await gh("/contents/scores/scores.json", { raw: true }); if (!r.ok) return; const j = await r.json();
     SC = { t: Date.now(), up: j.updated, items: j.items ?? {} }; localStorage.setItem(SCK, JSON.stringify(SC)); paintFeed(); } catch {} };
@@ -1591,12 +1584,12 @@ let sRes = null, sBusy = false, sT = 0;
 const sartHtml = () => q.trim().length < 2 ? "" : `<h2>Artists <small>Apple Music</small></h2>` + artistList(q, sRes?.slice(0, 5), sBusy);
 const findArtists = (term, set) => itunes(`search?term=${encodeURIComponent(term)}&entity=musicArtist&limit=8`).then(r => set(r.filter(x => x.artistId)), () => set("err"));
 const feedHtml = () => { const fl = follows(); if (!fl.length) return "";
-  const all = feedItems(), list = all.filter(x => kindMatch(x.kind, newKind)), hot = new Set(all.map(x => [x.a.k, growOf(x.a)]).filter(([, g]) => g && g.perDay >= 200 && g.gain >= 1000).sort((p, q) => q[1].perDay - p[1].perDay).slice(0, 3).map(([k]) => k)), t = ymd(new Date()), wk = ymd(new Date(Date.now() - 7 * DAY)), mo = ymd(new Date(Date.now() - 30 * DAY));
+  const all = feedItems(), list = all.filter(x => kindMatch(x.kind, newKind)), t = ymd(new Date()), wk = ymd(new Date(Date.now() - 7 * DAY)), mo = ymd(new Date(Date.now() - 30 * DAY));
   const groups = [["Coming soon", x => x.date > t], ["Out today", x => x.date === t], ["This week", x => x.date < t && x.date >= wk], ["This month", x => x.date < wk && x.date >= mo], ["Earlier", x => x.date < mo]];
   const seg = `<div class="kpills" role="group" aria-label="Show">${KTAB.map(([k, l]) => { const n = all.filter(x => kindMatch(x.kind, k)).length; return `<button class="kpill" data-nk="${k}" aria-pressed="${newKind === k}">${l}${n && k !== "all" ? `<small>${n}</small>` : ""}</button>`; }).join("")}</div>`;
   const body = !list.length ? `<div class="empty" style="margin-top:14px">${feeding ? "Checking Apple Music for new releases…" : feedErr && !all.length ? `Couldn't reach Apple Music. <button class="linkbtn" id="frefresh">Try again</button>` : all.length ? "Nothing of this kind in the last four months." : "No releases from these artists in the last four months. New ones show up here the day they drop."}</div>`
-    : groups.map(([h, f]) => { const g = list.filter(f); return g.length ? `<h2>${h} <small>${g.length}</small></h2>` + g.map(x => `<button class="row nrow" data-a="${x.a.i}">${cover(x.a)}<div><p class="rt">${isNew(x) ? `<span class="newtag">New</span>` : ""}${hot.has(x.a.k) ? `<span class="hottag" title="Gaining the most Last.fm listeners"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 1.8 1 2.8 2 3.2C11 8.5 11.5 5 12 2z"/></svg>Trending</span>` : ""}${esc(x.a.title)}</p><p class="ra">${esc(x.a.artist)}</p><p class="nmeta">${esc(x.kind)} · ${esc(sayDate(x.date))}${x.a.tracks ? ` · ${x.a.tracks} track${x.a.tracks === 1 ? "" : "s"}` : ""}</p></div><div class="rs">${mine(x.a).stars ? starIcons(mine(x.a).stars) : dscOf(x.a) ? `${dscOf(x.a).avg.toFixed(1)}<small>Discogs</small>` : mine(x.a).later ? `<small>Later</small>` : ""}</div></button>`).join("") : ""; }).join("");
-  return seg + body + `<p class="muted" style="text-align:center;margin-top:18px">${feeding ? "Checking…" : feedAt || Object.values(REL)[0] ? `Checked ${esc(agoOf(Math.max(feedAt, ...Object.values(REL).map(v => v.t))))}` : ""} · <button class="linkbtn" id="frefresh">Check now</button>${SC.up ? `<br><span class="scnote">Discogs & Last.fm scores update daily · ${esc(agoOf(Date.parse(SC.up)))}</span>` : ""}</p>`; };
+    : groups.map(([h, f]) => { const g = list.filter(f); return g.length ? `<h2>${h} <small>${g.length}</small></h2>` + g.map(x => `<button class="row nrow" data-a="${x.a.i}">${cover(x.a)}<div><p class="rt">${isNew(x) ? `<span class="newtag">New</span>` : ""}${esc(x.a.title)}</p><p class="ra">${esc(x.a.artist)}</p><p class="nmeta">${esc(x.kind)} · ${esc(sayDate(x.date))}${x.a.tracks ? ` · ${x.a.tracks} track${x.a.tracks === 1 ? "" : "s"}` : ""}</p></div><div class="rs">${mine(x.a).stars ? starIcons(mine(x.a).stars) : dscOf(x.a) ? `${dscOf(x.a).avg.toFixed(1)}<small>Discogs</small>` : mine(x.a).later ? `<small>Later</small>` : ""}</div></button>`).join("") : ""; }).join("");
+  return seg + body + `<p class="muted" style="text-align:center;margin-top:18px">${feeding ? "Checking…" : feedAt || Object.values(REL)[0] ? `Checked ${esc(agoOf(Math.max(feedAt, ...Object.values(REL).map(v => v.t))))}` : ""} · <button class="linkbtn" id="frefresh">Check now</button>${SC.up ? `<br><span class="scnote">Discogs scores update daily · ${esc(agoOf(Date.parse(SC.up)))}</span>` : ""}</p>`; };
 const agoOf = t => { const m = Math.round((Date.now() - t) / 6e4); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago"; };
 const suggest = () => { const seen = new Set(), out = [];
   for (const a of [...S.top.map(k => BYK.get(k)).filter(Boolean), ...ALL().filter(a => mine(a).stars >= 4).sort((x, y) => mine(y).stars - mine(x).stars), ...ALL().filter(a => mine(a).later)]) if (!seen.has(a.artist)) { seen.add(a.artist); out.push(a); }
@@ -1744,11 +1737,10 @@ let open = null;
 // Top 5 badge on the album page cover: gold for No. 1, silver for 2-5
 const topBadge = (html, a) => { const i = S.top.indexOf(a.k); if (i < 0) return html; const at = html.lastIndexOf("</div>");
   return html.slice(0, at) + `<span class="t5b${i ? "" : " g"}" role="img" aria-label="Number ${i + 1} in your Top 5"><i>Top 5</i><em></em><span class="t5n"><small>No.</small><b>${i + 1}</b></span></span>` + html.slice(at); };
-// Discogs and Last.fm rows on an Apple album's page
-const liveFacts = a => { const v = liveOf(a), d = dscOf(a), g = growOf(a);
+// Discogs row on an Apple album's page
+const liveFacts = a => { const v = liveOf(a), d = dscOf(a);
   const dd = d ? `<b>${d.avg.toFixed(2)}</b> ★ from ${d.n.toLocaleString()} rating${d.n === 1 ? "" : "s"}` : v?.d ? "Not rated on Discogs yet" : "Updated daily for releases from artists you follow";
-  const ll = v?.l ? `<b>${kfmt(v.l.n)}</b> listeners${g && g.gain > 0 ? ` · <span class="grow">+${kfmt(g.gain)} ${g.days >= 7 ? "this week" : `in ${g.days} day${g.days === 1 ? "" : "s"}`}</span>` : ""}` : v ? "Not on Last.fm yet" : "";
-  return `<dt>Discogs</dt><dd>${dd}</dd>${ll ? `<dt>Last.fm</dt><dd>${ll}</dd>` : ""}`; };
+  return `<dt>Discogs</dt><dd>${dd}</dd>`; };
 const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queueMicrotask(() => loadTracks(a));
   return `<div class="grab" id="grab" role="button" tabindex="0" aria-label="${$("sheet").classList.contains("full") ? "Shrink to half page" : "Expand to full page"}"></div><button class="upcue" id="upcue" aria-label="Open the full page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><span class="swipehint">Swipe up for the full page</span><div class="sh">${topBadge(cover(a, "", true), a)}<div class="shx"><p class="ht" style="font-size:24px">${esc(a.title)}</p><button class="artistlink" id="artist" aria-label="More by ${esc(a.artist)}"><span class="av xs" data-pic="${esc(a.artist)}"></span>${esc(a.artist)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
   <div class="stars" id="rate" role="slider" tabindex="0" aria-label="Your rating" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${m.stars ?? 0}" aria-valuetext="${m.stars ? m.stars + " stars" : "Not rated"}">${starsRow(m.stars ?? 0)}</div>

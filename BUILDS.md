@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 90 · Dec 19, 2026
+- Drop Last.fm, Discogs-only live scores with better title matching
+
 ## Build 89 · Dec 19, 2026
 - Live Discogs ratings and Last.fm trending for new releases, daily scores job
 
