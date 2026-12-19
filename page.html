@@ -1204,7 +1204,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 138;
+const BUILD = 139;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1452,7 +1452,8 @@ const PLUS = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12
 const plusBtn = (k, title) => `<button class="hplus" data-hexp="${k}" aria-expanded="${hExp === k}" aria-label="${hExp === k ? "Hide" : "Show all"} ${esc(title)}">${PLUS}</button>`;
 const miniCv = a => `<button class="hmc" data-a="${a.i}" aria-label="${esc(a.title)} by ${esc(a.artist)}">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span>${esc(a.title)}</span>`}</button>`;
 const miniPv = a => `<span class="hmc" aria-hidden="true">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span>${esc(a.title)}</span>`}</span>`;
-const homeGo = h => { if (h.startsWith("#profile/")) { pPushed = true; pScroll = null; if (h === "#profile/albums") pSorts.albums = "new"; }
+let homeRet = null;
+const homeGo = h => { memSave(); homeRet = { y: scrollY }; if (h.startsWith("#profile/")) { pPushed = true; pScroll = null; pSorts = HSORTS; }
   location.hash = h.slice(1); if (h === "#new") setTimeout(() => { const f = $("feed"); if (f && f.getBoundingClientRect().top > innerHeight * .62) f.scrollIntoView({ behavior: "smooth", block: "start" }); }, 480); };
 const hCard = (k, title, list, sub, empty, href, go = href) => `<div class="hcard${list.length && go ? " tap" : ""}"${list.length && go ? ` data-hgo="${go}" role="link" tabindex="0" aria-label="Open ${esc(title)}"` : ""}><div class="hch"><b class="hct">${esc(title)}</b></div>
   ${list.length ? `<div class="hq">${list.slice(0, 4).map(miniPv).join("")}${'<span class="hq0"></span>'.repeat(Math.max(0, 4 - list.length))}</div>` : `<p class="hce">${esc(empty)}</p>`}
@@ -1733,11 +1734,14 @@ const PVIEWS = ["albums", "artists", "unrated", "listen", "songs"];
 function viewOf() { const [t, v] = location.hash.slice(1).split("/"); return t === "profile" && PVIEWS.includes(v) ? v : null; }
 let pTab = "diary", pView = viewOf(), pPushed = false;
 let pScroll = null;
-const openView = v => { pPushed = true; pScroll = scrollY; location.hash = "profile/" + v; };
+const openView = v => { pSorts = PSORTS; pPushed = true; pScroll = scrollY; location.hash = "profile/" + v; };
 const leaveView = () => { if (pPushed && history.length > 1) { pPushed = false; history.back(); } else location.replace("#profile"); };
 // sorting for every list on the profile
-const pSorts = { songs: "top", albums: "new", unrated: "new", listen: "new", artists: "az", diary: "new", ratings: "top", reviews: "new", later: "new" };
-try { Object.assign(pSorts, JSON.parse(localStorage.getItem("thatgood-sorts") || "{}")); } catch {}
+const SORTDEF = { songs: "top", albums: "new", unrated: "new", listen: "new", artists: "az", diary: "new", ratings: "top", reviews: "new", later: "new" };
+// Two sort memories: one for pages opened from Profile, one for the same pages opened from a Home card
+const PSORTS = { ...SORTDEF }, HSORTS = { ...SORTDEF, albums: "new", listen: "new" }; let pSorts = PSORTS;
+try { Object.assign(PSORTS, JSON.parse(localStorage.getItem("thatgood-sorts") || "{}")); } catch {}
+try { Object.assign(HSORTS, JSON.parse(localStorage.getItem("thatgood-hsorts") || "{}")); } catch {}
 const whenOf = { albums: a => mine(a).saved ?? 0, unrated: a => mine(a).saved ?? 0, listen: a => laterAt(a), later: a => laterAt(a), diary: a => mine(a).logged ?? 0, ratings: a => (mine(a).on ?? 0) * 864e5 + (mine(a).logged ?? 0) % 864e5, reviews: a => mine(a).reviewed ?? 0 };
 const laterAt = a => { const v = mine(a).later; return v === true ? 0 : v ?? 0; };
 const sortBy = (key, list) => { const k = pSorts[key], w = whenOf[key];
@@ -2753,8 +2757,9 @@ const ghostView = () => { document.querySelectorAll(".vghost").forEach(g => g.re
   Object.assign(g.style, { left: r.left + "px", top: Math.max(r.top, 0) + "px", width: r.width + "px", height: h + "px", overflow: "hidden", padding: cs.padding, boxSizing: cs.boxSizing });
   if (r.top < 0) g.scrollTop = -r.top; g.style.setProperty("--gx", (di > 0 ? -14 : di < 0 ? 14 : 0) + "px"); document.body.appendChild(g); if (r.top < 0) g.scrollTop = -r.top;
   requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add("go"))); setTimeout(() => g.remove(), 480); };
-addEventListener("hashchange", () => { if (tabOf() !== shownTab) ghostView(); artKeep.clear(); artList = null; histArmed = false; if (!$("scrim").hidden) closeSheet(); pView = viewOf(); if (!pView) pPushed = false; window.scrollTo(0, 0); render(); if (tabOf() === "profile" && !pView && pScroll != null) { window.scrollTo(0, pScroll); pScroll = null; } else if (tabOf() !== "profile") pScroll = null;
-  if (memBack && memBack.tab === tabOf() && location.hash.slice(1) === memBack.hash) { const m = memBack; memBack = null; pScroll = m.pScroll; window.scrollTo(0, m.y); requestAnimationFrame(() => window.scrollTo(0, m.y)); if (m.sheet) memOpen(m.sheet); } else memBack = null; const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; });
+addEventListener("hashchange", () => { if (tabOf() !== shownTab) ghostView(); artKeep.clear(); artList = null; histArmed = false; if (!$("scrim").hidden) closeSheet(); pView = viewOf(); if (!pView) { pPushed = false; pSorts = PSORTS; } window.scrollTo(0, 0); render(); if (tabOf() === "profile" && !pView && pScroll != null) { window.scrollTo(0, pScroll); pScroll = null; } else if (tabOf() !== "profile") pScroll = null;
+  if (memBack && memBack.tab === tabOf() && location.hash.slice(1) === memBack.hash) { const m = memBack; memBack = null; pScroll = m.pScroll; window.scrollTo(0, m.y); requestAnimationFrame(() => window.scrollTo(0, m.y)); if (m.sheet) memOpen(m.sheet); } else memBack = null;
+  if (tabOf() === "home") { if (homeRet) { const y = homeRet.y; homeRet = null; window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y)); } } const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; });
 document.querySelector(".tabs").addEventListener("click", e => { if (skipTab) return; const b = e.target.closest(".tab"); if (b) { if (tabOf() === b.dataset.tab) retap(); else location.hash = memTarget(b.dataset.tab); } });
 let editing = false, noClick = false, drag = null, typeT = 0;
 $("view").addEventListener("click", e => {
@@ -2775,7 +2780,7 @@ $("view").addEventListener("click", e => {
   if (el.id === "editp") { editing = !editing; return render(); }
   if (el.id === "mylib" || el.id === "myart" || el.id === "myunr" || el.id === "mylisten" || el.id === "mysongs") return openView({ mylib: "albums", myart: "artists", myunr: "unrated", mylisten: "listen", mysongs: "songs" }[el.id]);
   if (el.id === "pback") return leaveView();
-  if (el.dataset.sort) { const [k, v] = el.dataset.sort.split(":"); pSorts[k] = v; try { localStorage.setItem("thatgood-sorts", JSON.stringify(pSorts)); } catch {} const x = el.parentElement.scrollLeft; render(); const sb = $("view").querySelector(`[data-sort="${k}:${v}"]`)?.parentElement; if (sb) sb.scrollLeft = x; return; }
+  if (el.dataset.sort) { const [k, v] = el.dataset.sort.split(":"); pSorts[k] = v; try { localStorage.setItem(pSorts === HSORTS ? "thatgood-hsorts" : "thatgood-sorts", JSON.stringify(pSorts)); } catch {} const x = el.parentElement.scrollLeft; render(); const sb = $("view").querySelector(`[data-sort="${k}:${v}"]`)?.parentElement; if (sb) sb.scrollLeft = x; return; }
   if (el.id === "findart") { location.hash = "new"; return; }
   if (el.id === "histx") { histPick = null; return render(); }
   if (el.id === "bk-paste") { bkPaste = !bkPaste; return render(); }

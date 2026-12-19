@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 139 · Dec 19, 2026
+- Separate sort memory for Home cards, Home keeps its scroll spot
+
 ## Build 138 · Dec 19, 2026
 - Home cards open their full pages
 
