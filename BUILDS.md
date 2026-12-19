@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 133 · Dec 19, 2026
+- Smooth crossfade between tabs
+
 ## Build 132 · Dec 19, 2026
 - Search shows albums before artists
 
