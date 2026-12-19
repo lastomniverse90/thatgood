@@ -333,11 +333,36 @@ footer{color:var(--dim);font-size:13px;text-align:center;margin-top:36px}
 .ahead{display:flex;align-items:center;gap:16px;margin-top:14px}
 .ahead .ht{margin:2px 0 0}
 .tracks{list-style:none;margin:0;padding:0;counter-reset:none}
-.tracks li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:baseline}
+.tracks li{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:baseline}
 .tracks li.muted{display:block;border:0}
 .tracks .tn{color:var(--dim);font-variant-numeric:tabular-nums;font-size:13px}.tracks .td{color:var(--dim);font-variant-numeric:tabular-nums;font-size:13px}
 .tracks .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tracks .ttot{border:0;color:var(--dim);font-size:13px}
+.tracks .ttot>span:nth-child(2){grid-column:2/5}
+.tracks li.trk{cursor:pointer;transition:background .25s;border-radius:0}
+.tracks li.trk:active{background:#ffffff08}
+.tracks li.trk.open{border-bottom-color:transparent}
+.tracks .tr{font-size:13px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.tracks .tr b{color:var(--star);margin-right:3px;font-weight:400}
+.tracks li.thint{display:block;border:0;padding:0 0 6px;color:var(--dim);font-size:12.5px}
+.tracks li.trate{display:flex;align-items:center;gap:14px;padding:2px 0 14px 38px;animation:trin .35s var(--ease) both}
+@keyframes trin{from{opacity:0;transform:translateY(-6px)}}
+.trh{color:var(--dim);font-size:12px;white-space:nowrap}
+.sstars{display:flex;gap:4px;cursor:pointer;touch-action:pan-y}
+.sstars i{width:28px;height:28px;background:#ffffff24;clip-path:polygon(50% 2%,62% 36%,98% 37%,69% 59%,80% 94%,50% 73%,20% 94%,31% 59%,2% 37%,38% 36%);transition:background .2s,transform .25s var(--ease)}
+.sstars i.on{background:var(--star)}
+.sstars i.half{background:linear-gradient(90deg,var(--star) 50%,#ffffff24 50%)}
+.sstars.sm i{width:13px;height:13px}
+.songs{display:grid;margin-top:18px}
+.srow{display:grid;grid-template-columns:26px 52px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}
+.srow:disabled{opacity:1}
+.srow .sk{color:var(--dim);font-size:13px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.srow .sart{width:52px;height:52px;border-radius:9px;overflow:hidden;background:var(--tint)}
+.srow .sart img{width:100%;height:100%;object-fit:cover;display:block}
+.srow b{display:block;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow small{display:block;color:var(--dim);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow .srt{display:grid;justify-items:end;gap:3px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.srow:active{transform:scale(.985)}
 /* the tab bar stays reachable over open album and artist pages */
 .tabs{z-index:11}.sheet{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 /* app-like: only vertical scrolling, no zoom; artist photos sit over the cover or initial */
@@ -864,7 +889,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 105;
+const BUILD = 106;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1196,14 +1221,14 @@ const results = () => { const s = q.trim().toLowerCase();
   ${list.length ? `<div class="grid">${list.slice(0, sLim).map(a => tile(a, "AOTY " + a.r)).join("")}</div>${list.length > sLim ? `<button class="btn wide" id="smore" style="width:100%;margin-top:18px">Show more · ${list.length - sLim} left</button>` : ""}` : `<div class="empty">Nothing in the crate matches “${esc(q)}”.</div>`}`; };
 
 // ---------- Profile ----------
-const PVIEWS = ["albums", "artists", "unrated", "listen"];
+const PVIEWS = ["albums", "artists", "unrated", "listen", "songs"];
 function viewOf() { const [t, v] = location.hash.slice(1).split("/"); return t === "profile" && PVIEWS.includes(v) ? v : null; }
 let pTab = "diary", pView = viewOf(), pPushed = false;
 let pScroll = null;
 const openView = v => { pPushed = true; pScroll = scrollY; location.hash = "profile/" + v; };
 const leaveView = () => { if (pPushed && history.length > 1) { pPushed = false; history.back(); } else location.replace("#profile"); };
 // sorting for every list on the profile
-const pSorts = { albums: "new", unrated: "new", listen: "new", artists: "az", diary: "new", ratings: "top", reviews: "new", later: "new" };
+const pSorts = { songs: "top", albums: "new", unrated: "new", listen: "new", artists: "az", diary: "new", ratings: "top", reviews: "new", later: "new" };
 const whenOf = { albums: a => mine(a).saved ?? 0, unrated: a => mine(a).saved ?? 0, listen: a => laterAt(a), later: a => laterAt(a), diary: a => mine(a).logged ?? 0, ratings: a => (mine(a).on ?? 0) * 864e5 + (mine(a).logged ?? 0) % 864e5, reviews: a => mine(a).reviewed ?? 0 };
 const laterAt = a => { const v = mine(a).later; return v === true ? 0 : v ?? 0; };
 const sortBy = (key, list) => { const k = pSorts[key], w = whenOf[key];
@@ -1229,6 +1254,8 @@ const lroll = () => { const list = ALL().filter(a => mine(a).later); if (!list.l
   const waits = [55, 60, 65, 75, 85, 100, 120, 145, 175]; let i = 0;
   const step = () => { if (i < waits.length) { paint(lrollCard(list[Math.floor(Math.random() * list.length)])); setTimeout(step, waits[i++]); } else { land(); tick(); } }; step(); };
 const libAlbums = () => ALL().filter(a => mine(a).saved);
+const songList = () => { const k = pSorts.songs, l = Object.entries(S.songs ?? {}).map(([id, v]) => ({ id, ...v }));
+  return l.sort({ top: (x, y) => y.s - x.s || y.ts - x.ts, new: (x, y) => y.ts - x.ts, old: (x, y) => x.ts - y.ts, album: (x, y) => String(x.at).localeCompare(String(y.at)) || (x.n ?? 0) - (y.n ?? 0), az: (x, y) => String(x.ar).localeCompare(String(y.ar)) || String(x.t).localeCompare(String(y.t)) }[k] ?? ((x, y) => y.s - x.s)); };
 const unrated = () => libAlbums().filter(a => !mine(a).stars).sort((a, b) => mine(b).saved - mine(a).saved);
 const libPage = () => { const back = `<button class="backlink" id="pback" style="margin-top:4px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Profile</button>`;
   if (pView === "albums") { const list = libAlbums(), n = list.length;
@@ -1236,6 +1263,12 @@ const libPage = () => { const back = `<button class="backlink" id="pback" style=
     ${n ? `${sortBar("albums", true)}
     <div class="grid" style="margin-top:18px">${sortBy("albums", list).map(a => tile(a, mine(a).stars ? "" : a.year)).join("")}</div>`
     : `<div class="empty" style="margin-top:18px">Nothing here yet. Albums you rate, mark as listened or add to your listen list land here on their own.</div>`}<footer>Build ${BUILD}</footer>`; }
+  if (pView === "songs") { const list = songList(), n = list.length, k = pSorts.songs, opts = [["top", "Top rated"], ["new", "Recently rated"], ["old", "First rated"], ["album", "By album"], ["az", "Artist A–Z"]];
+    const big = u => String(u || "").replace(/\/\d+x\d+[a-z]*\.(jpg|png|webp)/, "/200x200bb.jpg");
+    return back + `<h1 style="margin-top:6px">My Songs</h1><div class="libcount"><b>${n}</b><span>song${n === 1 ? "" : "s"} rated</span></div>
+    ${n ? `<div class="kpills sorts" role="group" aria-label="Sort">${opts.map(([v, l]) => `<button class="kpill" data-sort="songs:${v}" aria-pressed="${k === v}">${l}</button>`).join("")}</div>
+    <div class="songs">${list.map((v, i) => { const a = albumByK(v.ak); return `<button class="srow"${a ? ` data-a="${a.i}"` : " disabled"}><span class="sk">${k === "top" ? i + 1 : ""}</span><span class="sart">${v.art || a?.art ? `<img src="${esc(v.art ? big(v.art) : src(a))}" alt="" loading="lazy">` : ""}</span><span><b>${esc(v.t)}</b><small>${esc(v.ar)} · ${esc(v.at)}</small></span><span class="srt">${v.s}${sStars(v.s).replace('class="sstars"', 'class="sstars sm"')}</span></button>`; }).join("")}</div>`
+    : `<div class="empty" style="margin-top:18px">No songs rated yet. Open any album, swipe up to the tracklist and tap a song to rate it.</div>`}<footer>Build ${BUILD}</footer>`; }
   if (pView === "listen") { const list = ALL().filter(a => mine(a).later), n = list.length;
     return back + `<h1 style="margin-top:6px">Listen list</h1><div class="libcount"><b>${n}</b><span>album${n === 1 ? "" : "s"} to hear next</span></div>
     ${n ? `${lrollCard()}${sortBar("listen")}<div class="grid" style="margin-top:18px">${sortBy("listen", list).map(a => tile(a, mine(a).stars ? "" : a.year)).join("")}</div>` : `<div class="empty" style="margin-top:18px">Nothing here yet. Open any album and tap <b>Listen list</b>.</div>`}<footer>Build ${BUILD}</footer>`; }
@@ -1464,6 +1497,7 @@ const profile = () => { if (pView) return libPage(); const rated = ALL().filter(
     <button class="libc" id="myart"><div class="libav">${fl.slice(0, 4).map(([, v]) => avatar(v.art, v.name)).join("") || `<span class="av">♪</span>`}</div><em class="libn">${fl.length}</em><b>My Artists</b><span>${fl.length ? "following" : "Follow from any artist"}</span></button>
     </div>
     <button class="lib sm" id="myunr"><div class="libstack sm">${ur.slice(0, 3).map(a => `<span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy">` : ""}</span>`).join("") || `<span class="cv libplus">✓</span>`}</div><div class="libt"><b>Added, not yet rated</b><span>${ur.length ? `${ur.length} waiting for stars` : "All caught up"}</span></div><em class="libn">${ur.length}</em>${chev}</button>
+    ${(() => { const sl = Object.values(S.songs ?? {}).sort((x, y) => y.s - x.s || y.ts - x.ts), top = sl[0]; return `<button class="lib sm" id="mysongs"><div class="libstack sm">${sl.filter((v, i) => sl.findIndex(w => w.ak === v.ak) === i).slice(0, 3).map(v => `<span class="cv">${v.art ? `<img src="${esc(v.art)}" alt="" loading="lazy">` : ""}</span>`).join("") || `<span class="cv libplus">♪</span>`}</div><div class="libt"><b>My Songs</b><span>${top ? `Top: ${esc(top.t)}` : "Rate songs from any tracklist"}</span></div><em class="libn">${sl.length}</em>${chev}</button>`; })()}
     </div>`; })()}
   <div class="stats"><div class="stat"><b>${logged.length}</b><span>Logged</span></div><div class="stat"><b>${rated.length}</b><span>Rated</span></div><div class="stat"><b>${avg}</b><span>Avg stars</span></div></div>
   ${rated.length ? `<h2>Your ratings</h2><p class="hread" id="hread">${histPick != null ? `<b>${starIcons(histPick)}</b> · ${dist.find(x => x[0] === histPick)?.[1] ?? 0} albums` : "Hold and slide across the bars, tap one to see those albums"}</p>
@@ -1811,8 +1845,20 @@ const openArtist = v => { if ($("scrim").hidden) { SHSTACK.length = 0; armHist()
 // Tracklists, from Apple Music, on the full album page
 const TRK = new Map(), TRKP = new Set();
 const trackHtml = a => { const t = TRK.get(a.k); if (!t) return `<li class="muted">Loading tracks…</li>`; if (t === "err") return `<li class="muted">Couldn't load the tracklist.</li>`; if (!t.length) return `<li class="muted">No tracklist on Apple Music.</li>`;
-  const multi = new Set(t.map(x => x.discNumber)).size > 1, mmss = ms => ms ? Math.floor(ms / 6e4) + ":" + String(Math.round(ms / 1e3) % 60).padStart(2, "0") : "";
-  return t.map(x => `<li><span class="tn">${multi ? x.discNumber + "." : ""}${x.trackNumber}</span><span class="tt">${esc(x.trackName)}</span><span class="td">${mmss(x.trackTimeMillis)}</span></li>`).join("") + `<li class="ttot"><span></span><span>${t.length} tracks · ${Math.round(t.reduce((s, x) => s + (x.trackTimeMillis || 0), 0) / 6e4)} min</span><span></span></li>`; };
+  const multi = new Set(t.map(x => x.discNumber)).size > 1, mmss = ms => ms ? Math.floor(ms / 6e4) + ":" + String(Math.round(ms / 1e3) % 60).padStart(2, "0") : "", nr = t.filter(x => songOf(x.trackId)).length;
+  return (nr ? "" : `<li class="thint">Tap a song to rate it</li>`) + t.map(x => { const id = String(x.trackId), sv = songOf(id)?.s, op = TOPEN === id;
+    return `<li class="trk${op ? " open" : ""}${sv ? " rated" : ""}" data-tid="${id}"><span class="tn">${multi ? x.discNumber + "." : ""}${x.trackNumber}</span><span class="tt">${esc(x.trackName)}</span><span class="tr">${sv ? `<b>★</b>${sv}` : ""}</span><span class="td">${mmss(x.trackTimeMillis)}</span></li>${op ? `<li class="trate" data-tid="${id}">${sStars(sv ?? 0)}<span class="trh">${sv ? "Tap again to clear" : "Left half = ½"}</span></li>` : ""}`; }).join("")
+    + `<li class="ttot"><span></span><span>${t.length} tracks · ${Math.round(t.reduce((s, x) => s + (x.trackTimeMillis || 0), 0) / 6e4)} min${nr ? ` · ${nr} rated` : ""}</span><span></span><span></span></li>`; };
+// Song ratings: S.songs[trackId] = { s, t, ar, ak, at, art, n, on, ts }
+S.songs ??= {};
+let TOPEN = null;
+const songOf = id => (S.songs ??= {})[String(id)];
+const sStars = v => `<span class="sstars" role="slider" aria-label="Rate this song" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${v}">${[1, 2, 3, 4, 5].map(i => `<i class="${v >= i ? "on" : v >= i - .5 ? "half" : ""}"></i>`).join("")}</span>`;
+const albumByK = k => BYK.get(k) ?? [...X.values()].find(x => x.k === k) ?? null;
+const rateSong = (a, id, x) => { const t = (TRK.get(a.k) || []).find(y => String(y.trackId) === id); if (!t) return;
+  const cur = songOf(id)?.s; if (x === cur) { delete S.songs[id]; toast("Song rating cleared"); }
+  else { S.songs[id] = { s: x, t: t.trackName, ar: t.artistName || a.artist, ak: a.k, at: a.title, art: t.artworkUrl100 || "", n: t.trackNumber, on: today(), ts: songOf(id)?.ts ?? Date.now() }; toast(`${t.trackName} · ${x} ★`); }
+  keep(); tick?.(); if ($("tracks")) $("tracks").innerHTML = trackHtml(a); };
 const APL = (() => { try { return JSON.parse(localStorage.getItem("thatgood-apple") || "{}"); } catch { return {}; } })();
 const nrm = s => String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/\(.*?\)|\[.*?\]/g, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim();
 const ensureApple = async a => { if (a.x || a.link) return; const c = APL[a.k]; if (c) { if (c[1]) a.link = c[1]; return; }
@@ -2049,7 +2095,7 @@ $("view").addEventListener("click", e => {
   const el = e.target.closest("button"); if (!el) return;
   if (el.id === "xphelp" || el.dataset.xp != null) return xpHelp();
   if (el.id === "editp") { editing = !editing; return render(); }
-  if (el.id === "mylib" || el.id === "myart" || el.id === "myunr" || el.id === "mylisten") return openView({ mylib: "albums", myart: "artists", myunr: "unrated", mylisten: "listen" }[el.id]);
+  if (el.id === "mylib" || el.id === "myart" || el.id === "myunr" || el.id === "mylisten" || el.id === "mysongs") return openView({ mylib: "albums", myart: "artists", myunr: "unrated", mylisten: "listen", mysongs: "songs" }[el.id]);
   if (el.id === "pback") return leaveView();
   if (el.dataset.sort) { const [k, v] = el.dataset.sort.split(":"); pSorts[k] = v; const x = el.parentElement.scrollLeft; render(); const sb = $("view").querySelector(`[data-sort="${k}:${v}"]`)?.parentElement; if (sb) sb.scrollLeft = x; return; }
   if (el.id === "findart") { location.hash = "new"; return; }
@@ -2256,6 +2302,8 @@ document.addEventListener("touchend", tEnd, { passive: true }); document.addEven
 
 $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return dismissSheet();
   const cvz = e.target.closest(".sh .cv"); if (cvz && open && !artistOf) return openZoom(open, cvz);
+  const sst = e.target.closest(".trate .sstars"); if (sst && open) { const r = sst.getBoundingClientRect(), v = Math.max(.5, Math.min(5, Math.ceil(((e.clientX - r.left) / r.width) * 10) / 2)); return rateSong(open, sst.closest(".trate").dataset.tid, v); }
+  const trk = e.target.closest(".tracks li.trk"); if (trk && open) { TOPEN = TOPEN === trk.dataset.tid ? null : trk.dataset.tid; if ($("tracks")) $("tracks").innerHTML = trackHtml(open); return; }
   const apz = e.target.closest(".ahead .av"), api = apz?.querySelector("img.dz"); if (api && artistOf) return openZoom({ art: 1, round: 1, title: artistOf.name || apz.dataset.pic || "", artist: "Artist photo", _src: api.currentSrc || api.src, _hi: api.src.replace(/\/\d+x\d+-/, "/1000x1000-") }, apz);
   if (e.target.id === "grab" || e.target.closest("#upcue") || e.target.classList.contains("swipehint")) return setFull(!sheetEl.classList.contains("full"));
   const tl = e.target.closest(".tile[data-a]"); if (tl) { flushReview(); pushSheet(); openSheet(albumAt(tl.dataset.a), true); sheetEl.scrollTo({ top: 0, behavior: "smooth" }); return; }
