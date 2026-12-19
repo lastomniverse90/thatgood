@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 126 · Dec 19, 2026
+- Color picker: base and accent themes
+
 ## Build 125 · Dec 19, 2026
 - Smoother influence controls in Your taste
 

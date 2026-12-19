@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(()=>{let l={};try{l=JSON.parse(localStorage.getItem("thatgood-look")||"{}")}catch(e){}const h=document.documentElement;h.dataset.base=l.base||"black";h.dataset.acc=l.acc||"blue"})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>THATGOOD</title>
 <meta name="claude:search" content="A personal music diary app for albums: three daily picks with a dice roll, star ratings, a listen-later list, recommendations tuned by your ratings, genre search and a profile of everything you have logged. Clean modern layout with big album covers, a bottom tab bar and Album of the Year user scores. Like a film diary app, but for albums.">
@@ -9,6 +10,36 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#000000);--card:light-dark(#ffffff,#18191c);--line:light-dark(#e6e6e2,#26272b);--ink:light-dark(#111214,#f3f3f1);--soft:light-dark(#55575c,#a9abb0);--dim:light-dark(#86888d,#7a7c82);--acc:light-dark(#1f8fe0,#8ccfff);--acc-ink:light-dark(#fff,#062a45);--l0:light-dark(#e3e6ea,#23262b);--l1:#cdeaff;--l2:#8ccfff;--l3:#3f9ee8;--l4:#1565b8;--tint:light-dark(#e9e9e4,#222327);--gold:#e8c46a;--silver:#cfd5dc;--bronze:#cf9468;--onyx:#050506;--star:light-dark(#111214,#ffffff);--star-line:light-dark(#11121466,#ffffffb3);--glass:light-dark(#ffffffa6,#2a2c3166);--glass-edge:light-dark(#ffffffe6,#ffffff2e);--glass-hi:light-dark(#ffffff,#ffffff40);--ease:cubic-bezier(.32,.72,0,1)}
+:root{--acc-deep:#04121f}
+html[data-base=black]{color-scheme:dark}
+html[data-base=gray]{color-scheme:dark;--bg:#0e0f11}
+html[data-base=light]{color-scheme:light;--bg:#e9e9e6;--card:#f7f7f5;--tint:#dfdfdb;--line:#d6d6d2;--l0:#dcdfe3}
+html[data-base=white]{color-scheme:light;--bg:#ffffff;--card:#f3f3f1;--tint:#ebebe8;--line:#e4e4e0;--l0:#e7eaee}
+html[data-acc=orange]{--acc:light-dark(#d9661a,#ffb070);--acc-ink:light-dark(#fff,#3a1a04);--acc-deep:#2a1404;--l1:#ffe1c7;--l2:#ffb070;--l3:#f08a3a;--l4:#b85512}
+html[data-acc=pink]{--acc:light-dark(#d23f8b,#ff9fcf);--acc-ink:light-dark(#fff,#45082a);--acc-deep:#2a0718;--l1:#ffd6ea;--l2:#ff9fcf;--l3:#e85a9f;--l4:#a8296a}
+html[data-acc=green]{--acc:light-dark(#1d9455,#7fe3a6);--acc-ink:light-dark(#fff,#053a1f);--acc-deep:#042414;--l1:#cdf5dc;--l2:#7fe3a6;--l3:#34b86e;--l4:#17784a}
+html[data-base=light] h1.wordmark span,html[data-base=white] h1.wordmark span{background:linear-gradient(180deg,#3a3d42 0%,#1b1c1f 45%,#5a5e65 55%,#26282c 100%);-webkit-background-clip:text;background-clip:text}
+html[data-base=light] body::after,html[data-base=white] body::after{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 8px);background:linear-gradient(#000000a6,#0000);z-index:4;pointer-events:none}
+html.lkfade,html.lkfade *{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease!important}
+.wmrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 14px}
+.wmrow h1.wordmark{margin:0}
+.cwheel{flex:none;width:34px;height:34px;border-radius:50%;border:0;padding:0;background:conic-gradient(#ff5f6d,#ffb070,#ffe45c,#7fe3a6,#8ccfff,#9a8cff,#ff9fcf,#ff5f6d);position:relative;box-shadow:0 0 0 1px var(--line);transition:transform .35s var(--ease)}
+.cwheel::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--acc)}
+.cwheel:active{transform:scale(.9) rotate(-30deg)}
+.cwheel.on{transform:rotate(90deg)}
+#lookpop{position:fixed;inset:0;z-index:60}
+#lookpop .lkp{position:absolute;right:max(16px,env(safe-area-inset-right));width:min(300px,calc(100vw - 32px));padding:16px 16px 14px;border-radius:22px;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:inset 0 0 0 1px var(--glass-edge),0 18px 40px -12px #0008;transform-origin:calc(100% - 17px) 0;animation:lkIn .42s var(--ease) both}
+#lookpop.out .lkp{animation:lkOut .26s ease forwards}
+@keyframes lkIn{from{opacity:0;transform:scale(.6) translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes lkOut{to{opacity:0;transform:scale(.85) translateY(-4px)}}
+.lkp h4{margin:0 0 10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.lkp h4:not(:first-child){margin-top:14px}
+.lkrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lkrow button{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--soft);font:inherit;font-size:11.5px;font-weight:600}
+.lkrow button i{display:block;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px #8888,0 0 0 2px transparent;transition:box-shadow .3s var(--ease),transform .3s var(--ease)}
+.lkrow button.on{color:var(--ink)}
+.lkrow button.on i{box-shadow:inset 0 0 0 1px #8888,0 0 0 2px var(--bg),0 0 0 4px var(--acc);transform:scale(1.04)}
+.lkrow button:active i{transform:scale(.9)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -76,7 +107,7 @@ h2 small{font-size:14px;color:var(--dim);font-weight:500;margin-left:auto}
 .btn.pri{background:var(--ink);color:var(--bg);flex:1}
 .btn.acc{background:var(--acc);color:var(--acc-ink)}
 .btn.on{background:var(--acc);color:var(--acc-ink)}
-#afollow.on{background:#050506;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc),0 0 18px -6px #8ccfffaa}
+#afollow.on{background:#050506;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc),0 0 18px -6px color-mix(in srgb,var(--acc) 66%,transparent)}
 .btn[hidden]{display:none}.btn[disabled]{opacity:.4;pointer-events:none}
 .mode{font-size:13px;font-weight:700;color:var(--acc);margin:16px 0 0}
 /* shelves and grids */
@@ -277,7 +308,7 @@ html.locked,html.locked body{overscroll-behavior:none}
 .hg2{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,var(--cs));grid-auto-columns:var(--cs);gap:5px}
 .hg2 .c{width:var(--cs);height:var(--cs);border-radius:7px;position:relative}
 .hg2 .c i{position:absolute;left:5px;top:3px;font-style:normal;font-size:11px;font-weight:600;color:var(--dim);opacity:.8}
-.hg2 .c.l3 i,.hg2 .c.l4 i{color:#fff}.hg2 .c.l1 i,.hg2 .c.l2 i{color:#0b2a44}
+.hg2 .c.l3 i,.hg2 .c.l4 i{color:#fff}.hg2 .c.l1 i,.hg2 .c.l2 i{color:var(--acc-deep)}
 .hg2 .c.out{visibility:hidden}
 .hg2 .c.fut{background:var(--l0);opacity:.55;visibility:visible}
 .hg2 .c.today{box-shadow:inset 0 0 0 2px var(--acc)}
@@ -293,12 +324,12 @@ html.locked,html.locked body{overscroll-behavior:none}
 .hg3 button.c:active{transform:scale(.9)}
 .hg3 .c.l1{background:var(--l1)}.hg3 .c.l2{background:var(--l2)}.hg3 .c.l3{background:var(--l3)}.hg3 .c.l4{background:var(--l4)}
 .hg3 .c i{position:absolute;left:5px;top:3px;font-style:normal;font-size:9px;font-weight:600;color:var(--dim);opacity:.75;font-variant-numeric:tabular-nums}
-.hg3 .c.l1 i,.hg3 .c.l2 i{color:#0b2a44;opacity:.7}.hg3 .c.l3 i,.hg3 .c.l4 i{color:#fff;opacity:.8}
+.hg3 .c.l1 i,.hg3 .c.l2 i{color:var(--acc-deep);opacity:.7}.hg3 .c.l3 i,.hg3 .c.l4 i{color:#fff;opacity:.8}
 .hg3 .c.out{visibility:hidden}
 .hg3 .c.fut{background:transparent;box-shadow:inset 0 0 0 1px var(--line);visibility:visible}.hg3 .c.fut i{opacity:.45}
 .hg3 .c.today{box-shadow:inset 0 0 0 1.5px var(--acc)}.hg3 .c.today i{color:var(--acc);opacity:1}
 .hg3 .c.sel{outline:2px solid var(--ink);outline-offset:2px}
-.hg3 .c.today.l1 i,.hg3 .c.today.l2 i{color:#0b2a44}.hg3 .c.today.l3 i,.hg3 .c.today.l4 i{color:#fff}
+.hg3 .c.today.l1 i,.hg3 .c.today.l2 i{color:var(--acc-deep)}.hg3 .c.today.l3 i,.hg3 .c.today.l4 i{color:#fff}
 .legend{margin-top:12px!important}
 .legend{display:flex;align-items:center;gap:4px;justify-content:flex-end;font-size:13px;color:var(--dim);margin-top:8px}
 .legend .c{display:inline-block}
@@ -312,7 +343,7 @@ html.locked,html.locked body{overscroll-behavior:none}
 footer{color:var(--dim);font-size:13px;text-align:center;margin-top:36px}
 /* New tab, following and artist pages */
 .tab{font-size:11px}
-.tbadge{position:absolute;top:5px;left:calc(50% + 4px);min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:var(--acc);color:#04121f;font-size:11px;font-weight:800;line-height:17px;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.tbadge{position:absolute;top:5px;left:calc(50% + 4px);min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:var(--acc);color:var(--acc-deep);font-size:11px;font-weight:800;line-height:17px;text-align:center;box-shadow:0 0 0 2px var(--bg)}
 .av{width:64px;height:64px;border-radius:50%;overflow:hidden;background:var(--tint);display:grid;place-items:center;font-size:24px;font-weight:800;color:var(--soft);flex:none;box-shadow:0 0 0 1px var(--line),0 8px 20px -12px #000}
 .av img{width:100%;height:100%;object-fit:cover}
 .av.big{width:84px;height:84px;font-size:32px}
@@ -338,7 +369,7 @@ footer{color:var(--dim);font-size:13px;text-align:center;margin-top:36px}
 .bento .tile.big .gtag{bottom:auto;left:auto;top:40px;right:6px;font-size:11px;padding:4px 9px 4px 7px}
 .t3 .gtag{font-size:9.5px;padding:2px 6px 2px 5px;gap:4px;left:5px;bottom:5px}.gtag i{flex:none;width:7px;height:7px;border-radius:50%}
 .tile:has(.badge) .gtag{max-width:calc(100% - 96px)}
-.newtag{display:inline-block;vertical-align:2px;margin-right:7px;padding:1px 7px;border-radius:999px;background:var(--acc);color:#04121f;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.newtag{display:inline-block;vertical-align:2px;margin-right:7px;padding:1px 7px;border-radius:999px;background:var(--acc);color:var(--acc-deep);font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .linkbtn{color:var(--acc);font-weight:700;font-size:inherit;padding:4px 2px}
 .ahead{display:flex;align-items:center;gap:16px;margin-top:14px}
 .ahead .ht{margin:2px 0 0}
@@ -434,7 +465,7 @@ html{min-height:100%;overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adju
 .shx{position:relative}
 .addlib{position:absolute;top:0;right:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s var(--ease),background .2s}
 .addlib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.addlib:active{transform:scale(.88)}.addlib.on{background:var(--acc);color:#04121f;box-shadow:none}
+.addlib:active{transform:scale(.88)}.addlib.on{background:var(--acc);color:var(--acc-deep);box-shadow:none}
 /* sheet morph, My Artists spacing */
 .sheet.morph{overflow-x:hidden;overflow-y:auto;scrollbar-width:none;transition:transform .5s var(--ease)}
 .sheet.morph::-webkit-scrollbar{display:none}
@@ -1109,7 +1140,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 125;
+const BUILD = 126;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1331,7 +1362,7 @@ const home = () => { const d = today(), on = look ?? d, b3 = big3On(on), long = 
   const wk = ALL().filter(a => mine(a).stars && mine(a).on > d - 7).length, all = ALL().filter(a => mine(a).stars), avg = all.length ? (all.reduce((s, a) => s + mine(a).stars, 0) / all.length).toFixed(1) : "–";
   let streak = 0; for (let x = countOf(m.get(d)) ? d : d - 1; countOf(m.get(x)); x--) streak++;
   const roll3 = rolls.length ? rolls[rolls.length - 1].map(k => BYK.get(k)).filter(Boolean) : [], fresh = look == null && follows().length ? feedItems().slice(0, 40) : [];
-  return `<h1 class="wordmark" aria-label="THATGOOD"><span class="wm1">THAT</span><span class="wm2">GOOD</span></h1>
+  return `<div class="wmrow"><h1 class="wordmark" aria-label="THATGOOD"><span class="wm1">THAT</span><span class="wm2">GOOD</span></h1><button class="cwheel" id="cwheel" aria-label="Colors" aria-haspopup="true"></button></div>
   <div class="hdrow"><button class="datebtn ${calOpen ? "on" : ""}" id="cal" aria-expanded="${calOpen}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><b>${esc(look == null ? sayDay(on, { month: "short", day: "numeric" }) : sayDay(on, long))}</b><span>Day ${Math.max(1, on - S.start + 1)}</span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${look == null ? `<button class="tunebtn${S.tune?.d === d + 1 ? " on" : ""}" id="tunebtn" aria-label="${S.tune?.d === d + 1 ? "Tomorrow is tuned. Edit" : "Tune tomorrow's picks"}"><span class="tpl"><svg viewBox="0 0 24 24" aria-hidden="true">${S.tune?.d === d + 1 ? '<path d="m5 12.5 4.5 4.5L19 7.5"/>' : '<path d="M12 5v14M5 12h14"/>'}</svg></span><b>${S.tune?.d === d + 1 ? "Tuned" : "Tune tomorrow"}</b></button>` : ""}</div>
   ${calOpen ? homeCal() : ""}
   <section class="b3">
@@ -2513,6 +2544,20 @@ const setMine = (a, patch) => { let x0 = null; try { if (patch.stars || patch.re
   if (Object.keys(v).length) S.albums[a.k] = v; else delete S.albums[a.k]; saveAlbum(a);
   if (x0) { let x1 = x0; try { x1 = xpOf().now; } catch {} if ((x0.rate ?? 0) < 5 && (x1.rate ?? 0) >= 5) setTimeout(() => toast(`Daily max reached · more ratings today earn ⅓ XP (${XPV.rateMax})`), 700); else if ((x0.rev ?? 0) < 3 && (x1.rev ?? 0) >= 3) setTimeout(() => toast(`Daily max reached · more reviews today earn ⅓ XP (${XPV.reviewMax})`), 700); } };
 let toastT = 0;
+const LOOKB = [["white", "White", "#ffffff"], ["light", "Light gray", "#e9e9e6"], ["gray", "Dark gray", "linear-gradient(135deg,#0e0f11 50%,#202125 50%)"], ["black", "Black", "#000"]];
+const LOOKA = [["blue", "Blue", "#5fb8f5"], ["orange", "Orange", "#ff9a4f"], ["pink", "Pink", "#f27ab5"], ["green", "Green", "#4cc985"]];
+const lookNow = () => ({ base: document.documentElement.dataset.base || "black", acc: document.documentElement.dataset.acc || "blue" });
+const lookHtml = () => { const l = lookNow(), row = (set, k, cur) => set.map(([v, n, c]) => `<button data-${k}="${v}" class="${v === cur ? "on" : ""}" aria-pressed="${v === cur}"><i style="background:${c}"></i>${n}</button>`).join("");
+  return `<div class="lkp" role="dialog" aria-label="Colors"><h4>Base</h4><div class="lkrow">${row(LOOKB, "lkb", l.base)}</div><h4>Accent</h4><div class="lkrow">${row(LOOKA, "lka", l.acc)}</div></div>`; };
+const setLook = (k, v) => { const h = document.documentElement, l = { ...lookNow(), [k]: v }; h.classList.add("lkfade"); h.dataset.base = l.base; h.dataset.acc = l.acc;
+  try { localStorage.setItem("thatgood-look", JSON.stringify(l)); } catch (e) {} clearTimeout(setLook.t); setLook.t = setTimeout(() => h.classList.remove("lkfade"), 520); };
+const lookClose = () => { const p = $("lookpop"); if (!p || p.classList.contains("out")) return; p.classList.add("out"); $("cwheel")?.classList.remove("on"); setTimeout(() => p.remove(), 260); };
+const lookOpen = btn => { if ($("lookpop")) return lookClose(); const p = document.createElement("div"); p.id = "lookpop"; p.innerHTML = lookHtml();
+  p.querySelector(".lkp").style.top = (btn.getBoundingClientRect().bottom + 10) + "px"; document.body.appendChild(p); btn.classList.add("on"); tick?.();
+  p.addEventListener("click", e => { const b = e.target.closest("[data-lkb],[data-lka]"); if (!b) return e.target === p && lookClose();
+    const k = b.dataset.lkb ? "base" : "acc"; setLook(k, b.dataset.lkb || b.dataset.lka); b.parentNode.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); }); };
+addEventListener("hashchange", () => lookClose());
+document.addEventListener("click", e => { const w = e.target.closest("#cwheel"); if (w) { e.stopPropagation(); lookOpen(w); } }, true);
 const toast = s => { const t = $("toast"); t.textContent = s; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 1800); };
 
 // ---------- routing and taps ----------
