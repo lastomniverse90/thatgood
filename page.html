@@ -109,6 +109,16 @@ h2 small{font-size:14px;color:var(--dim);font-weight:500;margin-left:auto}
 /* search */
 .search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-top:14px}
 .search input{flex:1;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);min-height:50px;outline:none}
+.recent{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 0 4px;animation:recIn .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes recIn{from{opacity:0;transform:translateY(-4px)}}
+.recent[hidden]{display:none}
+.rech{display:flex;align-items:center;justify-content:space-between;padding:6px 14px 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.rech button{border:0;background:none;color:var(--dim);font:inherit;font-size:12px;letter-spacing:0;text-transform:none;padding:4px 0;cursor:pointer}
+.recr{display:flex;align-items:center}
+.recr .rq{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;text-align:left;padding:10px 14px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recr .rq svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round}
+.recr .rqx{border:0;background:none;color:var(--dim);width:40px;height:40px;font-size:18px;line-height:1;cursor:pointer;flex:none}
+.recn{padding:8px 14px 10px;color:var(--dim);font-size:14px}
 .fams{display:flex;gap:8px;overflow-x:auto;margin:14px -18px 0;padding:0 18px 4px;scrollbar-width:none}
 .fam{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:15px;background:var(--card)}
 .fam[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -935,7 +945,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 113;
+const BUILD = 114;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1257,7 +1267,7 @@ const sgColor = t => { const x = t * (SGSTOP.length - 1), i = Math.min(SGSTOP.le
 const titleCase = s => s.replace(/(^|[\s/-])([a-z])/g, (m, p, c) => p + c.toUpperCase()).replace(/\bR&b\b/g, "R&B").replace(/\bIdm\b/g, "IDM").replace(/\bEdm\b/g, "EDM").replace(/\bUk\b/g, "UK").replace(/\bEbm\b/g, "EBM");
 const hay = a => a._h ??= [a.title, a.artist, a.genre, a.sound].join(" ").toLowerCase();
 const search = () => `<h1>Search</h1><label class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-  <input id="q" type="search" placeholder="Albums, artists, genres" value="${esc(q)}" autocomplete="off" aria-label="Search albums"></label>
+  <input id="q" type="search" placeholder="Albums, artists, genres" value="${esc(q)}" autocomplete="off" aria-label="Search albums" enterkeyhint="search"></label><div id="recent" class="recent" hidden></div>
   <div id="results">${results()}</div>`;
 const results = () => { const s = q.trim().toLowerCase();
   const gl = sgList(), G = gl.find(g => g.k === sG);
@@ -1891,6 +1901,7 @@ let histArmed = false, ignorePop = 0, pendingArm = false;
 const armHist = () => { if (histArmed) return; histArmed = true; if (ignorePop) pendingArm = true; else history.pushState({ tgSheet: 1 }, ""); };
 const disarmHist = () => { if (!histArmed) return; histArmed = false; if (pendingArm) { pendingArm = false; return; } ignorePop++; history.back(); };
 addEventListener("popstate", () => { if (ignorePop) { ignorePop--; if (!ignorePop && pendingArm) { pendingArm = false; history.pushState({ tgSheet: 1 }, ""); } return; } if (!histArmed || $("scrim").hidden) return; histArmed = false;
+  if (sw?.mode === "back" || Date.now() - swPopAt < 1200) { if (sw) sw.nat = 1; armHist(); return; }
   if (!SHSTACK.length) return dismissSheet();
   const u = underOn(), W = innerWidth, T = { duration: 320, easing: "cubic-bezier(.25,.8,.3,1)" };
   if (u && sheetEl.animate && !still.matches) { u.animate([{ transform: "translateX(-26%)" }, { transform: "translateX(0)" }], T); sheetEl.animate([{ transform: "translateX(0)" }, { transform: `translateX(${W}px)` }], T).finished.catch(() => {}).then(() => { if ($("scrim").hidden) return underOff(); if (SHSTACK.length) { popSheet(0); armHist(); } else closeSheet(); }); }
@@ -2122,9 +2133,10 @@ const swEnd = () => { if (!sw) return; const { mode, dy, t0 } = sw; if (mode ===
       const H = sheetEl.getBoundingClientRect().height; if (dy > H * .55 || (fast && dy > H * .4)) dismissSheet(dy); else setFull(false, dy); } else sheetEl.style.transform = ""; } };
 // Swipe right (from the left edge, or anywhere that isn't a sideways row) on a full page to go back one step
 const hScroller = el => { for (let n = el; n && n !== sheetEl; n = n.parentElement) if (n.scrollWidth > n.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return true; return false; };
+let swPopAt = 0;
 const backEnd = g => { sw = null; sheetEl.classList.remove("dragging"); const dx = g.dx ?? 0, W = innerWidth, fast = dx / Math.max(1, Date.now() - g.t0) > .45, sc = $("scrim"), u = UNDER, f = dx / W;
   const T = { duration: 340, easing: "cubic-bezier(.25,.8,.3,1)" }, done = () => { sheetEl.style.boxShadow = ""; sc.style.opacity = ""; };
-  if (dx > W * .33 || (fast && dx > 40)) {
+  if (dx > W * .33 || (fast && dx > 40) || g.nat) { swPopAt = Date.now();
     const go = sheetEl.animate([{ transform: `translateX(${dx}px)` }, { transform: `translateX(${W}px)` }], T); sheetEl.style.transform = `translateX(${W}px)`;
     if (u) { u.animate([{ transform: `translateX(${-26 * (1 - f)}%)` }, { transform: "translateX(0)" }], T); u.style.transform = "translateX(0)"; u.style.setProperty("--dim", "0"); }
     else sc.animate([{ opacity: 1 - f }, { opacity: 0 }], T);
@@ -2201,13 +2213,20 @@ const dropLens = e => { if (!tdrag || e.pointerId !== tdrag.id) return; clearTim
 bar.addEventListener("touchend", () => tick(), { passive: true }); bar.addEventListener("pointerup", dropLens); bar.addEventListener("pointercancel", dropLens);
 addEventListener("resize", () => { lensX = null; moveLens(); });
 // Tapping the tab you're on starts it over: any open album or artist page closes, New and Search clear their searches, and the page goes back to the top
+// Recent searches: the last 10, newest first, shown under the bar when it's focused and empty
+let RECENT = []; try { RECENT = JSON.parse(localStorage.getItem("thatgood-recent") || "[]").slice(0, 10); } catch {}
+const saveRecent = () => { try { localStorage.setItem("thatgood-recent", JSON.stringify(RECENT)); } catch {} };
+const addRecent = t => { t = (t || "").trim(); if (t.length < 2) return; RECENT = [t, ...RECENT.filter(x => x.toLowerCase() !== t.toLowerCase())].slice(0, 10); saveRecent(); };
+const recentHtml = () => RECENT.length ? `<div class="rech"><span>Recent searches</span><button data-rqc>Clear all</button></div>${RECENT.map((t, i) => `<div class="recr"><button class="rq" data-rq="${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(t)}</button><button class="rqx" data-rqx="${i}" aria-label="Remove ${esc(t)}">×</button></div>`).join("")}` : `<div class="recn">No recent searches yet</div>`;
+const showRecent = () => { const r = $("recent"), qi = $("q"); if (!r || !qi) return; const on = document.activeElement === qi && !qi.value.trim() && RECENT.length > 0; if (on) { if (r.hidden || r.dataset.n !== String(RECENT.length)) r.innerHTML = recentHtml(); r.dataset.n = RECENT.length; } r.hidden = !on; };
+const runRecent = t => { const qi = $("q"); if (!qi) return; addRecent(t); qi.value = t; qi.dispatchEvent(new Event("input", { bubbles: true })); showRecent(); };
 const retap = () => { const t = tabOf(); if (!$("scrim").hidden) closeSheet();
   if (t === "search") { q = ""; sG = null; sSub = null; sOpen.clear(); sLim = 90; sRes = null; sBusy = false; clearTimeout(sT); }
   if (t === "new") { fq = ""; fRes = null; fBusy = false; clearTimeout(fT); newKind = "all"; aGen = null; aBig = false; if (newView()) { artList = null; location.hash = "new"; return; } }
   if (t === "home") { look = null; calOpen = false; }
   if (t === "profile" && pView) { if (!$("scrim").hidden) closeSheet(); pScroll = null; return leaveView(); }
   if (t === "for-you") { fyGenre = "all"; fyNiche = false; fyTopG = null; fySort = "match"; }
-  render(); glideTop(); };
+  render(); glideTop(); if (t === "search") { const qi = $("q"); qi?.focus({ preventScroll: true }); showRecent(); } };
 // Back to the top with a glide instead of a jump: quick to get going, easing in to land, a touch stops it where it is
 let glideTok = 0;
 const glideTop = () => { const y0 = scrollY, tok = ++glideTok; if (y0 <= 1) return; if (still.matches) return scrollTo(0, 0);
@@ -2233,6 +2252,11 @@ addEventListener("hashchange", () => { artKeep.clear(); artList = null; histArme
 document.querySelector(".tabs").addEventListener("click", e => { if (skipTab) return; const b = e.target.closest(".tab"); if (b) { if (tabOf() === b.dataset.tab) retap(); else location.hash = memTarget(b.dataset.tab); } });
 let editing = false, noClick = false, drag = null, typeT = 0;
 $("view").addEventListener("click", e => {
+  const rb = e.target.closest("[data-rq],[data-rqx],[data-rqc]");
+  if (rb) { if (rb.dataset.rqc !== undefined) { RECENT = []; saveRecent(); showRecent(); return; }
+    if (rb.dataset.rqx !== undefined) { RECENT.splice(+rb.dataset.rqx, 1); saveRecent(); $("recent").innerHTML = recentHtml(); $("recent").dataset.n = RECENT.length; showRecent(); return; }
+    return runRecent(RECENT[+rb.dataset.rq]); }
+  if (q.trim().length >= 2 && e.target.closest("#results button, #results a")) addRecent(q);
   if (noClick) { noClick = false; e.preventDefault(); return; }
   { const mz = e.target.closest(".me .avr .av"), mi = mz?.querySelector("img"); if (mi && !editing) return openZoom({ art: 1, round: 1, title: S.profile?.name || "Your crate", artist: "Profile picture", _src: mi.currentSrc || mi.src, _hi: mi.src }, mz); }
   const el = e.target.closest("button"); if (!el) return;
@@ -2304,7 +2328,7 @@ $("view").addEventListener("click", e => {
     case "yes": S.start = d; S.days = {}; look = null; rolls = []; keepRolls(); saveMeta(); toast("Day count reset"); return render();
     case "no": $("confirm").innerHTML = ""; return;
   } });
-$("view").addEventListener("input", e => { if (e.target.id === "q") { q = e.target.value; sLim = 90; clearTimeout(sT); const term = q.trim(); sRes = null; sBusy = term.length >= 2; $("results").innerHTML = results();
+$("view").addEventListener("input", e => { if (e.target.id === "q") { q = e.target.value; showRecent(); sLim = 90; clearTimeout(sT); const term = q.trim(); sRes = null; sBusy = term.length >= 2; $("results").innerHTML = results();
     if (sBusy) sT = setTimeout(() => findArtists(term, r => { if (q.trim() !== term) return; sRes = r; sBusy = false; if ($("sart")) $("sart").innerHTML = sartHtml(); }), 350); }
   if (e.target.id === "fq") { fq = e.target.value; clearTimeout(fT); const term = fq.trim(); if (term.length < 2) { fRes = null; $("fres").innerHTML = ""; return; } fBusy = true; fRes = null; $("fres").innerHTML = fresHtml();
     fT = setTimeout(async () => { try { const r = await itunes(`search?term=${encodeURIComponent(term)}&entity=musicArtist&limit=8`); if (fq.trim() === term) fRes = r.filter(x => x.artistId); } catch { if (fq.trim() === term) fRes = "err"; } fBusy = false; if (fq.trim() === term && $("fres")) $("fres").innerHTML = fresHtml(); }, 350); }
@@ -2331,6 +2355,10 @@ const lift = e => crop?.pts.delete(e.pointerId); $("vp").addEventListener("point
 $("vp").addEventListener("wheel", e => { if (!crop) return; e.preventDefault(); const r = $("vp").getBoundingClientRect(); zoomTo(crop.s * (e.deltaY < 0 ? 1.08 : 1 / 1.08), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
 $("zoom").addEventListener("input", e => crop && zoomTo(crop.min * +e.target.value));
 const closeCrop = () => { if (crop) URL.revokeObjectURL(crop.url); crop = null; $("cropper").hidden = true; };
+$("view").addEventListener("focusin", e => { if (e.target.id === "q") showRecent(); });
+$("view").addEventListener("focusout", e => { if (e.target.id === "q") setTimeout(showRecent, 0); });
+$("view").addEventListener("pointerdown", e => { if (e.target.closest("#recent")) e.preventDefault(); });
+$("view").addEventListener("keydown", e => { if (e.target.id === "q" && e.key === "Enter") { e.preventDefault(); addRecent(e.target.value); e.target.blur(); } });
 $("ccancel").addEventListener("click", closeCrop);
 $("cropper").addEventListener("click", e => { if (e.target === $("cropper")) closeCrop(); });
 $("csave").addEventListener("click", async () => { if (!crop) return; const c0 = crop;

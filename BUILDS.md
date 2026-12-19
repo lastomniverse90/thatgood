@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 114 · Dec 19, 2026
+- Search retap opens keyboard, recent searches, swipe-back double pop fix
+
 ## Build 113 · Dec 19, 2026
 - Fans also like + smarter Sounds like this; album-identical song stars; swipe dead zone
 
