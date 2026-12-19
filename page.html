@@ -833,7 +833,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 90;
+const BUILD = 91;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1610,12 +1610,16 @@ const topArtists = () => TOPS ??= (() => { const seen = new Set(); return artist
   .filter(v => { const k = bare(v.name); if (seen.has(k)) return false; seen.add(k); return true; })
   .map(v => { const r = v.albums.slice(0, 3).map(a => a.r); return { ...v, avg: Math.round(r.reduce((x, y) => x + y, 0) / r.length) }; }); })();
 // Suggested: artists your ratings point to (last 3 weeks counting most), plus ones you rated highly but don't follow yet
-const suggestedArtists = () => { const t = tasteOf(today() + 1), liked = new Map();
-  for (const [k, v] of Object.entries(S.albums)) if (v.stars >= 4 || v.saved || v.later) { const a = BYK.get(k); if (a) liked.set(norm(a.artist), Math.max(liked.get(norm(a.artist)) ?? 0, v.stars ?? 3.5)); }
+// The reason shown is only ever an album you actually rated 4+ stars, or the genres you like that the artist shares
+const suggestedArtists = () => { const t = tasteOf(today() + 1), liked = new Map(), loved = new Map();
+  for (const [k, v] of Object.entries(S.albums)) { const a = BYK.get(k); if (!a) continue; const n = norm(a.artist);
+    if (v.stars >= 4 || v.saved || v.later) liked.set(n, Math.max(liked.get(n) ?? 0, v.stars ?? 3.5));
+    if (v.stars >= 4) { const b = loved.get(n); if (!b || v.stars > b.s || (v.stars === b.s && (v.on ?? 0) > b.on)) loved.set(n, { a, s: v.stars, on: v.on ?? 0 }); } }
   if (!t.mass) return topArtists().filter(showArt).map(v => ({ ...v, why: fansTxt(v.fans) }));
   const g = Object.entries(t.g).filter(([, w]) => w > 0).sort((x, y) => y[1] - x[1]).map(([f]) => f);
   return artists().filter(v => v.cover && showArt(v)).map(v => { const w = Math.max(...v.albums.slice(0, 4).map(a => weightOf(t, a))), mine2 = liked.get(norm(v.name));
-      const share = g.find(f => v.albums.some(a => featOf(a).includes(f))); return { ...v, score: w + (mine2 ? .25 + mine2 / 20 : 0) + .02 * (v.best.r - 80) / 10, why: mine2 ? `You rated them ${starsTxt(mine2)}` : share ? `Because you like ${titleCase(share)}` : "Fits your taste" }; })
+      const fav = loved.get(norm(v.name)), share = g.filter(f => v.albums.some(a => featOf(a).includes(f))).slice(0, 2).map(titleCase);
+      return { ...v, score: w + (mine2 ? .25 + mine2 / 20 : 0) + .02 * (v.best.r - 80) / 10, why: fav ? `Because you liked ${fav.a.title}` : share.length ? `Because you like ${share.join(" and ")}` : "Fits your taste" }; })
     .filter(v => v.score > 0).sort((x, y) => y.score - x.score); };
 const artCard = (v, why) => { const on = followedName(v.name); return `<div class="acard"><button class="acv" data-aname="${esc(v.name)}" data-ahint="${v.best.i}" aria-label="${esc(v.name)}: discography"><span class="av" data-pic="${esc(v.name)}">${v.cover ? `<img src="${esc(src(v.cover))}" alt="" loading="lazy">` : esc(v.name.charAt(0))}</span></button>
   <b>${esc(v.name)}</b><small>${esc(why)}</small><button class="fpill ${on ? "on" : ""}" data-fname="${esc(v.name)}" data-fa="${v.best.i}">${on ? "Following" : "Follow"}</button></div>`; };

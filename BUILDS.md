@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 91 · Dec 19, 2026
+- Suggested artists: reasons from real 4+ star ratings or shared genres
+
 ## Build 90 · Dec 19, 2026
 - Drop Last.fm, Discogs-only live scores with better title matching
 
