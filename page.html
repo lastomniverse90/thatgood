@@ -714,7 +714,9 @@ html{min-height:100%;overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adju
 .tgx{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:0;padding:0;cursor:pointer;color:var(--ink);background:#ffffff12}
 .tgx svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
 .tgc.open .tgx{background:var(--ink);color:var(--bg)}
-.tgc.open .tgx svg{transform:rotate(45deg)}
+.tgx{transition:background .3s ease,color .3s ease,transform .25s ease}.tgx:active{transform:scale(.88)}
+.tgx .tgv{transform-box:fill-box;transform-origin:center;transition:transform .38s cubic-bezier(.4,0,.2,1),opacity .3s ease}
+.tgc.open .tgx .tgv{transform:scaleY(0);opacity:0}
 .tsubs{flex-basis:100%;overflow:hidden;padding:10px 12px 12px;border-radius:16px;background:#ffffff06;box-shadow:inset 0 0 0 1px var(--line)}
 .tchip.sub{min-height:30px;padding:0 12px;font-size:13px}
 .tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
@@ -782,7 +784,7 @@ h2.t5h{margin-top:16px}
 .txm b{font-size:14.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .txm small{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .txm em{font-style:normal;font-weight:700}
-.txm em.up{color:var(--acc)}.txm em.dn{color:#ff8f8f}
+.txm em.lnup{color:var(--acc)}.txm em.lndn{color:#ff8f8f}
 .txb{display:block;height:5px;margin-top:5px;border-radius:3px;background:#ffffff0d;overflow:hidden}
 .txb i{display:block;height:100%;border-radius:3px;background:var(--acc);transition:width .5s cubic-bezier(.22,.9,.28,1)}
 .txr{overflow:hidden}
@@ -1303,7 +1305,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 151;
+const BUILD = 152;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1609,7 +1611,7 @@ const tchip = (f, set, cls) => `<button class="tchip ${cls}" data-tf="${esc(f)}"
 // a picked genre opens its most popular subgenres right under it, to get more specific
 const tuneSubs = k => (sgList().find(g => g.k === k)?.subs ?? []).slice(0, 6).map(([f]) => "f:" + f);
 const tuneGenres = (set, cls) => `<div class="tchips">${GENRES.map(([k, l]) => { const subs = tuneSubs(k), open = TN.open.has(k);
-    return `<span class="tgc${open ? " open" : ""}">${tchip("b:" + k, set, cls)}${subs.length ? `<button class="tgx" data-tgo="${k}" aria-expanded="${open}" aria-label="${open ? "Hide" : "Show"} ${esc(l)} subgenres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>` : ""}</span>${open ? `<div class="tsubs" data-tsk="${k}"><div class="tchips">${subs.map(f => tchip(f, set, cls + " sub")).join("")}</div></div>` : ""}`; }).join("")}</div>`;
+    return `<span class="tgc${open ? " open" : ""}">${tchip("b:" + k, set, cls)}${subs.length ? `<button class="tgx" data-tgo="${k}" aria-expanded="${open}" aria-label="${open ? "Hide" : "Show"} ${esc(l)} subgenres"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tgv" d="M12 6v12"/><path d="M6 12h12"/></svg></button>` : ""}</span>${open ? `<div class="tsubs" data-tsk="${k}"><div class="tchips">${subs.map(f => tchip(f, set, cls + " sub")).join("")}</div></div>` : ""}`; }).join("")}</div>`;
 const tuneChips = (set, cls) => { const rf = recentFeats().map(f => "f:" + f);
   return `${rf.length ? `<p class="tsec">Your sounds right now</p><div class="tchips">${rf.map(f => tchip(f, set, cls)).join("")}</div>` : ""}<p class="tsec">Genres</p><div class="tgen">${tuneGenres(set, cls)}</div>`; };
 const tuneHtml = () => { const st = TN.step, n = TN.albums.size + TN.more.size + TN.less.size, tom = sayDay(today() + 1, { weekday: "long" });
@@ -1636,14 +1638,13 @@ const tuneClick = e => { const el = e.target.closest("button"); if (!el) return;
   if (el.dataset.tf) { const f = el.dataset.tf, set = TN.step === 2 ? TN.more : TN.less, other = TN.step === 2 ? TN.less : TN.more, on = set.has(f); on ? set.delete(f) : (set.add(f), other.delete(f)); tick(); if (ft) ft.textContent = set.size ? `Next · ${set.size} picked` : "Skip";
     const box = $("tunex").querySelectorAll(`[data-tf="${CSS.escape(f)}"]`); box.forEach(b => b.setAttribute("aria-pressed", String(!on)));
     return; }
-  if (el.dataset.tgo) { const k = el.dataset.tgo, gen = $("tunex").querySelector(".tgen"), cls = TN.step === 2 ? "more" : "less", set = TN.step === 2 ? TN.more : TN.less, old = gen.querySelector(`.tsubs[data-tsk="${k}"]`);
-    const paint = () => { gen.innerHTML = tuneGenres(set, cls); };
-    if (TN.open.has(k)) { TN.open.delete(k); el.setAttribute("aria-expanded", "false"); el.parentElement.classList.remove("open"); if (!old || still.matches) return paint();
-      old.animate([{ height: old.getBoundingClientRect().height + "px", opacity: 1 }, { height: "0px", opacity: 0, marginTop: "0px", paddingTop: "0px", paddingBottom: "0px" }], { duration: 320, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" }).finished.then(paint, paint); return; }
-    TN.open.add(k); paint(); const added = gen.querySelector(`.tsubs[data-tsk="${k}"]`); if (!added || still.matches) return;
-    const h = added.getBoundingClientRect().height; added.animate([{ height: "0px", opacity: 0 }, { height: h + "px", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.22,.9,.28,1)" });
-    [...added.querySelectorAll(".tchip")].forEach((c, i) => c.animate([{ opacity: 0, transform: "translateY(6px) scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 360, delay: 70 + i * 35, easing: "cubic-bezier(.22,.9,.28,1)", fill: "backwards" }));
-    gen.querySelector(`[data-tgo="${k}"]`)?.animate([{ transform: "rotate(-90deg) scale(.8)" }, { transform: "rotate(45deg)" }], { duration: 420, easing: "cubic-bezier(.3,1.4,.5,1)" });
+  if (el.dataset.tgo) { const k = el.dataset.tgo, gen = $("tunex").querySelector(".tgen"), cls = TN.step === 2 ? "more" : "less", set = TN.step === 2 ? TN.more : TN.less, old = gen.querySelector(`.tsubs[data-tsk="${k}"]`), wrap = el.parentElement;
+    if (TN.open.has(k)) { TN.open.delete(k); el.setAttribute("aria-expanded", "false"); el.setAttribute("aria-label", el.getAttribute("aria-label").replace(/^Hide/, "Show")); wrap.classList.remove("open"); if (!old) return; if (still.matches) return old.remove();
+      old.style.overflow = "hidden"; old.animate([{ height: old.getBoundingClientRect().height + "px", opacity: 1 }, { height: "0px", opacity: 0, paddingTop: "0px", paddingBottom: "0px" }], { duration: 360, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" }).finished.then(() => old.remove(), () => old.remove()); return; }
+    TN.open.add(k); el.setAttribute("aria-expanded", "true"); el.setAttribute("aria-label", el.getAttribute("aria-label").replace(/^Show/, "Hide")); wrap.classList.add("open");
+    const tmp = document.createElement("div"); tmp.innerHTML = tuneGenres(set, cls); const added = tmp.querySelector(`.tsubs[data-tsk="${k}"]`); if (!added) return; old?.remove(); wrap.after(added); if (still.matches) return;
+    const h = added.getBoundingClientRect().height; added.animate([{ height: "0px", opacity: 0, paddingTop: "0px", paddingBottom: "0px" }, { height: h + "px", opacity: 1 }], { duration: 440, easing: "cubic-bezier(.22,.9,.28,1)" });
+    [...added.querySelectorAll(".tchip")].forEach((c, i) => c.animate([{ opacity: 0, transform: "translateY(6px) scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 380, delay: 90 + i * 35, easing: "cubic-bezier(.22,.9,.28,1)", fill: "backwards" }));
     setTimeout(() => { const b = $("tunex").querySelector(".tbody"), r = added.getBoundingClientRect(), br = b.getBoundingClientRect(); if (r.bottom > br.bottom - 10) b.scrollBy({ top: r.bottom - br.bottom + 24, behavior: "smooth" }); }, 200); return; }
   const act = el.dataset.tact; if (!act) return;
   if (act === "close") return tuneClose();
@@ -1659,7 +1660,7 @@ const tasteStats = () => { const rated = ALL().filter(a => mine(a).stars && !S.n
   for (const a of rated) { const st = mine(a).stars; for (const f of featOf(a)) { const x = F[f] ??= { n: 0, s: 0 }; x.n++; x.s += st; } const y = Ar[a.artist] ??= { n: 0, s: 0 }; y.n++; y.s += st; const d = decOf(a); if (d >= 0) { const z = Dc[d] ??= { n: 0, s: 0 }; z.n++; z.s += st; } }
   return { rated, F, Ar, Dc }; };
 const tAdj = k => S.tadj?.[k];
-const tSub = (sub, a) => `${sub}${a && a !== "x" ? ` · <em class="${a > 0 ? "up" : "dn"}">leaning ${a > 0 ? "+" : ""}${a}</em>` : ""}`;
+const tSub = (sub, a) => `${sub}${a && a !== "x" ? ` · <em class="${a > 0 ? "lnup" : "lndn"}">leaning ${a > 0 ? "+" : ""}${a}</em>` : ""}`;
 const tRow = (k, label, sub, w, wmax, neg = false) => { const a = tAdj(k), pct = Math.round(Math.min(1, Math.abs(w) / wmax) * 100);
   return `<div class="txr${a === "x" ? " gone" : ""}" data-k="${esc(k)}" data-max="${wmax}" data-sub="${esc(sub)}"><div class="txm"><b>${esc(label)}</b><small>${tSub(sub, a)}</small><span class="txb${neg ? " neg" : ""}"><i style="width:${Math.max(3, pct)}%"></i></span></div>
   ${TX.edit ? `<div class="txc"><button class="txs" data-tx="${esc(k)}" data-d="-1" aria-label="Less ${esc(label)}"${a <= -3 ? " disabled" : ""}>−</button><button class="txs" data-tx="${esc(k)}" data-d="1" aria-label="More ${esc(label)}"${a >= 3 ? " disabled" : ""}>+</button><button class="txs del" data-tx="${esc(k)}" data-d="x" aria-label="Remove ${esc(label)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>` : ""}</div>`; };

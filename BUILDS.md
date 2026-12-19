@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 152 · Dec 19, 2026
+- Fix Your taste minus glitch; smooth plus/minus genre expand
+
 ## Build 151 · Dec 19, 2026
 - Activity nav icon: time machine clock
 
