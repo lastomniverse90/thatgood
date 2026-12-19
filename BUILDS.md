@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 96 · Dec 19, 2026
+- Artist photos load right away: no lazy loading, smaller icons, on-screen first, pre-warmed
+
 ## Build 95 · Dec 19, 2026
 - Rating XP 350, New re-tap leaves artist lists, 4-digit rank spacing
 
