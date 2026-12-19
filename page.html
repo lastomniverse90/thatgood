@@ -563,6 +563,9 @@ html{min-height:100%;overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adju
 .tchip:active{transform:scale(.95)}
 .tchip.more[aria-pressed="true"]{color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 55%,transparent)}
 .tchip.less[aria-pressed="true"]{color:#ff8f8f;background:#ff5a5a14;box-shadow:inset 0 0 0 1px #ff5a5a55}
+.tsubs{overflow:hidden;margin-top:12px;padding:10px 12px 12px;border-radius:16px;background:#ffffff06;box-shadow:inset 0 0 0 1px var(--line)}
+.tsubl{display:block;margin:0 2px 8px;font-size:12px;font-weight:700;color:var(--dim)}
+.tchip.sub{min-height:30px;padding:0 12px;font-size:13px}
 .tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
 .tal{display:grid;gap:5px;text-align:left;border:0;padding:0;background:none;color:var(--ink);cursor:pointer;min-width:0}
 .tal .cv{position:relative;border-radius:12px;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
@@ -1059,7 +1062,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 121;
+const BUILD = 122;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1355,8 +1358,11 @@ const recentFeats = () => { const d = today(), sc = {}; let pool = ALL().filter(
   for (const a of pool) featOf(a).forEach((f, i) => sc[f] = (sc[f] ?? 0) + mine(a).stars * (i ? 1 : 1.4)); return Object.entries(sc).sort((x, y) => y[1] - x[1]).slice(0, 12).map(([f]) => f); };
 const tuneRecent = () => ALL().filter(a => mine(a).stars && !S.nope?.[a.k]).sort((a, b) => (mine(b).on ?? 0) - (mine(a).on ?? 0) || (mine(b).logged ?? 0) - (mine(a).logged ?? 0)).slice(0, 18);
 const tchip = (f, set, cls) => `<button class="tchip ${cls}" data-tf="${esc(f)}" aria-pressed="${set.has(f)}">${esc(tuneLabel(f))}</button>`;
-const tuneChips = (set, cls) => { const rf = recentFeats().map(f => "f:" + f), gs = GENRES.map(([k]) => "b:" + k);
-  return `${rf.length ? `<p class="tsec">Your sounds right now</p><div class="tchips">${rf.map(f => tchip(f, set, cls)).join("")}</div>` : ""}<p class="tsec">Genres</p><div class="tchips">${gs.map(f => tchip(f, set, cls)).join("")}</div>`; };
+// a picked genre opens its most popular subgenres right under it, to get more specific
+const tuneSubs = k => (sgList().find(g => g.k === k)?.subs ?? []).slice(0, 6).map(([f]) => "f:" + f);
+const tuneGenres = (set, cls) => `<div class="tchips">${GENRES.map(([k]) => tchip("b:" + k, set, cls)).join("")}</div>${GENRES.map(([k, l]) => { const subs = tuneSubs(k); return subs.length && (set.has("b:" + k) || subs.some(f => set.has(f))) ? `<div class="tsubs" data-tsk="${k}"><span class="tsubl">${esc(l)}</span><div class="tchips">${subs.map(f => tchip(f, set, cls + " sub")).join("")}</div></div>` : ""; }).join("")}`;
+const tuneChips = (set, cls) => { const rf = recentFeats().map(f => "f:" + f);
+  return `${rf.length ? `<p class="tsec">Your sounds right now</p><div class="tchips">${rf.map(f => tchip(f, set, cls)).join("")}</div>` : ""}<p class="tsec">Genres</p><div class="tgen">${tuneGenres(set, cls)}</div>`; };
 const tuneHtml = () => { const st = TN.step, n = TN.albums.size + TN.more.size + TN.less.size, tom = sayDay(today() + 1, { weekday: "long" });
   const head = `<div class="thead"><button class="tib" data-tact="${st ? "back" : "close"}" aria-label="${st ? "Back" : "Close"}"><svg viewBox="0 0 24 24" aria-hidden="true">${st ? '<path d="M15 5l-7 7 7 7"/>' : '<path d="M18 6 6 18M6 6l12 12"/>'}</svg></button><div class="tdots">${Array.from({ length: TSTEPS }, (_, i) => `<i class="${i === st ? "on" : i < st ? "past" : ""}"></i>`).join("")}</div><button class="tib" data-tact="close" aria-label="Close"${st ? "" : ' style="visibility:hidden"'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`;
   let body = "", foot = "";
@@ -1378,7 +1384,14 @@ const tuneGo = (to, dir) => { const el = $("tunex"), b0 = el.querySelector(".tbo
   if (still.matches || !b0?.animate) return swap(); b0.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-dir * 22}px)` }], { duration: 160, easing: "ease-in", fill: "forwards" }).finished.then(swap, swap); };
 const tuneClick = e => { const el = e.target.closest("button"); if (!el) return; const ft = $("tunex").querySelector(".tfoot .btn.pri");
   if (el.dataset.ta) { const k = el.dataset.ta, on = TN.albums.has(k); if (!on && TN.albums.size >= 5) return toast("Up to 5 albums"); on ? TN.albums.delete(k) : TN.albums.add(k); el.setAttribute("aria-pressed", String(!on)); tick(); if (ft) ft.textContent = TN.albums.size ? `Next · ${TN.albums.size} picked` : "Skip"; return; }
-  if (el.dataset.tf) { const f = el.dataset.tf, set = TN.step === 2 ? TN.more : TN.less, other = TN.step === 2 ? TN.less : TN.more, on = set.has(f); on ? set.delete(f) : (set.add(f), other.delete(f)); el.setAttribute("aria-pressed", String(!on)); tick(); if (ft) ft.textContent = set.size ? `Next · ${set.size} picked` : "Skip"; return; }
+  if (el.dataset.tf) { const f = el.dataset.tf, set = TN.step === 2 ? TN.more : TN.less, other = TN.step === 2 ? TN.less : TN.more, on = set.has(f); on ? set.delete(f) : (set.add(f), other.delete(f)); tick(); if (ft) ft.textContent = set.size ? `Next · ${set.size} picked` : "Skip";
+    const box = $("tunex").querySelectorAll(`[data-tf="${CSS.escape(f)}"]`); box.forEach(b => b.setAttribute("aria-pressed", String(!on)));
+    if (f.startsWith("b:")) { const gen = $("tunex").querySelector(".tgen"), before = new Set([...gen.querySelectorAll(".tsubs")].map(x => x.dataset.tsk)), cls = TN.step === 2 ? "more" : "less";
+      gen.innerHTML = tuneGenres(set, cls); const added = gen.querySelector(`.tsubs[data-tsk="${f.slice(2)}"]`);
+      if (added && !before.has(f.slice(2)) && !still.matches) { const h = added.getBoundingClientRect().height; added.animate([{ height: "0px", opacity: 0 }, { height: h + "px", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.22,.9,.28,1)" });
+        [...added.querySelectorAll(".tchip")].forEach((c, i) => c.animate([{ opacity: 0, transform: "translateY(6px) scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 360, delay: 80 + i * 35, easing: "cubic-bezier(.22,.9,.28,1)", fill: "backwards" }));
+        setTimeout(() => { const b = $("tunex").querySelector(".tbody"), r = added.getBoundingClientRect(), br = b.getBoundingClientRect(); if (r.bottom > br.bottom - 10) b.scrollBy({ top: r.bottom - br.bottom + 24, behavior: "smooth" }); }, 200); } }
+    return; }
   const act = el.dataset.tact; if (!act) return;
   if (act === "close") return tuneClose();
   if (act === "back") return tuneGo(Math.max(0, TN.step - 1), -1);

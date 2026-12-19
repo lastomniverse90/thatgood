@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 122 · Dec 19, 2026
+- Tune tomorrow: picking a genre opens its popular subgenres
+
 ## Build 121 · Dec 19, 2026
 - Tune tomorrow button: labeled pill with a pulsing plus
 
