@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 143 · Dec 19, 2026
+- Chrome Your taste, tighter Top 5, pulsing listen list, rank shine
+
 ## Build 142 · Dec 19, 2026
 - Lower obsession tile, gear under avatar
 
