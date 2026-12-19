@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 92 · Dec 19, 2026
+- Big 3: traced 'why we picked it' reasons, dedupe genre chips
+
 ## Build 91 · Dec 19, 2026
 - Suggested artists: reasons from real 4+ star ratings or shared genres
 
