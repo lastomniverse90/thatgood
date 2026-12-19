@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 147 · Dec 19, 2026
+- Tune tomorrow: waves inside the button
+
 ## Build 146 · Dec 19, 2026
 - Home cards: See all links, even cover brightness
 
