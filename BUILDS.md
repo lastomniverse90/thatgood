@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 123 · Dec 19, 2026
+- Tune tomorrow: plus on each genre opens its subgenres in place
+
 ## Build 122 · Dec 19, 2026
 - Tune tomorrow: picking a genre opens its popular subgenres
 
