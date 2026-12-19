@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 117 · Dec 19, 2026
+- Home redesign (compact cards, listen list mosaic, no dice), For You reasons inside albums, For You retap keeps genre, expandable Top sounds, resume after leaving the app
+
 ## Build 116 · Dec 19, 2026
 - Daily suggested artists, fresh Big 3, dislikes excluded from taste, red dislike icon, For You header redesign
 
