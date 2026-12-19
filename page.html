@@ -179,6 +179,11 @@ html.locked,html.locked body{overscroll-behavior:none}
 .bkt{margin:0;color:var(--soft);font-size:15px}.bkt b{color:var(--ink)}
 .bka{display:flex;gap:10px;margin-top:12px}.bka .btn{flex:1}
 .linkb{color:var(--acc);font-weight:600;font-size:13px;padding:0;text-decoration:underline;text-underline-offset:2px}
+.revbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.revbar .revsaved{margin:0}.revsaved.dirty{color:#ffb36b}
+.revsave{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 16px 0 12px;border-radius:999px;font-size:14px;font-weight:700;background:var(--ink);color:var(--bg);transition:background .2s,color .2s,opacity .2s}
+.revsave svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.revsave:disabled{background:var(--tint);color:var(--dim)}.revsave.done:disabled{color:#7fe3a6;background:#7fe3a614;box-shadow:inset 0 0 0 1px #7fe3a633}
 .review{width:100%;min-height:120px;resize:vertical;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:12px 14px;box-sizing:border-box}
 .review:focus{outline:2px solid var(--acc);outline-offset:1px}
 .revsaved{font-size:13px;color:var(--dim);margin:6px 0 0;min-height:18px}
@@ -845,7 +850,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 96;
+const BUILD = 97;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1831,7 +1836,7 @@ const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queue
   <dl class="facts">${a.x ? `<dt>Released</dt><dd>${esc(a.date ? sayDate(a.date) : a.year)}</dd><dt>Type</dt><dd>${esc(a.kind)}${a.tracks ? ` · ${a.tracks} track${a.tracks === 1 ? "" : "s"}` : ""}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd>${liveFacts(a)}` : `<dt>AOTY score</dt><dd><b>${esc(a.r)}</b> from ${esc(a.n)} ratings</dd><dt>Released</dt><dd>${esc(a.year)}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd><dt>Sound</dt><dd>${esc(a.sound)}</dd>${a.words.length ? `<dt>Vibe</dt><dd>${esc(a.words.join(", "))}</dd>` : ""}<dt>Family</dt><dd>${FAM[a.fam]}</dd>`}</dl>
   <h2 class="revh" style="margin-top:26px">Your review <small>${m.review ? (m.reviewed ? esc(sayDay(dayOf(new Date(m.reviewed)), { month: "short", day: "numeric" })) : "") : "optional"}</small></h2>
   <textarea class="review" id="review" maxlength="2000" placeholder="Thoughts on ${esc(a.title)}? What stuck, what didn't, favorite tracks…">${esc(m.review ?? "")}</textarea>
-  <p class="revsaved" id="revsaved">${m.review ? "Saved" : "Saves as you type. Only you can see it."}</p>
+  <div class="revbar"><p class="revsaved" id="revsaved">${m.review ? "Saved · only you can see it" : "Only you can see it"}</p><button class="revsave${m.review ? " done" : ""}" id="revsave" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>${m.review ? "Saved" : "Save"}</span></button></div>
   <div class="more">${cidOf(a) || !a.x ? `<h2>Tracks</h2><ol class="tracks" id="tracks">${trackHtml(a)}</ol>` : ""}${(() => { const same = A.filter(b => b !== a && b.artist === a.artist).slice(0, 6), like = a.fam < 0 ? [] : A.filter(b => b !== a && b.artist !== a.artist && b.fam === a.fam).sort((x, y) => y.r - x.r).slice(0, 6);
     return `<button class="btn wide" id="artistall" style="width:100%;margin-top:22px">Full discography · ${esc(a.artist)}</button>` + (same.length ? `<h2>More by ${esc(a.artist)}</h2><div class="grid">${same.map(b => tile(b)).join("")}</div>` : "") + (like.length ? `<h2>Sounds like this</h2><div class="grid">${like.map(b => tile(b)).join("")}</div>` : ""); })()}</div>`; };
 const STAR = `<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8z"/></svg>`;
@@ -1889,8 +1894,15 @@ const setFull = (on, fromDy = 0) => { const sh = $("sheet"), was = sh.classList.
 // Reviews save as you type
 let revT = 0, revFor = null;
 const flushReview = () => { if (!revFor) return; clearTimeout(revT); const { a, text } = revFor; revFor = null; const t = text.trim(), m = mine(a);
-  if ((m.review ?? "") !== t) setMine(a, { review: t || null, reviewed: t ? Date.now() : null }); const el = $("revsaved"); if (el) el.textContent = t ? "Saved" : "Saves as you type. Only you can see it."; };
-$("scrim").addEventListener("input", e => { if (e.target.id !== "review" || !open) return; revFor = { a: open, text: e.target.value }; $("revsaved").textContent = "Saving…"; clearTimeout(revT); revT = setTimeout(flushReview, 700); });
+  if ((m.review ?? "") !== t) setMine(a, { review: t || null, reviewed: t ? Date.now() : null }); revUi(t ? "saved" : "empty"); };
+// The Save button lights up while there are changes; tapping it saves (closing the album or tapping away saves too, so nothing is lost)
+const revUi = st => { const el = $("revsaved"), b = $("revsave"); if (!el || !b) return;
+  el.textContent = st === "dirty" ? "Unsaved changes" : st === "saved" ? "Saved · only you can see it" : "Only you can see it"; el.classList.toggle("dirty", st === "dirty");
+  b.disabled = st !== "dirty"; b.classList.toggle("done", st === "saved"); b.querySelector("span").textContent = st === "saved" ? "Saved" : "Save"; };
+$("scrim").addEventListener("input", e => { if (e.target.id !== "review" || !open) return; revFor = { a: open, text: e.target.value }; revUi((mine(open).review ?? "") === e.target.value.trim() ? (e.target.value.trim() ? "saved" : "empty") : "dirty"); });
+// pressed (pointerdown) before the box loses focus, so the button gets its own save and its little pop
+$("scrim").addEventListener("pointerdown", e => { const b = e.target.closest("#revsave"); if (!b || b.disabled) return; e.preventDefault(); flushReview(); $("review")?.blur(); tick();
+  if (b.animate && !still.matches) b.animate([{ transform: "scale(1)" }, { transform: "scale(.92)", offset: .3 }, { transform: "scale(1.06)", offset: .65 }, { transform: "scale(1)" }], { duration: 420, easing: "cubic-bezier(.3,1.4,.5,1)" }); });
 $("scrim").addEventListener("focusout", e => { if (e.target.id === "review") flushReview(); });
 // Swipe the sheet: up opens the full page, down shrinks it or closes it
 let sw = null;
