@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 104 · Dec 19, 2026
+- Photo and cover viewer fly back smoothly to their spot on close
+
 ## Build 103 · Dec 19, 2026
 - Half card stays exactly in place behind artist page during swipe back
 
