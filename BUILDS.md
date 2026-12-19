@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 89 · Dec 19, 2026
+- Live Discogs ratings and Last.fm trending for new releases, daily scores job
+
 ## Build 88 · Dec 19, 2026
 - Top 5 badge redesign: TOP 5 | No. N metallic
 
