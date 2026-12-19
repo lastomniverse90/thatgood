@@ -825,7 +825,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .t5n small{font-size:7.5px;font-weight:700;color:var(--soft)}
 .t5n b{font-size:15px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,var(--m1),var(--m3) 55%,var(--m2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .t5b::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff40 50%,transparent 65%);transform:translateX(-120%);animation:t5bShine 1.1s .35s ease-out both}
-#sheet.full .t5b{top:14px;left:14px;gap:9px;padding:6px 12px 6px 13px;border-radius:12px}#sheet.full .t5b i{font-size:10.5px}#sheet.full .t5n small{font-size:10px}#sheet.full .t5n b{font-size:22px}
+:is(#sheet,.sheet.under).full .t5b{top:14px;left:14px;gap:9px;padding:6px 12px 6px 13px;border-radius:12px}:is(#sheet,.sheet.under).full .t5b i{font-size:10.5px}:is(#sheet,.sheet.under).full .t5n small{font-size:10px}:is(#sheet,.sheet.under).full .t5n b{font-size:22px}
 @keyframes t5bShine{to{transform:translateX(120%)}}
 @keyframes t5bIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.t5b,.t5b::after{animation:none}.t5b::after{display:none}}
@@ -864,7 +864,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 102;
+const BUILD = 103;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1777,11 +1777,14 @@ addEventListener("popstate", () => { if (ignorePop) { ignorePop--; if (!ignorePo
   if (u && sheetEl.animate && !still.matches) { u.animate([{ transform: "translateX(-26%)" }, { transform: "translateX(0)" }], T); sheetEl.animate([{ transform: "translateX(0)" }, { transform: `translateX(${W}px)` }], T).finished.catch(() => {}).then(() => { if ($("scrim").hidden) return underOff(); if (SHSTACK.length) { popSheet(0); armHist(); } else closeSheet(); }); }
   else { popSheet(0); armHist(); } });
 document.addEventListener("touchstart", e => { if (!$("scrim").hidden && e.touches[0].clientX < 24) e.preventDefault(); }, { passive: false });
-const pushSheet = () => (underOff(), SHSTACK.push({ open, artist: artistOf, top: $("sheet").scrollTop, full: $("sheet").classList.contains("full"), html: $("sheet").innerHTML }));
+// Snapshot exactly what's on screen: anything hidden right now stays hidden in the copy shown behind the next page
+const SNAPP = ["margin-top", "margin-bottom", "margin-left", "margin-right", "padding-top", "padding-bottom", "padding-left", "padding-right", "font-size", "font-weight", "letter-spacing", "line-height", "text-align", "white-space", "text-overflow", "overflow", "color", "background", "border", "border-radius", "box-shadow", "gap", "min-height"];
+const snapSheet = sh => { const c = sh.cloneNode(true), o = sh.querySelectorAll("*"), k = c.querySelectorAll("*"); for (let i = 0; i < o.length; i++) { const cs = getComputedStyle(o[i]); if (cs.display === "none") k[i].style.display = "none"; else if (o[i].id) for (const pr of SNAPP) k[i].style.setProperty(pr, cs.getPropertyValue(pr)); } return c.innerHTML; };
+const pushSheet = () => { underOff(); const sh = $("sheet"), full = sh.classList.contains("full"); SHSTACK.push({ open, artist: artistOf, top: sh.scrollTop, full, h: full ? 0 : sh.getBoundingClientRect().height, html: snapSheet(sh) }); };
 // The page underneath: while you swipe the top page away, the previous one is already there behind it, exactly as you left it
 let UNDER = null;
 const underOn = () => { if (UNDER || !SHSTACK.length) return UNDER; const v = SHSTACK[SHSTACK.length - 1], u = document.createElement("div"); u.className = "sheet under" + (v.full ? " full" : ""); u.setAttribute("aria-hidden", "true");
-  u.innerHTML = v.html; u.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); $("scrim").insertBefore(u, $("sheet")); u.scrollTop = v.top; UNDER = u; return u; };
+  u.innerHTML = v.html; u.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); if (v.h) u.style.height = u.style.maxHeight = v.h + "px"; $("scrim").insertBefore(u, $("sheet")); u.scrollTop = v.top; UNDER = u; return u; };
 const underOff = () => { UNDER?.remove(); UNDER = null; };
 // The half card and a pull-down both uncover the page this one was opened from, so show it there, softly dimmed
 const underPeek = () => { const u = underOn(); if (u) { u.classList.remove("fade"); u.style.transform = ""; u.style.setProperty("--dim", ".42"); } return u; };
