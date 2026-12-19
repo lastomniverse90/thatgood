@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 85 · Dec 19, 2026
+- Top 5: move icon and drag-to-trash removal
+
 ## Build 84 · Dec 19, 2026
 - Nav haptic fires on finger lift, iPhone-safe switch trick
 

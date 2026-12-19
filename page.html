@@ -783,6 +783,19 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .dn circle{fill:#0e0f11e6;stroke:#6fdc9a;stroke-opacity:.75;stroke-width:2}.dn path{fill:none;stroke:#7fe3a6;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
 .bento .tile.big .dn{align-items:center!important;justify-items:center!important;padding:0!important}.bento .tile.big .dn svg{width:26%!important}
 @keyframes dnIn{from{opacity:0}}
+
+/* Top 5: move hint icon and the trash can */
+.t5drag{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:6px;vertical-align:2px;border-radius:7px;background:#ffffff10;color:var(--soft)}.t5drag svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.top5.sorting{position:relative;z-index:31}
+#t5trash{position:fixed;inset:0;z-index:32;pointer-events:none}
+#t5dim{position:fixed;z-index:30;pointer-events:none;left:0;right:0;bottom:0;height:46%;background:linear-gradient(#0000,#000000b8 55%,#000000eb);opacity:0;transition:opacity .25s ease}
+#t5trash .tcan{position:absolute;left:50%;bottom:calc(118px + env(safe-area-inset-bottom));width:66px;height:66px;margin-left:-33px;display:grid;place-items:center;border-radius:50%;background:#0b0b0d;box-shadow:0 0 0 2px #ff3b3b,0 10px 28px -8px #000;opacity:0;transform:translateY(24px) scale(.85);transition:opacity .25s ease,transform .3s cubic-bezier(.2,1.3,.4,1),background .18s ease,box-shadow .18s ease}
+#t5trash .tcan svg{width:30px;height:30px;fill:none;stroke:#ff3b3b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}#t5trash .lid{transition:transform .2s ease;transform-origin:20px 6.5px}
+#t5trash .tlab{position:absolute;left:0;right:0;bottom:calc(92px + env(safe-area-inset-bottom));text-align:center;font-size:12px;font-weight:600;color:#ff8080;opacity:0;transition:opacity .25s ease}
+#t5dim.on,#t5trash.on .tlab{opacity:1}#t5trash.on .tcan{opacity:1;transform:none}
+#t5trash.hot .tcan{background:#e5262f;box-shadow:0 0 0 3px #fff,0 0 34px 6px #ff3b3b99;transform:scale(1.2)}#t5trash.hot .tcan svg{stroke:#0b0b0d}#t5trash.hot .lid{transform:rotate(-24deg) translateY(-1.5px)}#t5trash.hot .tlab{color:#fff}
+.top5 .tile.lift{transition:transform .12s ease-out!important}.top5 .tile.out{opacity:.7}.top5 .tile.out .pw{filter:drop-shadow(0 0 14px #ff3b3b) saturate(.5)}
+@media(prefers-reduced-motion:reduce){#t5trash *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -806,7 +819,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 84;
+const BUILD = 85;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1349,9 +1362,9 @@ const profile = () => { if (pView) return libPage(); const rated = ALL().filter(
   ${editing ? `<div class="edit"><div class="photo"><div class="av">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div><label class="btn" for="pfile">Choose photo</label>${pic ? `<button class="btn" id="nophoto">Remove</button>` : ""}<input id="pfile" type="file" accept="image/*" hidden></div>
   <label class="fl" for="pname">Name</label><input id="pname" maxlength="40" value="${esc(P.name ?? "")}" placeholder="Your crate" autocomplete="off">
   <label class="fl" for="pbio">Bio</label><textarea id="pbio" maxlength="160" rows="3" placeholder="What you dig, in a line or two">${esc(P.bio ?? "")}</textarea><p class="muted" style="margin:4px 0 0">Saves as you type.</p></div>` : ""}
-  <h2>Top 5 <small>${S.top.length ? "" : "optional"}</small></h2>
+  <h2>Top 5 ${S.top.length > 1 ? `<span class="t5drag" role="img" aria-label="Hold an album and drag to move it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></span>` : ""}<small>${S.top.length ? "" : "optional"}</small></h2>
   <div class="top5" id="top5">${[0, 1, 2, 3, 4].map(n => { const a = BYK.get(S.top[n]); return a ? `<button class="tile m${n + 1}" data-a="${a.i}" data-top="${n}" aria-label="No. ${n + 1}: ${esc(a.title)}. Drag to reorder"><div class="pw"><div class="cv">${a.art ? `<img src="${src(a)}" alt="" loading="lazy" draggable="false">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}</div><span class="plaque">${n + 1}</span></div><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p></button>` : `<a class="slot" href="#search" aria-label="Add an album to your top 5">+</a>`; }).join("")}</div>
-  <p class="muted top5hint" style="margin:8px 0 0" id="t5hint" aria-live="polite"></p><p class="muted" style="margin:2px 0 0;font-size:14px">${S.top.length > 1 ? "Hold and drag to reorder · drag out of the box to unpin" : ""}${S.top.length < 5 ? (S.top.length > 1 ? " · " : "") + "Pin albums from their page" : ""}</p>
+  <p class="muted top5hint" style="margin:8px 0 0" id="t5hint" aria-live="polite"></p>${S.top.length ? "" : `<p class="muted" style="margin:2px 0 0;font-size:14px">Pin albums from their page</p>`}
   ${(() => { const lib = libAlbums().sort((a, b) => mine(b).saved - mine(a).saved), fl = follows(), ur = unrated();
 
     const lt = later.slice().sort((a, b) => (mine(b).later === true ? 0 : mine(b).later) - (mine(a).later === true ? 0 : mine(a).later)), chev = `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`;
@@ -2014,7 +2027,7 @@ addEventListener("pointerup", endHold); addEventListener("pointercancel", endHol
 // Top 5: press an album and drag it sideways. While you drag, the others slide into the places they will
 // take and every number and medal updates live; on release the new order is saved and the album settles in.
 // Touch: a short hold or a sideways move picks it up; a vertical swipe before that still scrolls the page.
-// Drag it well below the row to unpin it.
+// Drop it on the trash can that appears at the bottom to unpin it.
 let renderLater = false;
 const t5 = () => [...document.querySelectorAll("#top5 .tile")];
 const orderFor = d => { const o = S.top.slice(); const [k] = o.splice(d.from, 1); if (!d.out) o.splice(d.to, 0, k); return o; };
@@ -2028,10 +2041,14 @@ const paintT5 = d => { const o = orderFor(d);
     if (pl) pl.textContent = ni < 0 ? "–" : ni + 1;
     if (el !== d.el) { el.style.transform = spotT(d.R, i, ni); if (pl) pl.style.transform = plaqueT(i, ni < 0 ? i : ni, ni < 0 ? 1 : d.R[ni].width / d.R[i].width); }
     else if (pl) pl.style.transform = plaqueT(i, d.out ? i : d.to, d.out ? 1.06 : d.R[d.to].width / d.R[i].width * 1.06); });
-  $("t5hint").textContent = d.out ? "Let go to unpin" : d.to === d.from ? "Drag to a new spot" : `Move to No. ${d.to + 1}`; };
+  $("t5hint").textContent = d.out ? "Let go to remove" : d.to === d.from ? "Drag to a new spot" : `Move to No. ${d.to + 1}`; };
+// While an album is held, the bottom of the screen dims and a trash can appears: drop it there to unpin
+const t5Trash = on => { let t = $("t5trash"); if (on) { if (!t) { document.body.insertAdjacentHTML("beforeend", `<div id="t5dim" aria-hidden="true"></div><div id="t5trash" aria-hidden="true"><div class="tcan"><svg viewBox="0 0 24 24"><path class="lid" d="M3.5 6.5h17M9 6.5V4.8c0-.7.6-1.3 1.3-1.3h3.4c.7 0 1.3.6 1.3 1.3v1.7"/><path d="M5.5 6.5l1 13a2 2 0 0 0 2 1.8h7a2 2 0 0 0 2-1.8l1-13M10 10.5v6.5M14 10.5v6.5"/></svg></div><span class="tlab">Drop to remove</span></div>`); t = $("t5trash"); } t.classList.remove("hot"); requestAnimationFrame(() => { t.classList.add("on"); $("t5dim")?.classList.add("on"); }); }
+  else if (t) { const dm = $("t5dim"); t.classList.remove("on", "hot"); dm?.classList.remove("on"); setTimeout(() => { if (!t.classList.contains("on")) { t.remove(); dm?.remove(); } }, 260); } };
+const overTrash = (x, y) => { const c = document.querySelector("#t5trash .tcan"); if (!c) return false; const r = c.getBoundingClientRect(); return Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)) < r.width * .95; };
 const liftT5 = d => { d.moved = true; clearTimeout(d.holdT); d.tiles = t5(); d.R = d.tiles.map(el => el.getBoundingClientRect()); d.box = $("top5").getBoundingClientRect();
   d.tiles.forEach(el => el.style.transformOrigin = "0 0"); const r = d.R[d.from]; d.el.style.transformOrigin = `${d.x0 - r.left}px ${d.y0 - r.top}px`;
-  d.el.classList.remove("held"); d.el.classList.add("lift"); $("top5").classList.add("sorting"); d.el.style.transform = "scale(1.06)"; paintT5(d); };
+  d.el.classList.remove("held"); d.el.classList.add("lift"); $("top5").classList.add("sorting"); d.el.style.transform = "scale(1.06)"; t5Trash(true); paintT5(d); };
 $("view").addEventListener("pointerdown", e => { const t = e.target.closest(".top5 .tile"); if (!t || drag || e.button > 0) return;
   drag = { el: t, from: +t.dataset.top, to: +t.dataset.top, x0: e.clientX, y0: e.clientY, ly: e.clientY, id: e.pointerId, moved: false, out: false, scroll: false, touch: e.pointerType !== "mouse" };
   try { t.setPointerCapture(e.pointerId); } catch {}
@@ -2041,11 +2058,11 @@ $("view").addEventListener("pointermove", e => { const d = drag; if (!d || e.poi
   if (!d.moved) { if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) { clearTimeout(d.holdT); d.el.classList.remove("held"); if (d.touch) { d.scroll = true; d.ly = e.clientY; } else drag = null; return; }
     if (Math.abs(dx) > 5) liftT5(d); else return; }
   const x = e.clientX, y = e.clientY, B = d.box;
-  d.out = y > B.bottom + 50 || y < B.top - 50 || x < B.left - 40 || x > B.right + 40;
+  const wasOut = d.out; d.out = overTrash(x, y); $("t5trash")?.classList.toggle("hot", d.out); if (d.out && !wasOut) tick();
   if (!d.out) { let best = d.to, bd = Infinity; d.R.forEach((r, i) => { const inside = x >= r.left && x <= r.right && y >= r.top && y <= r.bottom, dist = inside ? -1 : Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.width / 2)); if (dist < bd) { bd = dist; best = i; } }); d.to = best; }
-  const sc = d.out ? 1 : d.R[d.to].width / d.R[d.from].width;
+  const sc = d.out ? Math.min(1, 70 / d.R[d.from].width) : d.R[d.to].width / d.R[d.from].width;
   d.el.style.transform = `translate(${dx}px,${dy}px) scale(${(sc * 1.06).toFixed(3)})`; d.el.classList.toggle("out", d.out); paintT5(d); });
-const endDrag = e => { const d = drag; if (!d || e.pointerId !== d.id) return; drag = null; clearTimeout(d.holdT); d.el.classList.remove("held");
+const endDrag = e => { const d = drag; if (!d || e.pointerId !== d.id) return; drag = null; clearTimeout(d.holdT); d.el.classList.remove("held"); t5Trash(false);
   try { d.el.releasePointerCapture(d.id); } catch {}
   if (!d.moved) { if (renderLater) { renderLater = false; render(); } return; }
   noClick = true; setTimeout(() => noClick = false, 400);
