@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 107 · Dec 19, 2026
+- Daily max note: small light gray line under the XP bar
+
 ## Build 106 · Dec 19, 2026
 - Song ratings on tracklists + My Songs on profile
 
