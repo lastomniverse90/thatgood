@@ -612,7 +612,9 @@ html{min-height:100%;overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adju
 .txm em{font-style:normal;font-weight:700}
 .txm em.up{color:var(--acc)}.txm em.dn{color:#ff8f8f}
 .txb{display:block;height:5px;margin-top:5px;border-radius:3px;background:#ffffff0d;overflow:hidden}
-.txb i{display:block;height:100%;border-radius:3px;background:var(--acc);transition:width .45s cubic-bezier(.22,.9,.28,1)}
+.txb i{display:block;height:100%;border-radius:3px;background:var(--acc);transition:width .5s cubic-bezier(.22,.9,.28,1)}
+.txr{overflow:hidden}
+.txm em{display:inline-block}
 .txb.neg i{background:#ff7a7a}
 .txc{flex:none;display:flex;gap:6px}
 .txs{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:0;padding:0;cursor:pointer;font:inherit;font-size:18px;font-weight:600;line-height:1;color:var(--ink);background:#ffffff0f;box-shadow:inset 0 0 0 1px var(--line)}
@@ -1107,7 +1109,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 124;
+const BUILD = 125;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1459,13 +1461,18 @@ const tasteStats = () => { const rated = ALL().filter(a => mine(a).stars && !S.n
   for (const a of rated) { const st = mine(a).stars; for (const f of featOf(a)) { const x = F[f] ??= { n: 0, s: 0 }; x.n++; x.s += st; } const y = Ar[a.artist] ??= { n: 0, s: 0 }; y.n++; y.s += st; const d = decOf(a); if (d >= 0) { const z = Dc[d] ??= { n: 0, s: 0 }; z.n++; z.s += st; } }
   return { rated, F, Ar, Dc }; };
 const tAdj = k => S.tadj?.[k];
+const tSub = (sub, a) => `${sub}${a && a !== "x" ? ` · <em class="${a > 0 ? "up" : "dn"}">leaning ${a > 0 ? "+" : ""}${a}</em>` : ""}`;
 const tRow = (k, label, sub, w, wmax, neg = false) => { const a = tAdj(k), pct = Math.round(Math.min(1, Math.abs(w) / wmax) * 100);
-  return `<div class="txr${a === "x" ? " gone" : ""}"><div class="txm"><b>${esc(label)}</b><small>${sub}${a && a !== "x" ? ` · <em class="${a > 0 ? "up" : "dn"}">leaning ${a > 0 ? "+" : ""}${a}</em>` : ""}</small><span class="txb${neg ? " neg" : ""}"><i style="width:${Math.max(3, pct)}%"></i></span></div>
+  return `<div class="txr${a === "x" ? " gone" : ""}" data-k="${esc(k)}" data-max="${wmax}" data-sub="${esc(sub)}"><div class="txm"><b>${esc(label)}</b><small>${tSub(sub, a)}</small><span class="txb${neg ? " neg" : ""}"><i style="width:${Math.max(3, pct)}%"></i></span></div>
   ${TX.edit ? `<div class="txc"><button class="txs" data-tx="${esc(k)}" data-d="-1" aria-label="Less ${esc(label)}"${a <= -3 ? " disabled" : ""}>−</button><button class="txs" data-tx="${esc(k)}" data-d="1" aria-label="More ${esc(label)}"${a >= 3 ? " disabled" : ""}>+</button><button class="txs del" data-tx="${esc(k)}" data-d="x" aria-label="Remove ${esc(label)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>` : ""}</div>`; };
+const tGoneHtml = () => { const gone = Object.entries(S.tadj ?? {}).filter(([, v]) => v === "x");
+  return `${gone.length ? `<p class="tsec">Removed</p>${gone.map(([k]) => `<div class="txr"><div class="txm"><b>${esc(k[0] === "a" ? k.slice(2) : titleCase(k.slice(2)))}</b><small>${k[0] === "a" ? "Artist" : "Sound"} · not counted</small></div><button class="txundo" data-txback="${esc(k)}">Restore</button></div>`).join("")}` : ""}
+  ${Object.keys(S.tadj ?? {}).length ? `<button class="btn wide" data-txact="reset" style="width:100%;margin-top:22px">Reset all influence</button>` : ""}`; };
 const tasteHtml = () => { const t = tasteOf(today() + 1), st = tasteStats(), n = st.rated.length, avg = n ? (st.rated.reduce((x, a) => x + mine(a).stars, 0) / n).toFixed(1) : "–";
-  const pos = Object.entries(t.g).filter(([f, w]) => w > 0 && st.F[f]).sort((x, y) => y[1] - x[1]).slice(0, 12), gmax = Math.max(.001, ...pos.map(x => x[1]));
-  const neg = Object.entries(t.g).filter(([, w]) => w < 0).sort((x, y) => x[1] - y[1]).slice(0, 5), nmax = Math.max(.001, ...neg.map(x => -x[1]));
-  const ars = Object.entries(t.ar).filter(([ar, w]) => w > 0 && st.Ar[ar]).sort((x, y) => y[1] - x[1]).slice(0, 6), amax = Math.max(.001, ...ars.map(x => x[1]));
+  const keep = (key, list) => { if (!TX.ord?.[key]) { (TX.ord ??= {})[key] = list.map(x => x[0]); return list; } const m = new Map(list); return TX.ord[key].map(k => [k, m.get(k) ?? 0]); };
+  const pos = keep("pos", Object.entries(t.g).filter(([f, w]) => w > 0 && st.F[f]).sort((x, y) => y[1] - x[1]).slice(0, 12)).filter(([f]) => tAdj("f:" + f) !== "x"), gmax = Math.max(.001, ...pos.map(x => x[1]));
+  const neg = keep("neg", Object.entries(t.g).filter(([, w]) => w < 0).sort((x, y) => x[1] - y[1]).slice(0, 5)).filter(([f]) => tAdj("f:" + f) !== "x"), nmax = Math.max(.001, ...neg.map(x => -x[1]));
+  const ars = keep("ars", Object.entries(t.ar).filter(([ar, w]) => w > 0 && st.Ar[ar]).sort((x, y) => y[1] - x[1]).slice(0, 6)).filter(([ar]) => tAdj("a:" + ar) !== "x"), amax = Math.max(.001, ...ars.map(x => x[1]));
   const decs = Object.entries(st.Dc).sort((x, y) => y[1].n - x[1].n).slice(0, 6), dtot = decs.reduce((x, [, v]) => x + v.n, 0) || 1, fav = decs[0] ? decs[0][0] + "0s" : "–";
   const gone = Object.entries(S.tadj ?? {}).filter(([, v]) => v === "x"), nopes = Object.entries(S.nope ?? {}).map(([k, v]) => [k, BYK.get(k), v]).filter(([, a]) => a).slice(-12).reverse();
   const sub = o => o ? `${o.n} album${o.n === 1 ? "" : "s"} · ★${(o.s / o.n).toFixed(1)} avg` : "From what you've saved";
@@ -1478,22 +1485,29 @@ const tasteHtml = () => { const t = tasteOf(today() + 1), st = tasteStats(), n =
   ${neg.length ? `<p class="tsec">Steering away from</p>${neg.map(([f, w]) => tRow("f:" + f, titleCase(f), st.F[f] ? sub(st.F[f]) : "From your thumbs-downs", w, nmax, true)).join("")}` : ""}
   ${decs.length ? `<p class="tsec">Decades</p><div class="txdec">${decs.map(([d, v]) => `<span><b>${d}0s</b><i>${Math.round(v.n / dtot * 100)}%</i></span>`).join("")}</div>` : ""}
   ${nopes.length ? `<p class="tsec">Not for me</p>${nopes.map(([k, a]) => `<div class="txr"><div class="txm"><b>${esc(a.title)}</b><small>${esc(a.artist)}</small></div><button class="txundo" data-txnope="${esc(k)}">Undo</button></div>`).join("")}` : ""}
-  ${gone.length ? `<p class="tsec">Removed</p>${gone.map(([k]) => `<div class="txr"><div class="txm"><b>${esc(k[0] === "a" ? k.slice(2) : titleCase(k.slice(2)))}</b><small>${k[0] === "a" ? "Artist" : "Sound"} · not counted</small></div><button class="txundo" data-txback="${esc(k)}">Restore</button></div>`).join("")}` : ""}
-  ${Object.keys(S.tadj ?? {}).length ? `<button class="btn wide" data-txact="reset" style="width:100%;margin-top:22px">Reset all influence</button>` : ""}
+  <div id="txgone">${tGoneHtml()}</div>
   </div></div>`; };
 const tastePaint = () => { const el = $("tastex"), b = el.querySelector(".tbody"), y = b?.scrollTop ?? 0; el.innerHTML = tasteHtml(); el.querySelector(".tbody").scrollTop = y; };
-const tasteOpen = () => { TX.edit = false; let el = $("tastex"); if (!el) { el = document.createElement("div"); el.id = "tastex"; el.className = "tunex"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Your taste"); document.body.appendChild(el);
+const tasteOpen = () => { TX.edit = false; TX.ord = null; let el = $("tastex"); if (!el) { el = document.createElement("div"); el.id = "tastex"; el.className = "tunex"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Your taste"); document.body.appendChild(el);
     el.addEventListener("click", tasteClick); el.addEventListener("touchmove", e => { if (!e.target.closest(".tbody")) e.preventDefault(); }, { passive: false }); }
   el.hidden = false; document.documentElement.classList.add("locked"); el.innerHTML = tasteHtml(); el.classList.remove("out"); void el.offsetWidth; el.classList.add("in"); tick(); };
 const tasteClose = () => { const el = $("tastex"); if (!el) return; el.classList.remove("in"); el.classList.add("out"); document.documentElement.classList.remove("locked"); setTimeout(() => { el.hidden = true; el.classList.remove("out"); }, still.matches ? 0 : 420); };
+const tSaveQuiet = () => { if (S.tadj && !Object.keys(S.tadj).length) delete S.tadj; RANKS.clear(); saveMeta(); };
 const tasteSave = () => { if (S.tadj && !Object.keys(S.tadj).length) delete S.tadj; RANKS.clear(); saveMeta(); tick(); tastePaint(); };
 const tasteClick = e => { const el = e.target.closest("button"); if (!el) return;
   if (el.dataset.txact === "close") return tasteClose();
   if (el.dataset.txact === "edit") { TX.edit = !TX.edit; tastePaint(); const b = $("tastex").querySelectorAll(".txc"); if (TX.edit && !still.matches) b.forEach((c, i) => c.animate([{ opacity: 0, transform: "translateX(10px)" }, { opacity: 1, transform: "none" }], { duration: 320, delay: Math.min(i, 10) * 25, easing: "cubic-bezier(.22,.9,.28,1)", fill: "backwards" })); return; }
   if (el.dataset.txact === "reset") { delete S.tadj; toast("Back to your natural taste"); return tasteSave(); }
-  if (el.dataset.tx) { const k = el.dataset.tx, d = el.dataset.d; S.tadj ??= {};
-    if (d === "x") { S.tadj[k] = "x"; toast("Removed from your taste"); } else { const v = Math.max(-3, Math.min(3, (typeof S.tadj[k] === "number" ? S.tadj[k] : 0) + +d)); if (v) S.tadj[k] = v; else delete S.tadj[k]; }
-    return tasteSave(); }
+  if (el.dataset.tx) { const k = el.dataset.tx, d = el.dataset.d, row = el.closest(".txr"); S.tadj ??= {};
+    if (d === "x") { S.tadj[k] = "x"; tSaveQuiet(); tick(); const done = () => { row.remove(); $("txgone").innerHTML = tGoneHtml(); };
+      if (still.matches || !row.animate) return done(); row.animate([{ height: row.offsetHeight + "px", opacity: 1 }, { height: "0px", opacity: 0, paddingTop: "0px", paddingBottom: "0px" }], { duration: 340, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" }).finished.then(done, done); return; }
+    const v = Math.max(-3, Math.min(3, (typeof S.tadj[k] === "number" ? S.tadj[k] : 0) + +d)); if (v) S.tadj[k] = v; else delete S.tadj[k]; tSaveQuiet(); tick();
+    const t = tasteOf(today() + 1), w = (k[0] === "a" ? t.ar : t.g)[k.slice(2)] ?? 0, bar = row.querySelector(".txb i");
+    if (bar) bar.style.width = Math.max(3, Math.min(100, Math.abs(w) / +row.dataset.max * 100)) + "%";
+    row.querySelector(".txm small").innerHTML = tSub(row.dataset.sub, S.tadj?.[k]);
+    row.querySelectorAll(".txs[data-d]").forEach(b => { if (b.dataset.d === "-1") b.disabled = v <= -3; if (b.dataset.d === "1") b.disabled = v >= 3; });
+    if (!still.matches) row.querySelector(".txm em")?.animate([{ transform: "scale(1.25)" }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.3,1.4,.5,1)" });
+    if (!$("txgone").querySelector("[data-txact]") !== !Object.keys(S.tadj ?? {}).length) $("txgone").innerHTML = tGoneHtml(); return; }
   if (el.dataset.txback) { delete S.tadj?.[el.dataset.txback]; return tasteSave(); }
   if (el.dataset.txnope) { const a = BYK.get(el.dataset.txnope); if (a) toggleNope(a); return tastePaint(); } };
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("tastex")?.hidden && $("tastex")) tasteClose(); });
