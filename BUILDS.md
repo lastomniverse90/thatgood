@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 129 · Dec 19, 2026
+- Apple Music opens the right album
+
 ## Build 128 · Dec 19, 2026
 - Brighter accents, punchier light bases
 
