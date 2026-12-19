@@ -1162,7 +1162,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 130;
+const BUILD = 131;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2419,8 +2419,10 @@ const APL = (() => { try { let raw = localStorage.getItem("thatgood-apple2"); if
 const nrm = s => String(s).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/\(.*?\)|\[.*?\]/g, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim();
 const APLP = new Map(), APLA = new Map();
 const amTitle = t => nrm(t).replace(/\s*(single|ep)$/, "").trim();
+const amRaw = t => String(t).normalize("NFKC").toLowerCase().replace(/\(.*?\)|\[.*?\]/g, "").replace(/[\s\p{P}\p{S}]+/gu, "");
 const amPick = (title, list) => { const nt = nrm(title);
-  for (const ok of [c => nrm(c) === nt, c => amTitle(c) === nt, c => nt.length > 2 && nrm(c).startsWith(nt), c => nrm(c).length > 3 && nt.startsWith(nrm(c))]) {
+  if (!nt) { const rt = amRaw(title) || String(title).normalize("NFKC").toLowerCase().replace(/[\s\p{P}\p{S}]+/gu, ""); return rt ? list.find(x => x.collectionName && amRaw(x.collectionName) === rt) ?? null : null; } // titles in Japanese, Korean...
+  for (const ok of [c => nrm(c) === nt, c => amTitle(c) === nt, c => nt.length > 2 && nrm(c).startsWith(nt), c => nrm(c).length > 3 && nrm(c).length >= nt.length * .7 && nt.startsWith(nrm(c))]) {
     const hit = list.filter(x => x.collectionName && ok(x.collectionName)); if (hit.length) return hit.sort((x, y) => (/ - single$/i.test(x.collectionName) - / - single$/i.test(y.collectionName)) || (/deluxe/i.test(x.collectionName) - /deluxe/i.test(y.collectionName)) || x.collectionName.length - y.collectionName.length)[0]; }
   return null; };
 // Albums by artist: Apple's album search misses many records, the artist's own album list does not

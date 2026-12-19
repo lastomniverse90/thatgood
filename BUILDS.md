@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 131 · Dec 19, 2026
+- Apple Music links built in for 4,743 albums
+
 ## Build 130 · Dec 19, 2026
 - Apple Music: artist-based lookup, no Safari tab (Build 130, test)
 
