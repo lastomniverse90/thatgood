@@ -13,7 +13,7 @@
 :root{--acc-deep:#04121f}
 html[data-base=black]{color-scheme:dark}
 html[data-base=gray]{color-scheme:dark;--bg:#0e0f11}
-html[data-base=light]{color-scheme:light;--bg:#e9e9e6;--card:#f7f7f5;--tint:#dfdfdb;--line:#d6d6d2;--l0:#dcdfe3}
+html[data-base=light]{color-scheme:light;--bg:#d9d9d5;--card:#efefec;--tint:#cdcdc9;--line:#c4c4bf;--l0:#cbced2;--soft:#4a4c50;--dim:#6e7075}
 html[data-base=white]{color-scheme:light;--bg:#ffffff;--card:#f3f3f1;--tint:#ebebe8;--line:#e4e4e0;--l0:#e7eaee}
 html[data-acc=orange]{--acc:light-dark(#d9661a,#ffb070);--acc-ink:light-dark(#fff,#3a1a04);--acc-deep:#2a1404;--l1:#ffe1c7;--l2:#ffb070;--l3:#f08a3a;--l4:#b85512}
 html[data-acc=pink]{--acc:light-dark(#d23f8b,#ff9fcf);--acc-ink:light-dark(#fff,#45082a);--acc-deep:#2a0718;--l1:#ffd6ea;--l2:#ff9fcf;--l3:#e85a9f;--l4:#a8296a}
@@ -23,6 +23,17 @@ html[data-base=light] body::after,html[data-base=white] body::after{content:"";p
 html.lkfade,html.lkfade *{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease!important}
 .wmrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 14px}
 .wmrow h1.wordmark{margin:0}
+:is(html[data-base=light],html[data-base=white]) .cs{background:#fff;color:#111214;border-color:#0000000f;box-shadow:0 1px 0 #ffffff inset,0 18px 36px -20px #0000004d,0 2px 8px -4px #0000001f}
+:is(html[data-base=light],html[data-base=white]) .csc .cv{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--m),0 18px 30px -18px #0007}
+:is(html[data-base=light],html[data-base=white]) .csa{color:#5a5c61}
+:is(html[data-base=light],html[data-base=white]) .csx b.ms{color:#111214}
+:is(html[data-base=light],html[data-base=white]) .csx small,:is(html[data-base=light],html[data-base=white]) .csw{color:#6e7075}
+:is(html[data-base=light],html[data-base=white]) .cs .chip{background:#0000000d;color:#3a3c40}
+:is(html[data-base=light],html[data-base=white]) .csno{background:#0000000a;box-shadow:inset 0 0 0 1px #00000014}
+:is(html[data-base=light],html[data-base=white]) .cdots i:not(.on){background:#0000002e}
+:is(html[data-base=light],html[data-base=white]) .cs.gold{--m:#d4a73c}
+:is(html[data-base=light],html[data-base=white]) .cs.silver{--m:#a9b1ba}
+:is(html[data-base=light],html[data-base=white]) .cs.bronze{--m:#c07e4e}
 .cwheel{flex:none;width:34px;height:34px;border-radius:50%;border:0;padding:0;background:conic-gradient(#ff5f6d,#ffb070,#ffe45c,#7fe3a6,#8ccfff,#9a8cff,#ff9fcf,#ff5f6d);position:relative;box-shadow:0 0 0 1px var(--line);transition:transform .35s var(--ease)}
 .cwheel::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--acc)}
 .cwheel:active{transform:scale(.9) rotate(-30deg)}
@@ -1140,7 +1151,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 126;
+const BUILD = 127;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2544,7 +2555,7 @@ const setMine = (a, patch) => { let x0 = null; try { if (patch.stars || patch.re
   if (Object.keys(v).length) S.albums[a.k] = v; else delete S.albums[a.k]; saveAlbum(a);
   if (x0) { let x1 = x0; try { x1 = xpOf().now; } catch {} if ((x0.rate ?? 0) < 5 && (x1.rate ?? 0) >= 5) setTimeout(() => toast(`Daily max reached · more ratings today earn ⅓ XP (${XPV.rateMax})`), 700); else if ((x0.rev ?? 0) < 3 && (x1.rev ?? 0) >= 3) setTimeout(() => toast(`Daily max reached · more reviews today earn ⅓ XP (${XPV.reviewMax})`), 700); } };
 let toastT = 0;
-const LOOKB = [["white", "White", "#ffffff"], ["light", "Light gray", "#e9e9e6"], ["gray", "Dark gray", "linear-gradient(135deg,#0e0f11 50%,#202125 50%)"], ["black", "Black", "#000"]];
+const LOOKB = [["white", "White", "#ffffff"], ["light", "Light gray", "#d9d9d5"], ["gray", "Dark gray", "linear-gradient(135deg,#0e0f11 50%,#202125 50%)"], ["black", "Black", "#000"]];
 const LOOKA = [["blue", "Blue", "#5fb8f5"], ["orange", "Orange", "#ff9a4f"], ["pink", "Pink", "#f27ab5"], ["green", "Green", "#4cc985"]];
 const lookNow = () => ({ base: document.documentElement.dataset.base || "black", acc: document.documentElement.dataset.acc || "blue" });
 const lookHtml = () => { const l = lookNow(), row = (set, k, cur) => set.map(([v, n, c]) => `<button data-${k}="${v}" class="${v === cur ? "on" : ""}" aria-pressed="${v === cur}"><i style="background:${c}"></i>${n}</button>`).join("");
