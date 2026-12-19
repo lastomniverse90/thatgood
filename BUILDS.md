@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 105 · Dec 19, 2026
+- Daily max note: more spacing, soft light red
+
 ## Build 104 · Dec 19, 2026
 - Photo and cover viewer fly back smoothly to their spot on close
 
