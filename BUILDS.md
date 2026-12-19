@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 145 · Dec 19, 2026
+- Edit pill under avatar, gold snake light on Top 5 No. 1
+
 ## Build 144 · Dec 19, 2026
 - Gear beside rank help, medal-colored orbit on Big 3
 
