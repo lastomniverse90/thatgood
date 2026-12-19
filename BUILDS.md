@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 115 · Dec 19, 2026
+- Smoother album expand, scroll right after expanding, Fans also like scrolling, artist page cleanup
+
 ## Build 114 · Dec 19, 2026
 - Search retap opens keyboard, recent searches, swipe-back double pop fix
 

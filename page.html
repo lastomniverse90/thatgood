@@ -363,7 +363,8 @@ footer{color:var(--dim);font-size:13px;text-align:center;margin-top:36px}
 .sstars i.on{background:var(--star)}
 .sstars i.half{background:linear-gradient(90deg,var(--star) 50%,#ffffff24 50%)}
 .sstars.sm i{width:13px;height:13px}
-.relwrap h2{margin-bottom:10px}
+.relwrap h2{margin:26px 0 12px;font-size:18px}
+.relwrap + .aseg{margin-top:18px}
 .relrow{display:flex;gap:14px;overflow-x:auto;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:20px}
 .relrow::-webkit-scrollbar{display:none}
 .relart{flex:none;display:grid;justify-items:center;gap:7px;width:78px;scroll-snap-align:start;text-align:center}
@@ -435,7 +436,8 @@ html{min-height:100%;overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adju
 .addlib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .addlib:active{transform:scale(.88)}.addlib.on{background:var(--acc);color:#04121f;box-shadow:none}
 /* sheet morph, My Artists spacing */
-.sheet.morph{overflow:hidden;transition:transform .5s var(--ease)}
+.sheet.morph{overflow-x:hidden;overflow-y:auto;scrollbar-width:none;transition:transform .5s var(--ease)}
+.sheet.morph::-webkit-scrollbar{display:none}
 .libstack,.libav{width:100px}
 .libav{display:flex;align-items:center;height:72px;padding-left:2px}
 .libav .av{width:32px;height:32px;font-size:13px;margin-right:-10px}
@@ -804,7 +806,6 @@ h2.shh{display:flex;align-items:center;gap:6px}
 @keyframes ffring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.35,1.6)}}
 @keyframes ffspk{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--h) / -2 - 16px)) scale(.4)}}
 .afans{margin:3px 0 0;font-size:13px;font-weight:600;color:var(--soft)}.afans:empty{display:none}
-.fnote:not([hidden]){animation:fadein .5s ease}
 
 /* Listen list dice (orange, like the list) */
 .lroll{margin-top:16px;background:linear-gradient(120deg,color-mix(in srgb,#ff8a3d 16%,var(--card)),var(--card) 70%);border:1px solid #ff8a3d55;border-radius:20px;padding:14px}
@@ -945,7 +946,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 114;
+const BUILD = 115;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1929,7 +1930,7 @@ const artistPage = () => { const v = artistOf, d = v.id ? DISC.get(String(v.id))
   <div class="chips" style="margin-top:12px">${d ? KINDS.slice(0, 3).map(([k, l]) => count(k) ? `<span class="chip">${count(k)} ${count(k) === 1 ? l.slice(0, -1) : l}</span>` : "").join("") : ""}${avg ? `<span class="chip">you: ${avg} ★ avg</span>` : ""}</div>
   <div class="sacts" style="margin-top:16px"><button class="btn ${on ? "on" : "pri"}" id="afollow" ${v.id ? "" : "disabled"}>${on ? "Following" : "Follow"}</button>
   <a class="btn" href="${esc(v.id ? "https://music.apple.com/us/artist/" + v.id : "https://music.apple.com/us/search?term=" + encodeURIComponent(name))}" target="_blank" rel="noopener">Apple Music</a></div>
-  <p class="muted fnote" id="fnote" style="margin:10px 2px 0" ${on ? "" : "hidden"}>New releases from ${esc(name)} show up in the New tab.</p>
+
   ${relHtml(name)}
   ${(() => { const seen = new Set(), mineL = [...items.map(x => x.a), ...crate, ...[...X.values()].filter(b => b.off && norm(b.artist) === norm(name))].filter(b => b && !seen.has(b.k) && seen.add(b.k)).filter(b => { const m = mine(b); return m.stars || m.saved || m.logged || m.later; }), songsL = Object.values(S.songs ?? {}).filter(x => norm(x.ar) === norm(name)).sort((x, y) => y.s - x.s || y.ts - x.ts), nMine = mineL.length + songsL.length;
     const tab = v.tab ?? "all", ol = offList(v);
@@ -2093,11 +2094,11 @@ const setFull = (on, fromDy = 0) => { const sh = $("sheet"), was = sh.classList.
   if (was === on || still.matches || !sh.animate) { sh.classList.toggle("full", on); if (!on) underPeek(); $("grab")?.setAttribute("aria-label", on ? "Shrink to half page" : "Expand to full page"); if (!on) sh.scrollTop = 0; return; }
   sh.getAnimations().forEach(a => a.cancel()); const r0 = sh.getBoundingClientRect(), cv = sh.querySelector(".sh .cv"), c0 = cv?.getBoundingClientRect();
   sh.classList.add("morph"); sh.classList.toggle("full", on); if (!on) { sh.scrollTop = 0; underPeek(); } $("grab")?.setAttribute("aria-label", on ? "Shrink to half page" : "Expand to full page");
-  const r1 = sh.getBoundingClientRect(), T = { duration: 520, easing: "cubic-bezier(.32,.72,0,1)" };
+  const r1 = sh.getBoundingClientRect(), T = on ? { duration: 720, easing: "cubic-bezier(.22,.9,.28,1)" } : { duration: 560, easing: "cubic-bezier(.32,.72,0,1)" };
   sh.animate([{ height: Math.max(120, r0.height - fromDy) + "px", maxHeight: "none", borderRadius: was ? "0px" : "24px 24px 0 0" }, { height: r1.height + "px", maxHeight: "none", borderRadius: on ? "0px" : "24px 24px 0 0" }], T).finished.then(() => sh.classList.remove("morph"), () => sh.classList.remove("morph"));
   if (cv && c0) { const c1 = cv.getBoundingClientRect(), dx = c0.left - c1.left, dy = (c0.top - r0.top) - (c1.top - r1.top), k = c0.width / Math.max(1, c1.width);
     cv.animate([{ transform: `translate(${dx}px,${dy}px) scale(${k})`, transformOrigin: "0 0" }, { transform: "none", transformOrigin: "0 0" }], T); }
-  for (const el of sh.children) if (!el.classList.contains("sh") && !el.classList.contains("grab")) el.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { ...T, duration: 420, delay: 60, fill: "backwards" });
+  for (const el of sh.children) if (!el.classList.contains("sh") && !el.classList.contains("grab")) el.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { ...T, duration: on ? 560 : 420, delay: on ? 90 : 60, fill: "backwards" });
   sh.querySelector(".sh .shx")?.animate([{ opacity: .2 }, { opacity: 1 }], { ...T, duration: 380 }); };
 // Reviews save as you type
 let revT = 0, revFor = null;
@@ -2123,7 +2124,7 @@ sheetEl.addEventListener("touchmove", e => { if (!sw) return; const dy = e.touch
     if (dx > 0 && dx > Math.abs(dy) * 1.2 && !rating && !e.target.closest?.("#rate, .trate, .tracks li.trk.open") && sheetEl.classList.contains("full") && (sw.x0 < 40 || !hScroller(e.target))) { sw.mode = "back"; sheetEl.classList.add("dragging"); sheetEl.style.boxShadow = "-12px 0 30px -10px #000"; if (underOn()) { UNDER.style.transform = "translateX(-26%)"; UNDER.style.setProperty("--dim", ".28"); } e.preventDefault(); return; }
     if (Math.abs(dx) >= Math.abs(dy)) { sw = null; return; } if (rating?.live) { sw = null; return; } sw.mode = dy < 0 && !full && sw.top ? "up" : dy > 0 && sw.top && sheetEl.scrollTop <= 0 ? "down" : "scroll"; if (sw.mode === "down") underPeek(); }
   if (sw.mode === "scroll") { const y = e.touches[0].clientY, d = y - (sw.ly ?? sw.y0), st = sheetEl.scrollTop, max = sheetEl.scrollHeight - sheetEl.clientHeight; sw.ly = y;
-    if ((d > 0 && st <= 0) || (d < 0 && st >= max - 1)) e.preventDefault(); return; }
+    if (max <= 1 || (d > 0 && st <= 0) || (d < 0 && st >= max - 1)) e.preventDefault(); return; }
   e.preventDefault(); sheetEl.classList.add("dragging");
   sheetEl.style.transform = sw.mode === "down" ? `translateY(${Math.max(0, dy)}px)` : `translateY(${Math.max(-60, dy * .35)}px)`; }, { passive: false });
 const swEnd = () => { if (!sw) return; const { mode, dy, t0 } = sw; if (mode === "back") return backEnd(sw); sw = null; sheetEl.classList.remove("dragging"); const fast = Math.abs(dy) / Math.max(1, Date.now() - t0) > .5;
@@ -2146,7 +2147,7 @@ const backEnd = g => { sw = null; sheetEl.classList.remove("dragging"); const dx
 sheetEl.addEventListener("touchend", swEnd); sheetEl.addEventListener("touchcancel", swEnd);
 // Mouse and keyboard: the handle toggles the full page
 $("scrim").addEventListener("keydown", e => { if (e.target.id === "grab" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setFull(!sheetEl.classList.contains("full")); } });
-$("scrim").addEventListener("touchmove", e => { if (!e.target.closest("#sheet")) return e.preventDefault(); if (!sw && !e.target.closest(".shelf,.hs,.fams,.kpills,textarea")) e.preventDefault(); }, { passive: false });
+$("scrim").addEventListener("touchmove", e => { if (!e.target.closest("#sheet")) return e.preventDefault(); if (!sw && !e.target.closest(".shelf,.hs,.fams,.kpills,.relrow,.car,.ashelf,.mrow,.follows,.adseg,textarea")) e.preventDefault(); }, { passive: false });
 const setMine = (a, patch) => { let x0 = null; try { if (patch.stars || patch.review) x0 = xpOf().now; } catch {} const v = { ...mine(a), ...patch }; if (!v.saved && (patch.stars || patch.later || patch.logged)) v.saved = Date.now();
   // rating an album takes it off your listen list (it keeps the XP it earned there)
   if (patch.stars && v.later) { v.laterXp = v.later; v.later = null; } for (const k of Object.keys(v)) if (v[k] == null || v[k] === false || v[k] === 0) delete v[k];
@@ -2479,7 +2480,7 @@ $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return 
   if (e.target.id === "grab" || e.target.closest("#upcue") || e.target.classList.contains("swipehint")) return setFull(!sheetEl.classList.contains("full"));
   const tl = e.target.closest(".tile[data-a], .srow[data-a]"); if (tl) { flushReview(); pushSheet(); openSheet(albumAt(tl.dataset.a), true); sheetEl.scrollTo({ top: 0, behavior: "smooth" }); return; }
   const el = e.target.closest("button"); if (!el) return;
-  if (el.id === "afollow" && artistOf?.id) { const d2 = DISC.get(String(artistOf.id)), nw = d2?.items.find(x => x.kind === "Album") ?? d2?.items[0]; toggleFollow(artistOf.id, d2?.name || artistOf.name, nw?.r.artworkUrl100); const on = !!S.follow?.[artistOf.id]; el.classList.toggle("on", on); el.classList.toggle("pri", !on); el.textContent = on ? "Following" : "Follow"; const fn = $("fnote"); if (fn) fn.hidden = !on; return; }
+  if (el.id === "afollow" && artistOf?.id) { const d2 = DISC.get(String(artistOf.id)), nw = d2?.items.find(x => x.kind === "Album") ?? d2?.items[0]; toggleFollow(artistOf.id, d2?.name || artistOf.name, nw?.r.artworkUrl100); const on = !!S.follow?.[artistOf.id]; el.classList.toggle("on", on); el.classList.toggle("pri", !on); el.textContent = on ? "Following" : "Follow"; return; }
   if (el.id === "offretry" && artistOf) { const k = String(artistOf.id || norm(artistOf.name)); delete OFF[k]; paintArtist(artistOf); return loadOff(artistOf); }
   if (el.id === "aretry" && artistOf) { artistOf.err = false; paintArtist(artistOf); return showArtist(artistOf); }
   if (el.dataset.rel) { pushSheet(); const nm = el.dataset.rel; artistOf = { name: nm, id: AID[nm] ?? null, from: null, more: {} }; swapOpen = false; setFull(true); $("sheet").innerHTML = artistPage(); sheetEl.scrollTop = 0; showArtist(artistOf); return; }
