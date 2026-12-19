@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 93 · Dec 19, 2026
+- Less like this, genre tags on For you, artist genre filters, XP next-rank wording
+
 ## Build 92 · Dec 19, 2026
 - Big 3: traced 'why we picked it' reasons, dedupe genre chips
 
