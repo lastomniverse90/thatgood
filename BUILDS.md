@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 151 · Dec 19, 2026
+- Activity nav icon: time machine clock
+
 ## Build 150 · Dec 19, 2026
 - New nav icons: record-heart For You, bell-plus New
 
