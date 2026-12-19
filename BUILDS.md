@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 110 · Dec 19, 2026
+- Tabs remember where you left them; Color sort for My Albums
+
 ## Build 109 · Dec 19, 2026
 - Small round Top 5 pin, slideable song stars, no hint text
 

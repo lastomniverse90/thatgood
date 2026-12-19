@@ -353,6 +353,9 @@ footer{color:var(--dim);font-size:13px;text-align:center;margin-top:36px}
 .sstars i.on{background:var(--star)}
 .sstars i.half{background:linear-gradient(90deg,var(--star) 50%,#ffffff24 50%)}
 .sstars.sm i{width:13px;height:13px}
+.kpill .rbw{width:11px;height:11px;border-radius:50%;flex:none;background:conic-gradient(#ff4d4d,#ffa64d,#ffe14d,#5ee07a,#4dc3ff,#7a6bff,#ff5fd1,#ff4d4d)}
+.huewait{margin:12px 0 0;font-size:13px}
+.grid.rainbow>*{animation:rise .5s var(--ease) both}
 .sstars.ssl{gap:0;user-select:none;-webkit-user-select:none}
 .ss{position:relative;display:grid;place-items:center;width:36px;height:36px;color:transparent}
 .ss svg{width:27px;height:27px;fill:currentColor;display:block;stroke:var(--star-line);stroke-width:1.4;stroke-linejoin:round}
@@ -907,7 +910,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 109;
+const BUILD = 110;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1252,11 +1255,11 @@ const laterAt = a => { const v = mine(a).later; return v === true ? 0 : v ?? 0; 
 const sortBy = (key, list) => { const k = pSorts[key], w = whenOf[key];
   const cmp = { new: (a, b) => w(b) - w(a), old: (a, b) => w(a) - w(b), az: (a, b) => a.artist.localeCompare(b.artist) || a.title.localeCompare(b.title), za: (a, b) => b.artist.localeCompare(a.artist) || a.title.localeCompare(b.title), top: (a, b) => (mine(b).stars ?? 0) - (mine(a).stars ?? 0) || b.r - a.r,
     yn: (a, b) => (+b.year || 0) - (+a.year || 0) || w(b) - w(a), yo: (a, b) => (+a.year || 9999) - (+b.year || 9999) || w(b) - w(a),
-    gen: (a, b) => gBroad(a).localeCompare(gBroad(b)) || String(a.genre).localeCompare(String(b.genre)) || a.artist.localeCompare(b.artist) }[k] ?? ((a, b) => w(b) - w(a));
+    gen: (a, b) => gBroad(a).localeCompare(gBroad(b)) || String(a.genre).localeCompare(String(b.genre)) || a.artist.localeCompare(b.artist), color: (a, b) => colKey(a) - colKey(b) || a.artist.localeCompare(b.artist) }[k] ?? ((a, b) => w(b) - w(a));
   return list.slice().sort(cmp); };
 const sortBar = (key, top = false, artists = false) => { const opts = artists ? [["new", "Newest followed"], ["old", "Oldest"], ["az", "A–Z"], ["za", "Z–A"]]
-    : [["new", "Recently added"], ["old", "First added"], ["yn", "Year: newest"], ["yo", "Year: oldest"], ["gen", "Genre"], ["az", "Artist A–Z"], ["za", "Artist Z–A"]]; if (top) opts.unshift(["top", "Top rated"]);
-  return `<div class="kpills sorts" role="group" aria-label="Sort">${opts.map(([v, l]) => `<button class="kpill" data-sort="${key}:${v}" aria-pressed="${pSorts[key] === v}">${l}</button>`).join("")}</div>`; };
+    : [["new", "Recently added"], ["old", "First added"], ["yn", "Year: newest"], ["yo", "Year: oldest"], ["gen", "Genre"], ["az", "Artist A–Z"], ["za", "Artist Z–A"]]; if (top) opts.unshift(["top", "Top rated"]); if (key === "albums") opts.splice(top ? 1 : 0, 0, ["color", "Color"]);
+  return `<div class="kpills sorts" role="group" aria-label="Sort">${opts.map(([v, l]) => `<button class="kpill${v === "color" ? " kcol" : ""}" data-sort="${key}:${v}" aria-pressed="${pSorts[key] === v}">${v === "color" ? `<i class="rbw" aria-hidden="true"></i>` : ""}${l}</button>`).join("")}</div>`; };
 // Listen list dice: can't pick what to play next? Roll, the covers spin like a slot machine and land on one.
 // Every album comes up once before any repeats
 let lPick = null, lBag = [], lJust = false;
@@ -1272,14 +1275,33 @@ const lroll = () => { const list = ALL().filter(a => mine(a).later); if (!list.l
   const waits = [55, 60, 65, 75, 85, 100, 120, 145, 175]; let i = 0;
   const step = () => { if (i < waits.length) { paint(lrollCard(list[Math.floor(Math.random() * list.length)])); setTimeout(step, waits[i++]); } else { land(); tick(); } }; step(); };
 const libAlbums = () => ALL().filter(a => mine(a).saved);
+// Sort by color: each cover's main color, read once from a tiny copy of the image and remembered
+const HUE = (() => { try { return JSON.parse(localStorage.getItem("thatgood-hues") || "{}"); } catch { return {}; } })();
+let hueBusy = null;
+const hueOfImg = img => { const c = document.createElement("canvas"); c.width = c.height = 24; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0, 24, 24); const d = x.getImageData(0, 0, 24, 24).data;
+  const bins = new Array(24).fill(0), hs = new Array(24).fill(0); let L = 0, n = 0, cw = 0;
+  for (let i = 0; i < d.length; i += 4) { const r = d[i] / 255, g = d[i + 1] / 255, b = d[i + 2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), ch = mx - mn; L += (mx + mn) / 2; n++;
+    if (ch < .14 || mx < .16) continue; let h = mx === r ? ((g - b) / ch) % 6 : mx === g ? (b - r) / ch + 2 : (r - g) / ch + 4; h = (h * 60 + 360) % 360; const w = ch * ch, k = Math.floor(h / 15) % 24; bins[k] += w; hs[k] += h * w; cw += w; }
+  L /= n; if (cw / n < .02) return [-1, Math.round(L * 100)];
+  const sc = k => bins[k] + .5 * (bins[(k + 23) % 24] + bins[(k + 1) % 24]); let best = 0; for (let k = 1; k < 24; k++) if (sc(k) > sc(best)) best = k;
+  return [Math.round(hs[best] / bins[best]), Math.round(L * 100)]; };
+const hueSrc = a => { const u = src(a); return /mzstatic\.com/.test(u) ? u.replace(/\/\d+x\d+[a-z]*\.(jpg|png|webp)/, "/100x100bb.jpg") : u; };
+const ensureHues = async list => { const todo = list.filter(a => !HUE[a.k] && a.art); let i = 0;
+  const one = a => new Promise(res => { const im = new Image(); if (!/^(covers\/|\/|data:)/.test(hueSrc(a))) im.crossOrigin = "anonymous"; const done = v => { HUE[a.k] = v; res(); };
+    im.onload = () => { try { done(hueOfImg(im)); } catch { done([-2, 50]); } }; im.onerror = () => done([-2, 50]); im.src = hueSrc(a); });
+  await Promise.all(Array.from({ length: 6 }, async () => { while (i < todo.length) await one(todo[i++]); }));
+  try { localStorage.setItem("thatgood-hues", JSON.stringify(HUE)); } catch {} };
+// Rainbow order: reds, oranges, yellows, greens, blues, purples, pinks; then whites through blacks
+const colKey = a => { const h = HUE[a.k]; if (!h || h[0] === -2) return 3000; if (h[0] < 0) return 1000 + (100 - h[1]); return (h[0] + 18) % 360; };
 const songList = () => { const k = pSorts.songs, l = Object.entries(S.songs ?? {}).map(([id, v]) => ({ id, ...v }));
   return l.sort({ top: (x, y) => y.s - x.s || y.ts - x.ts, new: (x, y) => y.ts - x.ts, old: (x, y) => x.ts - y.ts, album: (x, y) => String(x.at).localeCompare(String(y.at)) || (x.n ?? 0) - (y.n ?? 0), az: (x, y) => String(x.ar).localeCompare(String(y.ar)) || String(x.t).localeCompare(String(y.t)) }[k] ?? ((x, y) => y.s - x.s)); };
 const unrated = () => libAlbums().filter(a => !mine(a).stars).sort((a, b) => mine(b).saved - mine(a).saved);
 const libPage = () => { const back = `<button class="backlink" id="pback" style="margin-top:4px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Profile</button>`;
-  if (pView === "albums") { const list = libAlbums(), n = list.length;
+  if (pView === "albums") { const list = libAlbums(), n = list.length, wantHue = pSorts.albums === "color" && list.some(a => !HUE[a.k] && a.art);
+    if (wantHue && !hueBusy) hueBusy = ensureHues(list).then(() => { hueBusy = null; if (tabOf() === "profile" && pView === "albums" && pSorts.albums === "color") { const y = scrollY; render(); window.scrollTo(0, y); } });
     return back + `<h1 style="margin-top:6px">My Albums</h1><div class="libcount"><b>${n}</b><span>album${n === 1 ? "" : "s"} in your collection</span></div>
-    ${n ? `${sortBar("albums", true)}
-    <div class="grid" style="margin-top:18px">${sortBy("albums", list).map(a => tile(a, mine(a).stars ? "" : a.year)).join("")}</div>`
+    ${n ? `${sortBar("albums", true)}${wantHue ? `<p class="muted huewait">Reading cover colors…</p>` : ""}
+    <div class="grid${pSorts.albums === "color" && !wantHue ? " rainbow" : ""}" style="margin-top:18px">${sortBy("albums", list).map(a => tile(a, mine(a).stars ? "" : a.year)).join("")}</div>`
     : `<div class="empty" style="margin-top:18px">Nothing here yet. Albums you rate, mark as listened or add to your listen list land here on their own.</div>`}<footer>Build ${BUILD}</footer>`; }
   if (pView === "songs") { const list = songList(), n = list.length, k = pSorts.songs, opts = [["top", "Top rated"], ["new", "Recently rated"], ["old", "First rated"], ["album", "By album"], ["az", "Artist A–Z"]];
     const big = u => String(u || "").replace(/\/\d+x\d+[a-z]*\.(jpg|png|webp)/, "/200x200bb.jpg");
@@ -1927,8 +1949,9 @@ const starsRow = v => [1, 2, 3, 4, 5].map(n => `<span class="star">${STAR}<span 
 // The page behind an open album is pinned where it was, and put back exactly there on close
 let sheetY = 0;
 // the page behind an open album never moves (moving it made iPhone shift the tab bar); touches are kept inside the sheet instead
-const lockPage = () => { sheetY = scrollY; document.documentElement.classList.add("locked"); };
-const unlockPage = () => { document.documentElement.classList.remove("locked"); if (Math.abs(scrollY - sheetY) > 2) scrollTo({ top: sheetY, behavior: "instant" }); };
+let sheetHash = "";
+const lockPage = () => { sheetY = scrollY; sheetHash = location.hash; document.documentElement.classList.add("locked"); };
+const unlockPage = () => { document.documentElement.classList.remove("locked"); if (location.hash === sheetHash && Math.abs(scrollY - sheetY) > 2) scrollTo({ top: sheetY, behavior: "instant" }); };
 const openSheet = (a, full) => { if ($("sheet").dataset.closing) { closeTok++; delete $("sheet").dataset.closing; $("sheet").getAnimations().forEach(x => x.cancel()); $("scrim").getAnimations().forEach(x => x.cancel()); $("sheet").style.transition = ""; $("sheet").style.transform = ""; } sheetAt = Date.now(); if ($("scrim").hidden) { SHSTACK.length = 0; armHist(); } open = a; artistOf = null; const sh = $("sheet"); if (!full) sh.classList.remove("full"); sh.innerHTML = sheet(a); $("scrim").hidden = false; lockPage(); sh.scrollTop = 0; sh.style.transform = ""; sh.querySelector(".star")?.focus({ preventScroll: true }); };
 // Swipe-down, tapping outside and Escape glide the sheet off the bottom while the dim fades, then close
 let closeTok = 0;
@@ -2054,7 +2077,15 @@ bar.addEventListener("pointermove", e => { if (!tdrag || e.pointerId !== tdrag.i
   // slide along the bar and the page follows, switching as you pass over each tab
   tdrag.lx = e.clientX; if (b !== tdrag.over) { tdrag.over = b; clearTimeout(navT); if (b) tick(); if (b && tdrag.moved && b.dataset.tab !== tabOf()) navT = setTimeout(() => { if (tdrag && tabAt(tdrag.lx) === b && b.dataset.tab !== tabOf()) goTab(b.dataset.tab); }, 60); } });
 let navT = 0;
-const goTab = t => { pScroll = null; histArmed = false; if (!$("scrim").hidden) closeSheet(); location.replace("#" + t); };
+// Each tab remembers where you left it: its page (like My Albums), the scroll spot, and any album or artist that was open
+const TABMEM = {}; let memBack = null;
+const memSave = () => { const t = tabOf(), shown = !$("scrim").hidden && !$("sheet").dataset.closing && (open || artistOf);
+  TABMEM[t] = { tab: t, hash: location.hash.slice(1) || t, y: scrollY, pScroll, sheet: shown ? { open, artist: artistOf, full: $("sheet").classList.contains("full"), top: $("sheet").scrollTop, stack: SHSTACK.slice() } : null }; };
+const memTarget = t => { memSave(); const m = TABMEM[t]; memBack = m ?? null; pScroll = null; return m?.hash ?? t; };
+const memOpen = s => { if (s.artist) openArtist(s.artist); else if (s.open) openSheet(s.open, s.full); else return; const sh = $("sheet");
+  if (s.full && !sh.classList.contains("full")) { sh.style.transition = "none"; sh.classList.add("full"); sh.innerHTML = s.artist ? artistPage() : sheet(s.open); void sh.offsetHeight; sh.style.transition = ""; }
+  SHSTACK.push(...s.stack); sh.scrollTop = s.top; requestAnimationFrame(() => { sh.scrollTop = s.top; }); };
+const goTab = t => { const h = memTarget(t); histArmed = false; if (!$("scrim").hidden) closeSheet(); location.replace("#" + h); };
 // Like the Dock: icons near your finger swell and lift, the nearest most, and spring back with a little overshoot when you let go.
 // A soft sheen follows your finger across the glass
 const TBTN = [...document.querySelectorAll(".tab")], MAG = TBTN.map(() => ({ m: 0, v: 0, t: 0 })); let magRaf = 0, magHeld = false;
@@ -2073,7 +2104,7 @@ const bounceTab = b => { const i = b.querySelector("svg"); if (!i?.animate || st
 const dropLens = e => { if (!tdrag || e.pointerId !== tdrag.id) return; clearTimeout(navT); const moved = tdrag.moved; tdrag = null; bar.classList.remove("press"); magnify(null); document.querySelectorAll(".tab.over").forEach(t => t.classList.remove("over"));
   const b = e.type === "pointerup" ? tabAt(e.clientX) : null;
   if (b) { skipTab = true; setTimeout(() => skipTab = false, 400); if (!moved) bounceTab(b);
-    if (b.dataset.tab !== tabOf()) { location.hash = b.dataset.tab; return; }
+    if (b.dataset.tab !== tabOf()) { const h = memTarget(b.dataset.tab); location.hash = h; return; }
     if (!moved) retap(); }
   moveLens("release"); };
 bar.addEventListener("touchend", () => tick(), { passive: true }); bar.addEventListener("pointerup", dropLens); bar.addEventListener("pointercancel", dropLens);
@@ -2083,7 +2114,7 @@ const retap = () => { const t = tabOf(); if (!$("scrim").hidden) closeSheet();
   if (t === "search") { q = ""; sG = null; sSub = null; sOpen.clear(); sLim = 90; sRes = null; sBusy = false; clearTimeout(sT); }
   if (t === "new") { fq = ""; fRes = null; fBusy = false; clearTimeout(fT); newKind = "all"; aGen = null; aBig = false; if (newView()) { artList = null; location.hash = "new"; return; } }
   if (t === "home") { look = null; calOpen = false; }
-  if (t === "profile" && pView) { if (!$("scrim").hidden) closeSheet(); return leaveView(); }
+  if (t === "profile" && pView) { if (!$("scrim").hidden) closeSheet(); pScroll = null; return leaveView(); }
   if (t === "for-you") { fyGenre = "all"; fyNiche = false; fyTopG = null; fySort = "match"; }
   render(); glideTop(); };
 // Back to the top with a glide instead of a jump: quick to get going, easing in to land, a touch stops it where it is
@@ -2106,8 +2137,9 @@ const render = () => { if (drag?.moved) { renderLater = true; return; } const t 
   const img = document.querySelector("#hero img"); if (img) { const tint = () => { try { const c = document.createElement("canvas"); c.width = c.height = 8; const x = c.getContext("2d"); x.drawImage(img, 0, 0, 8, 8);
       const p = x.getImageData(0, 0, 8, 8).data; let r = 0, g = 0, b = 0; for (let i = 0; i < p.length; i += 4) { r += p[i]; g += p[i + 1]; b += p[i + 2]; }
       $("hero").style.setProperty("--hero", `rgb(${r / 64 | 0},${g / 64 | 0},${b / 64 | 0})`); } catch {} }; img.complete ? tint() : img.addEventListener("load", tint, { once: true }); } };
-addEventListener("hashchange", () => { artKeep.clear(); artList = null; histArmed = false; if (!$("scrim").hidden) closeSheet(); pView = viewOf(); if (!pView) pPushed = false; window.scrollTo(0, 0); render(); if (tabOf() === "profile" && !pView && pScroll != null) { window.scrollTo(0, pScroll); pScroll = null; } else if (tabOf() !== "profile") pScroll = null; const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; });
-document.querySelector(".tabs").addEventListener("click", e => { if (skipTab) return; const b = e.target.closest(".tab"); if (b) { if (tabOf() === b.dataset.tab) retap(); else { pScroll = null; location.hash = b.dataset.tab; } } });
+addEventListener("hashchange", () => { artKeep.clear(); artList = null; histArmed = false; if (!$("scrim").hidden) closeSheet(); pView = viewOf(); if (!pView) pPushed = false; window.scrollTo(0, 0); render(); if (tabOf() === "profile" && !pView && pScroll != null) { window.scrollTo(0, pScroll); pScroll = null; } else if (tabOf() !== "profile") pScroll = null;
+  if (memBack && memBack.tab === tabOf() && location.hash.slice(1) === memBack.hash) { const m = memBack; memBack = null; pScroll = m.pScroll; window.scrollTo(0, m.y); requestAnimationFrame(() => window.scrollTo(0, m.y)); if (m.sheet) memOpen(m.sheet); } else memBack = null; const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; });
+document.querySelector(".tabs").addEventListener("click", e => { if (skipTab) return; const b = e.target.closest(".tab"); if (b) { if (tabOf() === b.dataset.tab) retap(); else location.hash = memTarget(b.dataset.tab); } });
 let editing = false, noClick = false, drag = null, typeT = 0;
 $("view").addEventListener("click", e => {
   if (noClick) { noClick = false; e.preventDefault(); return; }
