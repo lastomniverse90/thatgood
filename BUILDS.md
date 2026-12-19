@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 88 · Dec 19, 2026
+- Top 5 badge redesign: TOP 5 | No. N metallic
+
 ## Build 87 · Dec 19, 2026
 - Top 5 rank badge on album page; remove Move up/down
 
