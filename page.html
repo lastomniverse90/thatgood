@@ -661,7 +661,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .acard small{margin-top:3px;font-size:11.5px;line-height:1.25;color:var(--dim);height:2.5em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .fpill{margin-top:10px;min-height:30px;padding:0 14px;border-radius:999px;font-weight:700;font-size:13px;background:var(--ink);color:var(--bg);transition:transform .15s,background .2s,color .2s}
 .fpill.on{background:var(--tint);color:var(--ink)}.fpill:active,.fbtn:active{transform:scale(.94)}
-.arank{width:22px;flex:none;text-align:center;font-weight:800;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+.arank{width:34px;flex:none;text-align:center;font-weight:800;font-size:12.5px;letter-spacing:-.02em;color:var(--dim);font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){#splash{animation:spFade .35s ease .45s forwards}.spl,.spt,.spt svg,.spr{animation:none}.spr{display:none}@keyframes spFade{to{opacity:0}}}
 @media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
 
@@ -845,7 +845,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 94;
+const BUILD = 95;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1322,7 +1322,7 @@ const restoreBackup = async () => { const j = bkPending; bkPending = null; if (!
 // ---------- XP and ranks ----------
 // Worked out from what's in your crate, so it survives backups and restores, and taking something back takes its XP back too.
 // Daily limits keep it about steady digging over time, not one big binge.
-const XPV = { rate: 500, review: 500, later: 50, listened: 50, follow: 100, day: 250, away: 250 };
+const XPV = { rate: 350, review: 500, later: 50, listened: 50, follow: 100, day: 250, away: 250 };
 XPV.rateMax = Math.round(XPV.rate / 3); XPV.reviewMax = Math.round(XPV.review / 3);
 const TIERS = [["Bronze", "I", 0], ["Bronze", "II", 2500], ["Bronze", "III", 5500], ["Silver", "I", 10000], ["Silver", "II", 15000], ["Silver", "III", 22000], ["Gold", "I", 40000], ["Gold", "II", 60000], ["Gold", "III", 85000], ["Platinum", "I", 120000], ["Platinum", "II", 160000], ["Platinum", "III", 210000], ["Ultra", "", 300000]];
 const TIER_TIME = { Bronze: "Day one", Silver: "About a week", Gold: "About a month", Platinum: "About 3 months", Ultra: "About 6 months" };
@@ -1387,16 +1387,16 @@ const rankCard = () => { const r = xpOf(), lo = r.t[2], f = r.next ? Math.min(1,
     <span class="rkxp"><b>${fmtXp(r.xp)} XP</b>${r.next ? ` · ${fmtXp(r.next[2] - r.xp)} to ${tierName(r.next)}` : " · top rank"}</span></div></div>`; };
 const rankLine = r => { const lo = r.t[2], f = r.next ? Math.min(1, (r.xp - lo) / (r.next[2] - lo)) : 1, k = r.t[0].toLowerCase(), maxR = (r.now.rate ?? 0) >= 5, maxV = (r.now.rev ?? 0) >= 3;
   return `<div class="rkline t-${k}"><button class="rkchip t-${k}" data-xp aria-label="Rank: ${tierName(r.t)}. How XP and ranks work">${rankBadge(r.t)}<span>${tierName(r.t)}</span></button><div class="rkmid"><span class="rkt"><b>${fmtXp(r.xp)} XP</b>${r.next ? ` · ${fmtXp(r.next[2] - r.xp)} to ${tierName(r.next)}` : " · top rank"}</span><span class="rkmini" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(f * 100)}" aria-label="Progress to next rank"><i style="width:${(f * 100).toFixed(1)}%"></i></span></div><button class="rkq" data-xp aria-label="How XP and ranks work">?</button></div>
-  ${maxR || maxV ? `<p class="rkmax">Daily max reached: ${maxR && maxV ? "ratings and reviews" : maxR ? "ratings" : "reviews"} earn ⅓ XP (${XPV.rateMax}) until midnight</p>` : ""}${r.p.run ? `<p class="rklost" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span><b>−${fmtXp(r.p.run * XPV.away)} XP</b> after ${r.p.run} day${r.p.run === 1 ? "" : "s"} away. Log or rate an album to prevent further XP loss.</span></p>` : ""}`; };
+  ${maxR || maxV ? `<p class="rkmax">Daily max reached: ${maxR && maxV ? "ratings and reviews" : maxR ? "ratings" : "reviews"} earn ⅓ XP (${maxR && maxV ? `${XPV.rateMax} / ${XPV.reviewMax}` : maxR ? XPV.rateMax : XPV.reviewMax}) until midnight</p>` : ""}${r.p.run ? `<p class="rklost" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span><b>−${fmtXp(r.p.run * XPV.away)} XP</b> after ${r.p.run} day${r.p.run === 1 ? "" : "s"} away. Log or rate an album to prevent further XP loss.</span></p>` : ""}`; };
 const xpHelpHtml = () => { const r = xpOf(), pl = (n, one, many = one + "s") => `${fmtXp(n)} ${n === 1 ? one : many}`;
   const row = (l, v, n, xp) => `<li><span>${l}</span><b>${v}</b><small>${n} · ${fmtXp(xp)} XP</small></li>`;
   return `<div class="xph"><span class="xpgrab" aria-hidden="true"></span><div class="xphh"><b>XP & ranks</b><button class="xpx" data-xpx aria-label="Close">✕</button></div>
   <p class="xpme">${rankBadge(r.t)}<span><b>${tierName(r.t)}</b> · ${fmtXp(r.xp)} XP${r.next ? `<br><small>${fmtXp(r.next[2] - r.xp)} XP to ${tierName(r.next)}</small>` : ""}</span></p>
   ${r.next ? (() => { const need = r.next[2] - r.xp, n = v => Math.max(1, Math.ceil(need / v)); return `<h3>To reach ${tierName(r.next)}</h3><p class="xpneed"><b>${fmtXp(need)} XP</b> to go. That's about:</p><ul class="xpgo"><li><b>${fmtXp(n(XPV.rate))}</b><span>album${n(XPV.rate) === 1 ? "" : "s"} rated</span></li><li class="xpor" aria-hidden="true">or</li><li><b>${fmtXp(n(XPV.review))}</b><span>review${n(XPV.review) === 1 ? "" : "s"} written</span></li></ul>`; })() : ""}
-  <h3>Today</h3><ul class="xptoday"><li class="${(r.now.rate ?? 0) >= 5 ? "max" : ""}"><span>Full-XP ratings</span><b>${Math.min(5, r.now.rate ?? 0)} / 5</b></li><li class="${(r.now.rev ?? 0) >= 3 ? "max" : ""}"><span>Full-XP reviews</span><b>${Math.min(3, r.now.rev ?? 0)} / 3</b></li></ul>${(r.now.rate ?? 0) >= 5 || (r.now.rev ?? 0) >= 3 ? `<p class="xpmaxn">Daily max reached. Anything past it earns ⅓ XP (${XPV.rateMax}) until midnight.</p>` : ""}
-  <h3>Earn</h3><ul class="xpl">${row("Rate an album", "+500", pl(r.c.rate, "album rated", "albums rated"), r.p.rate)}${row("Write a review", "+500", pl(r.c.review, "review"), r.p.review)}${row("Add to listen list", "+50", pl(r.c.later, "album added", "albums added"), r.p.later)}${row("Mark as listened", "+50", pl(r.c.listened, "album logged", "albums logged"), r.p.listened)}${row("Follow an artist", "+100", pl(r.c.follow, "artist followed", "artists followed"), r.p.follow)}${row("Active day bonus", "+250", pl(r.c.days, "active day"), r.p.days)}</ul>
+  <h3>Today</h3><ul class="xptoday"><li class="${(r.now.rate ?? 0) >= 5 ? "max" : ""}"><span>Full-XP ratings</span><b>${Math.min(5, r.now.rate ?? 0)} / 5</b></li><li class="${(r.now.rev ?? 0) >= 3 ? "max" : ""}"><span>Full-XP reviews</span><b>${Math.min(3, r.now.rev ?? 0)} / 3</b></li></ul>${(r.now.rate ?? 0) >= 5 || (r.now.rev ?? 0) >= 3 ? `<p class="xpmaxn">Daily max reached. Anything past it earns ⅓ XP (${XPV.rateMax} a rating, ${XPV.reviewMax} a review) until midnight.</p>` : ""}
+  <h3>Earn</h3><ul class="xpl">${row("Rate an album", "+" + XPV.rate, pl(r.c.rate, "album rated", "albums rated"), r.p.rate)}${row("Write a review", "+" + XPV.review, pl(r.c.review, "review"), r.p.review)}${row("Add to listen list", "+50", pl(r.c.later, "album added", "albums added"), r.p.later)}${row("Mark as listened", "+50", pl(r.c.listened, "album logged", "albums logged"), r.p.listened)}${row("Follow an artist", "+100", pl(r.c.follow, "artist followed", "artists followed"), r.p.follow)}${row("Active day bonus", "+250", pl(r.c.days, "active day"), r.p.days)}</ul>
   <h3>Lose</h3><ul class="xpl"><li class="neg"><span>Each day with no activity</span><b>−250</b><small>${r.p.away ? `${pl(r.p.away, "day")} missed · −${fmtXp(r.p.awayXp)} XP` : "No days missed"}</small></li></ul>
-  <h3>Good to know</h3><ul class="xpn"><li>Full XP for your first 5 ratings and 3 reviews a day, then ⅓ XP (${XPV.rateMax}) each. Reviews need at least 20 characters.</li><li>Undoing an action takes back the XP it earned.</li></ul>
+  <h3>Good to know</h3><ul class="xpn"><li>Full XP for your first 5 ratings and 3 reviews a day, then ⅓ XP each (${XPV.rateMax} a rating, ${XPV.reviewMax} a review). Reviews need at least 20 characters.</li><li>Undoing an action takes back the XP it earned.</li></ul>
   <h3>Ranks</h3><ol class="xpr">${TIERS.map((t, i) => `<li class="t-${t[0].toLowerCase()} ${i === r.i ? "cur" : i < r.i ? "done" : ""}">${rankBadge(t)}<span>${tierName(t)}${t[1] === "I" || t[0] === "Ultra" ? `<small>${TIER_TIME[t[0]]}</small>` : ""}</span><b>${fmtXp(t[2])}</b></li>`).join("")}</ol></div>`; };
 const xpHelp = () => { let d = $("xpdlg"); if (!d) { d = document.createElement("dialog"); d.id = "xpdlg"; d.setAttribute("aria-label", "XP and ranks"); document.body.append(d);
     d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-xpx]")) xpClose(); }); d.addEventListener("cancel", e => { e.preventDefault(); xpClose(); });
@@ -1976,7 +1976,7 @@ addEventListener("resize", () => { lensX = null; moveLens(); });
 // Tapping the tab you're on starts it over: any open album or artist page closes, New and Search clear their searches, and the page goes back to the top
 const retap = () => { const t = tabOf(); if (!$("scrim").hidden) closeSheet();
   if (t === "search") { q = ""; sG = null; sSub = null; sOpen.clear(); sLim = 90; sRes = null; sBusy = false; clearTimeout(sT); }
-  if (t === "new") { fq = ""; fRes = null; fBusy = false; clearTimeout(fT); newKind = "all"; }
+  if (t === "new") { fq = ""; fRes = null; fBusy = false; clearTimeout(fT); newKind = "all"; aGen = null; aBig = false; if (newView()) { artList = null; location.hash = "new"; return; } }
   if (t === "home") { look = null; calOpen = false; }
   if (t === "profile" && pView) { if (!$("scrim").hidden) closeSheet(); return leaveView(); }
   if (t === "for-you") { fyGenre = "all"; fyNiche = false; fyTopG = null; fySort = "match"; }

@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 95 · Dec 19, 2026
+- Rating XP 350, New re-tap leaves artist lists, 4-digit rank spacing
+
 ## Build 94 · Dec 19, 2026
 - Fix pick reasons and listen list dice replay, year and genre sorts, broad genre tags, black Following button
 
