@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 141 · Dec 19, 2026
+- Current obsession on your profile, settings gear on avatar
+
 ## Build 140 · Dec 19, 2026
 - Color sort flips direction with an arrow
 

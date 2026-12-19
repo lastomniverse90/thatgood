@@ -68,6 +68,55 @@ html.lkfade,html.lkfade *{transition:background-color .45s ease,color .45s ease,
 @media(prefers-reduced-motion:reduce){.hcard.tap .hq::after{animation:none}}
 .cdir{width:13px;height:13px;margin-left:5px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.34,1.3,.5,1);vertical-align:-2px}
 .cdir.rev{transform:rotate(180deg)}
+.avw{position:relative;flex:none}
+.gear{position:absolute;right:-4px;bottom:-2px;z-index:2;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:var(--card);box-shadow:0 0 0 3px var(--bg),inset 0 0 0 1px var(--line);color:var(--soft);cursor:pointer;transition:transform .5s cubic-bezier(.34,1.3,.5,1),color .2s}
+.gear svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.gear:active{transform:rotate(60deg) scale(.9);color:var(--ink)}
+.obs{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;width:84px;padding:0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;transition:transform .3s var(--ease)}
+.obs:active{transform:scale(.94)}
+.obsl{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ff9a4f;line-height:1.15;text-align:center}
+.obsl svg{width:11px;height:11px;fill:currentColor;stroke:none}
+.obs.none .obsl{color:var(--dim);font-size:9px}
+.obsc{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:12px;overflow:hidden;background:var(--tint);box-shadow:0 0 0 1.5px #ff9a4f,0 6px 18px -8px #ff7a2a}
+.obsc img{width:100%;height:100%;object-fit:cover}
+.obsc i{font-style:normal;color:var(--dim);font-size:20px}
+.obs.none .obsc{background:none;box-shadow:inset 0 0 0 1.5px var(--line);border:1.5px dashed var(--line);box-sizing:border-box}
+.obs.none .obsc svg{width:20px;height:20px;fill:none;stroke:var(--dim);stroke-width:2.2;stroke-linecap:round}
+.obstag{position:absolute;left:50%;bottom:3px;transform:translateX(-50%);padding:1px 6px;border-radius:999px;background:#000c;color:#fff;font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.obst{max-width:84px;font-size:11.5px;font-weight:700;line-height:1.2;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.obs.pop .obsc{animation:obsPop .6s cubic-bezier(.34,1.5,.5,1)}
+@keyframes obsPop{0%{transform:scale(.6);opacity:.3}100%{transform:none;opacity:1}}
+.obsb{position:relative;flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;color:var(--soft);background:radial-gradient(circle at 35% 25%,#1a1a1d,#0a0a0b 70%);border:1px solid #ffffff2b;transition:transform .2s var(--ease),color .25s,border-color .25s,box-shadow .25s;cursor:pointer}
+.obsb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.obsb.on{color:#ff9a4f;border-color:#ff8a3d;box-shadow:0 0 0 3px #ff8a3d1c,0 0 14px -5px #ff8a3daa}
+.obsb.on svg{fill:#ff9a4f55}
+.obsb:active{transform:scale(.9)}
+.obsb.burst svg{animation:obsPop .55s cubic-bezier(.34,1.6,.5,1)}
+.tobsrow{list-style:none;display:flex;justify-content:center;padding:0 0 12px;animation:trin .35s var(--ease) both}
+.tobs{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--soft);font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.tobs svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.tobs.on{color:#ff9a4f;border-color:#ff8a3d88;background:#ff8a3d14}
+.tobs.on svg{fill:#ff9a4f55}
+.obnow{display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px #ff8a3d55}
+.obnow img,.obnow>i{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;display:grid;place-items:center;background:var(--tint);font-style:normal}
+.obnow div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.obnow .obstag{position:static;transform:none;align-self:flex-start;background:#ff8a3d22;color:#ffad66}
+.obnow b{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.obnow small{color:var(--soft);font-size:13px}
+.obact{display:flex;gap:8px;margin:10px 0 4px}
+.obact .btn{flex:1}
+.obseg{display:flex;gap:4px;margin:16px 0 10px;padding:4px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.obseg button{flex:1;min-height:34px;border:0;border-radius:999px;background:none;color:var(--soft);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .25s,color .25s}
+.obseg button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.obsq{margin:0 0 6px}
+.obr{display:flex;align-items:center;gap:12px;width:100%;padding:9px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.obr img,.obr>i{width:46px;height:46px;border-radius:9px;object-fit:cover;flex:none;display:grid;place-items:center;background:var(--tint);font-style:normal}
+.obr span{display:flex;flex-direction:column;min-width:0;flex:1}
+.obr b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.obr small{color:var(--dim);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.obr>svg{width:18px;height:18px;flex:none;fill:#ff9a4f55;stroke:#ff9a4f;stroke-width:2}
+.obr.on b{color:#ffad66}
+.obe{color:var(--dim);font-size:13.5px;line-height:1.45;margin:14px 2px}
 .cwheel{flex:none;width:34px;height:34px;border-radius:50%;border:0;padding:0;background:conic-gradient(#ff5f6d,#ffb070,#ffe45c,#7fe3a6,#8ccfff,#9a8cff,#ff9fcf,#ff5f6d);position:relative;box-shadow:0 0 0 1px var(--line);transition:transform .35s var(--ease)}
 .cwheel::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--acc)}
 .cwheel:active{transform:scale(.9) rotate(-30deg)}
@@ -1206,7 +1255,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 140;
+const BUILD = 141;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2018,8 +2067,8 @@ const profile = () => { if (pView) return libPage(); const rated = ALL().filter(
   if (pTab === "later") body = later.length ? `<div class="grid">${sortBy("later", later).map(a => tile(a)).join("")}</div>` : `<div class="empty">Your listen list is empty. Tap <b>Listen list</b> on any album to save it here.</div>`;
   const P = S.profile, pic = P.photo ? "/_blob/" + encodeURIComponent(P.photo) : P.local;
   const RK = xpOf(), rk = RK.t[0].toLowerCase();
-  return `<div class="me"><div class="avr t-${rk}${RK.p.run ? " lost" : ""}"><div class="av" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div></div><div style="flex:1;min-width:0"><div class="pnrow"><h1 style="margin:0">${esc(P.name || "Your crate")}</h1></div><p class="sub since">Digging since,<b>${esc(sayDay(S.start, { month: "long", day: "numeric", year: "numeric" }))}</b></p></div>
-  <button class="btn" id="editp" style="min-height:40px;padding:0 16px;font-size:15px">${editing ? "Done" : "Edit"}</button></div>
+  return `<div class="me"><div class="avw"><div class="avr t-${rk}${RK.p.run ? " lost" : ""}"><div class="av" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div></div>${editing ? "" : `<button class="gear" id="editp" aria-label="Edit profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>`}</div><div style="flex:1;min-width:0"><div class="pnrow"><h1 style="margin:0">${esc(P.name || "Your crate")}</h1></div><p class="sub since">Digging since,<b>${esc(sayDay(S.start, { month: "long", day: "numeric", year: "numeric" }))}</b></p></div>
+  ${editing ? `<button class="btn" id="editp" style="min-height:40px;padding:0 16px;font-size:15px">Done</button>` : obsChip()}</div>
   ${P.bio && !editing ? `<p class="bio">${esc(P.bio)}</p>` : ""}
   ${editing ? "" : rankLine(RK)}
   ${editing ? "" : `<button class="tastebtn" id="tastebtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span><b>Your taste</b><small>All-time stats · influence it</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>`}
@@ -2455,7 +2504,7 @@ const TRK = new Map(), TRKP = new Set();
 const trackHtml = a => { const t = TRK.get(a.k); if (!t) return `<li class="muted">Loading tracks…</li>`; if (t === "err") return `<li class="muted">Couldn't load the tracklist.</li>`; if (!t.length) return `<li class="muted">${a.off ? "No tracklist on MusicBrainz yet." : "No tracklist on Apple Music."}</li>`;
   const multi = new Set(t.map(x => x.discNumber)).size > 1, mmss = ms => ms ? Math.floor(ms / 6e4) + ":" + String(Math.round(ms / 1e3) % 60).padStart(2, "0") : "", nr = t.filter(x => songOf(x.trackId)).length;
   return (nr ? "" : `<li class="thint">Tap a song to rate it</li>`) + t.map(x => { const id = String(x.trackId), sv = songOf(id)?.s, op = TOPEN === id;
-    return `<li class="trk${op ? " open" : ""}${sv ? " rated" : ""}" data-tid="${id}"><span class="tn">${multi ? x.discNumber + "." : ""}${x.trackNumber}</span><span class="tt">${esc(x.trackName)}</span><span class="tr">${sv ? `<b>★</b>${sv}` : ""}</span><span class="td">${mmss(x.trackTimeMillis)}</span></li>${op ? `<li class="trate" data-tid="${id}">${sStars(sv ?? 0)}</li>` : ""}`; }).join("")
+    return `<li class="trk${op ? " open" : ""}${sv ? " rated" : ""}" data-tid="${id}"><span class="tn">${multi ? x.discNumber + "." : ""}${x.trackNumber}</span><span class="tt">${esc(x.trackName)}</span><span class="tr">${sv ? `<b>★</b>${sv}` : ""}</span><span class="td">${mmss(x.trackTimeMillis)}</span></li>${op ? `<li class="trate" data-tid="${id}">${sStars(sv ?? 0)}</li><li class="tobsrow"><button class="tobs${S.obs?.kind === "song" && S.obs.id === id ? " on" : ""}" data-tobs="${id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>${S.obs?.kind === "song" && S.obs.id === id ? "Your current obsession" : "Make it your current obsession"}</button></li>` : ""}`; }).join("")
     + `<li class="ttot"><span></span><span>${t.length} track${t.length === 1 ? "" : "s"} · ${Math.round(t.reduce((s, x) => s + (x.trackTimeMillis || 0), 0) / 6e4)} min${nr ? ` · ${nr} rated` : ""}</span><span></span><span></span></li>`; };
 // Song ratings: S.songs[trackId] = { s, t, ar, ak, at, art, n, on, ts }
 S.songs ??= {};
@@ -2522,7 +2571,7 @@ const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queue
   return `<div class="grab" id="grab" role="button" tabindex="0" aria-label="${$("sheet").classList.contains("full") ? "Shrink to half page" : "Expand to full page"}"></div><button class="upcue" id="upcue" aria-label="Open the full page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><span class="swipehint">Swipe up for the full page</span><div class="sh">${topBadge(cover(a, "", true), a)}<div class="shx"><p class="ht" style="font-size:24px">${esc(a.title)}</p><button class="artistlink" id="artist" aria-label="More by ${esc(a.artist)}"><span class="av xs" data-pic="${esc(a.artist)}"></span>${esc(a.artist)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>${sheetWhy?.k === a.k ? `<p class="shwhy">${esc(sheetWhy.t)}</p>` : ""}</div></div>
   <div class="stars" id="rate" role="slider" tabindex="0" aria-label="Your rating" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${m.stars ?? 0}" aria-valuetext="${m.stars ? m.stars + " stars" : "Not rated"}">${starsRow(m.stars ?? 0)}</div>
   <p class="muted" id="ratehint">${m.stars ? starIcons(m.stars) + " · " + m.stars + (m.stars === 1 ? " star" : " stars") : "Tap or slide · this will affect your taste profile"}</p>
-  <div class="llrow"><button class="ll ${m.later ? "on" : ""}" id="later" aria-pressed="${!!m.later}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>${m.later ? "On your listen list" : "Add to listen list"}</span></button><a class="amhalf" href="${esc(a.link || "https://music.apple.com/us/search?term=" + encodeURIComponent(a.artist + " " + a.title))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>${a.off ? "Find it" : "Apple Music"}</a>${(() => { const n = S.top.indexOf(a.k) + 1; return `<button class="pinc${n ? " on" : ""}${swapOpen ? " swap" : ""}" id="pin" aria-pressed="${!!n}" aria-label="${n ? `Pinned to your top 5, No. ${n}. Tap to unpin` : S.top.length >= 5 ? "Swap into your top 5" : "Pin to your top 5"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>${n ? `<i>${n}</i>` : ""}</button>`; })()}</div>
+  <div class="llrow"><button class="ll ${m.later ? "on" : ""}" id="later" aria-pressed="${!!m.later}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>${m.later ? "On your listen list" : "Add to listen list"}</span></button><a class="amhalf" href="${esc(a.link || "https://music.apple.com/us/search?term=" + encodeURIComponent(a.artist + " " + a.title))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>${a.off ? "Find it" : "Apple Music"}</a>${(() => { const on = S.obs?.kind === "album" && S.obs.k === a.k; return `<button class="obsb${on ? " on" : ""}" id="obsb" aria-pressed="${on}" aria-label="${on ? "Your current obsession. Tap to clear" : "Make this your current obsession"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></button>`; })()}${(() => { const n = S.top.indexOf(a.k) + 1; return `<button class="pinc${n ? " on" : ""}${swapOpen ? " swap" : ""}" id="pin" aria-pressed="${!!n}" aria-label="${n ? `Pinned to your top 5, No. ${n}. Tap to unpin` : S.top.length >= 5 ? "Swap into your top 5" : "Pin to your top 5"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>${n ? `<i>${n}</i>` : ""}</button>`; })()}</div>
   ${m.saved && tabOf() === "profile" && (pView === "albums" || pView === "unrated") && !SHSTACK.length ? `<button class="libout" id="libout" aria-label="Delete from My Albums"><span class="lotc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg></span>Delete from My Albums</button>` : ""}
   <div class="logrow"><button class="logmini nope ${S.nope?.[a.k] ? "on" : ""}" id="nope" aria-pressed="${!!S.nope?.[a.k]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2M9 18.1 10 14H4.2a2 2 0 0 1-1.9-2.6l2.3-7A2 2 0 0 1 6.5 3H17v11l-3.9 7.8a1.6 1.6 0 0 1-3-1z"/></svg>${S.nope?.[a.k] ? "Suggesting less like this" : "Less like this"}</button><button class="logmini ${m.logged ? "on" : ""}" id="log" aria-pressed="${!!m.logged}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>${m.logged ? "Listened " + esc(sayDay(dayOf(new Date(m.logged)), { month: "short", day: "numeric" })) : "Mark as listened"}</button></div>
   <div class="sacts">
@@ -2657,6 +2706,54 @@ const lookOpen = btn => { if ($("lookpop")) return lookClose(); const p = docume
     const k = b.dataset.lkb ? "base" : "acc"; setLook(k, b.dataset.lkb || b.dataset.lka); b.parentNode.querySelectorAll("button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); }); };
 addEventListener("hashchange", () => lookClose());
 document.addEventListener("click", e => { const w = e.target.closest("#cwheel"); if (w) { e.stopPropagation(); lookOpen(w); } }, true);
+// ---------- Current obsession: one album or song pinned beside your name ----------
+const OBF = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`;
+const obsInfo = (o = S.obs) => { if (!o) return null; if (o.kind === "album") { const a = albumByK(o.k); return a ? { kind: "album", title: a.title, sub: a.artist, img: a.art ? src(a) : "", a } : null; }
+  const a = albumByK(o.ak); return { kind: "song", title: o.t, sub: o.ar, img: o.art ? o.art.replace(/100x100/, "200x200") : a?.art ? src(a) : "", a }; };
+const obsChip = () => { const o = obsInfo();
+  return o ? `<button class="obs" id="obs" aria-label="Current obsession: ${o.kind}, ${esc(o.title)} by ${esc(o.sub)}"><span class="obsl">${OBF}Obsessed</span><span class="obsc">${o.img ? `<img src="${esc(o.img)}" alt="">` : `<i>♪</i>`}<em class="obstag">${o.kind === "album" ? "Album" : "Song"}</em></span><b class="obst">${esc(o.title)}</b></button>`
+    : `<button class="obs none" id="obs" aria-label="Pick your current obsession"><span class="obsc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="obsl">Current<br>obsession</span></button>`; };
+const OB = { kind: "album", q: "" };
+const obsSet = o => { if (o) S.obs = { ...o, at0: Date.now() }; else delete S.obs; keep(); saveMeta(); tick?.();
+  if (tabOf() === "profile" && !viewOf()) { const y = scrollY; render(); scrollTo(0, y); $("obs")?.classList.add("pop"); } };
+const obsRows = () => { const q = OB.q.trim().toLowerCase(), cur = S.obs;
+  if (OB.kind === "song") { const l = Object.entries(S.songs ?? {}).map(([id, v]) => ({ id, ...v })).filter(v => !q || `${v.t} ${v.ar} ${v.at}`.toLowerCase().includes(q)).sort((x, y) => (y.ts ?? 0) - (x.ts ?? 0)).slice(0, 60);
+    return l.length ? l.map(v => { const a = albumByK(v.ak), img = v.art || (a?.art ? src(a) : ""), on = cur?.kind === "song" && cur.id === v.id;
+      return `<button class="obr${on ? " on" : ""}" data-obset="s:${esc(v.id)}">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : `<i>♪</i>`}<span><b>${esc(v.t)}</b><small>${esc(v.ar)} · ${esc(v.at)}</small></span>${on ? OBF : ""}</button>`; }).join("")
+      : `<p class="obe">${q ? "No rated songs match." : "Songs you rate show up here. Open any album, tap a song in its tracklist, and rate it, or tap <b>Make it your current obsession</b> right there."}</p>`; }
+  const mineL = ALL().filter(a => { const m = mine(a); return m.stars || m.saved || m.later; }).sort((x, y) => (mine(y).logged ?? mine(y).saved ?? 0) - (mine(x).logged ?? mine(x).saved ?? 0));
+  const l = q ? [...new Set([...mineL.filter(a => hay(a).includes(q)), ...A.filter(a => hay(a).includes(q)).sort((x, y) => y.r - x.r)])].slice(0, 60) : mineL.slice(0, 60);
+  return l.length ? l.map(a => { const on = cur?.kind === "album" && cur.k === a.k; return `<button class="obr${on ? " on" : ""}" data-obset="a:${esc(a.k)}">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy">` : `<i>♪</i>`}<span><b>${esc(a.title)}</b><small>${esc(a.artist)}${mine(a).stars ? " · " + "★".repeat(Math.floor(mine(a).stars)) : ""}</small></span>${on ? OBF : ""}</button>`; }).join("")
+    : `<p class="obe">${q ? "Nothing matches." : "Search any album to pick it."}</p>`; };
+const obsHtml = () => { const o = obsInfo();
+  return `<div class="tcard"><div class="thead"><span style="width:36px"></span><b class="txh">Current obsession</b><button class="tib" data-obact="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="tbody">${o ? `<div class="obnow">${o.img ? `<img src="${esc(o.img)}" alt="">` : `<i>♪</i>`}<div><em class="obstag">${o.kind === "album" ? "Album" : "Song"}</em><b>${esc(o.title)}</b><small>${esc(o.sub)}</small></div></div>
+    <div class="obact"><button class="btn pri" data-obact="open">Open</button><button class="btn" data-obact="clear">Clear</button></div>` : `<p class="obe" style="margin-top:4px">Pin the album or song you can't stop playing. It shows next to your name.</p>`}
+  <div class="obseg" role="tablist"><button role="tab" data-obk="album" aria-selected="${OB.kind === "album"}">Album</button><button role="tab" data-obk="song" aria-selected="${OB.kind === "song"}">Song</button></div>
+  <label class="search obsq"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="obq" type="search" placeholder="${OB.kind === "album" ? "Search albums" : "Search your rated songs"}" value="${esc(OB.q)}" autocomplete="off" enterkeyhint="search"></label>
+  <div class="oblist" id="oblist">${obsRows()}</div></div></div>`; };
+const obsClose = () => { const el = $("obsx"); if (!el) return; el.classList.remove("in"); el.classList.add("out"); document.documentElement.classList.remove("locked"); setTimeout(() => { el.hidden = true; el.classList.remove("out"); }, still.matches ? 0 : 420); };
+const obsOpen = () => { OB.q = ""; OB.kind = S.obs?.kind ?? "album"; let el = $("obsx");
+  if (!el) { el = document.createElement("div"); el.id = "obsx"; el.className = "tunex"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Current obsession"); document.body.appendChild(el);
+    el.addEventListener("touchmove", e => { if (!e.target.closest(".tbody")) e.preventDefault(); }, { passive: false });
+    el.addEventListener("input", e => { if (e.target.id === "obq") { OB.q = e.target.value; $("oblist").innerHTML = obsRows(); } });
+    el.addEventListener("click", e => { if (e.target === el) return obsClose(); const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.obact === "close") return obsClose();
+      if (b.dataset.obact === "clear") { obsSet(null); return obsClose(); }
+      if (b.dataset.obact === "open") { const o = obsInfo(); obsClose(); if (o?.a) { if (o.kind === "song") TOPEN = S.obs.id; setTimeout(() => openSheet(o.a), 120); } return; }
+      if (b.dataset.obk) { OB.kind = b.dataset.obk; OB.q = ""; el.innerHTML = obsHtml(); return; }
+      if (b.dataset.obset) { const [t, id] = [b.dataset.obset[0], b.dataset.obset.slice(2)];
+        if (t === "a") obsSet({ kind: "album", k: id }); else { const v = S.songs?.[id]; if (v) obsSet({ kind: "song", id, t: v.t, ar: v.ar, ak: v.ak, at: v.at, art: v.art }); }
+        return obsClose(); } }); }
+  el.hidden = false; document.documentElement.classList.add("locked"); el.innerHTML = obsHtml(); el.classList.remove("out"); void el.offsetWidth; el.classList.add("in"); tick?.(); };
+document.addEventListener("click", e => {
+  if (e.target.closest("#obs")) { e.stopPropagation(); return obsOpen(); }
+  const ob = e.target.closest("#obsb"); if (ob && open) { e.stopPropagation(); const on = S.obs?.kind === "album" && S.obs.k === open.k; obsSet(on ? null : { kind: "album", k: open.k });
+    ob.classList.toggle("on", !on); ob.setAttribute("aria-pressed", String(!on)); ob.classList.remove("burst"); void ob.offsetWidth; if (!on) { ob.classList.add("burst"); toast("Current obsession set"); } return; }
+  const tb = e.target.closest("[data-tobs]"); if (tb && open) { e.stopPropagation(); const id = tb.dataset.tobs, on = S.obs?.kind === "song" && S.obs.id === id;
+    if (on) obsSet(null); else { const t = (TRK.get(open.k) || []).find(x => String(x.trackId) === id); if (!t) return;
+      obsSet({ kind: "song", id, t: t.trackName, ar: t.artistName || open.artist, ak: open.k, at: open.title, art: t.artworkUrl100 || "" }); toast("Current obsession set"); }
+    const T = $("tracks"); if (T) T.innerHTML = trackHtml(open); return; } }, true);
 const toast = s => { const t = $("toast"); t.textContent = s; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 1800); };
 
 // ---------- routing and taps ----------
