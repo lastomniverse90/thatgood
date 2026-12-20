@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 163 · Dec 20, 2026
+- Genre tiles: reflective chrome underline with glint
+
 ## Build 162 · Dec 20, 2026
 - Genre tiles: metallic color underline
 
