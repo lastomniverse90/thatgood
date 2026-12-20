@@ -591,6 +591,7 @@ html{min-height:100%;overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adju
 .fysel{position:relative;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 30px 0 12px;border-radius:999px;background:#ffffff0a;box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:600;color:var(--dim)}
 .fysel select{appearance:none;-webkit-appearance:none;border:0;background:none;font:inherit;color:var(--ink);padding:0;outline:none;cursor:pointer}
 .fysel select:focus-visible{text-decoration:underline}
+.sgsel{margin-left:auto;align-self:center;letter-spacing:0}
 .fysel svg{position:absolute;right:11px;top:50%;width:13px;height:13px;margin-top:-6.5px;fill:none;stroke:var(--dim);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .fyh{margin-top:22px;flex-wrap:wrap;row-gap:2px}.fyh .fyg{color:var(--acc);font-weight:700}
 .bento .tile .cap{display:flex;flex-direction:column;gap:2px;margin-top:8px}
@@ -1305,7 +1306,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 153;
+const BUILD = 154;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1804,6 +1805,13 @@ const forYou = () => { const d = today(); BIG = bigOn(d); const t = tasteOf(d), 
 // ---------- Search ----------
 let sBrowseY = 0;
 let q = "", sG = null, sSub = null, sOpen = new Set(), sLim = 90;
+// Genre page sort (Search > genre), remembered across launches
+const SG_SORTS = [["top", "Top rated"], ["pop", "Most rated"], ["new", "Newest"], ["old", "Oldest"], ["az", "A–Z"], ["art", "Artist"]];
+let sgSort = (() => { try { const v = localStorage.getItem("thatgood-sgsort"); return SG_SORTS.some(x => x[0] === v) ? v : "top"; } catch { return "top"; } })();
+const nNum = v => { const m = String(v ?? "").match(/([\d.]+)\s*([kKmM]?)/); return m ? +m[1] * (/k/i.test(m[2]) ? 1e3 : /m/i.test(m[2]) ? 1e6 : 1) : 0; };
+const sgCmp = { top: (a, b) => b.r - a.r || nNum(b.n) - nNum(a.n), pop: (a, b) => nNum(b.n) - nNum(a.n) || b.r - a.r, new: (a, b) => b.year - a.year || b.r - a.r, old: (a, b) => a.year - b.year || b.r - a.r,
+  az: (a, b) => sgK(a.title).localeCompare(sgK(b.title), undefined, { sensitivity: "base", numeric: true }), art: (a, b) => sgK(a.artist.replace(/^the /i, "")).localeCompare(sgK(b.artist.replace(/^the /i, "")), undefined, { sensitivity: "base" }) || a.year - b.year };
+const sgK = t => String(t).replace(/^[^\p{L}\p{N}]+/u, "") || String(t);
 const SG_EXTRA = [["ambient", "Ambient & Chill", /ambient|downtempo|chillout|chillwave|new age|lo-fi/], ["classical", "Classical & Score", /classical|soundtrack|score|chamber music|minimalism|opera|orchestral/], ["latin", "Latin & World", /latin|reggaeton|bossa|samba|afrobeat|afro|reggae|\bdub\b|cumbia|mpb|tropic|world/]];
 const SGL = [...BROAD, ...SG_EXTRA];
 const inSG = (a, k) => { const g = SGL.find(x => x[0] === k); return !!g && g[2].test((a.genre + ", " + a.sound).toLowerCase()); };
@@ -1824,10 +1832,10 @@ const results = () => { const s = q.trim().toLowerCase();
   const gl = sgList(), G = gl.find(g => g.k === sG);
   if (!s && !G) return `<h2>Browse by genre <small>Most popular first</small></h2><div class="sgs">${gl.map((g, i) => { const c1 = sgColor(i / Math.max(1, gl.length - 1)), c2 = sgColor(Math.min(1, (i + 1.2) / Math.max(1, gl.length - 1))), open = sOpen.has(g.k);
     return `<div class="sg${open ? " open" : ""}" style="--c1:${c1};--c2:${c2}"><div class="sgbar"><button class="sgname" data-sg="${g.k}"><b>${esc(g.l)}</b><small>${g.n.toLocaleString()} albums${g.subs.length ? ` · ${g.subs.length} subgenres` : ""}</small></button>${g.subs.length ? `<button class="sgplus" data-sgo="${g.k}" aria-expanded="${open}" aria-label="${open ? "Hide" : "Show"} ${esc(g.l)} subgenres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>` : ""}</div>${g.subs.length ? `<div class="sgx"><div class="sgin"><div class="sgsubs"><button class="sgsub all" data-sg="${g.k}" tabindex="${open ? 0 : -1}">All ${esc(g.l)}<i>${g.n}</i></button>${g.subs.map(([f, n], j) => `<button class="sgsub" style="--j:${Math.min(j + 1, 14)}" data-sg="${g.k}" data-sub="${esc(f)}" tabindex="${open ? 0 : -1}">${esc(titleCase(f))}<i>${n}</i></button>`).join("")}</div></div></div>` : ""}</div>`; }).join("")}</div>`;
-  const list = A.filter(a => (!G || inSG(a, G.k)) && (!sSub || featOf(a).includes(sSub)) && (!s || hay(a).includes(s))).sort((a, b) => b.r - a.r);
+  const list = A.filter(a => (!G || inSG(a, G.k)) && (!sSub || featOf(a).includes(sSub)) && (!s || hay(a).includes(s))).sort(G ? sgCmp[sgSort] : (a, b) => b.r - a.r);
   const genres = G && !sSub ? G.subs.slice(0, 8).map(x => titleCase(x[0])) : [];
-  return `${G ? `<div class="sghead sgpage" style="--c1:${sgColor(gl.indexOf(G) / Math.max(1, gl.length - 1))}"><button class="sgback" data-sgback="1" aria-label="Back to all genres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${sSub ? esc(G.l) : "All genres"}</button></div>` : ""}<h2>${G ? esc(sSub ? titleCase(sSub) : G.l) : q.trim().length >= 2 ? "In your crate" : "Results"} <small>${list.length} albums</small></h2>${genres.length > 1 ? `<p class="muted" style="margin-top:-6px">${esc(genres.join(" · "))}</p>` : ""}
-  ${list.length ? `<div class="grid">${list.slice(0, sLim).map(a => tile(a, "AOTY " + a.r)).join("")}</div>${list.length > sLim ? `<button class="btn wide" id="smore" style="width:100%;margin-top:18px">Show more · ${list.length - sLim} left</button>` : ""}` : `<div class="empty">Nothing in the crate matches “${esc(q)}”.</div>`}<div id="sart">${!G ? sartHtml() : ""}</div>`; };
+  return `${G ? `<div class="sghead sgpage" style="--c1:${sgColor(gl.indexOf(G) / Math.max(1, gl.length - 1))}"><button class="sgback" data-sgback="1" aria-label="Back to all genres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${sSub ? esc(G.l) : "All genres"}</button></div>` : ""}<h2>${G ? esc(sSub ? titleCase(sSub) : G.l) : q.trim().length >= 2 ? "In your crate" : "Results"} <small>${list.length} albums</small>${G && list.length > 1 ? `<label class="fysel sgsel"><select id="sgsel" aria-label="Sort albums">${SG_SORTS.map(([v, l]) => `<option value="${v}"${sgSort === v ? " selected" : ""}>${l}</option>`).join("")}</select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>` : ""}</h2>${genres.length > 1 ? `<p class="muted" style="margin-top:-6px">${esc(genres.join(" · "))}</p>` : ""}
+  ${list.length ? `<div class="grid">${list.slice(0, sLim).map(a => tile(a, G && (sgSort === "new" || sgSort === "old") ? a.year + " · AOTY " + a.r : G && sgSort === "pop" ? (a.n || 0) + " ratings" : "AOTY " + a.r)).join("")}</div>${list.length > sLim ? `<button class="btn wide" id="smore" style="width:100%;margin-top:18px">Show more · ${list.length - sLim} left</button>` : ""}` : `<div class="empty">Nothing in the crate matches “${esc(q)}”.</div>`}<div id="sart">${!G ? sartHtml() : ""}</div>`; };
 
 // ---------- Profile ----------
 const PVIEWS = ["albums", "artists", "unrated", "listen", "songs"];
@@ -3023,7 +3031,9 @@ $("vp").addEventListener("wheel", e => { if (!crop) return; e.preventDefault(); 
 $("zoom").addEventListener("input", e => crop && zoomTo(crop.min * +e.target.value));
 const closeCrop = () => { if (crop) URL.revokeObjectURL(crop.url); crop = null; $("cropper").hidden = true; };
 $("view").addEventListener("focusin", e => { if (e.target.id === "q") showRecent(); });
-$("view").addEventListener("change", e => { if (e.target.id !== "fysel") return; const v = e.target.value; fySwap(null, () => { const y = scrollY; fySort = v; render(); scrollTo(0, y); }); });
+$("view").addEventListener("change", e => { if (e.target.id === "sgsel") { sgSort = e.target.value; try { localStorage.setItem("thatgood-sgsort", sgSort); } catch {} sLim = 90; const y = scrollY; render(); scrollTo(0, y);
+    if (!still.matches) document.querySelectorAll("#view .grid > *").forEach((c, i) => i < 18 && c.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 320, delay: i * 18, easing: "cubic-bezier(.22,.9,.28,1)", fill: "backwards" })); return; }
+  if (e.target.id !== "fysel") return; const v = e.target.value; fySwap(null, () => { const y = scrollY; fySort = v; render(); scrollTo(0, y); }); });
 $("view").addEventListener("focusout", e => { if (e.target.id === "q") setTimeout(showRecent, 0); });
 $("view").addEventListener("pointerdown", e => { if (e.target.closest("#recent")) e.preventDefault(); });
 $("view").addEventListener("keydown", e => { if (e.target.id === "q" && e.key === "Enter") { e.preventDefault(); addRecent(e.target.value); e.target.blur(); } });
