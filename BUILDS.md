@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 160 · Dec 20, 2026
+- Genre tiles: chrome-to-black edges and dots, color splash on photos
+
 ## Build 159 · Dec 20, 2026
 - Genre tiles: dark glass with chrome edges
 
