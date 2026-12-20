@@ -1070,14 +1070,14 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .sgtl small{display:inline-flex;align-items:center;gap:6px;color:#d4d8de}
 .sgtl small:last-child::before{display:none}
 .sgtl b{display:inline-block;position:relative;padding-bottom:8px}
-.sgtl b::after{content:"";position:absolute;left:0;bottom:0;width:34px;height:4.5px;border-radius:5px;
-  background:linear-gradient(105deg,#fff0 42%,#ffffffee 50%,#fff0 58%),linear-gradient(180deg,#ffffffd9 0%,#ffffff55 36%,#00000070 52%,#0000001f 72%,#ffffff66 100%),linear-gradient(90deg,color-mix(in srgb,var(--c1) 38%,#fff),var(--c1) 22%,color-mix(in srgb,var(--c1) 50%,#000) 42%,color-mix(in srgb,var(--c1) 30%,#fff) 62%,var(--c1) 80%,color-mix(in srgb,var(--c1) 55%,#000));
-  background-size:320% 100%,100% 100%,100% 100%;background-repeat:no-repeat;filter:saturate(1.6) contrast(1.15);
-  box-shadow:0 0 10px -2px color-mix(in srgb,var(--c1) 90%,transparent),0 1px 1px #0009;animation:sgMetal 4.5s ease-in-out infinite}
-.sgtile.sgbig .sgtl b::after{width:48px;height:5.5px}
+.sgtl b::after{content:"";position:absolute;left:0;bottom:0;width:34px;height:3px;border-radius:3px;
+  background:linear-gradient(105deg,#fff0 40%,#ffffffb3 50%,#fff0 60%),linear-gradient(180deg,#ffffff8c 0%,#ffffff26 38%,#00000080 54%,#00000033 74%,#ffffff33 100%),linear-gradient(90deg,color-mix(in srgb,var(--c1) 70%,#fff),color-mix(in srgb,var(--c1) 85%,#000) 22%,color-mix(in srgb,var(--c1) 42%,#000) 44%,color-mix(in srgb,var(--c1) 80%,#fff) 64%,color-mix(in srgb,var(--c1) 80%,#000) 82%,color-mix(in srgb,var(--c1) 40%,#000));
+  background-size:300% 100%,100% 100%,100% 100%;background-repeat:no-repeat;filter:saturate(1.5) contrast(1.1) brightness(.88);
+  background-position:calc(118% - var(--gx,.5) * 136%) 0,0 0,0 0;transition:background-position .18s linear;
+  box-shadow:0 0 8px -2px color-mix(in srgb,var(--c1) 70%,transparent),0 1px 1px #0009}
+.sgtile.sgbig .sgtl b::after{width:48px;height:4px}
 .sgtl small{display:block;margin-top:4px}
-@keyframes sgMetal{0%{background-position:115% 0,0 0,0 0}45%,100%{background-position:-15% 0,0 0,0 0}}
-@media (prefers-reduced-motion:reduce){.sgtl b::after{animation:none}}
+
 .sgtile.sgbig .sgk::before{display:none}
 
 .sgall{background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff40,0 4px 14px -6px #000}
@@ -1372,7 +1372,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 163;
+const BUILD = 164;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1574,6 +1574,9 @@ const carSync = c => { const cs = [...c.children], mid = c.scrollLeft + c.client
   cs.forEach((el, i) => el.classList.toggle("cur", i === n)); c.classList.add("ready");
   c.parentElement.querySelectorAll(".cdots i").forEach((d, i) => d.classList.toggle("on", i === n)); };
 document.addEventListener("scroll", e => { if (e.target?.id === "car") carSync(e.target); }, true);
+let sgGq = 0; const sgGlint = () => { if (sgGq) return; sgGq = requestAnimationFrame(() => { sgGq = 0; const h = innerHeight || 1; for (const t of document.querySelectorAll(".sgtile")) { const r = t.getBoundingClientRect(); if (r.bottom < -50 || r.top > h + 50) continue; t.style.setProperty("--gx", Math.max(0, Math.min(1, (r.top + r.height / 2) / h)).toFixed(3)); } }); };
+document.addEventListener("scroll", sgGlint, { capture: true, passive: true }); addEventListener("resize", sgGlint);
+new MutationObserver(() => { if (document.querySelector(".sgtile:not([style*='--gx'])")) sgGlint(); }).observe(document.getElementById("view") || document.body, { childList: true, subtree: true });
 const homeCal = () => { const m = activity(), d = today(), now = dateOf(d), begin = Math.min(d, S.start, ...m.keys()), b0 = dateOf(begin), sel = look ?? d;
   if (!homeMonth) { const s0 = dateOf(sel); homeMonth = [s0.getFullYear(), s0.getMonth()]; }
   const [Y, M] = homeMonth, firstOn = dayOf(new Date(Y, M, 1)), lastOn = dayOf(new Date(Y, M + 1, 0)), lead = (dateOf(firstOn).getDay() + 6) % 7, weeks = Math.ceil((lead + lastOn - firstOn + 1) / 7);
