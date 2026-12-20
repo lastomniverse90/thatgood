@@ -247,6 +247,13 @@ h2 small{font-size:14px;color:var(--dim);font-weight:500;margin-left:auto}
 .search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-top:14px}
 .search input{flex:1;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);min-height:50px;outline:none}
 .recent{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 0 4px;animation:recIn .22s cubic-bezier(.2,.8,.2,1)}
+/* Build 157: recent searches float over the page instead of pushing it down, with the page dimmed behind */
+.recwrap{position:relative;height:0;z-index:30}
+.recent{position:absolute;left:0;right:0;top:0;margin-top:8px;max-height:min(60vh,430px);overflow:auto;-webkit-overflow-scrolling:touch;background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border-radius:18px;box-shadow:0 24px 60px -20px #000c,0 0 0 1px var(--line);transform-origin:50% 0;animation:recPop .3s cubic-bezier(.22,.9,.28,1)}
+@keyframes recPop{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+label.search{position:relative;z-index:31}
+#view:has(#recent:not([hidden])) #results{opacity:.28;filter:blur(2px);transition:opacity .3s ease,filter .3s ease;pointer-events:none}
+#results{transition:opacity .3s ease,filter .3s ease}
 @keyframes recIn{from{opacity:0;transform:translateY(-4px)}}
 .recent[hidden]{display:none}
 .rech{display:flex;align-items:center;justify-content:space-between;padding:6px 14px 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
@@ -1037,6 +1044,10 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .sgtl{position:absolute;left:12px;right:10px;bottom:10px;z-index:2;display:flex;flex-direction:column;gap:1px;text-shadow:0 1px 8px #0005}
 .sgtl b{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .sgtl small{font-size:11px;font-weight:600;opacity:.85}
+.sgt2{margin:0 0 6px}
+.sgtile.sm{aspect-ratio:1.9}
+.sgtile.sm .sgtl b{font-size:15px}
+.sgsubh{margin:6px 0 10px;font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 .sgchips{display:flex;flex-wrap:wrap;gap:7px;margin:-2px 0 16px}
 .sgchip{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:0 11px;border:0;border-radius:999px;font:inherit;font-size:12.5px;font-weight:650;color:var(--ink);background:color-mix(in srgb,var(--c1) 16%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c1) 45%,transparent);cursor:pointer;transition:transform .2s}
 .sgchip:active{transform:scale(.95)}
@@ -1327,7 +1338,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 156;
+const BUILD = 157;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1853,19 +1864,26 @@ const sgPicks = () => { const d = today(); if (SGPICK?.d === d) return SGPICK.m;
   for (const [gi, g] of sgList().entries()) { const pool = artists().filter(v => v.fans > 0 && !used.has(norm(v.name)) && sgMain(v, g.k)).sort((x, y) => y.fans - x.fans).slice(0, 12);
     if (!pool.length) continue; const v = pool[(d * 7 + gi * 3) % pool.length]; used.add(norm(v.name)); m[g.k] = v.name; }
   SGPICK = { d, m }; return m; };
+// Subgenre tiles: shades around the genre's color, each with an artist that lives in that subgenre (changes daily)
+const SUBPICK = new Map();
+const subPicks = G => { const d = today(), key = d + "|" + G.k; if (SUBPICK.has(key)) return SUBPICK.get(key); const m = {}, used = new Set();
+  for (const [j, [f]] of G.subs.slice(0, 12).entries()) { const pool = artists().filter(v => v.fans > 0 && !used.has(norm(v.name)) && featOf(v.best).includes(f) && v.albums.filter(a => featOf(a).includes(f)).length >= Math.max(1, v.albums.length * .6)).sort((x, y) => y.fans - x.fans).slice(0, 10);
+    if (!pool.length) continue; const v = pool[(d * 5 + j * 3) % pool.length]; used.add(norm(v.name)); m[f] = v.name; }
+  SUBPICK.set(key, m); return m; };
+const subTint = (gi, j) => `color-mix(in srgb,${sgTint(gi)} 62%,${sgTint(gi + j + 1)})`;
 const sgColor = t => { const x = t * (SGSTOP.length - 1), i = Math.min(SGSTOP.length - 2, Math.floor(x)), f = x - i, h = c => [1, 3, 5].map(j => parseInt(c.slice(j, j + 2), 16)), a = h(SGSTOP[i]), b = h(SGSTOP[i + 1]);
   return "#" + a.map((v, j) => Math.round(v + (b[j] - v) * f).toString(16).padStart(2, "0")).join(""); };
 const titleCase = s => s.replace(/(^|[\s/-])([a-z])/g, (m, p, c) => p + c.toUpperCase()).replace(/\bR&b\b/g, "R&B").replace(/\bIdm\b/g, "IDM").replace(/\bEdm\b/g, "EDM").replace(/\bUk\b/g, "UK").replace(/\bEbm\b/g, "EBM");
 const hay = a => a._h ??= [a.title, a.artist, a.genre, a.sound].join(" ").toLowerCase();
 const search = () => `<h1>Search</h1><label class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-  <input id="q" type="search" placeholder="Albums, artists, genres" value="${esc(q)}" autocomplete="off" aria-label="Search albums" enterkeyhint="search"></label><div id="recent" class="recent" hidden></div>
+  <input id="q" type="search" placeholder="Albums, artists, genres" value="${esc(q)}" autocomplete="off" aria-label="Search albums" enterkeyhint="search"></label><div class="recwrap"><div id="recent" class="recent" hidden></div></div>
   <div id="results">${results()}</div>`;
 const results = () => { const s = q.trim().toLowerCase();
   const gl = sgList(), G = gl.find(g => g.k === sG);
   if (!s && !G) { const pk = sgPicks(); return `<h2>Browse by genre</h2><div class="sgt">${gl.map((g, i) => `<button class="sgtile" data-sg="${g.k}" style="--c1:${sgTint(i)}" aria-label="${esc(g.l)}, ${g.n.toLocaleString()} albums">${pk[g.k] ? `<span class="sgph" data-pic="${esc(pk[g.k])}" aria-hidden="true"></span>` : ""}<span class="sgtl"><b>${esc(g.l)}</b><small>${g.n.toLocaleString()} albums</small></span></button>`).join("")}</div>`; }
   const list = A.filter(a => (!G || inSG(a, G.k)) && (!sSub || featOf(a).includes(sSub)) && (!s || hay(a).includes(s))).sort(G ? sgCmp[sgSort] : (a, b) => b.r - a.r);
   const genres = G && !sSub ? G.subs.slice(0, 8).map(x => titleCase(x[0])) : [];
-  return `${G ? `<div class="sghead sgpage" style="--c1:${sgTint(gl.indexOf(G))}"><button class="sgback" data-sgback="1" aria-label="Back to all genres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${sSub ? esc(G.l) : "All genres"}</button></div>` : ""}<h2>${G ? esc(sSub ? titleCase(sSub) : G.l) : q.trim().length >= 2 ? "In your crate" : "Results"} <small>${list.length} albums</small>${G && list.length > 1 ? `<label class="fysel sgsel"><select id="sgsel" aria-label="Sort albums">${SG_SORTS.map(([v, l]) => `<option value="${v}"${sgSort === v ? " selected" : ""}>${l}</option>`).join("")}</select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>` : ""}</h2>${G && !sSub && G.subs.length ? `<div class="sgchips" style="--c1:${sgTint(gl.indexOf(G))}">${G.subs.slice(0, 10).map(([f, n]) => `<button class="sgchip" data-sg="${G.k}" data-sub="${esc(f)}">${esc(titleCase(f))}<i>${n}</i></button>`).join("")}</div>` : ""}
+  return `${G ? `<div class="sghead sgpage" style="--c1:${sgTint(gl.indexOf(G))}"><button class="sgback" data-sgback="1" aria-label="Back to all genres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${sSub ? esc(G.l) : "All genres"}</button></div>` : ""}<h2>${G ? esc(sSub ? titleCase(sSub) : G.l) : q.trim().length >= 2 ? "In your crate" : "Results"} <small>${list.length} albums</small>${G && list.length > 1 ? `<label class="fysel sgsel"><select id="sgsel" aria-label="Sort albums">${SG_SORTS.map(([v, l]) => `<option value="${v}"${sgSort === v ? " selected" : ""}>${l}</option>`).join("")}</select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>` : ""}</h2>${G && !sSub && G.subs.length ? (() => { const gi = gl.indexOf(G), pk = subPicks(G); return `<p class="sgsubh">Subgenres</p><div class="sgt sgt2">${G.subs.slice(0, 12).map(([f, n], j) => `<button class="sgtile sm" data-sg="${G.k}" data-sub="${esc(f)}" style="--c1:${subTint(gi, j)}" aria-label="${esc(titleCase(f))}, ${n} albums">${pk[f] ? `<span class="sgph" data-pic="${esc(pk[f])}" aria-hidden="true"></span>` : ""}<span class="sgtl"><b>${esc(titleCase(f))}</b><small>${n} albums</small></span></button>`).join("")}</div><p class="sgsubh">All ${esc(G.l)}</p>`; })() : ""}
   ${list.length ? `<div class="grid">${list.slice(0, sLim).map(a => tile(a, G && (sgSort === "new" || sgSort === "old") ? a.year + " · AOTY " + a.r : G && sgSort === "pop" ? (a.n || 0) + " ratings" : "AOTY " + a.r)).join("")}</div>${list.length > sLim ? `<button class="btn wide" id="smore" style="width:100%;margin-top:18px">Show more · ${list.length - sLim} left</button>` : ""}` : `<div class="empty">Nothing in the crate matches “${esc(q)}”.</div>`}<div id="sart">${!G ? sartHtml() : ""}</div>`; };
 
 // ---------- Profile ----------
