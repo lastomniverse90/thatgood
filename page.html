@@ -1055,10 +1055,10 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .sgtile.sm{aspect-ratio:1.9}
 .sgtile.sm .sgtl b{font-size:15px}
 /* Build 159: dark glass tiles, natural-color photos, chrome edge, a soft glow of the genre's color */
-.sgtile{--chrome:linear-gradient(160deg,#f4f6f8,#a7adb5 18%,#e3e7eb 34%,#3a3e44 62%,#0d0e10 82%,#2a2d31);border:1.5px solid transparent;
-  background:linear-gradient(160deg,#1a1b1e,#060607 60%) padding-box,var(--chrome) border-box;
-  box-shadow:0 14px 28px -18px #000,0 0 0 1px #00000080}
-.sgtile::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 #ffffff30,inset 0 0 0 1px #ffffff0d}
+.sgtile{--chrome:linear-gradient(160deg,#f4f6f8,#a7adb5 18%,#e3e7eb 34%,#3a3e44 62%,#0d0e10 82%,#2a2d31);border:0;
+  background:linear-gradient(160deg,#1a1b1e,#060607 60%);
+  box-shadow:0 14px 28px -18px #000}
+.sgtile::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;box-shadow:none}
 .sgph::before{display:none}
 .sgph::after{display:block;z-index:1;background:radial-gradient(90% 110% at 88% 12%,var(--c1),transparent 70%);mix-blend-mode:soft-light;opacity:.9}
 .sgph::before{display:block;z-index:1;background:linear-gradient(200deg,color-mix(in srgb,var(--c1) 55%,transparent),transparent 55%);mix-blend-mode:color;opacity:.35}
@@ -1068,9 +1068,9 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .sgtile::after{background:linear-gradient(180deg,transparent 40%,#000000c4 100%),linear-gradient(90deg,#0c0c0ecc,transparent 55%)}
 .sgtl b{background:linear-gradient(180deg,#fff 30%,#c9ced5);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 .sgtl small{display:inline-flex;align-items:center;gap:6px;color:#d4d8de}
-.sgtl small:last-child::before{content:"";width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#b9bfc6 28%,#4a4f56 62%,#050506);box-shadow:0 0 0 1px #ffffff2e,0 1px 3px #000}
+.sgtl small:last-child::before{display:none}
 .sgtile.sgbig .sgk::before{display:none}
-.sgtile.sgbig{border-width:2px}
+
 .sgall{background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff40,0 4px 14px -6px #000}
 .sgsubh{margin:6px 0 10px;font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 .sgchips{display:flex;flex-wrap:wrap;gap:7px;margin:-2px 0 16px}
@@ -1363,7 +1363,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 160;
+const BUILD = 161;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];

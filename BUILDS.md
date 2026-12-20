@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 161 · Dec 20, 2026
+- Genre tiles: remove borders and dots
+
 ## Build 160 · Dec 20, 2026
 - Genre tiles: chrome-to-black edges and dots, color splash on photos
 
