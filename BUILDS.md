@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 158 · Dec 20, 2026
+- Genre pages: big Show all tile and subgenre tiles only
+
 ## Build 157 · Dec 20, 2026
 - Subgenre photo tiles; floating recent searches
 
