@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 170 · Dec 20, 2026
+- Instant daily new releases from every catalog artist, 480 Memphis rap albums
+
 ## Build 169 · Dec 20, 2026
 - Genre Newest sort weaves in this season's new releases
 
