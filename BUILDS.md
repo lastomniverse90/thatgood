@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 162 · Dec 20, 2026
+- Genre tiles: metallic color underline
+
 ## Build 161 · Dec 20, 2026
 - Genre tiles: remove borders and dots
 
