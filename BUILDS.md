@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 168 · Dec 20, 2026
+- Search: swipe back steps through genre pages, Memphis Rap subgenre
+
 ## Build 167 · Dec 20, 2026
 - Genre pages: sleek back button, floating bottom search bar
 

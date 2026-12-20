@@ -1383,7 +1383,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 167;
+const BUILD = 168;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1905,10 +1905,17 @@ const sgK = t => String(t).replace(/^[^\p{L}\p{N}]+/u, "") || String(t);
 const SG_EXTRA = [["ambient", "Ambient & Chill", /ambient|downtempo|chillout|chillwave|new age|lo-fi/], ["classical", "Classical & Score", /classical|soundtrack|score|chamber music|minimalism|opera|orchestral/], ["latin", "Latin & World", /latin|reggaeton|bossa|samba|afrobeat|afro|reggae|\bdub\b|cumbia|mpb|tropic|world/]];
 const SGL = [...BROAD, ...SG_EXTRA];
 const inSG = (a, k) => { const g = SGL.find(x => x[0] === k); return !!g && g[2].test((a.genre + ", " + a.sound).toLowerCase()); };
+const sgDepth = () => { if (!sG) return 0; const G0 = sgList().find(g => g.k === sG); return (sSub || sAll) && G0?.subs.length ? 2 : 1; };
+const sgPush = d0 => { const d1 = sgDepth(); if (d1 > d0) history.pushState({ sgnav: d1, sgk: sG }, ""); else if (d1 && d1 === d0) history.replaceState({ ...history.state, sgnav: d1, sgk: sG }, ""); };
+addEventListener("popstate", () => { if (ignorePop || !$("scrim").hidden || !/^#search/.test(location.hash) || !sG) return; const d = history.state?.sgnav ?? 0, cur = sgDepth(); if (d >= cur) return;
+  if (d === 0) { sG = null; sSub = null; sAll = false; sLim = 90; render(); scrollTo(0, sBrowseY); } else { sSub = null; sAll = false; sLim = 90; render(); scrollTo(0, 0); } });
+const SG_PIN = { hiphop: ["memphis rap"] }; // subgenres that always get a tile
 let SGC = null; // genres sorted by size, each with its subgenres
 const sgList = () => SGC ??= SGL.map(([k, l, re]) => { const as = A.filter(a => inSG(a, k)), c = {};
     for (const a of as) for (const f of featOf(a)) if (re.test(f)) c[f] = (c[f] ?? 0) + 1;
-    return { k, l, n: as.length, subs: Object.entries(c).filter(([f, n]) => n >= 4 && f !== l.toLowerCase()).sort((x, y) => y[1] - x[1]).slice(0, 28) }; })
+    const subs = Object.entries(c).filter(([f, n]) => n >= 4 && f !== l.toLowerCase()).sort((x, y) => y[1] - x[1]).slice(0, 28);
+    for (const f of SG_PIN[k] ?? []) { const j = subs.findIndex(x => x[0] === f); if (j > 5) subs.splice(5, 0, subs.splice(j, 1)[0]); else if (j < 0 && c[f]) subs.splice(5, 0, [f, c[f]]); }
+    return { k, l, n: as.length, subs }; })
   .filter(g => g.n >= 3).sort((x, y) => y.n - x.n);
 const SGSTOP = ["#2f8fe0", "#2f6fe6", "#4058e6", "#5b48dc", "#7a40cc", "#963cb6", "#b13c8e", "#c94a64", "#d65f38", "#d97a22"];
 // Genre tiles: a vivid color per genre, and a well-known artist from it whose photo changes each day
@@ -3098,9 +3105,9 @@ $("view").addEventListener("click", e => {
   if (el.dataset.sgo) { const k = el.dataset.sgo, on = !sOpen.has(k), card = el.closest(".sg"); on ? sOpen.add(k) : sOpen.delete(k);
     card.classList.toggle("open", on); el.setAttribute("aria-expanded", on); el.setAttribute("aria-label", `${on ? "Hide" : "Show"} subgenres`); card.querySelectorAll(".sgsub").forEach(b => b.tabIndex = on ? 0 : -1);
     if (on) setTimeout(() => { const r = card.getBoundingClientRect(), lim = innerHeight - 110; if (r.bottom > lim) scrollBy({ top: Math.min(r.bottom - lim, r.top - 90), behavior: "smooth" }); }, 200); return; }
-  if (el.dataset.sgall) { sAll = true; sLim = 90; render(); scrollTo(0, 0); return; }
-  if (el.dataset.sg) { sG = el.dataset.sg; sSub = el.dataset.sub || null; sAll = false; sLim = 90; sBrowseY = scrollY; render(); scrollTo(0, 0); return; }
-  if (el.dataset.sgback) { const G0 = sgList().find(g => g.k === sG); if (sSub || (sAll && G0?.subs.length)) { sSub = null; sAll = false; sLim = 90; render(); scrollTo(0, 0); } else { sG = null; sSub = null; sAll = false; sLim = 90; render(); scrollTo(0, sBrowseY); } return; }
+  if (el.dataset.sgall) { const d0 = sgDepth(); sAll = true; sLim = 90; render(); scrollTo(0, 0); sgPush(d0); return; }
+  if (el.dataset.sg) { const d0 = sgDepth(); if (!sG) sBrowseY = scrollY; sG = el.dataset.sg; sSub = el.dataset.sub || null; sAll = false; sLim = 90; render(); scrollTo(0, 0); sgPush(d0); return; }
+  if (el.dataset.sgback) { if (history.state?.sgnav && history.state.sgnav === sgDepth()) { history.back(); return; } const G0 = sgList().find(g => g.k === sG); if (sSub || (sAll && G0?.subs.length)) { sSub = null; sAll = false; sLim = 90; render(); scrollTo(0, 0); } else { sG = null; sSub = null; sAll = false; sLim = 90; render(); scrollTo(0, sBrowseY); } return; }
   if (el.id === "smore") { sLim += 90; const y = scrollY; render(); scrollTo(0, y); return; }
   if (el.dataset.p) { pTab = el.dataset.p; return render(); }
   if (el.dataset.k) { actKind = el.dataset.k; return render(); }
