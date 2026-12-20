@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 165 · Dec 20, 2026
+- Genre tiles: glowing reflection spot lit by a center beam
+
 ## Build 164 · Dec 20, 2026
 - Genre tiles: darker thinner underline, scroll-linked reflection
 
