@@ -252,6 +252,12 @@ h2 small{font-size:14px;color:var(--dim);font-weight:500;margin-left:auto}
 .recent{position:absolute;left:0;right:0;top:0;margin-top:8px;max-height:min(60vh,430px);overflow:auto;-webkit-overflow-scrolling:touch;background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border-radius:18px;box-shadow:0 24px 60px -20px #000c,0 0 0 1px var(--line);transform-origin:50% 0;animation:recPop .3s cubic-bezier(.22,.9,.28,1)}
 @keyframes recPop{from{opacity:0;transform:translateY(-6px) scale(.97)}}
 label.search{position:relative;z-index:31}
+html.sgfloat #view>h1{display:none}
+html.sgfloat label.search{position:fixed;z-index:10;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 74px);margin:0 auto;max-width:430px;border-radius:999px;padding:0 16px;
+  background:color-mix(in srgb,var(--card) 84%,transparent);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff1a,0 12px 30px -12px #000c}
+html.sgfloat label.search input{min-height:44px;font-size:16px}
+html.sgfloat #results{padding-bottom:64px}
+html.sgfloat .sghead{margin-top:4px}
 #view:has(#recent:not([hidden])) #results{opacity:.28;filter:blur(2px);transition:opacity .3s ease,filter .3s ease;pointer-events:none}
 #results{transition:opacity .3s ease,filter .3s ease}
 @keyframes recIn{from{opacity:0;transform:translateY(-4px)}}
@@ -1112,9 +1118,10 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .sgsub i{font-style:normal;font-size:11px;font-weight:700;color:color-mix(in srgb,var(--c1) 60%,#fff);opacity:.85}
 .sgsub.all{background:color-mix(in srgb,var(--c1) 22%,transparent);box-shadow:inset 0 0 0 1.5px var(--c1);color:var(--ink)}
 .sgsub:active{transform:scale(.95)}
-.sghead{margin-top:10px}
-.sgback{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 13px 0 9px;border-radius:999px;background:color-mix(in srgb,var(--c1) 18%,var(--card));border:1px solid color-mix(in srgb,var(--c1) 45%,var(--line));color:var(--ink);font-size:13.5px;font-weight:650}
-.sgback svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.sghead{margin:14px 0 4px;display:flex;align-items:center}
+.sgback{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;min-width:128px;padding:0 20px 0 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff14;color:var(--ink);font-size:14px;font-weight:650;line-height:1;transition:transform .2s var(--ease)}
+.sgback:active{transform:scale(.96)}
+.sgback svg{flex:none;width:16px;height:16px;margin-top:0;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .tfam{background:color-mix(in srgb,var(--gold) 8%,var(--card));border-color:color-mix(in srgb,var(--gold) 30%,var(--line))}
 .tfam[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1a1300}
 .fyh{flex-wrap:nowrap!important;margin-bottom:4px}.fyh .fyt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fyh small{flex:none;white-space:nowrap}
@@ -1376,7 +1383,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 166;
+const BUILD = 167;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1578,6 +1585,11 @@ const carSync = c => { const cs = [...c.children], mid = c.scrollLeft + c.client
   cs.forEach((el, i) => el.classList.toggle("cur", i === n)); c.classList.add("ready");
   c.parentElement.querySelectorAll(".cdots i").forEach((d, i) => d.classList.toggle("on", i === n)); };
 document.addEventListener("scroll", e => { if (e.target?.id === "car") carSync(e.target); }, true);
+const sgFloat = () => { const inp = document.getElementById("q"), lab = inp?.closest("label.search"); const on = !!(inp && sG && !q.trim() && document.activeElement !== inp); const H = document.documentElement; if (H.classList.contains("sgfloat") === on) return;
+  const r0 = lab?.getBoundingClientRect(); H.classList.toggle("sgfloat", on); if (!lab || !r0 || matchMedia("(prefers-reduced-motion:reduce)").matches) return; const r1 = lab.getBoundingClientRect(); if (!r1.height) return;
+  lab.animate([{ transform: `translate(${r0.left - r1.left}px,${r0.top - r1.top}px)`, opacity: .4 }, { transform: "none", opacity: 1 }], { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" }); };
+document.addEventListener("focusin", e => { if (e.target.id === "q" && document.documentElement.classList.contains("sgfloat")) { sgFloat(); scrollTo(0, 0); } });
+document.addEventListener("focusout", e => { if (e.target.id === "q") setTimeout(sgFloat, 60); });
 let sgGq = 0; const sgGlint = () => { if (sgGq) return; sgGq = requestAnimationFrame(() => { sgGq = 0; const h = innerHeight || 1, cx = (innerWidth || 390) / 2, beam = h * .42;
   for (const t of document.querySelectorAll(".sgtile")) { const r = t.getBoundingClientRect(); if (r.bottom < -50 || r.top > h + 50) continue; const bar = t.querySelector(".sgtl b"); if (!bar) continue; const br = bar.getBoundingClientRect(), y = br.bottom;
     const dx = (cx - br.left) / br.width, yn = (y - beam) / h;
@@ -1585,7 +1597,7 @@ let sgGq = 0; const sgGlint = () => { if (sgGq) return; sgGq = requestAnimationF
     const gi = Math.max(.2, Math.min(.85, .9 - Math.abs(yn) * 1.4));
     t.style.setProperty("--gx", gx.toFixed(3)); t.style.setProperty("--gi", gi.toFixed(3)); } }); };
 document.addEventListener("scroll", sgGlint, { capture: true, passive: true }); addEventListener("resize", sgGlint);
-new MutationObserver(() => { if (document.querySelector(".sgtile:not([style*='--gx'])")) sgGlint(); }).observe(document.getElementById("view") || document.body, { childList: true, subtree: true });
+new MutationObserver(() => { sgFloat(); if (document.querySelector(".sgtile:not([style*='--gx'])")) sgGlint(); }).observe(document.getElementById("view") || document.body, { childList: true, subtree: true });
 const homeCal = () => { const m = activity(), d = today(), now = dateOf(d), begin = Math.min(d, S.start, ...m.keys()), b0 = dateOf(begin), sel = look ?? d;
   if (!homeMonth) { const s0 = dateOf(sel); homeMonth = [s0.getFullYear(), s0.getMonth()]; }
   const [Y, M] = homeMonth, firstOn = dayOf(new Date(Y, M, 1)), lastOn = dayOf(new Date(Y, M + 1, 0)), lead = (dateOf(firstOn).getDay() + 6) % 7, weeks = Math.ceil((lead + lastOn - firstOn + 1) / 7);
