@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 155 · Dec 20, 2026
+- Keep nav bar pinned to screen bottom on iOS
+
 ## Build 154 · Dec 20, 2026
 - Sort options on Search genre pages
 
