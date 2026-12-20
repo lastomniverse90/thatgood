@@ -1383,7 +1383,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 168;
+const BUILD = 169;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1899,7 +1899,31 @@ let q = "", sG = null, sSub = null, sAll = false, sOpen = new Set(), sLim = 90;
 const SG_SORTS = [["top", "Top rated"], ["pop", "Most rated"], ["new", "Newest"], ["old", "Oldest"], ["az", "A–Z"], ["art", "Artist"]];
 let sgSort = (() => { try { const v = localStorage.getItem("thatgood-sgsort"); return SG_SORTS.some(x => x[0] === v) ? v : "top"; } catch { return "top"; } })();
 const nNum = v => { const m = String(v ?? "").match(/([\d.]+)\s*([kKmM]?)/); return m ? +m[1] * (/k/i.test(m[2]) ? 1e3 : /m/i.test(m[2]) ? 1e6 : 1) : 0; };
-const sgCmp = { top: (a, b) => b.r - a.r || nNum(b.n) - nNum(a.n), pop: (a, b) => nNum(b.n) - nNum(a.n) || b.r - a.r, new: (a, b) => b.year - a.year || b.r - a.r, old: (a, b) => a.year - b.year || b.r - a.r,
+const sgDate = a => a.date ? String(a.date).slice(0, 10) : String(a.year || 0) + "-00-00";
+// New releases for a genre: what's charting on Deezer in that genre now, released in the last 4 months, matched to Apple Music (once a day)
+const DZG = { hiphop: [116], pop: [132], rock: [85, 152], electronic: [106, 113], rnb: [165, 169], jazz: [129], folk: [466, 84], metal: [464], latin: [197, 122], classical: [98], funk: [169] };
+const NRK = "thatgood-newrel"; let NR = {}; try { NR = JSON.parse(localStorage.getItem(NRK) || "{}"); } catch {}
+const NRP = new Set();
+const newRel = k => { const c = NR[k]; if (DZG[k] && (!c || Date.now() - c.t > 18 * 36e5) && !NRP.has(k)) { NRP.add(k); loadNewRel(k).finally(() => NRP.delete(k)); }
+  return (c?.ms ?? []).map(m => { try { return register(m); } catch { return null; } }).filter(a => a?.x); };
+const loadNewRel = async k => { const cut = new Date(Date.now() - 120 * 864e5).toISOString().slice(0, 10), seen = new Set(), cand = [];
+  for (const g of DZG[k]) { const ch = await deezer(String(g), "chart"); for (const x of ch?.data ?? []) if (x.record_type !== "single" && x.artist?.name && !/various artists/i.test(x.artist.name) && !seen.has(x.id)) { seen.add(x.id); cand.push(x); } }
+  const recent = []; for (let i = 0; i < Math.min(cand.length, 48); i += 4) { const ds = await Promise.all(cand.slice(i, i + 4).map(x => deezer(String(x.id), "alb")));
+    for (const d of ds) if (d?.release_date && d.release_date >= cut && d.release_date <= new Date().toISOString().slice(0, 10) && /album|ep/.test(d.record_type || "") && (d.nb_tracks ?? 9) >= 4) recent.push(d); }
+  recent.sort((a, b) => b.release_date.localeCompare(a.release_date)); const ms = [], prev = NR[k]?.ms ?? [];
+  for (const d of recent.slice(0, 24)) { const art = d.artist?.name || "", t = ntitle(d.title);
+    const old = prev.find(m => ntitle(m[2]) === t && norm(m[3]) === norm(art)); if (old) { ms.push(old); continue; }
+    // Apple's search index lags behind new releases, so go through the artist's own recent albums
+    try { const as = await itunes(`search?term=${encodeURIComponent(art)}&entity=musicArtist&limit=5&country=us`), ar = as.find(x => norm(x.artistName) === norm(art)) ?? as[0];
+      if (ar?.artistId) { await new Promise(r => setTimeout(r, 900)); const rs = (await itunes(`lookup?id=${ar.artistId}&entity=album&sort=recent&limit=25&country=us`)).filter(r => r.wrapperType === "collection");
+        const hit = rs.find(r => ntitle(r.collectionName) === t) ?? rs.find(r => ntitle(r.collectionName).startsWith(t) || t.startsWith(ntitle(r.collectionName)) && ntitle(r.collectionName).length > 3);
+        if (hit && String(hit.releaseDate || "").slice(0, 10) >= cut) { ms.push(metaOf(hit)); nrSave(k, ms, true); } } } catch { break; }
+    await new Promise(r => setTimeout(r, 1300)); }
+  nrSave(k, ms, false); };
+let nrT = 0;
+const nrSave = (k, ms, partial) => { NR[k] = { t: partial ? (NR[k]?.t ?? 0) : Date.now(), ms: partial ? [...ms, ...(NR[k]?.ms ?? []).filter(m => !ms.some(x => x[0] === m[0]))] : ms }; try { localStorage.setItem(NRK, JSON.stringify(NR)); } catch {}
+  clearTimeout(nrT); nrT = setTimeout(() => { if (sG === k && !sSub && !q.trim() && sgSort === "new" && $("results") && tabOf() === "search") { const y = scrollY; $("results").innerHTML = results(); scrollTo(0, y); } }, partial ? 600 : 0); };
+const sgCmp = { top: (a, b) => b.r - a.r || nNum(b.n) - nNum(a.n), pop: (a, b) => nNum(b.n) - nNum(a.n) || b.r - a.r, new: (a, b) => sgDate(b).localeCompare(sgDate(a)) || b.r - a.r, old: (a, b) => a.year - b.year || b.r - a.r,
   az: (a, b) => sgK(a.title).localeCompare(sgK(b.title), undefined, { sensitivity: "base", numeric: true }), art: (a, b) => sgK(a.artist.replace(/^the /i, "")).localeCompare(sgK(b.artist.replace(/^the /i, "")), undefined, { sensitivity: "base" }) || a.year - b.year };
 const sgK = t => String(t).replace(/^[^\p{L}\p{N}]+/u, "") || String(t);
 const SG_EXTRA = [["ambient", "Ambient & Chill", /ambient|downtempo|chillout|chillwave|new age|lo-fi/], ["classical", "Classical & Score", /classical|soundtrack|score|chamber music|minimalism|opera|orchestral/], ["latin", "Latin & World", /latin|reggaeton|bossa|samba|afrobeat|afro|reggae|\bdub\b|cumbia|mpb|tropic|world/]];
@@ -1950,10 +1974,11 @@ const results = () => { const s = q.trim().toLowerCase();
     return `<div class="sghead sgpage" style="--c1:${sgTint(gi)}"><button class="sgback" data-sgback="1" aria-label="Back to all genres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All genres</button></div>
     <button class="sgtile sgbig" data-sgall="1" style="--c1:${sgTint(gi)}" aria-label="Show all ${G.n.toLocaleString()} ${esc(G.l)} albums">${hp ? `<span class="sgph" data-pic="${esc(hp)}" aria-hidden="true"></span>` : ""}<span class="sgtl"><small class="sgk">Genre</small><b>${esc(G.l)}</b><small>${G.n.toLocaleString()} albums</small></span><span class="sgall">Show all<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button>
     <p class="sgsubh">Subgenres</p><div class="sgt sgt2">${G.subs.slice(0, 12).map(([f, n], j) => `<button class="sgtile sm" data-sg="${G.k}" data-sub="${esc(f)}" style="--c1:${subTint(gi, j)}" aria-label="${esc(titleCase(f))}, ${n} albums">${pk[f] ? `<span class="sgph" data-pic="${esc(pk[f])}" aria-hidden="true"></span>` : ""}<span class="sgtl"><b>${esc(titleCase(f))}</b><small>${n} albums</small></span></button>`).join("")}</div>`; }
-  const list = A.filter(a => (!G || inSG(a, G.k)) && (!sSub || featOf(a).includes(sSub)) && (!s || hay(a).includes(s))).sort(G ? sgCmp[sgSort] : (a, b) => b.r - a.r);
+  const fresh = G && !sSub && !s && sgSort === "new" && (sAll || !G.subs.length) ? newRel(G.k) : [];
+  const list = [...fresh, ...A.filter(a => (!G || inSG(a, G.k)) && (!sSub || featOf(a).includes(sSub)) && (!s || hay(a).includes(s)))].sort(G ? sgCmp[sgSort] : (a, b) => b.r - a.r);
   const genres = G && !sSub ? G.subs.slice(0, 8).map(x => titleCase(x[0])) : [];
   return `${G ? `<div class="sghead sgpage" style="--c1:${sgTint(gl.indexOf(G))}"><button class="sgback" data-sgback="1" aria-label="Back to all genres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${sSub || (sAll && G.subs.length) ? esc(G.l) : "All genres"}</button></div>` : ""}<h2>${G ? esc(sSub ? titleCase(sSub) : sAll ? "All " + G.l : G.l) : q.trim().length >= 2 ? "In your crate" : "Results"} <small>${list.length} albums</small>${G && list.length > 1 ? `<label class="fysel sgsel"><select id="sgsel" aria-label="Sort albums">${SG_SORTS.map(([v, l]) => `<option value="${v}"${sgSort === v ? " selected" : ""}>${l}</option>`).join("")}</select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>` : ""}</h2>
-  ${list.length ? `<div class="grid">${list.slice(0, sLim).map(a => tile(a, G && (sgSort === "new" || sgSort === "old") ? a.year + " · AOTY " + a.r : G && sgSort === "pop" ? (a.n || 0) + " ratings" : "AOTY " + a.r)).join("")}</div>${list.length > sLim ? `<button class="btn wide" id="smore" style="width:100%;margin-top:18px">Show more · ${list.length - sLim} left</button>` : ""}` : `<div class="empty">Nothing in the crate matches “${esc(q)}”.</div>`}<div id="sart">${!G ? sartHtml() : ""}</div>`; };
+  ${list.length ? `<div class="grid">${list.slice(0, sLim).map(a => tile(a, a.x ? "New · " + new Date(a.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : G && (sgSort === "new" || sgSort === "old") ? a.year + " · AOTY " + a.r : G && sgSort === "pop" ? (a.n || 0) + " ratings" : "AOTY " + a.r)).join("")}</div>${list.length > sLim ? `<button class="btn wide" id="smore" style="width:100%;margin-top:18px">Show more · ${list.length - sLim} left</button>` : ""}` : `<div class="empty">Nothing in the crate matches “${esc(q)}”.</div>`}<div id="sart">${!G ? sartHtml() : ""}</div>`; };
 
 // ---------- Profile ----------
 const PVIEWS = ["albums", "artists", "unrated", "listen", "songs"];
@@ -2330,7 +2355,7 @@ const actTab = () => { const m = activity(), d = today(), begin = Math.min(d, S.
 // Deezer only answers web pages through JSONP (a script), so its script runs in a sealed frame that can't see this app or its saved data; only the search results come back
 const deezer = (() => { let fr = null, ready = null, n = 0; const wait = new Map();
   const boot = () => ready ??= new Promise(res => { fr = document.createElement("iframe"); fr.setAttribute("sandbox", "allow-scripts"); fr.hidden = true; fr.setAttribute("aria-hidden", "true"); fr.tabIndex = -1;
-    fr.srcdoc = `<!DOCTYPE html><script>addEventListener("message",function(e){var m=e.data||{};if(typeof m.q!=="string")return;var k=m.k==="album"?"album":m.k==="related"?"related":"artist";var cb="c"+m.id,s=document.createElement("script"),t;function done(d){clearTimeout(t);delete window[cb];s.remove();parent.postMessage({dz:1,id:m.id,d:d},"*")}window[cb]=function(d){done(d)};s.onerror=function(){done(null)};t=setTimeout(function(){done(null)},8000);s.src=k==="related"?"https://api.deezer.com/artist/"+(parseInt(m.q,10)||0)+"/related?limit=24&output=jsonp&callback="+cb:"https://api.deezer.com/search/"+k+"?limit=6&output=jsonp&callback="+cb+"&q="+encodeURIComponent(m.q);document.head.appendChild(s)});parent.postMessage({dz:1,ready:1},"*")<\/script>`;
+    fr.srcdoc = `<!DOCTYPE html><script>addEventListener("message",function(e){var m=e.data||{};if(typeof m.q!=="string")return;var k=m.k==="album"?"album":m.k==="related"?"related":m.k==="chart"?"chart":m.k==="alb"?"alb":"artist";var cb="c"+m.id,s=document.createElement("script"),t;function done(d){clearTimeout(t);delete window[cb];s.remove();parent.postMessage({dz:1,id:m.id,d:d},"*")}window[cb]=function(d){done(d)};s.onerror=function(){done(null)};t=setTimeout(function(){done(null)},8000);s.src=k==="chart"?"https://api.deezer.com/chart/"+(parseInt(m.q,10)||0)+"/albums?limit=60&output=jsonp&callback="+cb:k==="alb"?"https://api.deezer.com/album/"+(parseInt(m.q,10)||0)+"?output=jsonp&callback="+cb:k==="related"?"https://api.deezer.com/artist/"+(parseInt(m.q,10)||0)+"/related?limit=24&output=jsonp&callback="+cb:"https://api.deezer.com/search/"+k+"?limit=6&output=jsonp&callback="+cb+"&q="+encodeURIComponent(m.q);document.head.appendChild(s)});parent.postMessage({dz:1,ready:1},"*")<\/script>`;
     addEventListener("message", e => { if (!fr || e.source !== fr.contentWindow || !e.data?.dz) return; if (e.data.ready) return res(); const w = wait.get(e.data.id); if (w) { wait.delete(e.data.id); w(e.data.d); } });
     document.body.append(fr); });
   return async (q, k = "artist") => { await Promise.race([boot(), new Promise((_, rej) => setTimeout(() => rej(new Error("frame")), 6000))]); const id = ++n;

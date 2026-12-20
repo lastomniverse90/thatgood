@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 169 · Dec 20, 2026
+- Genre Newest sort weaves in this season's new releases
+
 ## Build 168 · Dec 20, 2026
 - Search: swipe back steps through genre pages, Memphis Rap subgenre
 
