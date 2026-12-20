@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 166 · Dec 20, 2026
+- Genre tiles: idle liquid wave on underline, subtle scroll glare inside bar
+
 ## Build 165 · Dec 20, 2026
 - Genre tiles: glowing reflection spot lit by a center beam
 
