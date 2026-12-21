@@ -1657,6 +1657,11 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 .hdlow .datebtn .dchev{margin-left:2px}
 .hdlow .tunebtn{padding:6px 16px 6px 6px;font-size:15.5px;font-weight:600}
 .hdlow .tunebtn .tpl{position:absolute;left:6px;top:50%;transform:translateY(-50%)}
+
+/* Build 233: on the full-width Tune button the ripple travels the whole way across */
+.hdlow .tunebtn:not(.on)::before,.hdlow .tunebtn:not(.on)::after{width:860px;height:860px;margin:-430px 0 0 -430px;left:28px;animation-duration:3.4s;
+  background:radial-gradient(circle,transparent 44%,color-mix(in srgb,var(--acc) 12%,transparent) 47%,color-mix(in srgb,var(--acc) 38%,transparent) 49.5%,transparent 52.5%)}
+.hdlow .tunebtn:not(.on)::after{animation-delay:1.7s}
 </style>
 </head>
 <body>
@@ -1680,7 +1685,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 232;
+const BUILD = 233;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3809,7 +3814,7 @@ const fanSettle = (p0, v) => { const rest = p0 + v * 16.7 / (1 - .955), t1 = Mat
 // Build 209: a fast spin keeps the wheel turning and it slows to a stop on a card
 const fanStop = () => { if (fanSpin) { cancelAnimationFrame(fanSpin); fanSpin = 0; return true; } return false; };
 const fanFling = (p, v) => { fanStop(); let last = performance.now(), lastI = Math.round(p);
-  const step = now => { const dt = Math.min(40, now - last); last = now; p += v * dt; v *= Math.pow(.962, dt / 16.7);
+  const step = now => { const dt = Math.min(40, now - last); last = now; p += v * dt; v *= Math.pow(.955, dt / 16.7);
     if (!$("t5fan")) { fanSpin = 0; return; } const ri = Math.round(p); if (ri !== lastI) { lastI = ri; tick(); }
     if (Math.abs(v) < .006) { fanSettle(p, v); return; }
     fanPlace(p, false); fanSpin = requestAnimationFrame(step); };
@@ -3820,7 +3825,7 @@ $("view").addEventListener("pointermove", e => { const d = fanD; if (!d || e.poi
   const now = performance.now(); d.v = d.v * .5 + .5 * (e.clientX - d.lx) / Math.max(8, now - d.lt); d.lx = e.clientX; d.lt = now; fanPlace(d.p0 - dx / 100, false); });
 const fanEnd = e => { const d = fanD; if (!d || e.pointerId !== d.id) return; fanD = null; if (!d.on) { if (fanSpin === 0 && Math.abs(fanPos - Math.round(fanPos)) > .01) fanGo(Math.round(fanPos)); return; }
   const dx = e.clientX - d.x0, p = d.p0 - dx / 100, stale = performance.now() - d.lt > 90, v = stale ? 0 : -d.v / 100;
-  if (Math.abs(v) > .006) fanFling(p, Math.max(-.09, Math.min(.09, v * 1.35))); else if (Math.abs(v) > .0008) fanSettle(p, v); else fanGo(Math.round(p));
+  if (Math.abs(v) > .006) fanFling(p, Math.max(-.045, Math.min(.045, v))); else if (Math.abs(v) > .0008) fanSettle(p, v); else fanGo(Math.round(p));
   setTimeout(() => { fanMoved = false; }, 60); };
 $("view").addEventListener("click", e => { if (e.target.id === "t5pop") { t5Edit = false; t5Shown = false; const y = scrollY; render(); scrollTo(0, y); } });
 let popD = null; const closeT5 = () => { t5Edit = false; t5Shown = false; const y = scrollY; render(); scrollTo(0, y); };
