@@ -436,17 +436,22 @@ html.locked,html.locked body{overscroll-behavior:none}
 .hg2 .c.sel{outline:2px solid var(--ink);outline-offset:2px}
 .dayx{animation:up .2s ease-out}
 .relwrap{margin-top:26px;border-top:1px solid var(--line)}
-.relh{width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 0 4px;text-align:left}.relh h2{margin:0}
+.relh{width:100%;display:flex;align-items:center;justify-content:space-between;padding:16px 0 0;text-align:left}.relh h2{margin:0}
 .relpm{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--acc)}
 .relpm svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .relpm svg .v{transform-box:fill-box;transform-origin:center;transition:transform .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .relwrap.on .relpm svg{transform:rotate(180deg)}.relwrap.on .relpm svg .v{transform:scaleY(0);opacity:0}
 .relbody{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),opacity .35s ease}.relbody>div{overflow:hidden;min-height:0}
 .relwrap .relbody{grid-template-rows:1fr;opacity:1}
-.relcue{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--dim)}.relcue svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:relnudge 1.6s ease-in-out infinite}
+.relwrap .relh{align-items:center;min-height:28px}.relwrap .relh h2{line-height:28px;margin:0!important;padding:0}.relwrap .relrow{margin-top:8px!important;padding-top:0!important}.relcue{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;color:var(--dim);opacity:.7;align-self:center}.relcue svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:relnudge 1.6s ease-in-out infinite}
 @keyframes relnudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 .relbody .relrow{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
-.rts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.rts3.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.rts3.n1{grid-template-columns:1fr}.rts3.n1 .rtb{flex-direction:row;align-items:baseline;gap:12px;padding:12px 16px}.rts3.n1 .rtb b{font-size:30px}.rts3.n1 .rts{margin-left:auto}
+.rts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.rts3.n2,.rts3.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.rtb.fa .rtn{color:#ff6b5b}
+.rtb.perfect{position:relative;isolation:isolate;border-color:transparent;background:radial-gradient(120% 120% at 20% 0%,#3a2a06,#140e02 70%)}
+.rtb.perfect::before{content:"";position:absolute;inset:-1.5px;border-radius:15.5px;padding:1.5px;background:conic-gradient(from var(--pa,0deg),#8a6a12,#ffe9a3,#d4a520,#fff6d6,#b8860b,#8a6a12);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:pspin 3.2s linear infinite;z-index:-1}
+.rtb.perfect .rtn,.rtb.perfect .rts{color:#f5cf6a}.rtb.perfect b{background:linear-gradient(100deg,#c9961e 20%,#fff3c4 45%,#e2b23a 60%,#c9961e 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pshine 3.6s ease-in-out infinite}.rtb.perfect b small{-webkit-text-fill-color:#c9a24a}
+@property --pa{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes pspin{to{--pa:360deg}}@keyframes pshine{0%,100%{background-position:100% 0}50%{background-position:0 0}}.rts3.n1{grid-template-columns:1fr}.rts3.n1 .rtb{flex-direction:row;align-items:baseline;gap:12px;padding:12px 16px}.rts3.n1 .rtb b{font-size:30px}.rts3.n1 .rts{margin-left:auto}
 .rtb{padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:1px;min-width:0}
 .rtn{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .rtb b{font-size:24px;font-weight:850;letter-spacing:-.03em;line-height:1.15}.rtb b small{font-size:12px;font-weight:600;color:var(--dim);margin-left:1px}
@@ -1440,7 +1445,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 183;
+const BUILD = 184;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2456,7 +2461,7 @@ const loadRel = async name => { const k = norm(name); let list = [];
 const RELOPEN = new Set();
 const relHtml = name => { const list = relOf(name), k = norm(name);
   if (list && !list.length) return `<div data-relfor="${esc(k)}"></div>`;
-  return `<div class="relwrap" data-relfor="${esc(k)}"><div class="relh"><h2>Similar artists</h2>${list && list.length > 3 ? `<span class="relcue" aria-hidden="true">Swipe<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>` : ""}</div><div class="relbody"><div><div class="relrow">${list ? list.map(([n, pic]) => `<button class="relart" data-rel="${esc(n)}"><span class="av" data-pic="${esc(n)}">${pic ? picImg(pic, true, true) : esc(n.charAt(0))}</span><b>${esc(n)}</b></button>`).join("")
+  return `<div class="relwrap" data-relfor="${esc(k)}"><div class="relh"><h2>Similar artists</h2>${list && list.length > 3 ? `<span class="relcue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m7 7 5 5-5 5"/><path d="m13 7 5 5-5 5"/></svg></span>` : ""}</div><div class="relbody"><div><div class="relrow">${list ? list.map(([n, pic]) => `<button class="relart" data-rel="${esc(n)}"><span class="av" data-pic="${esc(n)}">${pic ? picImg(pic, true, true) : esc(n.charAt(0))}</span><b>${esc(n)}</b></button>`).join("")
     : Array.from({ length: 5 }, () => `<span class="relart ghost"><span class="av"></span><b></b></span>`).join("")}</div></div></div></div>`; };
 // "Sounds like this": albums from the crate that share the most genre and style tags, a nudge for the same family and decade, one per artist
 const similarTo = (a, n = 8) => { const fa = featOf(a); if (!fa.length) return []; const dec = decOf(a), na = norm(a.artist), seen = new Set();
@@ -2468,13 +2473,13 @@ if (!localStorage.getItem("thatgood-pics-v2")) { for (const k in PIC) if (!PIC[k
 const keepPics = () => { try { localStorage.setItem(PICK, JSON.stringify(PIC)); } catch {} };
 const FANS = {}, FASKED = new Set();
 const fansOf = name => fansInfo(name)[0];
-/* Build 180: three ratings inside every album: AOTY, Metacritic, Rate Your Music */
+/* Build 180: ratings inside every album: AOTY, Metacritic, Rate Your Music (Build 184: and Fantano) */
 let RT = null, RTL = null; const rtLoad = () => RTL ??= fetch("data/ratings.json").then(r => r.ok ? r.json() : null).catch(() => null).then(j => { RT = j || {}; document.querySelectorAll("#sheet .rtrow").forEach(el => { const a = BYK.get(el.dataset.rtk); if (a) el.innerHTML = rtHtml(a); }); });
 const rtOf = a => RT?.[ntitle(a.title) + "|" + norm(a.artist)] ?? null;
 const cnt = n => n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, "") + "K" : String(n);
 const rtHtml = a => { if (!RT) { rtLoad(); return ""; } const t = rtOf(a) ?? {}, ao = a.r != null && a.r !== "" ? [+a.r, String(a.n ?? "").replace(/,/g, "")] : t.a != null ? [t.a, t.an] : null;
   const box = (cls, name, big, of, sub) => `<div class="rtb ${cls}${big == null ? " none" : ""}"><span class="rtn">${name}</span><b>${big == null ? "—" : big}${big != null && of ? `<small>/${of}</small>` : ""}</b><span class="rts">${big == null ? "Not rated" : sub}</span></div>`;
-  const bx = [ao ? box("ao", "AOTY", ao[0], 100, ao[1] ? `${esc(cnt(+String(ao[1]).replace(/k$/i, "e3") || 0))} ratings` : "User score") : "", t.m != null ? box("mc", "Metacritic", t.m, 100, t.mu != null ? `Critics · Fans ${t.mu}` : "Critic score") : "", t.y != null ? box("ym", "RYM", t.y.toFixed(2), 5, t.yn ? `${esc(cnt(t.yn))} ratings` : "Average") : ""].filter(Boolean);
+  const bx = [ao ? box("ao", "AOTY", ao[0], 100, ao[1] ? `${esc(cnt(+String(ao[1]).replace(/k$/i, "e3") || 0))} ratings` : "User score") : "", t.m != null ? box("mc", "Metacritic", t.m, 100, "Critic score") : "", t.y != null ? box("ym", "RYM", t.y.toFixed(2), 5, t.yn ? `${esc(cnt(t.yn))} ratings` : "Average") : "", t.f != null ? box("fa" + (t.f >= 10 ? " perfect" : ""), "Fantano", t.f, 10, t.f >= 10 ? "Perfect score" : "The Needle Drop") : ""].filter(Boolean);
   return bx.length ? `<div class="rts3 n${bx.length}">${bx.join("")}</div>` : ""; };
 /* Build 180: Spotify followers (from the artists dataset) when known, Deezer fans otherwise */
 let SPF = null, SPFL = null; const spfLoad = () => SPFL ??= fetch("data/spfans.json").then(r => r.ok ? r.json() : null).catch(() => null).then(j => { SPF = j || {}; document.querySelectorAll("#sheet .afans").forEach(el => { el.textContent = ""; paintFans(el.dataset.name || ""); }); });
@@ -2723,6 +2728,16 @@ let histArmed = false, ignorePop = 0, pendingArm = false;
 const armHist = () => { if (histArmed) return; histArmed = true; if (ignorePop) pendingArm = true; else history.pushState({ tgSheet: 1 }, ""); };
 const disarmHist = () => { if (!histArmed) return; histArmed = false; if (pendingArm) { pendingArm = false; return; } ignorePop++; history.back(); };
 let visAt = 0; document.addEventListener("visibilitychange", () => { visAt = Date.now(); });
+/* Build 184: leaving the app freezes the screen as it was; if anything changed by the time you're back (and you haven't touched it), it's put back */
+let resumeSnap = null, resumeTouched = false;
+const sheetKey = () => $("scrim").hidden ? "" : artistOf ? "a:" + norm(artistOf.name ?? "") : open ? "o:" + open.k : "";
+document.addEventListener("visibilitychange", () => { if (document.hidden) { const sh = $("sheet"); resumeSnap = { hash: location.hash, y: scrollY, key: sheetKey(), sheet: sheetKey() ? { open, artist: artistOf, full: sh.classList.contains("full"), top: sh.scrollTop, stack: SHSTACK.slice() } : null }; return; }
+  resumeTouched = false; const s = resumeSnap; if (!s) return; [450, 1300, 2600].forEach(t => setTimeout(() => resumeFix(s), t)); });
+addEventListener("pointerdown", () => { resumeTouched = true; }, true);
+const resumeFix = s => { if (resumeTouched || document.hidden || resumeSnap !== s) return; const sh = $("sheet");
+  if (location.hash === s.hash && sheetKey() === s.key) { if (s.sheet && Math.abs(sh.scrollTop - s.sheet.top) > 30) sh.scrollTop = s.sheet.top; if (s.sheet && s.sheet.full !== sh.classList.contains("full")) sh.classList.toggle("full", s.sheet.full); if (!s.sheet && Math.abs(scrollY - s.y) > 30) scrollTo(0, s.y); return; }
+  if (location.hash !== s.hash) location.replace(s.hash || "#home");
+  setTimeout(() => { if (resumeTouched) return; scrollTo(0, s.y); if (s.sheet && sheetKey() !== s.key) { SHSTACK.length = 0; memOpen(s.sheet); } }, 140); };
 addEventListener("popstate", () => { if (histArmed && !$("scrim").hidden && (document.hidden || Date.now() - visAt < 1500) && !ignorePop && !(sw?.mode === "back")) { histArmed = false; armHist(); return; } if (ignorePop) { ignorePop--; if (!ignorePop && pendingArm) { pendingArm = false; history.pushState({ tgSheet: 1 }, ""); } return; } if (!histArmed || $("scrim").hidden) return; histArmed = false;
   if (sw?.mode === "back" || Date.now() - swPopAt < 1200) { if (sw) sw.nat = 1; armHist(); return; }
   if (!SHSTACK.length) return dismissSheet();
