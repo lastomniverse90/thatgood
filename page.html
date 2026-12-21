@@ -870,6 +870,11 @@ h2.t5h{margin-top:16px}
 .txr{overflow:hidden}
 .txm em{display:inline-block}
 .txb.neg i{background:#ff7a7a}
+.txb{position:relative}
+.txb .txd{display:block!important;margin:0!important;padding:0!important;opacity:1!important;position:absolute;top:0;bottom:0;left:0;width:0;transition:left .45s cubic-bezier(.22,.9,.28,1),width .45s cubic-bezier(.22,.9,.28,1),background .3s}
+.txb .txd.up{background:color-mix(in srgb,var(--acc) 50%,#fff)!important;border-radius:0 3px 3px 0}
+.txb .txd.dn{background:#ff4d4d!important;border-radius:0 3px 3px 0}
+.txb.neg .txd.dn{background:#ffffff55!important}
 .txc{flex:none;display:flex;gap:6px}
 .txs{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:0;padding:0;cursor:pointer;font:inherit;font-size:18px;font-weight:600;line-height:1;color:var(--ink);background:#ffffff0f;box-shadow:inset 0 0 0 1px var(--line)}
 .txs:disabled{opacity:.3}
@@ -1784,6 +1789,17 @@ html.onbon .toast{z-index:9600}
 .wzfoot{flex:none;display:flex;gap:10px;align-items:flex-start;padding:12px 22px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
 .wzgo{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
 .wzgo small{font-size:12px;color:var(--dim)}
+/* Build 274: the picked count rides inside the button as a little accent badge */
+.wzgo{position:relative}
+.wzgo:has(.wzcnt) .wznext{padding:0 64px}
+.wzcnt{position:absolute;right:7px;top:7px;height:40px;min-width:40px;padding:0 11px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;pointer-events:none;background:#00000014;color:color-mix(in srgb,var(--bg) 55%,transparent);transition:background .3s,color .3s}
+.wzcnt b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.wzcnt small{font-size:8.5px!important;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:2px;color:inherit!important;opacity:.85}
+.wzcnt.on{background:var(--acc);color:var(--acc-ink)}
+.wzgo:has(.wznext:disabled) .wzcnt{opacity:.55}
+.wzcnt.bump{animation:wzBump .42s cubic-bezier(.3,1.6,.5,1)}
+@keyframes wzBump{40%{transform:scale(1.16)}}
+@media(prefers-reduced-motion:reduce){.wzcnt.bump{animation:none}}
 .wznext{width:100%;height:54px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:inherit;font-weight:800;font-size:16.5px;transition:opacity .2s,transform .15s}
 .wznext:active{transform:scale(.98)}
 .wznext:disabled{opacity:.38;font-weight:700}
@@ -2113,7 +2129,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 273;
+const BUILD = 274;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2528,13 +2544,17 @@ const tasteStats = () => { const rated = ALL().filter(a => mine(a).stars && !S.n
   return { rated, F, Ar, Dc }; };
 const tAdj = k => S.tadj?.[k];
 const tSub = (sub, a) => `${sub}${a && a !== "x" ? ` · <em class="${a > 0 ? "lnup" : "lndn"}">leaning ${a > 0 ? "+" : ""}${a}</em>` : ""}`;
-const tRow = (k, label, sub, w, wmax, neg = false) => { const a = tAdj(k), pct = Math.round(Math.min(1, Math.abs(w) / wmax) * 100);
-  return `<div class="txr${a === "x" ? " gone" : ""}" data-k="${esc(k)}" data-max="${wmax}" data-sub="${esc(sub)}"><div class="txm"><b>${esc(label)}</b><small>${tSub(sub, a)}</small><span class="txb${neg ? " neg" : ""}"><i style="width:${Math.max(3, pct)}%"></i></span></div>
+// Build 274: bars show your natural weight, then your nudge on top: + adds a bright section, − eats back in red
+let TXN = null;
+const txGeo = (p, a) => { const b = Math.max(4, p * 76), n = typeof a === "number" ? a : 0; return n > 0 ? [b, b, (100 - b) * n / 3] : n < 0 ? [b, b * (1 + n / 3), b * -n / 3] : [b, b, 0]; };
+const txBar = (row, a) => { const [b, l, w] = txGeo(+row.dataset.p, a), u = row.querySelector(".txb .txd"), i = row.querySelector(".txb i"); if (!u || !i) return; i.style.width = b + "%"; u.className = a < 0 ? "txd dn" : "txd up"; u.style.left = l + "%"; u.style.width = w + "%"; };
+const tRow = (k, label, sub, w, wmax, neg = false) => { const a = tAdj(k), w0 = (TXN ? (k[0] === "a" ? TXN.ar : TXN.g)[k.slice(2)] : undefined) ?? w, pn = Math.min(1, Math.abs(w0) / wmax), [gb, gl, gw] = txGeo(pn, a);
+  return `<div class="txr${a === "x" ? " gone" : ""}" data-k="${esc(k)}" data-p="${pn.toFixed(4)}" data-max="${wmax}" data-sub="${esc(sub)}"><div class="txm"><b>${esc(label)}</b><small>${tSub(sub, a)}</small><span class="txb${neg ? " neg" : ""}"><i style="width:${gb}%"></i><span class="txd ${a < 0 ? "dn" : "up"}" style="left:${gl}%;width:${gw}%"></span></span></div>
   ${TX.edit ? `<div class="txc"><button class="txs" data-tx="${esc(k)}" data-d="-1" aria-label="Less ${esc(label)}"${a <= -3 ? " disabled" : ""}>−</button><button class="txs" data-tx="${esc(k)}" data-d="1" aria-label="More ${esc(label)}"${a >= 3 ? " disabled" : ""}>+</button><button class="txs del" data-tx="${esc(k)}" data-d="x" aria-label="Remove ${esc(label)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>` : ""}</div>`; };
 const tGoneHtml = () => { const gone = Object.entries(S.tadj ?? {}).filter(([, v]) => v === "x");
   return `${gone.length ? `<p class="tsec">Removed</p>${gone.map(([k]) => `<div class="txr"><div class="txm"><b>${esc(k[0] === "a" ? k.slice(2) : titleCase(k.slice(2)))}</b><small>${k[0] === "a" ? "Artist" : "Sound"} · not counted</small></div><button class="txundo" data-txback="${esc(k)}">Restore</button></div>`).join("")}` : ""}
   <div class="txrst"><p class="txrst1">Start your taste over. You'll pick genres, artists and albums again.</p><p class="muted"><b>Keeps</b> your profile, friends, followed artists, albums, ratings and XP. <b>Clears</b> your Top 5, obsession and everything shaping your picks.</p><button class="rstbtn" data-txact="rst">Reset taste profile</button></div>`; };
-const tasteHtml = () => { const t = tasteOf(today() + 1), st = tasteStats(), n = st.rated.length, avg = n ? (st.rated.reduce((x, a) => x + mine(a).stars, 0) / n).toFixed(1) : "–";
+const tasteHtml = () => { TXN = (() => { const sv = S.tadj; S.tadj = undefined; try { return tasteOf(today() + 1); } finally { S.tadj = sv; } })(); const t = tasteOf(today() + 1), st = tasteStats(), n = st.rated.length, avg = n ? (st.rated.reduce((x, a) => x + mine(a).stars, 0) / n).toFixed(1) : "–";
   const keep = (key, list) => { if (!TX.ord?.[key]) { (TX.ord ??= {})[key] = list.map(x => x[0]); return list; } const m = new Map(list); return TX.ord[key].map(k => [k, m.get(k) ?? 0]); };
   const pos = keep("pos", Object.entries(t.g).filter(([f, w]) => w > 0 && st.F[f]).sort((x, y) => y[1] - x[1]).slice(0, 12)).filter(([f]) => tAdj("f:" + f) !== "x"), gmax = Math.max(.001, ...pos.map(x => x[1]));
   const neg = keep("neg", Object.entries(t.g).filter(([, w]) => w < 0).sort((x, y) => x[1] - y[1]).slice(0, 5)).filter(([f]) => tAdj("f:" + f) !== "x"), nmax = Math.max(.001, ...neg.map(x => -x[1]));
@@ -2570,8 +2590,7 @@ const tasteClick = e => { const el = e.target.closest("button"); if (!el) return
     if (d === "x") { S.tadj[k] = "x"; tSaveQuiet(); tick(); const done = () => { row.remove(); $("txgone").innerHTML = tGoneHtml(); };
       if (still.matches || !row.animate) return done(); row.animate([{ height: row.offsetHeight + "px", opacity: 1 }, { height: "0px", opacity: 0, paddingTop: "0px", paddingBottom: "0px" }], { duration: 340, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" }).finished.then(done, done); return; }
     const v = Math.max(-3, Math.min(3, (typeof S.tadj[k] === "number" ? S.tadj[k] : 0) + +d)); if (v) S.tadj[k] = v; else delete S.tadj[k]; tSaveQuiet(); tick();
-    const t = tasteOf(today() + 1), w = (k[0] === "a" ? t.ar : t.g)[k.slice(2)] ?? 0, bar = row.querySelector(".txb i");
-    if (bar) bar.style.width = Math.max(3, Math.min(100, Math.abs(w) / +row.dataset.max * 100)) + "%";
+    txBar(row, v);
     row.querySelector(".txm small").innerHTML = tSub(row.dataset.sub, S.tadj?.[k]);
     row.querySelectorAll(".txs[data-d]").forEach(b => { if (b.dataset.d === "-1") b.disabled = v <= -3; if (b.dataset.d === "1") b.disabled = v >= 3; });
     if (!still.matches) row.querySelector(".txm em")?.animate([{ transform: "scale(1.25)" }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.3,1.4,.5,1)" });
@@ -5020,13 +5039,19 @@ const obBlock = () => { const st = ONB.step;
   if (st === 5) { const n = ONB.al.size; return n >= 3 ? "" : `Pick ${3 - n} more album${3 - n === 1 ? "" : "s"}`; }
   return ""; };
 const obFoot = () => { const b = obBlock(), st = ONB.step, lbl = st === 0 || st === obLast() ? "Let's get started" : "Continue";
-  const cnt = st === 4 ? `${ONB.ar.size} followed` : st === 5 ? `${ONB.al.size} picked` : st === 3 ? `${ONB.like.size} picked` : "";
-  return `${st > obFirst() ? `<button class="wzback" id="obback" aria-label="Back">${obIc(OBI.back)}</button>` : ""}<div class="wzgo"><button class="wznext${st === obLast() ? " big" : ""}" id="obnext"${b ? " disabled" : ""}>${b && st > 0 ? esc(b) : lbl}</button>${cnt ? `<small>${cnt}</small>` : ""}</div>`; };
+  const cn = st === 4 ? ONB.ar.size : st === 5 ? ONB.al.size : st === 3 ? ONB.like.size : -1, cw = st === 4 ? "followed" : "picked", bump = cn > 0 && ONB._cn?.[st] !== undefined && ONB._cn[st] !== cn; (ONB._cn ??= {})[st] = cn;
+  return `${st > obFirst() ? `<button class="wzback" id="obback" aria-label="Back">${obIc(OBI.back)}</button>` : ""}<div class="wzgo"><button class="wznext${st === obLast() ? " big" : ""}" id="obnext"${b ? " disabled" : ""}${cn >= 0 ? ` aria-label="${esc(b && st > 0 ? b : lbl)}, ${cn} ${cw}"` : ""}>${b && st > 0 ? esc(b) : lbl}</button>${cn >= 0 ? `<span class="wzcnt${cn ? " on" : ""}${bump ? " bump" : ""}" aria-hidden="true"><b>${cn}</b><small>${cw}</small></span>` : ""}</div>`; };
 const obPaint = (anim = 0) => { const el = $("onb"); if (!el) return;
   const f0 = obFirst(); el.querySelector(".wztop").innerHTML = Array.from({ length: obLast() - f0 + 1 }, (_, i) => `<i class="${i + f0 < ONB.step ? "on" : i + f0 === ONB.step ? "now" : ""}"></i>`).join("");
   const sc = el.querySelector(".wzs"); sc.innerHTML = obStepHtml(); el.querySelector(".wzfoot").innerHTML = obFoot(); el.dataset.step = ONB.step;
   if (anim) { sc.scrollTop = 0; if (!still.matches) sc.animate([{ opacity: 0, transform: `translateX(${anim * 28}px)` }, { opacity: 1, transform: "none" }], { duration: 340, easing: "cubic-bezier(.22,.9,.28,1)" }); } };
 const obFootPaint = () => { const f = $("onb")?.querySelector(".wzfoot"); if (f) f.innerHTML = obFoot(); };
+// Build 274: swipe in from the left edge to go back a step in setup (and never slide the app behind it)
+{ let g = null;
+  document.addEventListener("touchstart", e => { const el = $("onb"); if (!el || el.hidden || e.touches.length !== 1) { g = null; return; } const x = e.touches[0].clientX; if (x > 22 || e.target.closest("button,input,textarea,a,label")) { g = null; return; } e.preventDefault(); g = ONB.step > obFirst() ? { x0: x, y0: e.touches[0].clientY, sc: el.querySelector(".wzs"), dx: 0, on: false } : null; }, { passive: false });
+  document.addEventListener("touchmove", e => { if (!g) return; const t = e.touches[0], dx = t.clientX - g.x0, dy = t.clientY - g.y0; if (!g.on) { if (Math.abs(dy) > 12 && Math.abs(dy) > dx) { g = null; return; } if (dx < 8) return; g.on = true; } e.preventDefault(); g.dx = Math.max(0, dx); g.sc.style.transition = "none"; g.sc.style.transform = `translateX(${g.dx * .9}px)`; g.sc.style.opacity = String(1 - Math.min(.5, g.dx / 600)); }, { passive: false });
+  const end = () => { if (!g) return; const { sc, dx, on } = g; g = null; if (!on) return; if (dx > 90) { sc.style.transform = ""; sc.style.opacity = ""; sc.style.transition = ""; obGo(-1); return; } sc.style.transition = "transform .3s cubic-bezier(.22,.9,.28,1), opacity .3s"; sc.style.transform = ""; sc.style.opacity = ""; setTimeout(() => { sc.style.transition = ""; }, 320); };
+  document.addEventListener("touchend", end); document.addEventListener("touchcancel", end); }
 const obGo = dir => { ONB.step = Math.max(obFirst(), Math.min(obLast(), ONB.step + dir)); ONB.err = ""; obSave(); obPaint(dir); tick?.(); };
 const obUn = el => { const u = el.value.toLowerCase().replace(/^@/, "").replace(/[^a-z0-9_.]/g, ""); if (u !== el.value) el.value = u; ONB.un = u; clearTimeout(obUn.t);
   const n = $("obunote"), note = (t, c) => { ONB.unNote = t; ONB.unSt = c; if (n) { n.textContent = t; n.className = "wzunote " + (c || ""); } obFootPaint(); };

@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 274 · Dec 21, 2026
+- Taste nudge bars, setup swipe-back, picked badge
+
 ## Build 273 · Dec 21, 2026
 - Stronger full-width tuned ripple
 
