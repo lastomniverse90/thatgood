@@ -1254,6 +1254,11 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .psbar{display:flex;align-items:center;gap:8px;min-height:50px;padding:0 16px;border-radius:999px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 10px 30px -12px #000;color:var(--soft)}
 .psbar svg{flex:0 0 18px;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.psbar span{font-weight:600;margin-right:-5px;color:var(--dim)}
 .psbar input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--ink);font-size:16px;padding:0}
+/* Build 253 */
+.kpill.khot{order:-1}.kdot{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px 1px color-mix(in srgb,var(--acc) 70%,transparent);vertical-align:1px;animation:kdotp 1.8s ease-in-out infinite}.kdot.seen{animation:none;box-shadow:none;opacity:.55}
+@keyframes kdotp{50%{transform:scale(1.35);box-shadow:0 0 12px 3px color-mix(in srgb,var(--acc) 60%,transparent)}}
+.kpill.khot[aria-pressed="false"]{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 70%,transparent)}
+.pfind{transition:bottom .18s ease}
 #splash{position:fixed;inset:0;z-index:9999;background:#000;display:grid;place-items:center}#splash.out{animation:spCurtain .5s cubic-bezier(.75,0,.2,1) forwards;will-change:clip-path}#splash.fly{transition:background-color .5s ease}#splash.fly.go{background-color:transparent}
 .spl{position:relative;width:108px;height:108px}#splash.out .spl{animation:spLift .5s cubic-bezier(.75,0,.2,1) forwards}
 .spt{position:absolute;inset:0;border-radius:25px;overflow:hidden;box-shadow:0 0 0 1px #ffffff14,0 22px 50px -22px #ffffff40;animation:spTile .55s cubic-bezier(.2,.9,.25,1) both}
@@ -1740,7 +1745,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 252;
+const BUILD = 253;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3014,7 +3019,8 @@ const stackUp = list => { const by = new Map(); for (const x of list) { const k 
     return NSTK.has(k) ? `<div class="nopen"><div class="nopenh"><span><b>${esc(x.a.artist)}</b><small>${g.length} releases</small></span><button class="nfold" data-nstk="${esc(k)}">Fold</button></div><div class="nshelf">${g.map(y => nTile(y, "sm")).join("")}</div></div>` : nStack(k, g); }).join(""); };
 /* Build 249: opening or rating a release marks it seen, but it keeps its place until you leave the New tab */
 let NSNAP = null; const wasNew = x => NSNAP?.has(x.cid) || isNew(x);
-addEventListener("hashchange", () => { if (tabOf() !== "new") NSNAP = null; }); document.addEventListener("visibilitychange", () => { if (document.hidden) NSNAP = null; });
+let NHOT = new Set();
+addEventListener("hashchange", () => { if (tabOf() !== "new") { if (NSNAP && NHOT.has(newKind)) newKind = "all"; NSNAP = null; } }); document.addEventListener("visibilitychange", () => { if (document.hidden) NSNAP = null; });
 const nOrder = list => list.slice().sort(nSort === "fit" ? (x, y) => (fitPct(y.a) ?? 0) - (fitPct(x.a) ?? 0) || y.date.localeCompare(x.date) : (x, y) => (wasNew(y) - wasNew(x)) || y.date.localeCompare(x.date));
 const heroPick = past => { const cut = ymd(new Date(Date.now() - 14 * DAY)), big = past.filter(x => x.kind !== "Single"), pool = big.filter(x => wasNew(x) || x.date >= cut), seen = new Set();
   return (pool.length ? pool : big).slice().sort((x, y) => (wasNew(y) - wasNew(x)) || y.date.localeCompare(x.date)).filter(x => { const k = norm(x.a.artist); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6); };
@@ -3022,16 +3028,19 @@ const nHero = x => { const a = x.a, nw = isNew(x), p = fitPct(a);
   return `<button class="nhero${nw ? " unseen" : ""}" data-a="${a.i}">${a.art ? `<img class="nhbg" src="${esc(src(a))}" alt="" aria-hidden="true" decoding="async">` : ""}<div class="nhcv">${a.art ? `<img src="${esc(srcHi(a))}" alt="Cover of ${esc(a.title)}" decoding="async">` : nImg(a)}</div><div class="nhtx">${nw ? `<span class="nhnew">New</span>` : ""}<b>${esc(a.title)}</b><span>${esc(a.artist)}</span><small>${esc(x.kind)} · ${esc(sayDate(x.date))}</small>${p != null ? `<em>${p}% match</em>` : ""}</div></button>`; };
 const feedHtml = () => { const fl = follows(); if (!fl.length) return "";
   const all = feedItems(), t = ymd(new Date()), past = all.filter(x => x.date <= t); if (!NSNAP) NSNAP = new Set(all.filter(isNew).map(x => x.cid)); const soon = all.filter(x => x.date > t && kindMatch(x.kind, newKind)).sort((x, y) => x.date.localeCompare(y.date));
-  const seg = `<div class="kpills" role="group" aria-label="Show">${KTAB.map(([k, l]) => { const n = all.filter(x => kindMatch(x.kind, k)).length; return `<button class="kpill" data-nk="${k}" aria-pressed="${newKind === k}">${l}${n && k !== "all" ? `<small>${n}</small>` : ""}</button>`; }).join("")}</div>`;
+  /* Build 253: a kind with something new (say a single) moves to the front with a dot; it keeps that spot until you leave the New tab */
+  const hot = new Set(KTAB.filter(([k]) => k !== "all" && past.some(x => wasNew(x) && kindMatch(x.kind, k))).map(([k]) => k)), live = new Set([...hot].filter(k => past.some(x => isNew(x) && kindMatch(x.kind, k))));
+  NHOT = hot; const KORD = [...KTAB.filter(([k]) => hot.has(k)), ...KTAB.filter(([k]) => !hot.has(k))];
+  const seg = `<div class="kpills" role="group" aria-label="Show">${KORD.map(([k, l]) => { const n = all.filter(x => kindMatch(x.kind, k)).length; return `<button class="kpill${hot.has(k) ? " khot" : ""}" data-nk="${k}" aria-pressed="${newKind === k}">${hot.has(k) ? `<i class="kdot${live.has(k) ? "" : " seen"}" aria-label="New"></i>` : ""}${l}${n && k !== "all" ? `<small>${n}</small>` : ""}</button>`; }).join("")}</div>`;
   const sortb = `<div class="nsort" role="group" aria-label="Sort"><button data-nsort="new" aria-pressed="${nSort === "new"}">Newest</button><button data-nsort="fit" aria-pressed="${nSort === "fit"}">Best for you</button></div>`;
   const head = (h, n) => `<div class="nh2row"><h2>${h}${n ? ` <small>${n}</small>` : ""}</h2>${sortb}</div>`;
   const foot = `<p class="muted" style="text-align:center;margin-top:18px">${feeding ? "Checking…" : feedAt || Object.values(REL)[0] ? `Checked ${esc(agoOf(Math.max(feedAt, ...Object.values(REL).map(v => v.t))))} · next check ${esc(new Date(feedNext()).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }))}` : ""} · <button class="linkbtn" id="frefresh">Check now</button></p>`;
   if (!all.length) return seg + `<div class="empty" style="margin-top:14px">${feeding ? "Checking Apple Music for new releases…" : feedErr ? `Couldn't reach Apple Music. <button class="linkbtn" id="frefresh">Try again</button>` : "No releases from these artists in the last four months. New ones show up here the day they drop."}</div>` + foot;
   let body = seg;
   if (newKind === "all") { const hero = heroPick(past), main = nOrder(past.filter(x => x.kind !== "Single")), singles = nOrder(past.filter(x => x.kind === "Single"));
-    if (hero.length) body += `<h2 class="nh2">Fresh drops</h2><div class="nheros">${hero.map(nHero).join("")}</div>`;
-    if (main.length) body += head("Albums &amp; EPs", main.length) + `<div class="ngrid">${stackUp(main)}</div>`;
-    if (singles.length) body += (main.length ? `<h2 class="nh2">Singles <small>${singles.length}</small></h2>` : head("Singles", singles.length)) + `<div class="nshelf">${singles.map(x => nTile(x, "sm")).join("")}</div>`;
+    const sFirst = singles.length && hot.has("Single") && !main.some(wasNew), heroH = () => hero.length ? `<h2 class="nh2">Fresh drops</h2><div class="nheros">${hero.map(nHero).join("")}</div>` : "";
+    const mainH = h => head("Albums &amp; EPs", main.length) + `<div class="ngrid">${stackUp(main)}</div>`, sing = first => (first ? head("Singles", singles.length) : `<h2 class="nh2">Singles <small>${singles.length}</small></h2>`) + `<div class="nshelf">${singles.map(x => nTile(x, "sm")).join("")}</div>`;
+    if (sFirst) body += sing(true) + heroH() + (main.length ? mainH() : ""); else { body += heroH(); if (main.length) body += mainH(); if (singles.length) body += sing(!main.length); }
   } else { const list = nOrder(past.filter(x => kindMatch(x.kind, newKind)));
     body += list.length ? head(KTAB.find(k => k[0] === newKind)[1], list.length) + `<div class="ngrid">${stackUp(list)}</div>` : `<div class="empty" style="margin-top:14px">Nothing of this kind in the last four months.</div>`; }
   if (soon.length) body += `<h2 class="nh2">Coming soon <small>${soon.length}</small></h2><div class="nshelf">${soon.map(x => nTile(x, "sm")).join("")}</div>`;
@@ -3293,7 +3302,12 @@ const pplSearch = v => { PPL.q = v; clearTimeout(pplT); const q = v.trim().toLow
   if (q.length < 2) { PPL.res = null; PPL.busy = false; return pplResPaint(); } PPL.busy = true; pplResPaint();
   pplT = setTimeout(async () => { try { const r = await sbf(`/rest/v1/profiles?username=ilike.*${encodeURIComponent(q.replace(/_/g, "\\_"))}*&select=id,username,name,photo,rank&limit=20`);
       if (PPL.q !== v) return; for (const p of r) PPL.prof[p.id] = p; PPL.res = r.filter(p => p.id !== AU?.uid); } catch { PPL.res = []; } PPL.busy = false; pplResPaint(); }, 300); };
-const pplResPaint = () => { const b = $("pplres"); if (b) b.innerHTML = pplRes(); };
+const pplResPaint = () => { const b = $("pplres"); if (b) b.innerHTML = pplRes(); pfPos(); };
+/* Build 253: while typing, the Friends search bar rides just above the keyboard instead of jumping up the page */
+const pfPos = () => { const f = document.querySelector(".pfind"), r = $("pplres"); if (!f) return; const vv = window.visualViewport, on = document.activeElement?.id === "pplq" && vv && vv.height < innerHeight * .85;
+  if (!on) { f.style.bottom = ""; if (r) r.style.maxHeight = ""; return; } const gap = Math.max(0, innerHeight - vv.offsetTop - vv.height); f.style.bottom = gap + 10 + "px"; if (r) r.style.maxHeight = Math.max(120, vv.height - 140) + "px"; };
+if (window.visualViewport) { visualViewport.addEventListener("resize", pfPos); visualViewport.addEventListener("scroll", pfPos); }
+addEventListener("focusin", e => { if (e.target.id === "pplq") { pfPos(); setTimeout(pfPos, 120); setTimeout(pfPos, 400); } }); addEventListener("focusout", e => { if (e.target.id === "pplq") setTimeout(pfPos, 120); });
 const pplPaint = () => { const l = $("ppllists"); if (l) l.innerHTML = pplLists(); pplResPaint(); if (pView?.startsWith("u:") && tabOf() === "profile") { const y = scrollY; render(); scrollTo(0, y); } };
 const pplFollow = async (id, b) => { if (!AU || !id) return; if (!PPL.following) await pplLoad(); const on = PPL.following.has(id);
   on ? PPL.following.delete(id) : PPL.following.add(id); document.querySelectorAll(`[data-fol="${CSS.escape(id)}"]`).forEach(x => { x.classList.toggle("on", !on); x.textContent = on ? "Follow" : "Following"; x.setAttribute("aria-pressed", String(!on)); });

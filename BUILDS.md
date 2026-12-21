@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 253 · Dec 21, 2026
+- New tab: kinds with new drops jump to the front; Friends search stays above keyboard
+
 ## Build 252 · Dec 21, 2026
 - Profile: Diary defaults to recently rated, fewer sorts
 
