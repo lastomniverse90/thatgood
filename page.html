@@ -2106,7 +2106,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 269;
+const BUILD = 270;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3118,12 +3118,12 @@ const profile = () => { if (pView) return libPage(); const rated = MYA(v => v.st
     return `<div class="libs">
     <button class="listen" id="mylisten"><span class="lsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></span><span class="lst"><b>Listen list</b><span>${lt.length ? lt.slice(0, 2).map(a => esc(a.title)).join(" · ") + (lt.length > 2 ? ` +${lt.length - 2}` : "") : "Albums you want to hear next"}</span></span><em>${lt.length}</em>${chev}</button>
     <div class="lib2">
-    <button class="libc" id="mylib"><div class="libstack">${lib.slice(0, 3).map(a => `<span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy">` : ""}</span>`).join("") || `<span class="cv libplus">+</span>`}</div><em class="libn">${lib.length}</em><b>My Albums</b><span>${lib.length ? `album${lib.length === 1 ? "" : "s"} saved` : "Tap + on any album"}</span></button>
+    <button class="libc" id="mylib"><div class="libstack">${lib.slice(0, 3).map(a => `<span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy">` : ""}</span>`).join("") || `<span class="cv libplus">+</span>`}</div><em class="libn">${lib.length}</em><b>My Albums</b></button>
     ${(() => { const sl = Object.values(S.songs ?? {}).sort((x, y) => y.s - x.s || y.ts - x.ts), top = sl[0]; /* Build 268: My Songs is the big card, My Artists the slim row */
-      return `<button class="libc" id="mysongs"><div class="libstack">${sl.filter((v, i) => sl.findIndex(w => w.ak === v.ak) === i).slice(0, 3).map(v => `<span class="cv">${v.art ? `<img src="${esc(v.art)}" alt="" loading="lazy">` : ""}</span>`).join("") || `<span class="cv libplus">♪</span>`}</div><em class="libn">${sl.length}</em><b>My Songs</b><span>${top ? `Top: ${esc(top.t)}` : "Rate songs from any tracklist"}</span></button>`; })()}
+      return `<button class="libc" id="mysongs"><div class="libstack">${sl.filter((v, i) => sl.findIndex(w => w.ak === v.ak) === i).slice(0, 3).map(v => `<span class="cv">${v.art ? `<img src="${esc(v.art)}" alt="" loading="lazy">` : ""}</span>`).join("") || `<span class="cv libplus">♪</span>`}</div><em class="libn">${sl.length}</em><b>My Songs</b></button>`; })()}
     </div>
     <button class="lib sm" id="myart"><div class="libstack sm round">${fl.slice(0, 3).map(([, v]) => `<span class="cv">${v.art ? `<img src="${esc(v.art)}" alt="" loading="lazy">` : ""}</span>`).join("") || `<span class="cv libplus">♪</span>`}</div><div class="libt"><b>My Artists</b><span>${fl.length ? "Artists you follow" : "Follow from any artist"}</span></div><em class="libn">${fl.length}</em>${chev}</button>
-    <button class="lib sm" id="myunr"><div class="libstack sm">${ur.slice(0, 3).map(a => `<span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy">` : ""}</span>`).join("") || `<span class="cv libplus">✓</span>`}</div><div class="libt"><b>Added, not yet rated</b><span>${ur.length ? `${ur.length} waiting for stars` : "All caught up"}</span></div><em class="libn">${ur.length}</em>${chev}</button>
+    <button class="lib sm" id="myunr"><div class="libstack sm">${ur.slice(0, 3).map(a => `<span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy">` : ""}</span>`).join("") || `<span class="cv libplus">✓</span>`}</div><div class="libt"><b>Added, not yet rated</b></div><em class="libn">${ur.length}</em>${chev}</button>
     </div>`; })()}
   <div class="stats"><div class="stat"><b>${logged.length}</b><span>Logged</span></div><div class="stat"><b>${rated.length}</b><span>Rated</span></div><div class="stat"><b>${avg}</b><span>Avg stars</span></div></div>
   ${rated.length ? `<h2>Your ratings</h2><p class="hread" id="hread">${histPick != null ? `<b>${starIcons(histPick)}</b> · ${dist.find(x => x[0] === histPick)?.[1] ?? 0} albums` : "Hold and slide across the bars, tap one to see those albums"}</p>

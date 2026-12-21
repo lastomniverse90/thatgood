@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 270 · Dec 21, 2026
+- Drop subtext on My Albums, My Songs, Added not rated
+
 ## Build 269 · Dec 21, 2026
 - Inline genre pills, dark tuned ripple, clear tuning resets button, card text clamp
 
