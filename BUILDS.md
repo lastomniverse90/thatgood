@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 265 · Dec 21, 2026
+- Tighter profile editor, two-tap reset influence icon, inline Top 5 count
+
 ## Build 264 · Dec 21, 2026
 - Top 5 count styling, centered add box
 
