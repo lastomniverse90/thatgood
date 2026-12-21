@@ -1429,7 +1429,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 200;
+const BUILD = 201;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2134,12 +2134,12 @@ const backupText = async () => { const P = S.profile; let photo = P.local ?? nul
   return JSON.stringify({ app: "REKKO", v: 1, saved: new Date().toISOString(), data: { ...S, profile: prof }, photo }); };
 const readBackup = text => { try { const j = JSON.parse(text); if (!["THATGOOD", "REKKO"].includes(j?.app) || !j.data || typeof j.data.albums !== "object") throw 0; bkPending = j; bkPaste = false; render(); $("view").querySelector(".bk")?.scrollIntoView({ block: "center", behavior: "smooth" }); }
   catch { toast("That is not a Rekko backup"); } };
-// Cloud backup: a copy of everything goes to your own private GitHub repo, at most twice a day and only when
+// Cloud backup: a copy of everything goes to your own private GitHub repo, at most once an hour and only when
 // something changed. The key lives only on this phone (never in a backup file, never in the app's code).
 const CK = "thatgood-cloud";
 let cloud = (() => { try { return JSON.parse(localStorage.getItem(CK)) ?? {}; } catch { return {}; } })(), cloudForm = false, cloudBusy = false;
 const saveCloud = () => { try { localStorage.setItem(CK, JSON.stringify(cloud)); } catch {} };
-const CLOUD_EVERY = 12 * 3600e3;
+const CLOUD_EVERY = 3600e3;
 const gh = (path, opt = {}) => fetch(`https://api.github.com/repos/${cloud.repo}${path}`, { ...opt, cache: "no-store", headers: { Authorization: `Bearer ${cloud.token}`, Accept: opt.raw ? "application/vnd.github.raw+json" : "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opt.body ? { "Content-Type": "application/json" } : {}) } });
 localStorage.removeItem("thatgood-scores");
 const b64 = t => { const u = new TextEncoder().encode(t); let s = ""; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
@@ -2198,12 +2198,12 @@ const cloudRestore = async folder => { if (cloudBusy) return; cloudBusy = true; 
     cloudBusy = false; readBackup(pick.t); }
   catch (e) { cloudBusy = false; toast(e.message === "none" ? "No cloud backup with your albums yet" : cloudWhy(e)); render(); } };
 const cloudCard = () => { const when = t => new Date(t).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-  if (cloud.repo && cloud.token) return `<div class="bk cloud"><p class="bkt"><b>Cloud backup is on</b> · saves to <b>${esc(cloud.repo)}</b> twice a day when something changed.</p>
+  if (cloud.repo && cloud.token) return `<div class="bk cloud"><p class="bkt"><b>Cloud backup is on</b> · saves to <b>${esc(cloud.repo)}</b> every hour when something changed.</p>
     <p class="cstat${cloud.err ? " bad" : ""}">${cloudBusy ? "Backing up…" : cloud.err ? esc(cloud.err) : cloud.last ? `Last cloud backup ${esc(when(cloud.last))}` : "No cloud backup yet"}</p>
     <div class="bka"><button class="btn pri" id="cl-now"${cloudBusy ? " disabled" : ""}>Back up now</button><button class="btn" id="cl-get"${cloudBusy ? " disabled" : ""}>Restore from cloud</button></div>
     ${cloudPick ? `<p class="bkt" style="margin-top:12px"><b>Which profile?</b></p><div class="cpick">${cloudPick.map(x => `<button class="kpill" data-clp="${esc(x.f)}">${esc(x.label)}</button>`).join("")}</div>` : ""}
     <p class="muted" style="font-size:13px;margin:10px 0 0">Saved in <b>profiles/${esc(S.profile.folder || slug(S.profile.name) + "-…")}</b>, with every backup kept by date. <button class="linkb" id="cl-off">Disconnect</button></p></div>`;
-  return `<div class="bk cloud"><p class="bkt"><b>Cloud backup</b> · automatically save everything to your own private GitHub repo, twice a day.</p>
+  return `<div class="bk cloud"><p class="bkt"><b>Cloud backup</b> · automatically save everything to your own private GitHub repo, every hour.</p>
     ${cloudForm ? `<label class="fl" for="cl-repo">Private repo</label><input id="cl-repo" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="your-name/thatgood-backup" value="${esc(cloud.repo ?? "")}">
     <label class="fl" for="cl-key">GitHub key</label><input id="cl-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
     <p class="muted" style="font-size:13px;margin:8px 0 0">Make one at <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Settings → Fine-grained tokens</a>: Only select repositories → your backup repo, then Permissions → Contents → Read and write. The key stays on this phone.</p>

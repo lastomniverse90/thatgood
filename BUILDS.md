@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 201 · Dec 21, 2026
+- Hourly cloud backups
+
 ## Build 200 · Dec 21, 2026
 - Subwoofer load-in animation
 
