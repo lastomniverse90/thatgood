@@ -251,9 +251,11 @@ h2 small{font-size:14px;color:var(--dim);font-weight:500;margin-left:auto}
 .recwrap{position:relative;height:0;z-index:30}
 .recent{position:absolute;left:0;right:0;top:0;margin-top:8px;max-height:min(60vh,430px);overflow:auto;-webkit-overflow-scrolling:touch;background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border-radius:18px;box-shadow:0 24px 60px -20px #000c,0 0 0 1px var(--line);transform-origin:50% 0;animation:recPop .3s cubic-bezier(.22,.9,.28,1)}
 @keyframes recPop{from{opacity:0;transform:translateY(-6px) scale(.97)}}
-label.search{position:relative;z-index:31}
+label.search{position:relative}
+label.search:focus-within{z-index:31}
+html.locked label.search,html:has(#scrim:not([hidden])) label.search{z-index:auto!important}
 html.sgfloat #view>h1{display:none}
-html.sgfloat label.search{position:fixed;z-index:10;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 74px);margin:0 auto;max-width:430px;border-radius:999px;padding:0 16px;
+html.sgfloat label.search{position:fixed;z-index:9;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 74px);margin:0 auto;max-width:430px;border-radius:999px;padding:0 16px;
   background:color-mix(in srgb,var(--card) 84%,transparent);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff1a,0 12px 30px -12px #000c}
 html.sgfloat label.search input{min-height:44px;font-size:16px}
 html.sgfloat #results{padding-bottom:64px}
@@ -489,7 +491,7 @@ footer{color:var(--dim);font-size:13px;text-align:center;margin-top:36px}
 .t3 .gtag{font-size:9.5px;padding:2px 6px 2px 5px;gap:4px;left:5px;bottom:5px}.gtag i{flex:none;width:7px;height:7px;border-radius:50%}
 .tile:has(.badge) .gtag{max-width:calc(100% - 96px)}
 .nhead{display:flex;align-items:center;justify-content:space-between;gap:12px}.nhead h1{flex:1;min-width:0}
-.nclr{flex:none;min-height:30px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--soft);font:inherit;font-size:12.5px;font-weight:650;cursor:pointer;margin-top:6px}
+.nclr{flex:none;min-height:30px;padding:0 13px;border-radius:999px;border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;margin-top:6px}
 .nclr:active{transform:scale(.96)}
 .newtag{display:inline-block;vertical-align:2px;margin-right:7px;padding:1px 7px;border-radius:999px;background:var(--acc);color:var(--acc-deep);font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .linkbtn{color:var(--acc);font-weight:700;font-size:inherit;padding:4px 2px}
@@ -1386,7 +1388,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 174;
+const BUILD = 175;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2497,7 +2499,7 @@ const isNew = x => { if (FRESH.has(x.a.k)) return true; if ((S.relSeen ?? []).in
   const at = Math.min(...x.by.map(id => S.follow?.[id]?.at ?? Date.now())); return x.date >= ymd(new Date(at - 14 * DAY)); };
 // A release stops counting as new once you open it, or when you clear them all
 const newCount = () => feedItems().filter(isNew).length;
-const nclrHtml = n => n ? `<button class="nclr" id="nclr">Clear ${n} new</button>` : "";
+const nclrHtml = n => n ? `<button class="nclr" id="nclr">Clear notifications</button>` : "";
 const badge = () => { const n = newCount(), b = $("nbadge"); if (b) { b.hidden = !n; b.textContent = n > 9 ? "9+" : n; } const w = $("nclrw"); if (w) w.innerHTML = nclrHtml(n); };
 const markSeen = () => { const list = feedItems().filter(isNew); if (!list.length) return;
   S.relSeen = [...new Set([...(S.relSeen ?? []), ...list.map(x => x.a.cid)])].slice(-3000); saveMeta(); };
