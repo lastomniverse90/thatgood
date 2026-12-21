@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 181 · Dec 21, 2026
+- Listen list button fits, discography first with foldable similar artists, clearer Metacritic label
+
 ## Build 180 · Dec 21, 2026
 - AOTY, Metacritic and RYM ratings in every album; Spotify followers for artists
 
