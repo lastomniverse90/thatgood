@@ -1450,6 +1450,24 @@ html[data-base=light] .wi-bg,html[data-base=white] .wi-bg{fill:#f5f6f8}html[data
 .nshelf{display:flex;gap:12px;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none;touch-action:pan-x pan-y;overscroll-behavior-x:contain}.nshelf::-webkit-scrollbar{display:none}
 .nshelf .ntile{flex:none;width:122px}.ntile.sm .t{font-size:13px}.ntile.sm .a{font-size:12px}.ntile.sm .ndot{width:9px;height:9px;top:6px;left:6px}.ntile.sm .nfit{font-size:10px;padding:1px 6px;left:5px;bottom:5px}
 .nopen .nshelf{margin:0;padding:2px 0 6px}
+/* Build 207: Top 5 fan */
+.t5h2{display:flex;align-items:center;justify-content:space-between;gap:10px}.t5h2 h2{margin-bottom:0}
+.t5re{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px 0 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:650;color:var(--soft)}
+.t5re svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.t5re:active{transform:scale(.95)}
+.t5fan{position:relative;isolation:isolate;z-index:0;height:214px;margin:14px -18px 0;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.fcard{position:absolute;left:50%;top:8px;width:150px;height:150px;margin-left:-75px;padding:0;border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 16px 34px -14px #000,0 0 0 1px #ffffff1c;will-change:transform;transform-origin:50% 120%}
+.fcard img,.fcard .cv{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.fcard.front{box-shadow:0 20px 40px -14px #000,0 0 0 2px var(--m,#ffffff55)}.fcard[data-fi="0"]{--m:var(--gold)}.fcard[data-fi="1"]{--m:#d5dbe3}.fcard[data-fi="2"]{--m:#d08a52}
+.fnum{position:absolute;top:8px;left:8px;min-width:26px;height:26px;padding:0 7px;display:grid;place-items:center;border-radius:999px;background:#000000b3;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:13px;font-weight:800;box-shadow:0 0 0 1.5px #ffffff59}
+.fnum.f1{color:var(--gold);box-shadow:0 0 0 1.5px var(--gold)}.fnum.f2{color:#e3e8ee;box-shadow:0 0 0 1.5px #d5dbe3}.fnum.f3{color:#e8a26a;box-shadow:0 0 0 1.5px #d08a52}
+.fcap{margin:0;text-align:center;font-size:14.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fcap b{color:var(--ink)}
+.t5pop{position:fixed;inset:0;z-index:28;display:flex;align-items:flex-start;justify-content:center;background:#000000a6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:t5in .28s ease both;touch-action:none}
+@keyframes t5in{from{opacity:0}}
+.t5card{width:min(100%,520px);margin:calc(14px + env(safe-area-inset-top)) 10px 0;padding:18px 16px 16px;border-radius:26px;background:var(--bg);box-shadow:0 0 0 1px var(--line),0 -10px 40px -10px #000;animation:t5up .42s cubic-bezier(.22,1,.36,1) both}
+@keyframes t5up{from{transform:translateY(-30px);opacity:0}}
+.t5ph{display:flex;align-items:center;justify-content:space-between}.t5ph b{font-size:19px}.t5tip{margin:6px 0 14px;font-size:13.5px}
+.t5done{min-height:32px;padding:0 16px;border-radius:999px;background:var(--acc);color:var(--acc-deep);font-weight:800;font-size:14px}
+html[data-base=light] .fcard,html[data-base=white] .fcard{box-shadow:0 16px 30px -16px #0008,0 0 0 1px #0000001a}
 </style>
 </head>
 <body>
@@ -1473,7 +1491,7 @@ html[data-base=light] .wi-bg,html[data-base=white] .wi-bg{fill:#f5f6f8}html[data
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 206;
+const BUILD = 207;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2393,9 +2411,10 @@ const profile = () => { if (pView) return libPage(); const rated = MYA(v => v.st
   ${editing ? `<div class="edit"><div class="photo"><div class="av">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div><label class="btn" for="pfile">Choose photo</label>${pic ? `<button class="btn" id="nophoto">Remove</button>` : ""}<input id="pfile" type="file" accept="image/*" hidden></div>
   <label class="fl" for="pname">Name</label><input id="pname" maxlength="40" value="${esc(P.name ?? "")}" placeholder="Your crate" autocomplete="off">
   <label class="fl" for="pbio">Bio</label><textarea id="pbio" maxlength="160" rows="3" placeholder="What you dig, in a line or two">${esc(P.bio ?? "")}</textarea><p class="muted" style="margin:4px 0 0">Saves as you type.</p></div>` : ""}
-  <h2 class="t5h">Top 5 ${S.top.length > 1 ? `<span class="t5drag" role="img" aria-label="Hold an album and drag to move it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></span>` : ""}<small>${S.top.length ? "" : "optional"}</small></h2>
-  <div class="top5" id="top5">${[0, 1, 2, 3, 4].map(n => { const a = BYK.get(S.top[n]); return a ? `<button class="tile m${n + 1}" data-a="${a.i}" data-top="${n}" aria-label="No. ${n + 1}: ${esc(a.title)}. Drag to reorder"><div class="pw"><div class="cv">${a.art ? `<img src="${src(a)}" alt="" loading="lazy" draggable="false">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}</div><span class="plaque">${n + 1}</span></div><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p></button>` : `<a class="slot" href="#search" aria-label="Add an album to your top 5">+</a>`; }).join("")}</div>
-  <p class="muted top5hint" style="margin:8px 0 0" id="t5hint" aria-live="polite"></p>${S.top.length ? "" : `<p class="muted" style="margin:2px 0 0;font-size:14px">Pin albums from their page</p>`}
+  <div class="t5h2"><h2 class="t5h">Top 5 <small>${S.top.length ? "" : "optional"}</small></h2>${S.top.length > 1 ? `<button class="t5re" id="t5re"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 4 4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"/></svg>Reorder</button>` : ""}</div>
+  ${S.top.length ? fanHtml() : `<div class="top5" id="top5">${[0, 1, 2, 3, 4].map(n => { const a = BYK.get(S.top[n]); return a ? `<button class="tile m${n + 1}" data-a="${a.i}" data-top="${n}" aria-label="No. ${n + 1}: ${esc(a.title)}. Drag to reorder"><div class="pw"><div class="cv">${a.art ? `<img src="${src(a)}" alt="" loading="lazy" draggable="false">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}</div><span class="plaque">${n + 1}</span></div><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p></button>` : `<a class="slot" href="#search" aria-label="Add an album to your top 5">+</a>`; }).join("")}</div>`}
+  ${S.top.length ? "" : `<p class="muted" style="margin:2px 0 0;font-size:14px">Pin albums from their page</p>`}
+  ${t5Edit && S.top.length ? `<div class="t5pop" id="t5pop"><div class="t5card" role="dialog" aria-label="Reorder your Top 5"><div class="t5ph"><b>Reorder Top 5</b><button class="t5done" id="t5done">Done</button></div><p class="muted t5tip">Hold an album and drag it to a new spot. Drop it on the trash to unpin it.</p><div class="top5" id="top5">${[0, 1, 2, 3, 4].map(n => { const a = BYK.get(S.top[n]); return a ? `<button class="tile m${n + 1}" data-a="${a.i}" data-top="${n}" aria-label="No. ${n + 1}: ${esc(a.title)}. Drag to reorder"><div class="pw"><div class="cv">${a.art ? `<img src="${src(a)}" alt="" loading="lazy" draggable="false">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}</div><span class="plaque">${n + 1}</span></div><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p></button>` : `<a class="slot" href="#search" aria-label="Add an album to your top 5">+</a>`; }).join("")}</div><p class="muted top5hint" style="margin:10px 0 0;min-height:20px" id="t5hint" aria-live="polite"></p></div></div>` : ""}
   ${(() => { const lib = libAlbums().sort((a, b) => mine(b).saved - mine(a).saved), fl = follows(), ur = unrated();
 
     const lt = later.slice().sort((a, b) => (mine(b).later === true ? 0 : mine(b).later) - (mine(a).later === true ? 0 : mine(a).later)), chev = `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`;
@@ -3383,6 +3402,7 @@ $("view").addEventListener("click", e => {
   if (el.dataset.aname && el.dataset.ahint != null) return openArtist({ name: el.dataset.aname, id: AID[el.dataset.aname] ?? null, from: null, hint: albumAt(el.dataset.ahint), more: {} });
   if (el.dataset.aname) return openArtist({ name: el.dataset.aname, id: AID[el.dataset.aname] ?? null, from: el.dataset.a2 != null ? albumAt(el.dataset.a2) : null, more: {} });
   if (el.dataset.nk) { newKind = el.dataset.nk; return paintFeed(); }
+  if (el.id === "t5re" || el.id === "t5done") { t5Edit = el.id === "t5re"; const y = scrollY; tick(); render(); scrollTo(0, y); return; }
   if (el.dataset.nsort) { nSort = el.dataset.nsort; try { localStorage.setItem("thatgood-nsort", nSort); } catch {} tick(); return paintFeed(); }
   if (el.dataset.nstk) { const k = el.dataset.nstk; NSTK.has(k) ? NSTK.delete(k) : NSTK.add(k); tick(); return paintFeed(); }
   if (el.dataset.hday != null) { const on = +el.dataset.hday; look = on >= today() ? null : on; calOpen = false; render(); document.querySelector(".b3")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
@@ -3477,6 +3497,27 @@ addEventListener("pointerup", endHold); addEventListener("pointercancel", endHol
 // take and every number and medal updates live; on release the new order is saved and the album settles in.
 // Touch: a short hold or a sideways move picks it up; a vertical swipe before that still scrolls the page.
 // Drop it on the trash can that appears at the bottom to unpin it.
+// Build 207: Top 5 as a fanned stack you swipe through; the front card opens the album, a side card comes to the front. Reorder lives in its own popup.
+let fanI = 0, fanD = null, fanMoved = false, t5Edit = false;
+const fanT = (i, p, n) => { let o = i - p; if (n > 2) { o = ((o % n) + n) % n; if (o > n / 2) o -= n; } const ao = Math.abs(o);
+  return { o, ao, t: `translateX(${(o * 62).toFixed(1)}px) translateY(${(ao * 13).toFixed(1)}px) rotate(${(o * 8).toFixed(2)}deg) scale(${(1 - Math.min(ao, 2.5) * .09).toFixed(3)})`, z: 100 - Math.round(ao * 10), f: `brightness(${(1 - Math.min(ao, 2) * .2).toFixed(2)})`, op: ao > 2.55 ? 0 : 1 }; };
+const fanCap = i => { const a = BYK.get(S.top[i]); return a ? `<b>#${i + 1} ${esc(a.title)}</b><span> · ${esc(a.artist)}</span>` : ""; };
+const fanHtml = () => { const ks = S.top.filter(k => BYK.get(k)), n = ks.length; if (fanI >= n) fanI = 0;
+  return `<div class="t5fan" id="t5fan">${ks.map((k, i) => { const a = BYK.get(k), t = fanT(i, fanI, n); return `<button class="fcard${t.ao < .5 ? " front" : ""}" data-fi="${i}" data-a="${a.i}" aria-label="No. ${i + 1}: ${esc(a.title)} by ${esc(a.artist)}" style="transform:${t.t};z-index:${t.z};filter:${t.f};opacity:${t.op}">${a.art ? `<img src="${esc(srcHi(a))}" alt="" draggable="false" decoding="async">` : `<span class="cv none">${esc(a.title)}</span>`}<span class="fnum f${Math.min(i + 1, 4)}">${i + 1}</span></button>`; }).join("")}</div><p class="fcap" id="fcap" data-i="${fanI}">${fanCap(fanI)}</p>`; };
+const fanPlace = (p, anim) => { const box = $("t5fan"); if (!box) return; const cs = [...box.querySelectorAll(".fcard")], n = cs.length;
+  cs.forEach((c, i) => { const t = fanT(i, p, n); c.style.transition = anim ? "transform .6s cubic-bezier(.22,1,.36,1),filter .6s ease,opacity .45s ease" : "none"; c.style.transform = t.t; c.style.zIndex = t.z; c.style.filter = t.f; c.style.opacity = t.op; c.classList.toggle("front", t.ao < .5); });
+  const fi = ((Math.round(p) % n) + n) % n, cap = $("fcap"); if (cap && cap.dataset.i !== String(fi)) { cap.dataset.i = fi; cap.innerHTML = fanCap(fi); cap.animate?.([{ opacity: 0, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }], { duration: 280, easing: "ease-out" }); } };
+const fanGo = i => { const n = $("t5fan")?.querySelectorAll(".fcard").length || 1; const was = fanI; fanI = ((i % n) + n) % n; fanPlace(fanI, true); if (fanI !== was) tick(); };
+$("view").addEventListener("pointerdown", e => { if (!e.target.closest("#t5fan") || e.button > 0) return; fanD = { x0: e.clientX, y0: e.clientY, p0: fanI, id: e.pointerId, lx: e.clientX, lt: performance.now(), v: 0, on: false }; });
+$("view").addEventListener("pointermove", e => { const d = fanD; if (!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+  if (!d.on) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { fanD = null; return; } if (Math.abs(dx) < 6) return; d.on = true; fanMoved = true; try { $("t5fan").setPointerCapture(e.pointerId); } catch {} }
+  const now = performance.now(); d.v = d.v * .5 + .5 * (e.clientX - d.lx) / Math.max(8, now - d.lt); d.lx = e.clientX; d.lt = now; fanPlace(d.p0 - dx / 140, false); });
+const fanEnd = e => { const d = fanD; if (!d || e.pointerId !== d.id) return; fanD = null; if (!d.on) return; const dx = e.clientX - d.x0, p = d.p0 - dx / 140 - Math.max(-.6, Math.min(.6, d.v * .5));
+  fanGo(Math.round(p)); setTimeout(() => { fanMoved = false; }, 60); };
+$("view").addEventListener("click", e => { if (e.target.id === "t5pop") { t5Edit = false; const y = scrollY; render(); scrollTo(0, y); } });
+$("view").addEventListener("pointerup", fanEnd); $("view").addEventListener("pointercancel", fanEnd);
+$("view").addEventListener("click", e => { const c = e.target.closest("#t5fan .fcard"); if (!c) return; if (fanMoved) { e.stopPropagation(); e.preventDefault(); return; }
+  if (!c.classList.contains("front")) { e.stopPropagation(); e.preventDefault(); fanGo(+c.dataset.fi); } }, true);
 let renderLater = false;
 const t5 = () => [...document.querySelectorAll("#top5 .tile")];
 const orderFor = d => { const o = S.top.slice(); const [k] = o.splice(d.from, 1); if (!d.out) o.splice(d.to, 0, k); return o; };
