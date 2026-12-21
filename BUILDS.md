@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 192 · Dec 21, 2026
+- Album buttons centered, ripple instead of toasts
+
 ## Build 191 · Dec 21, 2026
 - Classic marker on covers
 
