@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 205 · Dec 21, 2026
+- Pulsing unseen dots, gentler follow animation
+
 ## Build 204 · Dec 21, 2026
 - Keep the open page across app reloads
 
