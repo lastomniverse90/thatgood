@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 190 · Dec 21, 2026
+- Release type on albums, classics never recommended, Not for me pinned bottom-left, button guide tweaks
+
 ## Build 189 · Dec 21, 2026
 - Classic marker, album button guide, special editions clear New notifications
 

@@ -933,7 +933,7 @@ h2.t5h{margin-top:16px}
 .csc .cv .none{display:grid;place-items:center;height:100%;padding:8px;text-align:center;font-weight:700;color:var(--soft)}
 .csc .s3n{left:16px;top:16px;bottom:auto;transform:none}
 .csc:active{transform:scale(.98)}
-.csi{padding:14px 4px 4px}
+.csi{padding:14px 4px 4px}.cs{display:flex;flex-direction:column}.cs .csi{flex:1;display:flex;flex-direction:column}.cs .csno{margin-top:auto;align-self:flex-start}.cs .csi > :nth-last-child(2){margin-bottom:12px}
 .cst{display:block;font-size:20px;letter-spacing:-.025em;line-height:1.15}
 .csa{margin:3px 0 0;color:#b9b9b6;font-size:15px}
 .csm{display:flex;gap:22px;margin:12px 0 10px}
@@ -1062,7 +1062,7 @@ h1.wordmark span{background:linear-gradient(180deg,#ffffff 0%,#e9ebee 38%,#a9aeb
 .llrow .ll,.llrow .amhalf{flex:1 1 0;min-width:0;justify-content:center;height:42px;min-height:42px;box-sizing:border-box;padding:0 10px;overflow:hidden}
 .llrow .ll span{overflow:hidden;text-overflow:ellipsis;min-width:0}.llrow .ll svg,.llrow .amhalf svg{flex:none}
 .llrow>:not(.ll):not(.amhalf){flex:none}
-.llrow{align-items:center}.llrow{gap:5px}.llrow .obsb,.llrow .pinc{width:38px!important;height:38px!important}.llrow .obsb svg,.llrow .pinc svg{width:16px!important;height:16px!important}.llrow .ll,.llrow .amhalf{flex:1 1 auto!important;padding:0 8px!important;gap:5px!important;font-size:13px!important;letter-spacing:-.01em}.llrow .ll svg,.llrow .amhalf svg{width:16px;height:16px;flex:none}.clsb.on{color:#e9c46a;border-color:#e9c46a;box-shadow:0 0 0 3px #e9c46a1c,0 0 14px -5px #e9c46aaa}.clsb.on svg{fill:#e9c46a40}.llq{display:flex;justify-content:flex-end;margin:7px 2px -4px}.llq .rkq{width:20px;height:20px;font-size:11px;opacity:.75}.bhl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:14px}.bhl li{display:flex;gap:12px;align-items:flex-start}.bhl b{display:block;font-size:15px}.bhl small{display:block;margin-top:2px;color:var(--soft);font-size:13px;line-height:1.4}.bhi{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#ffffff0f;border:1px solid #ffffff1c}.bhi svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.bhi.fire{color:#ff9a4f}.bhi.cls{color:#e9c46a}.bhi.pin{color:#cfd6df}.bhi.ll{color:var(--acc,#7cc0ff)}.llrow .obsb,.llrow .pinc{width:42px;height:42px;box-sizing:border-box;align-self:center}.llrow .obsb svg,.llrow .pinc svg{width:18px;height:18px}
+.llrow{align-items:center}.llrow{gap:5px}.llrow .obsb,.llrow .pinc{width:38px!important;height:38px!important}.llrow .obsb svg,.llrow .pinc svg{width:16px!important;height:16px!important}.llrow .ll,.llrow .amhalf{flex:1 1 auto!important;padding:0 8px!important;gap:5px!important;font-size:13px!important;letter-spacing:-.01em}.llrow .ll svg,.llrow .amhalf svg{width:16px;height:16px;flex:none}.clsb.on{color:#e9c46a;border-color:#e9c46a;box-shadow:0 0 0 3px #e9c46a1c,0 0 14px -5px #e9c46aaa}.clsb.on svg{fill:#e9c46a40}.llq{display:flex;justify-content:flex-end;margin:7px 2px -4px}.llq .rkq{width:20px;height:20px;font-size:11px;opacity:.75}.bhl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:14px}.bhl li{display:flex;gap:12px;align-items:flex-start}.bhl b{display:block;font-size:15px}.bhl small{display:block;margin-top:2px;color:var(--soft);font-size:13px;line-height:1.4}.bhi{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#ffffff0f;border:1px solid #ffffff1c}.bhi svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.bhi.fire{color:#ff9a4f}.bhi.cls{color:#e9c46a}.bhi.pin{color:#cfd6df}.bhi.ll{color:#ffad66;border-color:#ff8a3d73;background:linear-gradient(135deg,#ff9a4a29,#ff5f2e1f)}.llrow .obsb,.llrow .pinc{width:42px;height:42px;box-sizing:border-box;align-self:center}.llrow .obsb svg,.llrow .pinc svg{width:18px;height:18px}
 .pinc{position:relative;flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;color:var(--soft);background:radial-gradient(circle at 35% 25%,#1a1a1d,#0a0a0b 70%);border:1px solid #ffffff2b;transition:transform .2s var(--ease),color .25s,border-color .25s,box-shadow .25s}
 .pinc svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;transform:rotate(30deg)}
 .pinc:active{transform:scale(.9)}
@@ -1446,11 +1446,11 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 189;
+const BUILD = 190;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
-const A = RAW.map(([title, artist, year, r, n, genre, sound, fam, link, tags, art, fans, sp, q, ds, ry], i) => ({ i, title, artist, year, r, n, genre, sound, fam: Math.min(fam, 19), link: link || null, art, fans: fans || 0, sp: !!sp, q: q || (+r || 60), ds: !!ds, ry: ry || 0, g: String(genre).toLowerCase(), words: String(tags).split(",").map(s => s.trim().toLowerCase()).filter(Boolean), k: artist + "|" + title }));
+const A = RAW.map(([title, artist, year, r, n, genre, sound, fam, link, tags, art, fans, sp, q, ds, ry, kd], i) => ({ i, kd: kd || "", title, artist, year, r, n, genre, sound, fam: Math.min(fam, 19), link: link || null, art, fans: fans || 0, sp: !!sp, q: q || (+r || 60), ds: !!ds, ry: ry || 0, g: String(genre).toLowerCase(), words: String(tags).split(",").map(s => s.trim().toLowerCase()).filter(Boolean), k: artist + "|" + title }));
 const BYK = new Map(A.map(a => [a.k, a]));
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -1482,6 +1482,9 @@ const isDz = a => typeof a.art === "string" && a.art.startsWith("dz:");
 const src = a => a.x ? a.art : isDz(a) ? DZ(a.art, 500) : `covers/${a.i}.jpg?v=hd`;
 const srcHi = a => isDz(a) ? DZ(a.art, 1000) : a.x && /mzstatic\.com/.test(a.art) ? a.art.replace(/\/\d+x\d+[a-z]*\.(jpg|png|webp)(\?.*)?$/, "/600x600bb.jpg") : src(a);
 const sizedArt = (u, n) => String(u || "").replace(/\/[^/]+$/, `/${n}x${n}bb.jpg`);
+// Build 190: release type for catalog albums, from the datasets when known, else from the title
+const catKind = a => ({ E: "EP", S: "Single", M: "Mixtape", C: "Compilation" })[a.kd] || (/[(\[]\s*live\b|\blive\s*[)\]]|\blive (at|from|in|on)\b|\s-\s*live\b|\bunplugged\b|\bin concert\b/i.test(a.title) ? "Live album"
+  : /greatest hits|best of|\bcollection\b|anthology|essentials|compilation|the singles|b-sides|rarities/i.test(a.title) || a.artist === "Various Artists" ? "Compilation" : /\bmixtape\b/i.test(a.title) ? "Mixtape" : /\s-\s*ep$|\(ep\)$/i.test(a.title) ? "EP" : "Album");
 const kindOf = (name, tracks, artist, type) => /\s-\s*single$/i.test(name) ? "Single" : /\s-\s*ep$/i.test(name) ? "EP"
   : /[(\[]\s*live\b|\blive\s*[)\]]|\blive (at|from|in|on)\b|\s-\s*live\b|\bunplugged\b|\bin concert\b/i.test(name) ? "Live"
   : type === "Compilation" || artist === "Various Artists" || /greatest hits|best of|\bcollection\b|anthology|essentials|compilation|\bremix(es|ed)?\b|the singles|b-sides|rarities|instrumentals/i.test(name) ? "Compilation"
@@ -1589,7 +1592,7 @@ const tuneWhy = (a, d) => { const tn = S.tune; if (tn?.d !== d) return ""; const
   let best = null, bs = .5; for (const k of tn.albums ?? []) { const b = BYK.get(k); if (!b || b === a) continue; const v = tuneSim(a, b); if (v > bs) { bs = v; best = b; } } return best ? `You asked for more like ${best.title} today.` : ""; };
 const RANKS = new Map();
 const rankOn = (d, gk = null) => { const key = d + "|" + gk + "|" + Object.keys(S.albums).length + "|" + Object.keys(S.nope ?? {}).length; if (RANKS.has(key)) return RANKS.get(key); if (RANKS.size > 30) RANKS.clear();
-  const t = tasteOf(d), ok = a => { const v = before(mine(a), d); return a.art && !v.stars && !v.logged && !S.nope?.[a.k] && (!gk || (gk.startsWith("n:") ? featOf(a).includes(gk.slice(2)) : broadOf(a).includes(gk))); };
+  const t = tasteOf(d), ok = a => { const v = before(mine(a), d); return a.art && !v.stars && !v.logged && !mine(a).classic && !S.nope?.[a.k] && (!gk || (gk.startsWith("n:") ? featOf(a).includes(gk.slice(2)) : broadOf(a).includes(gk))); };
   let list;
   if (t.mass) { // your taste decides; AOTY score only breaks near-ties
     list = A.filter(ok).map(a => ({ a, w: weightOf(t, a) + .04 * (a.q - 80) / 10 })).sort((x, y) => y.w - x.w).map(x => x.a);
@@ -1617,7 +1620,7 @@ const fresh3 = d => { if (S.fresh3v === 1) return; S.fresh3v = 1; const f = S.da
 // One you add to the list from today's Big 3 stays put until midnight.
 const listedBefore = (a, on) => { const v = mine(a).later; if (!v) return false; if (v === true) return true; const m = new Date(); m.setHours(0, 0, 0, 0); return on < today() || v < m.getTime(); };
 const big3On = on => { if (on === today()) fresh3(on); let f = S.days[on]; const d = today();
-  if (on === d && Array.isArray(f) && f.some(k => BYK.has(k) && listedBefore(BYK.get(k), on))) { delete S.days[on]; f = null; }
+  if (on === d && Array.isArray(f) && f.some(k => BYK.has(k) && (listedBefore(BYK.get(k), on) || mine(BYK.get(k)).classic))) { delete S.days[on]; f = null; }
   if (Array.isArray(f) && f.length >= 3 && f.every(k => BYK.has(k)) && (f.length === 3 || on < d)) return f.slice(0, 3).map(k => BYK.get(k));
   const out = rankOn(on).filter(a => on < d || !mine(a).later).slice(0, 3); if (on >= S.start && on <= d) { S.days[on] = out.map(a => a.k); for (const k of Object.keys(S.days)) if (+k < d - 400) delete S.days[k]; saveMeta(); } return out; };
 const freeze = () => { big3On(today()); };
@@ -1636,7 +1639,7 @@ const diceCard = () => { const roll3 = rolls.length ? rolls[rolls.length - 1].ma
 // Rolling only repaints the dice card, so the Big 3 above it stays perfectly still
 const paintDice = () => { const c = tabOf() === "home" && $("view").querySelector(".dicecard"); if (!c) return render(); c.outerHTML = diceCard(); };
 const roll = () => { const d = today(), top = new Set(rankOn(d).slice(0, 50).map(a => a.k)), avoid = new Set([...top, ...S.seen]);
-  for (const [k, v] of Object.entries(S.albums)) if (v.stars || v.logged) avoid.add(k);
+  for (const [k, v] of Object.entries(S.albums)) if (v.stars || v.logged || v.classic) avoid.add(k);
   for (const k of Object.keys(S.nope ?? {})) avoid.add(k);
   let pool = A.filter(a => a.art && !avoid.has(a.k)); if (pool.length < 6) pool = A.filter(a => !top.has(a.k) && !S.albums[a.k]?.stars);
   const out = draw3(pool, pool.map(() => 1), Math.random, 3);
@@ -2306,8 +2309,7 @@ const xpHelpHtml = () => { const r = xpOf(), pl = (n, one, many = one + "s") => 
 // Build 189: what the album buttons do (same pop-up as XP help: tap ✕, tap outside, or swipe it down or sideways)
 const btnHelpHtml = () => { const ic = (cls, svg) => `<span class="bhi ${cls}"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg></span>`;
   const it = [[ic("ll", '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>'), "Listen list", "Save it for later. It shows up on your listen list and Home, and nudges your taste a little."],
-    [ic("am", '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'), "Apple Music", "Opens the album in Apple Music."],
-    [ic("fire", '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>'), "Current obsession", "Shows this album on your profile as what you can't stop playing. Tap the flame next to a song to pick that song instead."],
+    [ic("fire", '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>'), "Current obsession", "Shows this album on your profile as what you can't stop playing."],
     [ic("pin", '<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>'), "Top 5", "Pins it to the Top 5 on your profile. When all 5 are full, you pick which one it replaces."],
     [ic("cls", '<circle cx="12" cy="8.5" r="5.5"/><path d="m8.6 13 -1.6 8 5-2.6 5 2.6-1.6-8"/>'), "Classic", "For albums you already know inside out. Rate it like normal, but the rating barely moves your taste, so your picks keep following what you're discovering now."]];
   return `<div class="xph"><span class="xpgrab" aria-hidden="true"></span><div class="xphh"><b>Album buttons</b><button class="xpx" data-xpx aria-label="Close">✕</button></div><ul class="bhl">${it.map(([i, t, d]) => `<li>${i}<span><b>${t}</b><small>${d}</small></span></li>`).join("")}</ul></div>`; };
@@ -2917,7 +2919,7 @@ const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queue
   <a class="btn pri wide" href="${esc(a.link || "https://music.apple.com/us/search?term=" + encodeURIComponent(a.artist + " " + a.title))}" target="_blank" rel="noopener">${a.off ? "Search Internet Archive" : "Open in Apple Music"}</a>${a.off ? `<a class="btn wide" href="https://soundcloud.com/search?q=${encodeURIComponent(a.artist + " " + a.title)}" target="_blank" rel="noopener">Search SoundCloud</a><p class="muted offsrc">Not on streaming services. Info from MusicBrainz; DatPiff's mixtape archive lives on the Internet Archive now.</p>` : ""}</div>
   <div class="rtrow" data-rtk="${esc(a.k)}">${rtHtml(a)}</div>
   <div class="edsrow" data-edk="${esc(a.k)}">${edsHtml(a)}</div>
-  <dl class="facts">${a.x ? `<dt>Released</dt><dd>${esc(a.date ? sayDate(a.date) : a.year)}</dd><dt>Type</dt><dd>${esc(a.kind)}${a.tracks ? ` · ${a.tracks} track${a.tracks === 1 ? "" : "s"}` : ""}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd>` : `<dt>Released</dt><dd>${esc(a.year)}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd><dt>Sound</dt><dd>${esc(a.sound)}</dd>${a.words.length ? `<dt>Vibe</dt><dd>${esc(a.words.join(", "))}</dd>` : ""}<dt>Family</dt><dd>${FAM[a.fam]}</dd>`}</dl>
+  <dl class="facts">${a.x ? `<dt>Released</dt><dd>${esc(a.date ? sayDate(a.date) : a.year)}</dd><dt>Type</dt><dd>${esc(a.kind)}${a.tracks ? ` · ${a.tracks} track${a.tracks === 1 ? "" : "s"}` : ""}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd>` : `<dt>Released</dt><dd>${esc(a.year)}</dd><dt>Type</dt><dd>${esc(catKind(a))}${TRK.get(a.k)?.length ? ` · ${TRK.get(a.k).length} tracks` : ""}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd><dt>Sound</dt><dd>${esc(a.sound)}</dd>${a.words.length ? `<dt>Vibe</dt><dd>${esc(a.words.join(", "))}</dd>` : ""}<dt>Family</dt><dd>${FAM[a.fam]}</dd>`}</dl>
   <h2 class="revh" style="margin-top:26px">Your review <small>${m.review ? (m.reviewed ? esc(sayDay(dayOf(new Date(m.reviewed)), { month: "short", day: "numeric" })) : "") : "optional"}</small></h2>
   <textarea class="review" id="review" maxlength="2000" placeholder="Thoughts on ${esc(a.title)}? What stuck, what didn't, favorite tracks…">${esc(m.review ?? "")}</textarea>
   <div class="revbar"><p class="revsaved" id="revsaved">${m.review ? "Saved · only you can see it" : "Only you can see it"}</p><button class="revsave${m.review ? " done" : ""}" id="revsave" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>${m.review ? "Saved" : "Save"}</span></button></div>
