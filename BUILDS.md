@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 269 · Dec 21, 2026
+- Inline genre pills, dark tuned ripple, clear tuning resets button, card text clamp
+
 ## Build 268 · Dec 21, 2026
 - My Songs big card, My Artists row
 
