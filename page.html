@@ -1754,7 +1754,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
   background:radial-gradient(circle,transparent 44%,color-mix(in srgb,var(--acc) 12%,transparent) 47%,color-mix(in srgb,var(--acc) 38%,transparent) 49.5%,transparent 52.5%)}
 .hdlow .tunebtn:not(.on)::after{animation-delay:1.7s}
 /* Build 259 (demo): first-run setup */
-html.onbon,html.onbon body{overflow:hidden!important}
+html.onbon body{overscroll-behavior:none}
 html.onbon .tabs{display:none!important}
 html.onbon #cropper{z-index:9500}
 html.onbon .toast{z-index:9600}
@@ -1794,8 +1794,10 @@ html.onbon .toast{z-index:9600}
 .wzgo small{font-size:12px;color:var(--dim)}
 /* Build 279: one footer layout on every step: [back][count] then a Continue button that never changes size */
 /* Build 280: on iPhone the setup screen can stop short of the real bottom edge; size it to the full screen so the buttons sit at the bottom */
-@supports (height:100lvh){#onb{bottom:auto;height:100lvh}}
+
 .wzfoot{align-items:center!important;gap:12px!important;padding:8px 22px max(8px,calc(env(safe-area-inset-bottom) - 12px))!important}
+.wzfoot{flex-wrap:wrap}
+.obdiag{flex-basis:100%;margin:2px 0 0;font-size:10px;color:#ff5;text-align:center}
 .wzfl{flex:none;width:158px;display:flex;align-items:center;gap:11px;min-height:54px}
 .wzgo{flex:1;min-width:0}
 .wznext,.wznext.big,.wznext:disabled{width:100%;height:54px;font-size:16.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 14px}
@@ -2137,7 +2139,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 280;
+const BUILD = 281;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -5046,9 +5048,11 @@ const obBlock = () => { const st = ONB.step;
   if (st === 4) { const n = ONB.ar.size; return n >= 5 ? "" : `Follow ${5 - n} more`; }
   if (st === 5) { const n = ONB.al.size; return n >= 3 ? "" : `Pick ${3 - n} more`; }
   return ""; };
+const obDiag = () => { if (AU?.uid !== FB_ADMIN) return ""; const pr = document.createElement("div"); pr.style.cssText = "position:fixed;bottom:0;height:env(safe-area-inset-bottom);width:1px;visibility:hidden"; document.body.appendChild(pr); const sab = pr.offsetHeight; pr.remove(); const o = $("onb")?.getBoundingClientRect();
+  return `<p class="obdiag">ih ${innerHeight} · vv ${Math.round(visualViewport?.height ?? 0)} · ch ${document.documentElement.clientHeight} · sh ${screen.height} · sab ${sab} · ob ${Math.round(o?.bottom ?? 0)} · ${matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "app" : "web"}</p>`; };
 const obFoot = () => { const b = obBlock(), st = ONB.step, lbl = st === 0 || st === obLast() ? "Let's get started" : "Continue";
   const cn = st === 4 ? ONB.ar.size : st === 5 ? ONB.al.size : st === 3 ? ONB.like.size : -1, cw = st === 4 ? "followed" : st === 3 ? "selected" : "picked", bump = cn > 0 && ONB._cn?.[st] !== undefined && ONB._cn[st] !== cn; (ONB._cn ??= {})[st] = cn;
-  return `<div class="wzfl">${st > obFirst() ? `<button class="wzback" id="obback" aria-label="Back">${obIc(OBI.back)}</button>` : ""}${cn >= 0 ? `<span class="wzcnt${cn ? " on" : ""}${bump ? " bump" : ""}" aria-hidden="true"><b>${cn}</b> ${cw}</span>` : ""}</div><div class="wzgo"><button class="wznext" id="obnext"${b ? " disabled" : ""}${cn >= 0 ? ` aria-label="${esc(b && st > 0 ? b : lbl)}, ${cn} ${cw}"` : ""}>${b && st > 0 ? esc(b) : lbl}</button></div>`; };
+  return `<div class="wzfl">${st > obFirst() ? `<button class="wzback" id="obback" aria-label="Back">${obIc(OBI.back)}</button>` : ""}${cn >= 0 ? `<span class="wzcnt${cn ? " on" : ""}${bump ? " bump" : ""}" aria-hidden="true"><b>${cn}</b> ${cw}</span>` : ""}</div><div class="wzgo"><button class="wznext" id="obnext"${b ? " disabled" : ""}${cn >= 0 ? ` aria-label="${esc(b && st > 0 ? b : lbl)}, ${cn} ${cw}"` : ""}>${b && st > 0 ? esc(b) : lbl}</button></div>${obDiag()}`; };
 const obPaint = (anim = 0) => { const el = $("onb"); if (!el) return;
   const f0 = obFirst(); el.querySelector(".wztop").innerHTML = Array.from({ length: obLast() - f0 + 1 }, (_, i) => `<i class="${i + f0 < ONB.step ? "on" : i + f0 === ONB.step ? "now" : ""}"></i>`).join("");
   el.querySelector(".wztop").classList.toggle("go", anim > 0); const sc = el.querySelector(".wzs"); sc.innerHTML = obStepHtml(); el.querySelector(".wzfoot").innerHTML = obFoot(); el.dataset.step = ONB.step;

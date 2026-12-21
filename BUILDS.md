@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 281 · Dec 21, 2026
+- Revert full-height setup, unlock page, owner-only screen readout
+
 ## Build 280 · Dec 21, 2026
 - Setup fills the full iPhone screen
 
