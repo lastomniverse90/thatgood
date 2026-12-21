@@ -1756,6 +1756,9 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 .hdlow .tunebtn:not(.on)::after{animation-delay:1.7s}
 /* Build 259 (demo): first-run setup */
 html.onbon body{overscroll-behavior:none}
+/* Build 287: Home stays pinned at the top behind setup, with no scroll bar showing */
+html.onbon{scrollbar-width:none}
+html.onbon::-webkit-scrollbar,html.onbon body::-webkit-scrollbar{display:none}
 html.onbon .tabs{display:none!important}
 html.onbon #cropper{z-index:9500}
 html.onbon .toast{z-index:9600}
@@ -2150,7 +2153,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 286;
+const BUILD = 287;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -5128,10 +5131,13 @@ const obSignIn = async () => { const el = $("onb"); if (!el || ONB.busy) return;
   if (r && !isEmpty(r.state?.S)) { r.state.S.onb = { ...(r.state.S.onb ?? {}), done: r.state.S.onb?.done ?? Date.now() }; delete r.state.S.onb.reset; return acApply(r); }
   S.onb = { ...(S.onb ?? {}), done: S.onb?.done ?? Date.now() }; delete S.onb.reset; saveMeta(); acPush?.(); ONB = null; location.hash = "#home"; render();
   el.classList.add("out"); setTimeout(() => { el.remove(); document.documentElement.classList.remove("onbon"); window.__land?.(); }, 420); };
+{ const pin = () => { if (document.documentElement.classList.contains("onbon") && scrollY) scrollTo(0, 0); };
+  addEventListener("scroll", pin, { passive: true });
+  document.addEventListener("touchmove", e => { if (!document.documentElement.classList.contains("onbon") || e.touches.length !== 1) return; const sc = e.target.closest?.("#onb .wzs"); if (sc && sc.scrollHeight > sc.clientHeight + 1) return; if (e.target.closest?.("#onb input, #onb textarea, #cropper")) return; for (let n = e.target; n && n.id !== "onb"; n = n.parentElement) if (n.scrollWidth > n.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return; e.preventDefault(); }, { passive: false }); }
 const obFirst = () => ONB?.reset ? 3 : 0, obLast = () => ONB?.reset ? 5 : OBN - 1;
 const obSL = n => ONB?.reset ? `Step ${n - 2} of 3` : `Step ${n} of 5`;
 const obStart = () => { if (!obNeed() || $("onb")) return; ONB = obLoad(); if (ONB.reset && ONB.step < 3) ONB.step = 3; if (!AU && S.onb?.done && !ONB.reset) ONB.step = 0;
-  document.documentElement.classList.add("onbon"); const el = document.createElement("div"); el.id = "onb"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Set up Rekko");
+  document.documentElement.classList.add("onbon"); scrollTo(0, 0); const el = document.createElement("div"); el.id = "onb"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Set up Rekko");
   el.innerHTML = `<div class="wztop"></div><div class="wzs"></div><div class="wzfoot"></div>`; document.body.appendChild(el); obPaint();
   el.addEventListener("input", e => { const t = e.target;
     if (t.id === "obname") { S.profile = { ...(S.profile ?? {}), name: t.value.slice(0, 40) }; keep(); obFootPaint(); }
