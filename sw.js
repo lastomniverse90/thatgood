@@ -1,4 +1,4 @@
-// Keeps THATGOOD opening without a connection. The page is always fetched fresh from the network
+// Keeps Rekko opening without a connection. The page is always fetched fresh from the network
 // (bypassing the browser's own cache) and served from the cache only when offline. Covers are
 // cached once per URL; a new ?v= on their URLs replaces them.
 const CACHE = "thatgood-v3";

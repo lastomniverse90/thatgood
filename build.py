@@ -9,10 +9,10 @@ head = """<meta name="viewport" content="width=device-width, initial-scale=1, ma
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="THATGOOD">
+<meta name="apple-mobile-web-app-title" content="Rekko">
 <meta name="theme-color" content="#000000">
-<link rel="apple-touch-icon" href="icon-180.png?v=10">
-<link rel="icon" href="icon-192.png?v=10">
+<link rel="apple-touch-icon" href="icon-180.png?v=11">
+<link rel="icon" href="icon-192.png?v=11">
 <link rel="manifest" href="manifest.webmanifest">"""
 old = '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">'
 assert old in s
