@@ -4720,7 +4720,7 @@ const obStepHtml = () => { const st = ONB.step;
     <li>${obIc(OBI.later)}<span><b>Save it for later</b><small>Keep albums on your listen list for later.</small></span></li></ul>
     <p class="wznote">First, let's create your Rekko taste profile. It takes about 2 minutes.</p>`;
   if (st === 1) { const P = S.profile ?? {}, pic = P.local || null;
-    return `<p class="wzk">Step 1 of 4</p><h2 class="wzh">About you</h2><p class="wzp">How you'll show up to friends on Rekko.</p>
+    return `<p class="wzk">Step 1 of 5</p><h2 class="wzh">About you</h2><p class="wzp">How you'll show up to friends on Rekko.</p>
     <div class="wzme"><label class="wzav" for="obfile">${pic ? `<img src="${esc(pic)}" alt="">` : obIc(OBI.cam)}</label><div><label class="wzphl" for="obfile">${pic ? "Change photo" : "Add a profile picture"}</label><small>Optional, but friends will know it's you.</small></div><input id="obfile" type="file" accept="image/*" hidden></div>
     <label class="wzl1" for="obname">Name</label><input class="wzin" id="obname" maxlength="40" autocomplete="name" value="${esc(P.name ?? "")}" placeholder="Your name">
     <label class="wzl1" for="obemail">Email</label>${AU ? `<div class="wzok">${obIc(OBI.check)}<span>Verified · ${esc(AU.email ?? "")}</span></div>`
@@ -4730,7 +4730,7 @@ const obStepHtml = () => { const st = ONB.step;
     ${AU ? `<label class="wzl1" for="obuser">Username</label><div class="wzun"><span>@</span><input id="obuser" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" value="${esc(ONB.un)}" placeholder="${esc((S.profile?.name || "yourname").toLowerCase().replace(/[^a-z0-9_.]/g, "").slice(0, 20) || "yourname")}"></div><p class="wzunote ${ONB.unSt === "ok" ? "ok" : ONB.unSt === "bad" ? "bad" : ""}" id="obunote">${ONB.unNote ?? "3 to 20 letters, numbers, _ or . · You can only change it 3 times."}</p>` : ""}`; }
   if (st === 2) { const h = document.documentElement, base = h.dataset.base || "black", acc = h.dataset.led === "acc" ? h.dataset.acc : "", m = ONB.mus ? MAPP() : "";
     const sw = (k, v, n, c, on) => `<button class="wzsw" data-ob${k}="${v}" aria-pressed="${on}"><i style="background:${c}"></i><span>${n}</span></button>`;
-    return `<p class="wzk">Step 2 of 4</p><h2 class="wzh">How do you listen?</h2><p class="wzp">Albums open right in your app.</p>
+    return `<p class="wzk">Step 2 of 5</p><h2 class="wzh">How do you listen?</h2><p class="wzp">Albums open right in your app.</p>
     <div class="wzapps"><button class="wzapp${m === "apple" ? " on" : ""}" data-obmus="apple" aria-pressed="${m === "apple"}"><img class="wzlogo" src="${OBLOGO.am}" alt=""><b>Apple Music</b></button>
     <button class="wzapp${m === "spotify" ? " on" : ""}" data-obmus="spotify" aria-pressed="${m === "spotify"}"><img class="wzlogo sp" src="${OBLOGO.sp}" alt=""><b>Spotify</b></button></div>
     <h2 class="wzh wzh2">Pick your look</h2><p class="wzp">Change it anytime from Home.</p>
@@ -4738,18 +4738,18 @@ const obStepHtml = () => { const st = ONB.step;
     <p class="wzl1">Accent</p><div class="wzsws">${LOOKA.map(([v, n, c]) => sw("acc", v, n, c, v === acc)).join("")}</div>
     <div class="wzprev" aria-hidden="true">${[["Home", '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'], ["For you", OBI.fy], ["New", OBI.newt], ["Profile", '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>']].map(([l, d], i) => `<span class="wzpt${i ? "" : " on"}"><svg viewBox="0 0 24 24">${d}</svg>${l}</span>`).join("")}</div>`; }
   if (st === 3) { const chip = (f, cls = "") => `<button class="wzch ${cls}${ONB.like.has(f) ? " on" : ""}" data-obg="${esc(f)}" aria-pressed="${ONB.like.has(f)}">${esc(tuneLabel(f))}</button>`;
-    return `<p class="wzk">Step 3 of 4</p><h2 class="wzh">What do you love?</h2><p class="wzp">Pick at least 3. Each one opens into subgenres.</p>
+    return `<p class="wzk">Step 3 of 5</p><h2 class="wzh">What do you love?</h2><p class="wzp">Pick at least 3. Each one opens into subgenres.</p>
     <div class="wzgs">${GENRES.map(([k]) => { const f = "b:" + k, subs = ONB.like.has(f) || ONB.open.has(k) ? tuneSubs(k) : [];
       return `<div class="wzg${subs.length ? " open" : ""}" data-gk="${k}">${chip(f)}${subs.length ? `<div class="wzsubs">${subs.map(x => chip(x, "sub")).join("")}</div>` : ""}</div>`; }).join("")}</div>
     <h2 class="wzh wzh2">Anything you'd skip?</h2><p class="wzp">Optional. Rekko steers away from these.</p>
     <div class="wzhate">${GENRES.map(([k]) => `<button${ONB.like.has("b:" + k) ? " hidden" : ""} class="wzch no${ONB.hate.has("b:" + k) ? " on" : ""}" data-obh="b:${k}" aria-pressed="${ONB.hate.has("b:" + k)}">${esc(tuneLabel("b:" + k))}</button>`).join("")}</div>`; }
   if (st === 4) { const tabs = [["all", "For you"], ...[...ONB.like].filter(f => f.startsWith("b:")).map(f => [f.slice(2), tuneLabel(f)]), ...[...ONB.like].filter(f => f.startsWith("f:")).map(f => [f, tuneLabel(f)])];
     if (!tabs.some(t => t[0] === ONB.tab)) ONB.tab = "all";
-    return `<p class="wzk">Step 4 of 4 · Artists</p><h2 class="wzh">Follow some artists</h2><p class="wzp">Pick at least 5, or as many as you like. You'll see their new releases, and they shape your picks.</p>
+    return `<p class="wzk">Step 4 of 5</p><h2 class="wzh">Follow some artists</h2><p class="wzp">Pick at least 5, or as many as you like. You'll see their new releases, and they shape your picks.</p>
     <div class="wztabs">${tabs.map(([k, l]) => `<button class="wztab${k === ONB.tab ? " on" : ""}" data-obtab="${esc(k)}">${esc(l)}</button>`).join("")}</div>
     <div class="wzgrid" id="obgrid">${obGrid()}</div>`; }
   if (st === 5) { const tabs = obAlTabs(); if (!tabs.some(t => t[0] === ONB.btab)) ONB.btab = "all";
-    return `<p class="wzk">Step 4 of 4 · Albums</p><h2 class="wzh">Pick albums you love</h2><p class="wzp">Pick at least 3. These craft your first recommendations.</p>
+    return `<p class="wzk">Step 5 of 5</p><h2 class="wzh">Pick albums you love</h2><p class="wzp">Pick at least 3. These craft your first recommendations.</p>
     <div class="wztabs">${tabs.map(([k, l]) => `<button class="wztab${k === ONB.btab ? " on" : ""}" data-obbt="${esc(k)}">${esc(l)}</button>`).join("")}</div>
     <div class="wzalb" id="obalb">${obAlGrid()}</div>`; }
   /* Build 259: the last page, a tight grid in the app's own colors */
@@ -4843,7 +4843,11 @@ const obStart = () => { if (!obNeed() || $("onb")) return; ONB = obLoad();
     if (b.dataset.oba) { const n = b.dataset.oba, on = !ONB.ar.has(n);
       if (on) { ONB.ar.add(n); ONB.last = n; if (!ONB.ids[n]) artistIdFor(n, obArts().get(norm(n))?.best).then(id => { if (id && ONB) { ONB.ids[n] = id; obSave(); } }).catch(() => {}); } else { ONB.ar.delete(n); if (ONB.last === n) ONB.last = null; }
       obSave(); tick?.(); const g = $("obgrid"); g.innerHTML = obGrid(); const t = g.querySelector(`[data-oba="${CSS.escape(n)}"]`); if (on && t && !still.matches) t.querySelector(".wzai").animate([{ transform: "scale(.86)" }, { transform: "scale(1.06)" }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(.3,1.4,.5,1)" });
-      const sim = g.querySelector(".wzsim"); if (on && sim && !still.matches) sim.animate([{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "ease-out" }); return obFootPaint(); }
+      const sim = g.querySelector(".wzsim"); if (on && sim && !still.matches) { /* the "Because you followed" row unfolds: height eases open, then the 3 artists drift in one by one */
+        const h = sim.offsetHeight, ez = "cubic-bezier(.22,.9,.28,1)"; sim.style.overflow = "hidden";
+        sim.animate([{ height: "0px", opacity: 0, paddingTop: "0px", paddingBottom: "0px", borderWidth: "0px" }, { height: h + "px", opacity: 1 }], { duration: 560, easing: ez }).finished.then(() => { sim.style.overflow = ""; }).catch(() => {});
+        sim.querySelectorAll("p, .wzat").forEach((x, i) => x.animate([{ opacity: 0, transform: "translateY(10px) scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: 180 + i * 90, easing: ez, fill: "backwards" })); }
+      return obFootPaint(); }
     if (b.dataset.obal) { const k = b.dataset.obal; ONB.al.has(k) ? ONB.al.delete(k) : ONB.al.add(k); const on = ONB.al.has(k); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); obSave(); tick?.();
       if (on && !still.matches) b.querySelector(".wzac").animate([{ transform: "scale(.92)" }, { transform: "scale(1.03)" }, { transform: "none" }], { duration: 340, easing: "cubic-bezier(.3,1.4,.5,1)" }); return obFootPaint(); } }); };
 window.__obPhoto = () => { if (ONB?.step === 1) obPaint(); };
