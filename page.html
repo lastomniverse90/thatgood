@@ -1806,8 +1806,11 @@ html.onbon .toast{z-index:9600}
 .wzsin:active{opacity:.6}
 .wzsi{display:flex;flex-direction:column;gap:14px;padding-top:8vh}
 .wzsi .wzicon{margin:0 auto 6px}
-.wzsi .wzh,.wzsi .wzp{text-align:center}
+.wzsi .wzh,.wzsi .wzp{text-align:center!important;align-self:stretch;justify-content:center}
 #onb.si .wztop{visibility:hidden}
+#onb.kb .wzsi{padding-top:10px;gap:12px}
+#onb.kb .wzsi .wzicon{display:none}
+#onb.kb .wzfoot{padding-bottom:8px!important}
 .wzsi .wzlink{align-self:center}
 .wzfl{flex:none;width:158px;display:flex;align-items:center;gap:11px;min-height:54px}
 .wzgo{flex:1;min-width:0}
@@ -2153,7 +2156,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 287;
+const BUILD = 288;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -5134,6 +5137,10 @@ const obSignIn = async () => { const el = $("onb"); if (!el || ONB.busy) return;
 { const pin = () => { if (document.documentElement.classList.contains("onbon") && scrollY) scrollTo(0, 0); };
   addEventListener("scroll", pin, { passive: true });
   document.addEventListener("touchmove", e => { if (!document.documentElement.classList.contains("onbon") || e.touches.length !== 1) return; const sc = e.target.closest?.("#onb .wzs"); if (sc && sc.scrollHeight > sc.clientHeight + 1) return; if (e.target.closest?.("#onb input, #onb textarea, #cropper")) return; for (let n = e.target; n && n.id !== "onb"; n = n.parentElement) if (n.scrollWidth > n.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return; e.preventDefault(); }, { passive: false }); }
+// Build 288: while typing in setup, the screen shrinks to the space above the keyboard so the field and button stay visible
+if (window.visualViewport) { const fit = () => { const el = $("onb"); if (!el) return; const a = document.activeElement, typing = !!a?.matches?.("input:not([type=file]),textarea") && el.contains(a), vv = visualViewport, kb = typing && vv.height < innerHeight - 80;
+    el.classList.toggle("kb", kb); if (kb) { el.style.top = vv.offsetTop + "px"; el.style.bottom = "auto"; el.style.height = vv.height + "px"; requestAnimationFrame(() => a.scrollIntoView({ block: "center", behavior: "instant" })); } else { el.style.top = ""; el.style.bottom = ""; el.style.height = ""; } };
+  visualViewport.addEventListener("resize", fit); visualViewport.addEventListener("scroll", fit); addEventListener("focusin", () => setTimeout(fit, 60)); addEventListener("focusout", () => setTimeout(fit, 120)); }
 const obFirst = () => ONB?.reset ? 3 : 0, obLast = () => ONB?.reset ? 5 : OBN - 1;
 const obSL = n => ONB?.reset ? `Step ${n - 2} of 3` : `Step ${n} of 5`;
 const obStart = () => { if (!obNeed() || $("onb")) return; ONB = obLoad(); if (ONB.reset && ONB.step < 3) ONB.step = 3; if (!AU && S.onb?.done && !ONB.reset) ONB.step = 0;
