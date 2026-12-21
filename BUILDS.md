@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 247 · Dec 21, 2026
+- No colored highlight on profile editor fields
+
 ## Build 246 · Dec 21, 2026
 - Username changes: 3 max, once a week
 
