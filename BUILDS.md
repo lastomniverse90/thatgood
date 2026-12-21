@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 256 · Dec 21, 2026
+- Artist average aligned right, cleaner profile editor, no genre/score overlap
+
 ## Build 255 · Dec 21, 2026
 - Friends: full-screen search while typing
 
