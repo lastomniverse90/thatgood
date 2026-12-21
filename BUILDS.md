@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 267 · Dec 21, 2026
+- Tuned glow, Tune chip fix, slim Activity stats, genre picker, unrated color sort, count captions
+
 ## Build 266 · Dec 21, 2026
 - Smooth minimize for similar artists in setup
 

@@ -2013,6 +2013,36 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 .txrz.arm{color:#fff;background:linear-gradient(180deg,#ff5a4f,#e5322a);transform:scale(1.06)}
 .txrtip{position:absolute;top:calc(100% + 6px);right:0;white-space:nowrap;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:700;color:#ff7a72;background:color-mix(in srgb,#ff453a 16%,var(--bg));box-shadow:0 0 0 1px #ff453a44;opacity:0;transform:translateY(-3px);pointer-events:none;transition:opacity .18s,transform .18s;z-index:2}
 .txrw.arm .txrtip{opacity:1;transform:none}
+/* Build 267: genre chips in Tune are one oval, not an oval inside an oval */
+.tgc .tchip{outline:none!important}
+.tgc .tgx{outline:none!important;background:color-mix(in srgb,var(--ink) 10%,transparent)!important}
+.tgc.open .tgx{background:var(--ink)!important}
+/* Build 267: once tomorrow is tuned the whole bar fills with the accent and pulses out from the middle, both ways */
+.tunebtn.on{color:var(--acc-ink);background:var(--acc)!important;box-shadow:none;outline:none!important}
+.tunebtn.on b{font-weight:750}
+.tunebtn.on .tpl{background:color-mix(in srgb,var(--acc-ink) 16%,transparent);color:var(--acc-ink)}
+.tunebtn.on::before,.tunebtn.on::after{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(ellipse 50% 50% at 50% 50%,transparent 62%,color-mix(in srgb,#fff 55%,transparent) 80%,transparent 98%);transform:scale(.04,1);opacity:0;animation:tMid 3s cubic-bezier(.25,.6,.35,1) infinite}
+.tunebtn.on::after{animation-delay:1.5s}
+@keyframes tMid{0%{transform:scale(.04,1);opacity:0}14%{opacity:1}100%{transform:scale(1.25,1.15);opacity:0}}
+@media(prefers-reduced-motion:reduce){.tunebtn.on::before,.tunebtn.on::after{animation:none!important;opacity:0!important}}
+/* Build 267: Activity stats are four slim rectangles, two by two */
+.astats{grid-template-columns:1fr 1fr!important;gap:8px;margin-top:14px}
+.astats .stat{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;min-height:0}
+.astats .stat b{font-size:22px;line-height:1}
+.astats .stat span{font-size:13px;font-weight:600}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 8px 8px}
+.gopt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:0 14px;border-radius:14px;text-align:left;color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent);box-shadow:inset 0 0 0 1px var(--line);transition:background .2s,box-shadow .2s,transform .2s}
+.gopt b{font-size:14px;font-weight:700;line-height:1.15}
+.gopt span{flex:none;font-size:12.5px;font-weight:700;color:var(--soft)}
+.gopt[aria-pressed="true"]{background:color-mix(in srgb,var(--acc) 18%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 60%,transparent)}
+.gopt[aria-pressed="true"] span{color:var(--acc)}
+.gopt:active{transform:scale(.97)}
+.gopt[data-gpick=""]{grid-column:1/-1}
+.kpill .kdd{width:12px;height:12px;margin-left:4px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-1px}
+/* Build 267: the words after the big count match the header: same weight, tight tracking, same gradient */
+.libcount{gap:8px}
+.libcount span{font-size:24px;font-weight:800;letter-spacing:-.035em;line-height:1;background:linear-gradient(100deg,var(--ink) 30%,var(--acc) 160%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:2px}
 </style>
 </head>
 <body>
@@ -2057,7 +2087,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 266;
+const BUILD = 267;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2328,7 +2358,7 @@ const homeCal = () => { const m = activity(), d = today(), now = dateOf(d), begi
   <div><b>${esc(new Date(Y, M, 1).toLocaleDateString(undefined, { month: "long", year: "numeric" }))}</b><span class="muted" style="font-size:13px">Tap a day to look back</span></div>
   <button class="ib" id="hmnext" aria-label="Month after" ${canNext ? "" : "disabled"}><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
   <div class="cal"><div class="wd3" aria-hidden="true">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(x => `<span>${x}</span>`).join("")}</div><div class="hg3">${cells}</div></div>
-  <div class="hcalf"><div class="legend" style="margin:0">Less <span class="c"></span><span class="c l1"></span><span class="c l2"></span><span class="c l3"></span><span class="c l4"></span> More</div><button class="linkbtn" id="reset">Reset day count</button></div>
+  <div class="hcalf"><div class="legend" style="margin:0">Less <span class="c"></span><span class="c l1"></span><span class="c l2"></span><span class="c l3"></span><span class="c l4"></span> More</div></div>
   <div id="confirm"></div></div>`; };
 const home = () => { const d = today(), on = look ?? d, b3 = big3On(on), long = { weekday: "long", month: "long", day: "numeric" };
   const m = activity(), dayE = m.get(on), dayList = dayE ? [...new Set([...dayE.rated, ...dayE.logged])] : [];
@@ -2745,8 +2775,8 @@ const sortBy = (key, list) => { const k = pSorts[key], w = whenOf[key];
     gen: (a, b) => gBroad(a).localeCompare(gBroad(b)) || String(a.genre).localeCompare(String(b.genre)) || a.artist.localeCompare(b.artist), color: (a, b) => (colKey(a) - colKey(b)) * (pSorts[key + "Dir"] === -1 ? -1 : 1) || a.artist.localeCompare(b.artist) }[k] ?? ((a, b) => w(b) - w(a));
   return list.slice().sort(cmp); };
 const sortBar = (key, top = false, artists = false) => { if (HUBSORT[key]) { const o = HUBSORT[key]; return `<div class="kpills sorts" role="group" aria-label="Sort">${o.map(([v, l]) => `<button class="kpill" data-sort="${key}:${v}" aria-pressed="${pSorts[key] === v}">${l}</button>`).join("")}</div>`; } const opts = artists ? [["new", "Newest followed"], ["old", "Oldest"], ["az", "A–Z"], ["za", "Z–A"]]
-    : [["new", "Recently added"], ["old", "First added"], ["yn", "Year: newest"], ["yo", "Year: oldest"], ["gen", "Genre"], ["az", "Artist A–Z"], ["za", "Artist Z–A"]]; if (top) opts.unshift(["top", "Top rated"]); if (key === "albums") opts.splice(top ? 1 : 0, 0, ["color", "Color"]);
-  return `<div class="kpills sorts" role="group" aria-label="Sort">${opts.map(([v, l]) => `<button class="kpill${v === "color" ? " kcol" : ""}" data-sort="${key}:${v}" aria-pressed="${pSorts[key] === v}">${v === "color" ? `<i class="rbw" aria-hidden="true"></i>` : ""}${l}${v === "color" && pSorts[key] === "color" ? `<svg class="cdir${pSorts[key + "Dir"] === -1 ? " rev" : ""}" viewBox="0 0 24 24" aria-label="${pSorts[key + "Dir"] === -1 ? "Reversed" : "Rainbow order"}"><path d="M12 19V5M6 11l6-6 6 6"/></svg>` : ""}</button>`).join("")}</div>`; };
+    : [["new", "Recently added"], ["old", "First added"], ["yn", "Year: newest"], ["yo", "Year: oldest"], ["gen", "Genre"], ["az", "Artist A–Z"], ["za", "Artist Z–A"]]; if (top) opts.unshift(["top", "Top rated"]); if (key === "albums" || key === "unrated") opts.splice(top ? 1 : 0, 0, ["color", "Color"]);
+  return `<div class="kpills sorts" role="group" aria-label="Sort">${opts.map(([v, l]) => `<button class="kpill${v === "color" ? " kcol" : ""}" data-sort="${key}:${v}" aria-pressed="${pSorts[key] === v}">${v === "color" ? `<i class="rbw" aria-hidden="true"></i>` : ""}${key === "albums" && v === "gen" && pSorts.albums === "gen" && pSorts.albumsG ? esc(BROAD.find(b => b[0] === pSorts.albumsG)?.[1] ?? l) : l}${key === "albums" && v === "gen" ? `<svg class="kdd" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>` : ""}${v === "color" && pSorts[key] === "color" ? `<svg class="cdir${pSorts[key + "Dir"] === -1 ? " rev" : ""}" viewBox="0 0 24 24" aria-label="${pSorts[key + "Dir"] === -1 ? "Reversed" : "Rainbow order"}"><path d="M12 19V5M6 11l6-6 6 6"/></svg>` : ""}</button>`).join("")}</div>`; };
 // Listen list dice: can't pick what to play next? Roll, the covers spin like a slot machine and land on one.
 // Every album comes up once before any repeats
 let lPick = null, lBag = [], lJust = false;
@@ -2786,14 +2816,14 @@ const unrated = () => libAlbums().filter(a => !mine(a).stars).sort((a, b) => min
 const libPage = () => { const back = `<button class="backlink" id="pback" style="margin-top:4px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Profile</button>`;
   if (pView === "people") return back + peopleHtml();
   if (pView?.startsWith("u:")) return back + userHtml(pView.slice(2));
-  if (pView === "albums") { const list = libAlbums(), n = list.length, wantHue = pSorts.albums === "color" && list.some(a => !HUE[a.k] && a.art);
+  if (pView === "albums") { const all = libAlbums(), gsel = pSorts.albums === "gen" && pSorts.albumsG, list = gsel ? all.filter(a => broadOf(a).includes(gsel)) : all, n = all.length, wantHue = pSorts.albums === "color" && list.some(a => !HUE[a.k] && a.art);
     if (wantHue && !hueBusy) hueBusy = ensureHues(list).then(() => { hueBusy = null; if (tabOf() === "profile" && pView === "albums" && pSorts.albums === "color") { const y = scrollY; render(); window.scrollTo(0, y); } });
-    return back + `<h1 style="margin-top:6px">My Albums</h1><div class="libcount"><b>${n}</b><span>album${n === 1 ? "" : "s"} in your collection</span></div>
+    return back + `<h1 style="margin-top:6px">My Albums</h1><div class="libcount"><b>${n}</b><span>album${n === 1 ? "" : "s"}</span></div>
     ${n ? `${sortBar("albums", true)}${wantHue ? `<p class="muted huewait">Reading cover colors…</p>` : ""}
     <div class="grid${pSorts.albums === "color" && !wantHue ? " rainbow" : ""}" style="margin-top:18px">${sortBy("albums", list).map(a => tile(a, mine(a).stars ? "" : a.year)).join("")}</div>`
     : `<div class="empty" style="margin-top:18px">Nothing here yet. Albums you rate, mark as listened or add to your listen list land here on their own.</div>`}<footer aria-hidden="true"></footer>`; }
   if (pView === "rated") { const list = MYA(v => v.stars).sort(byRated), n = list.length;
-    return back + `<h1 style="margin-top:6px">Recently rated</h1><div class="libcount"><b>${n}</b><span>album${n === 1 ? "" : "s"} rated, newest first</span></div>
+    return back + `<h1 style="margin-top:6px">Recently rated</h1><div class="libcount"><b>${n}</b><span>rated</span></div>
     ${n ? `<div class="grid" style="margin-top:18px">${list.map(a => tile(a, sayDay(mine(a).on, { month: "short", day: "numeric" }))).join("")}</div>` : `<div class="empty" style="margin-top:18px">Nothing rated yet. Open any album and tap the stars.</div>`}<footer aria-hidden="true"></footer>`; }
   if (pView === "songs") { const list = songList(), n = list.length, k = pSorts.songs, opts = [["top", "Top rated"], ["new", "Recently rated"], ["old", "First rated"], ["album", "By album"], ["az", "Artist A–Z"]];
     const big = u => String(u || "").replace(/\/\d+x\d+[a-z]*\.(jpg|png|webp)/, "/200x200bb.jpg");
@@ -2804,12 +2834,13 @@ const libPage = () => { const back = `<button class="backlink" id="pback" style=
   if (pView === "listen") { const list = MYA(v => v.later), n = list.length;
     return back + `<h1 style="margin-top:6px">Listen list</h1><div class="libcount"><b>${n}</b><span>album${n === 1 ? "" : "s"} to hear next</span></div>
     ${n ? `${lrollCard()}${sortBar("listen")}<div class="grid" style="margin-top:18px">${sortBy("listen", list).map(a => tile(a, mine(a).stars ? "" : a.year)).join("")}</div>` : `<div class="empty" style="margin-top:18px">Nothing here yet. Open any album and tap <b>Listen list</b>.</div>`}<footer aria-hidden="true"></footer>`; }
-  if (pView === "unrated") { const list = unrated(), n = list.length;
-    return back + `<h1 style="margin-top:6px">Added, not rated</h1><div class="libcount"><b>${n}</b><span>album${n === 1 ? "" : "s"} in My Albums waiting for stars</span></div>
-    ${n ? `<p class="muted" style="margin:14px 0 0;font-size:14px">Albums in your collection you haven't rated yet. Rate one and it moves off this list.</p>${sortBar("unrated")}<div class="grid" style="margin-top:18px">${sortBy("unrated", list).map(a => tile(a, a.year)).join("")}</div>`
+  if (pView === "unrated") { const list = unrated(), n = list.length, wantHue = pSorts.unrated === "color" && list.some(a => !HUE[a.k] && a.art);
+    if (wantHue && !hueBusy) hueBusy = ensureHues(list).then(() => { hueBusy = null; if (tabOf() === "profile" && pView === "unrated" && pSorts.unrated === "color") { const y = scrollY; render(); window.scrollTo(0, y); } });
+    return back + `<h1 style="margin-top:6px">Added, not rated</h1>
+    ${n ? `<p class="muted" style="margin:10px 0 0;font-size:14px">Rate one and it moves off this list.</p>${sortBar("unrated")}${wantHue ? `<p class="muted huewait">Reading cover colors…</p>` : ""}<div class="grid${pSorts.unrated === "color" && !wantHue ? " rainbow" : ""}" style="margin-top:18px">${sortBy("unrated", list).map(a => tile(a, a.year)).join("")}</div>`
     : `<div class="empty" style="margin-top:18px">${libAlbums().length ? "Everything in My Albums has a rating." : "Albums you add with <b>+</b> show up here until you rate them."}</div>`}<footer aria-hidden="true"></footer>`; }
   const fl = follows(), latest = id => { const it = (REL[id]?.items ?? [])[0]; return it ? `${it[1]} · ${sayDate(it[2])}` : ""; };
-  return back + `<h1 style="margin-top:6px">My Artists</h1><div class="libcount"><b>${fl.length}</b><span>artist${fl.length === 1 ? "" : "s"} you follow</span></div>
+  return back + `<h1 style="margin-top:6px">My Artists</h1><div class="libcount"><b>${fl.length}</b><span>following</span></div>
   ${fl.length ? `${sortBar("artists", false, true)}<div class="alist" style="margin-top:18px">${(() => { const k = pSorts.artists; return fl.slice().sort(k === "new" ? (x, y) => (y[1].at ?? 0) - (x[1].at ?? 0) : k === "old" ? (x, y) => (x[1].at ?? 0) - (y[1].at ?? 0) : k === "za" ? (x, y) => y[1].name.localeCompare(x[1].name) : (x, y) => x[1].name.localeCompare(y[1].name)); })().map(([id, v]) => `<div class="arow"><button class="aname" data-artist="${id}" data-name="${esc(v.name)}">${avatar(v.art, v.name)}<span><b>${esc(v.name)}</b><small>${latest(id) ? "Latest: " + esc(latest(id)) : "Discography"}</small></span></button><button class="fbtn on" data-follow="${id}" data-name="${esc(v.name)}">Following</button></div>`).join("")}</div>`
     : `<div class="empty" style="margin-top:18px">You're not following anyone yet. Follow artists from their page, from Search, or from the New tab.</div>`}
   <button class="btn wide" id="findart" style="width:100%;margin-top:18px">Find artists to follow</button><footer aria-hidden="true"></footer>`; };
@@ -3128,7 +3159,7 @@ const actTab = () => { const dv = actDayView(); if (dv != null) return actDayPag
   const days = [...m.entries()].filter(([on, x]) => on >= firstOn && on <= lastOn && countOf(x)).sort((x, y) => y[0] - x[0]);
 
   return `<h1>Activity</h1><p class="sub">Every album you log or rate fills in that day's square.</p>
-  <div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="stat"><b>${total}</b><span>Total</span></div><div class="stat"><b>${m.size}</b><span>Active days</span></div><div class="stat"><b>${cur}</b><span>Streak</span></div><div class="stat"><b>${best}</b><span>Best</span></div></div>
+  <div class="stats astats"><div class="stat"><b>${total}</b><span>Total</span></div><div class="stat"><b>${m.size}</b><span>Active days</span></div><div class="stat"><b>${cur}</b><span>Streak</span></div><div class="stat"><b>${best}</b><span>Best</span></div></div>
   <div class="heat2"><div class="mhead"><button class="ib" id="mprev" aria-label="Month before" ${canPrev ? "" : "disabled"}><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
   <div><b>${esc(new Date(Y, M, 1).toLocaleDateString(undefined, { month: "long", year: "numeric" }))}</b><span class="muted" style="font-size:13px">${monthCount ? `${monthCount} submission${monthCount === 1 ? "" : "s"}` : "No activity yet"}</span></div>
   <button class="ib" id="mnext" aria-label="Month after" ${canNext ? "" : "disabled"}><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
@@ -3711,6 +3742,18 @@ const DEMO = /\/demo\//.test(location.pathname), FB_ADMIN = "e2acf25d-119e-4b3f-
 let fbKind = "idea";
 /* Build 258: feedback needs a signed-in account; switching type no longer redraws the box; swipe down to close */
 const FBK = [["idea", "Idea", "What's on your mind?"], ["bug", "Glitch", "What happened, and where in the app?"], ["other", "Opinion", "What do you think?"]];
+/* Build 267: Genre on My Albums opens a small picker of broad genres to sort through your albums */
+const genPick = () => { if (document.getElementById("gpop")) return; tick?.(); const L = libAlbums(), cnt = {}; for (const a of L) for (const k of broadOf(a)) cnt[k] = (cnt[k] || 0) + 1;
+  const opts = BROAD.filter(([k]) => cnt[k]).sort((x, y) => cnt[y[0]] - cnt[x[0]]), cur = pSorts.albums === "gen" ? pSorts.albumsG || "" : null;
+  const np = document.createElement("div"); np.id = "gpop"; np.className = "npop";
+  np.innerHTML = `<div class="ncard gcard" role="dialog" aria-label="Sort by genre"><div class="ngrab"></div><div class="nhd"><b>Genre</b><span class="spacer"></span><button class="nx" id="gx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="nbody gbody"><div class="gopts"><button class="gopt" data-gpick="" aria-pressed="${cur === ""}"><b>All genres</b><span>${L.length}</span></button>${opts.map(([k, l]) => `<button class="gopt" data-gpick="${k}" aria-pressed="${cur === k}"><b>${esc(l)}</b><span>${cnt[k]}</span></button>`).join("")}</div></div></div>`;
+  document.body.appendChild(np); const card = np.querySelector(".ncard"); let closing = false;
+  if (!still.matches) np.querySelectorAll(".gopt").forEach((b, i) => b.animate([{ opacity: 0, transform: "translateY(8px) scale(.97)" }, { opacity: 1, transform: "none" }], { duration: 360, delay: 80 + Math.min(i, 12) * 28, easing: "cubic-bezier(.22,.9,.28,1)", fill: "backwards" }));
+  const close = () => { if (closing) return; closing = true; card.animate?.([{ transform: getComputedStyle(card).transform === "none" ? "none" : getComputedStyle(card).transform, opacity: 1 }, { transform: `translateY(${np._dy > 0 ? 120 : 30}px) scale(.97)`, opacity: 0 }], { duration: 220, easing: "ease-in", fill: "forwards" }); np.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: 230, fill: "forwards" }); setTimeout(() => np.remove(), 220); };
+  swipeAway(np, card, np.querySelector(".gbody"), close);
+  np.addEventListener("click", e => { const t = e.target; if (t === np || t.closest("#gx")) return close(); const g = t.closest("[data-gpick]"); if (!g) return;
+    pSorts.albums = "gen"; pSorts.albumsG = g.dataset.gpick; try { localStorage.setItem("thatgood-sorts", JSON.stringify(pSorts)); } catch {}
+    np.querySelectorAll("[data-gpick]").forEach(b => b.setAttribute("aria-pressed", b === g)); tick?.(); setTimeout(() => { close(); const y = scrollY; render(); scrollTo(0, y); const gr = $("view").querySelector(".grid"); if (gr && !still.matches) gr.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.22,.9,.28,1)" }); }, 140); }); };
 const swipeAway = (np, c, scroller, close) => { let d = null;
   c.addEventListener("pointerdown", e => { if (e.target.closest("textarea,input")) { d = null; return; } d = { y0: e.clientY, x0: e.clientX, id: e.pointerId }; });
   c.addEventListener("pointermove", e => { if (!d || e.pointerId !== d.id) return; const dy = e.clientY - d.y0, dx = e.clientX - d.x0;
@@ -4390,7 +4433,7 @@ $("view").addEventListener("click", e => {
   if (el.id === "acnudge") { editing = true; render(); setTimeout(() => $("acbox")?.scrollIntoView({ block: "center", behavior: "smooth" }), 60); return; }
   if (el.id === "mylib" || el.id === "myart" || el.id === "myunr" || el.id === "mylisten" || el.id === "mysongs") return openView({ mylib: "albums", myart: "artists", myunr: "unrated", mylisten: "listen", mysongs: "songs" }[el.id]);
   if (el.id === "pback") return leaveView();
-  if (el.dataset.sort) { const [k, v] = el.dataset.sort.split(":"); if (v === "color" && pSorts[k] === "color") pSorts[k + "Dir"] = pSorts[k + "Dir"] === -1 ? 1 : -1; pSorts[k] = v; try { localStorage.setItem(pSorts === HSORTS ? "thatgood-hsorts" : "thatgood-sorts", JSON.stringify(pSorts)); } catch {} const x = el.parentElement.scrollLeft, flip = v === "color" && el.querySelector(".cdir"); render(); const sb = $("view").querySelector(`[data-sort="${k}:${v}"]`)?.parentElement; if (sb) sb.scrollLeft = x;
+  if (el.dataset.sort === "albums:gen") return genPick(); if (el.dataset.sort) { const [k, v] = el.dataset.sort.split(":"); if (v === "color" && pSorts[k] === "color") pSorts[k + "Dir"] = pSorts[k + "Dir"] === -1 ? 1 : -1; pSorts[k] = v; try { localStorage.setItem(pSorts === HSORTS ? "thatgood-hsorts" : "thatgood-sorts", JSON.stringify(pSorts)); } catch {} const x = el.parentElement.scrollLeft, flip = v === "color" && el.querySelector(".cdir"); render(); const sb = $("view").querySelector(`[data-sort="${k}:${v}"]`)?.parentElement; if (sb) sb.scrollLeft = x;
     if (flip) { const r = pSorts[k + "Dir"] === -1; $("view").querySelector(".cdir")?.animate([{ transform: `rotate(${r ? 0 : 180}deg)` }, { transform: `rotate(${r ? 180 : 0}deg)` }], { duration: 450, easing: "cubic-bezier(.34,1.3,.5,1)" }); } return; }
   if (el.id === "findart") { location.hash = "new"; return; }
   if (el.id === "histx") { histPick = null; return render(); }
