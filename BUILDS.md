@@ -2,8 +2,16 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 260 · Dec 21, 2026
+- Friends icon plus, follower counts, sectioned search with show more/all, reset taste profile
+
 ## Build 258 · Dec 21, 2026
 - Feedback: signed-in only, smooth type switch, swipe to close, red button
+- Demo: first-run setup for new users (demo build 259)
+- Demo: 8-digit codes, welcome fits one screen, even icon pulse, code box spacing
+- Demo setup: real app logos, required accent that colors the rest of setup, one-screen steps, smooth genre picks, album tabs (min 3), new last page
+- Demo setup: real tab icons, app icon on welcome, white stars, accent bell, aligned last page
+- Demo setup: smoother similar-artists row, each page numbered on its own (of 5)
 
 ## Build 257 · Dec 21, 2026
 - Demo copy at /demo/ with feedback box; feedback inbox in notifications

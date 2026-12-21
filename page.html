@@ -1747,6 +1747,206 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 .hdlow .tunebtn:not(.on)::before,.hdlow .tunebtn:not(.on)::after{width:860px;height:860px;margin:-430px 0 0 -430px;left:28px;animation-duration:3.4s;
   background:radial-gradient(circle,transparent 44%,color-mix(in srgb,var(--acc) 12%,transparent) 47%,color-mix(in srgb,var(--acc) 38%,transparent) 49.5%,transparent 52.5%)}
 .hdlow .tunebtn:not(.on)::after{animation-delay:1.7s}
+/* Build 259 (demo): first-run setup */
+html.onbon,html.onbon body{overflow:hidden!important}
+html.onbon .tabs{display:none!important}
+html.onbon #cropper{z-index:9500}
+html.onbon .toast{z-index:9600}
+#onb{position:fixed;inset:0;z-index:9000;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);transition:opacity .4s,transform .4s cubic-bezier(.32,.72,0,1)}
+#onb.out{opacity:0;transform:scale(1.03);pointer-events:none}
+.wztop{display:flex;gap:6px;padding:12px 22px 4px;flex:none}
+.wztop i{flex:1;height:4px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+.wztop i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.32,.72,0,1)}
+.wztop i.on::after{transform:none}.wztop i.now::after{transform:scaleX(.35)}
+.wzs{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:22px 22px 28px}
+.wzk{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:700;margin:4px 0 8px}
+.wzh{font-size:30px;line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:0 0 8px}
+.wzh2{font-size:22px;margin-top:30px}
+.wzp{color:var(--dim);font-size:15px;line-height:1.45;margin:0 0 18px}
+.wzc{text-align:center}
+.wzwel{display:flex;flex-direction:column;align-items:center;padding:4px 0 6px}
+.wzicon{position:relative;width:92px;height:92px;margin:10px 0 22px}
+.wzicon .wzimg{position:relative;width:100%;height:100%;border-radius:22px;display:block;box-shadow:0 18px 40px -12px #000c;animation:obBeat 2.4s ease-in-out infinite}
+.wzp1{position:absolute;inset:0;border-radius:22px;border:2px solid var(--ink);opacity:0;animation:obRing 2.4s ease-out infinite}
+.wzp1.p2{animation-delay:1.2s}
+@keyframes obBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.06)}24%{transform:scale(.99)}36%{transform:scale(1.03)}}
+@keyframes obRing{0%{opacity:.45;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
+.wzl{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.wzl li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.wzl li>svg{flex:none;width:22px;height:22px;margin-top:1px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wzl b{display:block;font-size:15.5px;margin-bottom:2px}.wzl small{display:block;color:var(--dim);font-size:13.5px;line-height:1.4}
+.wzl2 li{padding:12px 15px}
+.wzl0{gap:8px}.wzl0 li{padding:12px 15px;align-items:center}.wzl0 li>svg{margin-top:0}
+[data-step="0"] .wzs{padding-top:12px;padding-bottom:12px;display:flex;flex-direction:column;justify-content:space-evenly}[data-step="0"] .wzs>*{flex:none}[data-step="0"] .wzh{font-size:29px}[data-step="0"] .wzp{margin-bottom:14px}
+.wzplus{font-style:normal;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;font-size:12px;line-height:1;font-weight:700;vertical-align:-2px}
+.wznote{text-align:center;color:var(--ink);font-weight:600;font-size:15px;margin:6px 8px 0}
+.wzfoot{flex:none;display:flex;gap:10px;align-items:flex-start;padding:12px 22px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.wzgo{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.wzgo small{font-size:12px;color:var(--dim)}
+.wznext{width:100%;height:54px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:inherit;font-weight:800;font-size:16.5px;transition:opacity .2s,transform .15s}
+.wznext:active{transform:scale(.98)}
+.wznext:disabled{opacity:.38;font-weight:700}
+.wznext.big{height:60px;font-size:18px}
+.wzback{flex:none;width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center}
+.wzback svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wzme{display:flex;align-items:center;gap:16px;margin:6px 0 20px}
+.wzav{flex:none;width:84px;height:84px;border-radius:50%;background:var(--card);border:1px dashed var(--dim);display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.wzav img{width:100%;height:100%;object-fit:cover}
+.wzav svg{width:28px;height:28px;fill:none;stroke:var(--dim);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wzphl{display:block;font-weight:700;font-size:15.5px;cursor:pointer}.wzme small{color:var(--dim);font-size:13px}
+.wzl1{display:block;font-size:13px;font-weight:700;color:var(--dim);margin:14px 0 7px}
+.wzin{width:100%;box-sizing:border-box;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:0 15px;outline:none}
+.wzin:focus,.wzun input:focus{border-color:var(--dim);outline:none!important;box-shadow:none!important}
+.wzcode{letter-spacing:.3em;font-size:20px;font-weight:700;text-align:center}
+.wzsec{margin-top:10px;width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+.wzsec svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wzrow{display:flex;flex-direction:column;align-items:center;margin-top:6px}
+.wzrow .wzsec{margin-top:8px}
+.wzsub+.wzcode{margin-top:12px}
+.wzcode::placeholder{letter-spacing:normal;font-weight:500;font-size:16px}
+.wzlink{background:none;border:0;color:var(--dim);font:inherit;font-size:13.5px;padding:12px;text-decoration:underline}
+.wzsub{color:var(--dim);font-size:13px;line-height:1.4;margin:8px 2px 0}
+.wzerr{color:#ff6b61;font-size:13.5px;margin:10px 2px 0}
+.wzok{display:flex;align-items:center;gap:10px;height:50px;border-radius:14px;padding:0 15px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.wzok svg{flex:none;width:20px;height:20px;fill:none;stroke:#2ec27e;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.wzok span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wzun{display:flex;align-items:center;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 15px}
+.wzun span{color:var(--dim);font-size:16px;margin-right:2px}
+.wzun input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;outline:none;height:100%}
+.wzunote{font-size:13px;color:var(--dim);margin:8px 2px 0}.wzunote.ok{color:#2ec27e}.wzunote.bad{color:#ff6b61}
+.wzapps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wzapp{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:10px;padding:12px 10px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;transition:border-color .2s,transform .15s}
+.wzapp:active{transform:scale(.97)}
+.wzapp.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.wzapp b{font-size:15px}
+.wzlogo{width:38px;height:38px;object-fit:contain;flex:none}.wzlogo.sp{width:34px;height:34px}
+
+
+
+.wzsws{display:flex;flex-wrap:wrap;gap:8px}
+.wzsw{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 8px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600}
+.wzsw i{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1px #8888}
+.wzsw[aria-pressed=true]{border-color:var(--ink)}
+.wzprev{margin-top:16px;display:flex;justify-content:space-around;padding:9px 6px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.wzpt{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--dim);transition:color .3s}
+.wzpt svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wzpt.on{color:var(--acc)}.wzpt.on svg{stroke-width:2.3}
+[data-step="2"] .wzh2{margin-top:20px}[data-step="2"] .wzp{margin-bottom:12px}[data-step="2"] .wzl1{margin:10px 0 6px}[data-step="2"] .wzsw{height:36px}[data-step="2"] .wzs{padding-top:16px}
+
+
+
+
+
+
+.wzgs{display:flex;flex-wrap:wrap;gap:8px}
+.wzg{display:contents}
+.wzch{height:35px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:13.5px;font-weight:650;transition:background .2s,color .2s,border-color .2s,transform .15s}
+.wzch:active{transform:scale(.96)}
+.wzch.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wzch.sub{height:31px;font-size:12.5px;padding:0 12px}
+[data-step="3"] .wzgs,[data-step="3"] .wzhate{gap:7px}[data-step="3"] .wzh2{margin-top:16px}[data-step="3"] .wzp{margin-bottom:12px}[data-step="3"] .wzs{padding-top:12px;padding-bottom:12px}
+.wzsubs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:7px;padding:4px 0 8px 14px;margin:0 0 2px 10px;border-left:2px solid var(--line);animation:obIn .3s ease-out}
+@keyframes obIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.wzhate{display:flex;flex-wrap:wrap;gap:8px}
+.wzch.no.on{background:#ff3b301f;color:#ff6b61;border-color:#ff6b61}
+.wztabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -22px 16px;padding:0 22px}
+.wztabs::-webkit-scrollbar{display:none}
+.wztab{flex:none;height:36px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--dim);font:inherit;font-size:14px;font-weight:650}
+.wztab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wzgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 12px}
+.wzat{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:var(--ink);font:inherit;padding:0;min-width:0}
+.wzai{position:relative;width:100%;aspect-ratio:1;border-radius:50%}
+.wzai img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:var(--card);transition:filter .2s}
+.wzat b,.wzal b{font-size:13px;font-weight:650;line-height:1.25;text-align:center;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.wzai i,.wzac i{position:absolute;right:2%;bottom:2%;width:28px;height:28px;border-radius:50%;background:var(--ink);display:grid;place-items:center;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.5,.5,1);box-shadow:0 0 0 3px var(--bg)}
+.wzai i svg,.wzac i svg{width:16px;height:16px;fill:none;stroke:var(--bg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.wzat.on .wzai i,.wzal.on .wzac i{transform:none}
+.wzat.on .wzai img{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+.wzsim{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 12px 14px}
+.wzsim p{margin:0 0 10px;font-size:13px;color:var(--dim)}.wzsim p b{color:var(--ink)}
+.wzsim>div{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wzat.sm b{font-size:12px}
+.wzmore{grid-column:1/-1;height:46px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700;font-size:14.5px;margin-top:4px}
+.wzalb{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px}
+.wzal{display:flex;flex-direction:column;align-items:stretch;gap:2px;background:none;border:0;color:var(--ink);font:inherit;padding:0;min-width:0;text-align:center}
+.wzac{position:relative;aspect-ratio:1;margin-bottom:6px}
+.wzac img{width:100%;height:100%;border-radius:12px;object-fit:cover;display:block;background:var(--card);transition:opacity .2s}
+.wzal.on .wzac img{box-shadow:0 0 0 2.5px var(--bg),0 0 0 4.5px var(--ink)}
+.wzal b{font-size:12.5px}.wzal small{font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wzinfo{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.wzt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 13px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.wzt b{font-size:14.5px;font-weight:750}.wzt small{font-size:12.5px;color:var(--dim);line-height:1.35}
+.wzt.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:13px}
+.wzt.wide>span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wzti{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:6px}
+.wzt.wide .wzti{margin:0}
+.wzti svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wzti.acc{color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.wzti.grn{color:#2ee08a;background:#2ee08a24}.wzti.red{color:#ff5a4f;background:#ff5a4f24}
+.wzstars{flex:none;display:flex;gap:2px;width:78px;justify-content:center}
+.wzstars svg{width:13.5px;height:13.5px;fill:none;stroke:#f5c84c;stroke-width:2;stroke-linejoin:round}.wzstars svg.f{fill:#f5c84c}
+.wzquad{display:grid;grid-template-columns:1fr 1fr;gap:6px 4px;margin-bottom:8px}
+.wzq{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:650;color:var(--soft,var(--dim))}
+.wzq i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid currentColor;background:color-mix(in srgb,currentColor 14%,transparent)}
+.wzq i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wzq.bll i{color:var(--acc)}.wzq.fire i{color:#ff9a4f}.wzq.pin i{color:#a98bff}.wzq.cls i{color:#e9c46a}
+.wzrk{display:flex;flex-direction:column;align-items:center;gap:6px;margin:2px 0 10px}
+.wzrk .rkb{width:52px;height:52px;display:block}.wzrk .rkb svg{width:100%;height:100%}
+.wzrk>span{width:100%;display:flex;flex-direction:column;align-items:center;gap:4px}
+.wzrk b{font-size:12.5px;color:#e9c46a}
+.wzrk i{display:block;width:100%;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.wzrk em{display:block;height:100%;width:44%;border-radius:6px;background:linear-gradient(90deg,#b8892f,#f5d77a)}
+.wzrk small{font-size:10.5px}
+.wzt.sq{align-items:center;text-align:center}.wzt.half{flex-direction:row;align-items:center;gap:10px;padding:10px 11px}.wzt.half .wzti{margin:0;width:34px;height:34px}.wzt.half>span:last-child{display:flex;flex-direction:column;min-width:0}.wzt.half b{font-size:13.5px}.wzt.half small{font-size:11.5px}
+.wzt.wide{padding:10px 13px}.wzquad{margin-bottom:6px}.wzrk{margin:0 0 8px}
+.wzal,.wzat,.wzapp,.wzch,.wzsw,.wztab{-webkit-tap-highlight-color:transparent}.wzal,.wzat{background:none!important;outline:none!important}
+[data-step="6"] .wzs{padding-top:14px;padding-bottom:14px}[data-step="6"] .wzh{font-size:26px;margin-bottom:10px}[data-step="6"] .wzk{margin-top:0}
+[data-step="2"] .wzsws{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+[data-step="2"] .wzsw{height:auto;flex-direction:column;gap:5px;padding:8px 2px 7px;border-radius:14px;font-size:12px}
+[data-step="2"] .wzsw i{width:22px;height:22px}
+[data-step="2"] .wzh{font-size:27px}[data-step="3"] .wzh{font-size:27px}
+[data-step="3"] .wzp{font-size:14px}
+html[data-led=acc] #onb .wzk{color:var(--acc)}
+html[data-led=acc] #onb .wztop i::after{background:var(--acc)}
+html[data-led=acc] #onb .wzch.on:not(.no),html[data-led=acc] #onb .wztab.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink,#000)}
+html[data-led=acc] #onb .wzai i,html[data-led=acc] #onb .wzac i{background:var(--acc)}
+html[data-led=acc] #onb .wzai i svg,html[data-led=acc] #onb .wzac i svg{stroke:var(--acc-ink,#000)}
+html[data-led=acc] #onb .wzat.on .wzai img{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--acc)}
+html[data-led=acc] #onb .wzal.on .wzac img{box-shadow:0 0 0 2.5px var(--bg),0 0 0 4.5px var(--acc)}
+html[data-led=acc] #onb .wzsw[aria-pressed=true]{border-color:var(--acc)}
+html[data-led=acc] #onb .wzsim p b{color:var(--acc)}
+.wzlead{flex:none;width:74px;display:grid;place-items:center}
+.wzduo{display:flex;align-items:center;gap:3px;color:var(--acc)}
+.wzduo svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wzduo svg .fp,.wzti svg .fp,.wzpt svg .fp{fill:currentColor;stroke:none}
+.wzduo em{font-style:normal;font-size:22px;font-weight:300;color:var(--dim);transform:skewX(-8deg)}
+.wzstars{width:auto!important}
+.wzstars svg{stroke:var(--ink)!important}.wzstars svg.f{fill:var(--ink)!important}
+.wzq.pin i{color:var(--ink)!important}
+[data-step="6"] .wzs{display:flex;flex-direction:column}
+[data-step="6"] .wzinfo{flex:1;grid-template-rows:auto auto 1fr auto;min-height:0}
+[data-step="6"] .wzt.sq{justify-content:center}
+@media (prefers-reduced-motion:reduce){.wzicon .wzimg,.wzp1{animation:none}}
+/* Build 260: friends icon with a plus, and the follower counts under the buttons */
+.pacts .pfr svg .fp{fill:currentColor;stroke:none}
+.pfc{display:flex;align-items:center;gap:7px;margin:10px 0 0;padding:0 2px;background:none;border:0;color:var(--soft);font:inherit;font-size:13px;font-weight:600;letter-spacing:-.005em;-webkit-tap-highlight-color:transparent}
+.pfc b{color:var(--ink);font-weight:800}.pfc i{font-style:normal;color:var(--dim);margin:0 2px}
+.pfc:active{opacity:.6}
+/* Build 260: search sections */
+.sxh{margin-top:26px}.sxh:first-child{margin-top:8px}
+.sxbtn{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;height:42px;margin-top:12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:700}
+.sxbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sxbtn:active{transform:scale(.98)}
+.sxnote{margin:10px 2px}
+.sxpl{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.sxback{margin:4px 0 0}
+/* Build 260: reset taste profile */
+.rstbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.rstbox p{margin:0 0 6px;font-size:13.5px;color:var(--ink);line-height:1.4}.rstbox .rstkeep{color:var(--dim);font-size:12.5px;margin-bottom:12px}.rstkeep b{color:var(--soft)}
+.rstbtn{width:100%;height:44px;border-radius:999px;border:1px solid #ff5a4f66;background:none;color:#ff6b61;font:inherit;font-weight:750;font-size:14.5px;transition:background .25s,color .25s,border-color .25s,transform .15s}
+.rstbtn.arm{background:linear-gradient(180deg,#ff5a4f,#e5322a);border-color:transparent;color:#fff;animation:rstPulse .9s ease-in-out infinite alternate}
+.rstbtn:active{transform:scale(.98)}
+@keyframes rstPulse{from{box-shadow:0 0 0 0 #ff3b3000}to{box-shadow:0 0 0 5px #ff3b3033}}
 </style>
 </head>
 <body>
@@ -1791,7 +1991,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 258;
+const BUILD = 260;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1891,16 +2091,24 @@ const qMul = d => { const r = S.rv?.["q:"]; return r && r.d < d ? RVQ[r.v] : 1; 
 const starW = s => s >= 3 ? .15 + (s - 3) * .925 : -(3 - s) * 1.1;
 const recW = age => age <= 21 ? 3 - 1.2 * Math.max(0, age - 1) / 20 : 1;
 const tasteOf = before => { const t = { g: {}, w: {}, fam: {}, ar: {}, dec: {}, n: 0, recent: 0, soft: 0, mass: 0, rated: new Set() }, sig = [];
-  const nope = S.nope ?? {}, rs = Object.entries(S.albums).filter(([k, v]) => BYK.has(k) && v.stars && v.on < before && !nope[k]), mean = rs.length >= 3 ? rs.reduce((x, [, v]) => x + v.stars, 0) / rs.length : 3;
+  /* Build 260: after a taste reset, only what you do from then on counts (ratings, reviews and your albums all stay) */
+  const tf = S.tasteFrom ?? 0, tfd = tf ? dayOf(new Date(tf)) : -Infinity, fresh = v => !tf || (v.rt ? v.rt >= tf : v.on > tfd), freshTs = ts => !tf || (ts !== true && ts >= tf);
+  const nope = S.nope ?? {}, rs = Object.entries(S.albums).filter(([k, v]) => BYK.has(k) && v.stars && v.on < before && !nope[k] && fresh(v)), mean = rs.length >= 3 ? rs.reduce((x, [, v]) => x + v.stars, 0) / rs.length : 3;
   for (const [k, v] of Object.entries(S.albums)) if (v.stars && nope[k]) t.rated.add(k);
   for (const [k, v] of rs) { t.n++; t.rated.add(k); const age = before - v.on; if (age <= 21) t.recent++; sig.push([BYK.get(k), starW(v.stars) * recW(age) * (v.classic ? .15 : 1), age, "rated"]); }
   for (const [k, v] of Object.entries(S.albums)) { const a = BYK.get(k); if (!a || nope[k] || (v.stars && v.on < before)) continue;
-    let w = 0; /* Build 230: My Albums is automatic, so being in it adds nothing */ if (v.later && (v.later === true || dayTs(v.later) < before)) w += .1; if (v.logged && dayTs(v.logged) < before) w += .3; if (w) { t.soft++; const ts = Math.max(v.later === true ? 0 : v.later ?? 0, v.logged ?? 0); sig.push([a, w * (ts ? recW(before - dayTs(ts)) : 1), ts ? before - dayTs(ts) : 999, v.later ? "later" : v.logged ? "logged" : "saved"]); } }
-  for (const [k, n] of Object.entries(S.nope ?? {})) { const day = dayTs(n.at); if (day >= before) continue;
+    let w = 0; /* Build 230: My Albums is automatic, so being in it adds nothing */ if (v.later && (v.later === true || dayTs(v.later) < before) && freshTs(v.later)) w += .1; if (v.logged && dayTs(v.logged) < before && freshTs(v.logged)) w += .3; if (w) { t.soft++; const ts = Math.max(v.later === true ? 0 : v.later ?? 0, v.logged ?? 0); sig.push([a, w * (ts ? recW(before - dayTs(ts)) : 1), ts ? before - dayTs(ts) : 999, v.later ? "later" : v.logged ? "logged" : "saved"]); } }
+  for (const [k, n] of Object.entries(S.nope ?? {})) { const day = dayTs(n.at); if (day >= before || !freshTs(n.at)) continue;
     const a = BYK.get(k) ?? { artist: n.artist, genre: n.genre, sound: n.sound, year: n.year, fam: n.fam ?? -1 }; sig.push([a, -.5 * recW(before - day), before - day, "nope"]); }
+  /* Build 259: what you picked while setting up (albums, artists, genres) seeds your taste, then fades as your own ratings take over */
+  const sd = S.seed, sfade = sd ? 1 / (1 + t.n / 20) : 0;
+  if (sd) { for (const k of sd.al ?? []) { const a = BYK.get(k); if (a && !t.rated.has(k)) sig.push([a, .9 * sfade, 99, "seed"]); }
+    for (const n of sd.ar ?? []) { const v = obArts().get(norm(n)); if (v?.best) sig.push([v.best, .5 * sfade, 99, "seedart"]); } }
   for (const x of sig) { const r = S.rv?.["s:" + x[0].k]; if (r && r.d < before) x[1] *= RVM[r.v]; }
   for (const [a, w] of sig) { const gs = featOf(a), k = 1 / Math.sqrt(gs.length || 1); t.mass += Math.abs(w);
     gs.forEach((g, i) => t.g[g] = (t.g[g] ?? 0) + w * k * (i ? 1 : 1.6)); const ws = a.words ?? [], kw = 1 / Math.sqrt(ws.length || 1); for (const x of ws) t.w[x] = (t.w[x] ?? 0) + w * kw; t.fam[a.fam] = (t.fam[a.fam] ?? 0) + w; t.ar[a.artist] = (t.ar[a.artist] ?? 0) + w; const d = decOf(a); t.dec[d] = (t.dec[d] ?? 0) + w; }
+  if (sd) for (const [list, sgn] of [[sd.like ?? [], 1], [sd.hate ?? [], -1]]) for (const f of list) { const fs = obFeats(f), w = (f.startsWith("f:") ? .8 : .45) * sfade;
+    for (const x of fs) t.g[x] = (t.g[x] ?? 0) + sgn * w; t.mass += .35 * sfade; }
   // your own nudges from the taste tracker: a few small steps either way, or removed outright
   const adj = S.tadj; if (adj) { const mx = o => Math.max(.001, ...Object.values(o).map(Math.abs)), gm = mx(t.g), am = mx(t.ar);
     for (const [k, v] of Object.entries(adj)) { const art = k[0] === "a", o = art ? t.ar : t.g, n = k.slice(2); if (v === "x") o[n] = 0; else o[n] = (o[n] ?? 0) + v * .15 * (art ? am : gm); } }
@@ -1950,7 +2158,7 @@ const tuneWhy = (a, d) => { const tn = S.tune; if (tn?.d !== d) return ""; const
   let best = null, bs = .5; for (const k of tn.albums ?? []) { const b = BYK.get(k); if (!b || b === a) continue; const v = tuneSim(a, b); if (v > bs) { bs = v; best = b; } } return best ? `You asked for more like ${best.title} today.` : ""; };
 const RANKS = new Map();
 const rankOn = (d, gk = null) => { const key = d + "|" + gk + "|" + Object.keys(S.albums).length + "|" + Object.keys(S.nope ?? {}).length; if (RANKS.has(key)) return RANKS.get(key); if (RANKS.size > 30) RANKS.clear();
-  const t = tasteOf(d), ok = a => { const v = before(mine(a), d); return a.art && !v.stars && !v.logged && !mine(a).classic && !S.nope?.[a.k] && (!gk || (gk.startsWith("n:") ? featOf(a).includes(gk.slice(2)) : broadOf(a).includes(gk))); };
+  const t = tasteOf(d), ok = a => { const v = before(mine(a), d); return a.art && !v.stars && !v.logged && !mine(a).classic && !S.nope?.[a.k] && !S.seed?.al?.includes(a.k) && (!gk || (gk.startsWith("n:") ? featOf(a).includes(gk.slice(2)) : broadOf(a).includes(gk))); };
   let list;
   if (t.mass) { // your taste decides; AOTY score only breaks near-ties
     list = A.filter(ok).map(a => ({ a, w: weightOf(t, a) + .04 * qMul(d) * (a.q - 80) / 10 })).sort((x, y) => y.w - x.w).map(x => x.a);
@@ -2266,6 +2474,7 @@ const explainOf = (a, d) => { const t = tasteOf(d), fa = featOf(a), aoty = a.r >
   { const sh = fa.filter(f => featW(top.b, f)).sort((x, y) => featW(top.b, y) * featW(a, y) - featW(top.b, x) * featW(a, x)).slice(0, 2).map(titleCase).join(" and ");
     return lead + `you ${recent ? "recently " : ""}rated ${top.b.artist === a.artist ? "their album " + top.b.title : top.b.title + " by " + top.b.artist}${st}${sh && top.b.artist !== a.artist ? `, and it shares that ${sh} sound` : ""}.`.replace(/\.\.$/, ".") + aoty; }
   if (top.b === a) return lead + "you added it to your listen list." + aoty;
+  if ((top.kind === "seed" || top.kind === "seedart") && share >= .4) return lead + (top.kind === "seed" ? `you picked ${top.b.title} by ${top.b.artist} when you set up Rekko.` : top.b.artist === a.artist ? `you follow ${a.artist}.` : `you follow ${top.b.artist}, and it has a similar sound.`) + aoty;
   if (top.kind !== "rated" && share >= .5)
     return lead + (top.kind === "later" ? `${top.b.artist === a.artist ? "their album " + top.b.title : top.b.title + " by " + top.b.artist} is on your listen list.` : top.kind === "logged" ? `you listened to ${top.b.title} by ${top.b.artist}.` : `${top.b.title} by ${top.b.artist} is in your albums.`) + aoty;
   // otherwise it's the sound: the genres this album shares with what you like, and whether that's a recent thing
@@ -2434,6 +2643,7 @@ const results = () => { const s = q.trim().toLowerCase();
     return `<div class="sghead sgpage" style="--c1:${sgTint(gi)}"><button class="sgback" data-sgback="1" aria-label="Back to all genres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All genres</button></div>
     <button class="sgtile sgbig" data-sgall="1" style="--c1:${sgTint(gi)}" aria-label="Show all ${G.n.toLocaleString()} ${esc(G.l)} albums">${hp ? `<span class="sgph" data-pic="${esc(hp)}" aria-hidden="true"></span>` : ""}<span class="sgtl"><small class="sgk">Genre</small><b>${esc(G.l)}</b><small>${G.n.toLocaleString()} albums</small></span><span class="sgall">Show all<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button>
     <p class="sgsubh">Subgenres</p><div class="sgt sgt2">${G.subs.slice(0, 12).map(([f, n], j) => `<button class="sgtile sm" data-sg="${G.k}" data-sub="${esc(f)}" style="--c1:${subTint(gi, j)}" aria-label="${esc(titleCase(f))}, ${n} albums">${pk[f] ? `<span class="sgph" data-pic="${esc(pk[f])}" aria-hidden="true"></span>` : ""}<span class="sgtl"><b>${esc(titleCase(f))}</b><small>${n + (XTR?.[f] ? extraOf(f).length : 0)} albums</small></span></button>`).join("")}</div>`; }
+  if (s && !G) return srchHtml(s);
   const fresh = !G || s ? [] : sSub ? extraOf(sSub) : sgSort === "new" && (sAll || !G.subs.length) ? newRel(G.k) : [];
   const list = [...fresh, ...A.filter(a => (!G || inSG(a, G.k)) && (!sSub || featOf(a).includes(sSub)) && (!s || hay(a).includes(s)))].sort(G ? sgCmp[sgSort] : (a, b) => b.r - a.r);
   const genres = G && !sSub ? G.subs.slice(0, 8).map(x => titleCase(x[0])) : [];
@@ -2756,12 +2966,12 @@ const profile = () => { if (pView) return libPage(); const rated = MYA(v => v.st
   const RK = xpOf(), rk = RK.t[0].toLowerCase();
   return `<div class="me"><div class="avw"><div class="avr t-${rk}${RK.p.run ? " lost" : ""}"><div class="av" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div></div></div><div class="pname"><div class="pnrow"><h1 style="margin:0">${esc(P.name || "Your crate")}</h1></div>${P.username ? `<p class="puser">@${esc(P.username)}</p>` : ""}${P.bio && !editing ? `<p class="pbio">${esc(P.bio.replace(/\s+/g, " "))}</p>` : ""}</div>
   ${obsChip()}</div>
-  ${editing ? "" : `<div class="pacts"><button class="gear" id="editp" aria-label="Edit profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="gear pbell" id="nbell" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>${notifLoad() ?? ""}<span class="pbadge" id="pbadge"${notifN() ? "" : " hidden"}>${notifN() > 99 ? "99+" : notifN()}</span></button><button class="gear pfr" id="pplopen" aria-label="Friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg></button><button class="tastebtn tbsm" id="tastebtn" aria-label="Your taste: all-time stats, and influence it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span><b>Your taste</b></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>`}
+  ${editing ? "" : `<div class="pacts"><button class="gear" id="editp" aria-label="Edit profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="gear pbell" id="nbell" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>${notifLoad() ?? ""}<span class="pbadge" id="pbadge"${notifN() ? "" : " hidden"}>${notifN() > 99 ? "99+" : notifN()}</span></button><button class="gear pfr" id="pplopen" aria-label="Friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.5"/><path d="M2.5 21a6.5 6.5 0 0 1 13 0"/><path d="M17.5 15.2a6.5 6.5 0 0 1 4 5.8"/><path class="fp" d="M17.2 2h2.6v3.2H23v2.6h-3.2V11h-2.6V7.8H14V5.2h3.2z"/></svg></button><button class="tastebtn tbsm" id="tastebtn" aria-label="Your taste: all-time stats, and influence it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span><b>Your taste</b></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div><button class="pfc" id="pfcount" aria-label="Friends">${pfcHtml()}</button>`}
   ${editing ? "" : rankLine(RK)}
   ${editing || (AU && P.username) ? "" : AU ? `<button class="acnudge" id="acnudge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Pick a username so friends can find you</button>` : `<button class="acnudge" id="acnudge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.3 12.5 3.5 3.5 0 0 0 6.5 19z"/></svg>Sign in to save your crate</button>`}
   ${editing ? `<div class="edit"><div class="eg"><div class="photo"><label class="av" for="pfile" aria-label="Choose photo">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</label><div class="phacts"><label class="phch" for="pfile">Choose photo</label>${pic ? `<button class="phdel" id="nophoto" aria-label="Remove photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>` : ""}</div><input id="pfile" type="file" accept="image/*" hidden></div>
   <div class="enm"><label class="fl" for="pname">Name</label><input id="pname" maxlength="40" value="${esc(P.name ?? "")}" placeholder="" autocomplete="off"></div></div>
-  <label class="fl" for="pbio">Bio <small id="pbion" class="pbion">${(P.bio ?? "").length}/50</small></label><textarea id="pbio" class="pbiobox" maxlength="50" rows="2" autocomplete="off" enterkeyhint="done">${esc((P.bio ?? "").replace(/\s+/g, " "))}</textarea><label class="fl">Open music in</label><div class="mapp" role="radiogroup" aria-label="Open music in">${[["apple", "Apple Music"], ["spotify", "Spotify"]].map(([k, l]) => `<button role="radio" data-mapp="${k}" aria-checked="${MAPP() === k}">${l}</button>`).join("")}</div><label class="fl">Account</label><div class="acbox" id="acbox">${acInner()}</div><button class="esave" id="editp">Save</button></div>` : ""}
+  <label class="fl" for="pbio">Bio <small id="pbion" class="pbion">${(P.bio ?? "").length}/50</small></label><textarea id="pbio" class="pbiobox" maxlength="50" rows="2" autocomplete="off" enterkeyhint="done">${esc((P.bio ?? "").replace(/\s+/g, " "))}</textarea><label class="fl">Open music in</label><div class="mapp" role="radiogroup" aria-label="Open music in">${[["apple", "Apple Music"], ["spotify", "Spotify"]].map(([k, l]) => `<button role="radio" data-mapp="${k}" aria-checked="${MAPP() === k}">${l}</button>`).join("")}</div><label class="fl">Account</label><div class="acbox" id="acbox">${acInner()}</div><label class="fl">Taste profile</label><div class="rstbox"><p>Start your taste over. You'll pick genres, artists and albums again.</p><p class="rstkeep"><b>Keeps</b> your profile, friends, followed artists, albums, ratings and XP. <b>Clears</b> your Top 5, obsession and everything shaping your picks.</p><button class="rstbtn" id="rstbtn">Reset taste profile</button></div><button class="esave" id="editp">Save</button></div>` : ""}
   <div class="t5h2"><h2 class="t5h">Top 5 <small>${S.top.length ? "" : "optional"}</small></h2>${S.top.length > 1 ? `<button class="t5re" id="t5re"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 4 4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"/></svg>Reorder</button>` : ""}</div>
   ${S.top.length ? fanHtml() : `<div class="top5" id="top5">${[0, 1, 2, 3, 4].map(n => { const a = BYK.get(S.top[n]); return a ? `<button class="tile m${n + 1}" data-a="${a.i}" data-top="${n}" aria-label="No. ${n + 1}: ${esc(a.title)}. Drag to reorder"><div class="pw"><div class="cv">${a.art ? `<img src="${src(a)}" alt="" loading="lazy" draggable="false">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}</div><span class="plaque">${n + 1}</span></div><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p></button>` : `<a class="slot" href="#profile/rated" data-t5add aria-label="Add an album to your top 5 from your recently rated"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add from recently rated</span></a>`; }).join("")}</div>`}
   ${S.top.length ? "" : `<p class="muted" style="margin:2px 0 0;font-size:14px">Pin albums from their page</p>`}
@@ -3043,9 +3253,30 @@ const artistList = (term, res, busy) => { if (term.trim().length < 2) return "";
   return `<div class="alist">${res.map(r => { const on = !!S.follow?.[r.artistId]; return `<div class="arow"><button class="aname" data-artist="${r.artistId}" data-name="${esc(r.artistName)}">${avatar(S.follow?.[r.artistId]?.art, r.artistName)}<span><b>${esc(r.artistName)}</b><small>${esc(r.primaryGenreName ?? "Artist")} · Discography</small></span></button><button class="fbtn ${on ? "on" : ""}" data-follow="${r.artistId}" data-name="${esc(r.artistName)}">${on ? "Following" : "Follow"}</button></div>`; }).join("")}</div>`; };
 const fresHtml = () => artistList(fq, fRes, fBusy);
 // Search tab: artists on Apple Music, above the crate's albums
-let sRes = null, sBusy = false, sT = 0;
-const sartHtml = () => q.trim().length < 2 ? "" : `<h2>Artists <small>Apple Music</small></h2>` + artistList(q, sRes?.slice(0, 5), sBusy);
-const findArtists = (term, set) => itunes(`search?term=${encodeURIComponent(term)}&entity=musicArtist&limit=8`).then(r => set(r.filter(x => x.artistId)), () => set("err"));
+let sRes = null, sBusy = false, sT = 0, sxY = 0;
+/* Build 260: search results come in three sections (albums, artists, people): 3 each, Show more opens 9, Show all opens its own page */
+let SX = { al: 0, ar: 0, us: 0 }, sFull = null, uRes = null, uBusy = false, uT = 0;
+const SXN = l => l ? 9 : 3;
+const sxMore = (k, n) => n <= SXN(SX[k]) ? "" : SX[k] ? `<button class="sxbtn" data-sxall="${k}">Show all ${n}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>` : `<button class="sxbtn" data-sxmore="${k}">Show more</button>`;
+const srchAlbums = s => { const sc = a => { const t = a.title.toLowerCase(), ar = a.artist.toLowerCase(); return t === s || ar === s ? 4 : t.startsWith(s) || ar.startsWith(s) ? 3 : t.includes(s) || ar.includes(s) ? 2 : 1; };
+  return A.filter(a => hay(a).includes(s)).map(a => [a, sc(a)]).sort((x, y) => y[1] - x[1] || (y[0].r || 0) - (x[0].r || 0)).map(x => x[0]); };
+const usrRows = list => `<div class="sxpl">${list.map(pplRow).join("")}</div>`;
+const sartHtml = () => { if (q.trim().length < 2) return ""; const res = Array.isArray(sRes) ? sRes : null, n = res?.length ?? 0;
+  return `<h2 class="sxh">Artists${n ? ` <small>${n}</small>` : ""}</h2>` + artistList(q, res ? res.slice(0, SXN(SX.ar)) : sRes, sBusy) + (res ? sxMore("ar", n) : ""); };
+const susrHtml = () => { if (q.trim().length < 2) return ""; const n = uRes?.length ?? 0;
+  const body = !AU ? `<p class="muted sxnote">Sign in to find people on Rekko.</p>` : uBusy && !uRes ? `<p class="muted sxnote">Searching people…</p>` : !n ? `<p class="muted sxnote">No one called “${esc(q.trim())}” yet.</p>` : usrRows(uRes.slice(0, SXN(SX.us)));
+  return `<h2 class="sxh">People${n ? ` <small>${n}</small>` : ""}</h2>` + body + (n ? sxMore("us", n) : ""); };
+const findUsers = term => { clearTimeout(uT); const t = term.trim().toLowerCase().replace(/^@/, ""); uRes = null; uBusy = !!AU && t.length >= 2; if (!uBusy) return;
+  uT = setTimeout(async () => { try { const e = encodeURIComponent("*" + t.replace(/[%_*,()]/g, "") + "*"), r = await sbf(`/rest/v1/profiles?or=(username.ilike.${e},name.ilike.${e})&username=not.is.null&select=id,username,name,photo,rank&limit=50`);
+    if (q.trim().toLowerCase().replace(/^@/, "") !== t) return; for (const p of r) PPL.prof[p.id] = p; uRes = r.filter(p => p.id !== AU?.uid); } catch { uRes = []; } uBusy = false; const b = $("susr"); if (b) b.innerHTML = susrHtml(); }, 300); };
+const srchHtml = s => { const al = srchAlbums(s);
+  if (sFull) { const back = `<button class="sgback sxback" data-sxback="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Results for “${esc(q.trim())}”</button>`;
+    if (sFull === "al") return back + `<h2 class="sxh">Albums <small>${al.length}</small></h2><div class="grid">${al.slice(0, sLim).map(a => tile(a, String(a.year || ""))).join("")}</div>${al.length > sLim ? `<button class="btn wide" id="smore" style="width:100%;margin-top:18px">Show more · ${al.length - sLim} left</button>` : ""}`;
+    if (sFull === "ar") return back + `<h2 class="sxh">Artists <small>${sRes?.length ?? 0}</small></h2>` + artistList(q, Array.isArray(sRes) ? sRes : sRes, sBusy);
+    return back + `<h2 class="sxh">People <small>${uRes?.length ?? 0}</small></h2>` + (uRes?.length ? usrRows(uRes) : `<p class="muted sxnote">No one found.</p>`); }
+  return `<h2 class="sxh">Albums${al.length ? ` <small>${al.length}</small>` : ""}</h2>${al.length ? `<div class="grid">${al.slice(0, SXN(SX.al)).map(a => tile(a, String(a.year || ""))).join("")}</div>${sxMore("al", al.length)}` : `<p class="muted sxnote">No albums match “${esc(q.trim())}”.</p>`}
+    <div id="sart">${sartHtml()}</div><div id="susr">${susrHtml()}</div>`; };
+const findArtists = (term, set, lim = 8) => itunes(`search?term=${encodeURIComponent(term)}&entity=musicArtist&limit=${lim}`).then(r => set(r.filter(x => x.artistId)), () => set("err"));
 // Build 203: the New tab as covers, not a list: fresh drops up top, then a grid where one artist's releases stack, a Best for you sort and glowing dots on what you haven't opened
 let nSort = (() => { try { return localStorage.getItem("thatgood-nsort") || "new"; } catch { return "new"; } })(); const NSTK = new Set(); let NFIT = null;
 const fitPct = a => { const key = today() + "|" + Object.keys(S.albums).length + "|" + Object.keys(S.nope ?? {}).length;
@@ -3331,9 +3562,12 @@ const pplProfiles = async ids => { const need = [...new Set(ids)].filter(i => !P
   const r = await sbf(`/rest/v1/profiles?id=in.(${need.join(",")})&select=id,username,name,photo,rank`); for (const p of r ?? []) PPL.prof[p.id] = p; };
 const pplLoad = async () => { if (!AU) return; try { const r = await sbf(`/rest/v1/follows?or=(follower.eq.${AU.uid},followee.eq.${AU.uid})&select=follower,followee`);
     PPL.following = new Set(r.filter(f => f.follower === AU.uid).map(f => f.followee)); PPL.followers = new Set(r.filter(f => f.followee === AU.uid).map(f => f.follower));
-    await pplProfiles([...PPL.following, ...PPL.followers]); } catch { PPL.following ??= new Set(); PPL.followers ??= new Set(); } pplPaint(); try { pbPaint(); } catch {} };
+    await pplProfiles([...PPL.following, ...PPL.followers]); } catch { PPL.following ??= new Set(); PPL.followers ??= new Set(); } pplPaint(); try { pbPaint(); pfcPaint(); } catch {} };
 /* Build 251: Friends is two side-by-side columns (followers, following) showing a few each, with a username search pinned at the bottom */
 const PEXP = { followers: false, following: false };
+/* Build 260: follower and following counts under the profile buttons (followers first, 0 until someone follows) */
+const pfcHtml = () => { const a = PPL.followers?.size ?? 0, b = PPL.following?.size ?? 0; return `<span><b>${a}</b> follower${a === 1 ? "" : "s"}</span><i aria-hidden="true">·</i><span><b>${b}</b> following</span>`; };
+const pfcPaint = () => { const e = $("pfcount"); if (e) e.innerHTML = pfcHtml(); };
 const pplCell = p => !p?.username ? "" : `<button class="pcell" data-user="${esc(p.username)}">${pplAv(p)}<span class="ptx"><b>${esc(p.name || p.username)}</b><small>@${esc(p.username)}</small></span></button>`;
 const pplCol = (k, t, set, none) => { const ids = [...set].filter(i => PPL.prof[i]?.username), more = ids.length > 4, open = PEXP[k] && more;
   return `<section class="pcol"><div class="pcolh"><b>${t}</b><span>${set.size}</span></div><div class="pcells${open ? " open" : ""}">${ids.length ? (open ? ids : ids.slice(0, 4)).map(i => pplCell(PPL.prof[i])).join("") : `<p class="pempty">${none}</p>`}</div>${more ? `<button class="pmore" data-pexp="${k}">${open ? "Show less" : `Show all ${ids.length}`}</button>` : ""}</section>`; };
@@ -3963,7 +4197,7 @@ const recentHtml = () => RECENT.length ? `<div class="rech"><span>Recent searche
 const showRecent = () => { const r = $("recent"), qi = $("q"); if (!r || !qi) return; const on = document.activeElement === qi && !qi.value.trim() && RECENT.length > 0; if (on) { if (r.hidden || r.dataset.n !== String(RECENT.length)) r.innerHTML = recentHtml(); r.dataset.n = RECENT.length; } r.hidden = !on; };
 const runRecent = t => { const qi = $("q"); if (!qi) return; addRecent(t); qi.value = t; qi.dispatchEvent(new Event("input", { bubbles: true })); showRecent(); };
 const retap = () => { const t = tabOf(), deep = t === "search" && !!sG; if (!$("scrim").hidden) closeSheet();
-  if (t === "search") { q = ""; sG = null; sSub = null; sAll = false; sOpen.clear(); sLim = 90; sRes = null; sBusy = false; clearTimeout(sT); }
+  if (t === "search") { q = ""; sG = null; sSub = null; sAll = false; sOpen.clear(); sLim = 90; sRes = null; sBusy = false; clearTimeout(sT); SX = { al: 0, ar: 0, us: 0 }; sFull = null; uRes = null; }
   if (t === "new") { fq = ""; fRes = null; fBusy = false; clearTimeout(fT); newKind = "all"; aGen = null; aBig = false; if (newView()) { artList = null; location.hash = "new"; return; } }
   if (t === "activity" && actDayView() != null) { actScroll = null; location.replace("#activity"); return; }
   if (t === "home") { const need = look != null || calOpen; look = null; calOpen = false; if (need) render(); const ic = document.querySelector(".wmrow .wmicon"), go = () => window.__land?.(ic); if (scrollY > 4) { glideTop(); setTimeout(go, 520); } else go(); return; }
@@ -4034,7 +4268,8 @@ $("view").addEventListener("click", e => {
   if (el.id === "pscancel") return psExit();
   if (el.id === "fbopen") return fbOpen();
   if (el.id === "nbell") return notifOpen();
-  if (el.id === "pplopen") return openView("people");
+  if (el.id === "pplopen" || el.id === "pfcount") return openView("people");
+  if (el.id === "rstbtn") { if (!el.classList.contains("arm")) { el.classList.add("arm"); el.textContent = "Are you absolutely sure?"; tick?.(); clearTimeout(el._t); el._t = setTimeout(() => { el.classList.remove("arm"); el.textContent = "Reset taste profile"; }, 5000); return; } clearTimeout(el._t); return tasteReset(); }
   if (el.dataset.pexp) { PEXP[el.dataset.pexp] = !PEXP[el.dataset.pexp]; const b = $("ppllists"); if (b) b.innerHTML = pplLists(); return; }
   if (el.dataset.user) return openView("u/" + encodeURIComponent(el.dataset.user));
   if (el.dataset.fol) return pplFollow(el.dataset.fol, el);
@@ -4098,6 +4333,9 @@ $("view").addEventListener("click", e => {
   if (el.dataset.sgback) { if (history.state?.sgnav && history.state.sgnav === sgDepth()) { history.back(); return; } const G0 = sgList().find(g => g.k === sG); if (sSub || (sAll && G0?.subs.length)) { sSub = null; sAll = false; sLim = 90; render(); scrollTo(0, 0); } else { sG = null; sSub = null; sAll = false; sLim = 90; render(); scrollTo(0, sBrowseY); } return; }
   if (el.dataset.dsrk != null) { const r = el.closest(".dsum")?.querySelector(".dsrkx"); if (r) { const on = !r.classList.contains("on"); r.classList.toggle("on", on); el.setAttribute("aria-expanded", String(on)); } return; }
   if (el.dataset.dsx != null) { const r = el.closest(".dsum")?.querySelector(".dsrest"); if (r) { const on = !r.classList.contains("on"); r.classList.toggle("on", on); el.setAttribute("aria-expanded", String(on)); } return; }
+  if (el.dataset.sxmore) { SX[el.dataset.sxmore] = 1; const y = scrollY; $("results").innerHTML = results(); scrollTo(0, y); return; }
+  if (el.dataset.sxall) { sFull = el.dataset.sxall; sLim = 90; sxY = scrollY; $("results").innerHTML = results(); scrollTo(0, 0); return; }
+  if (el.dataset.sxback) { sFull = null; $("results").innerHTML = results(); scrollTo(0, sxY); return; }
   if (el.id === "smore") { sLim += 90; const y = scrollY; render(); scrollTo(0, y); return; }
   if (el.dataset.p) { pTab = el.dataset.p; return render(); }
   if (el.dataset.dmore != null) { dAll = !dAll; return render(); }
@@ -4119,8 +4357,8 @@ $("view").addEventListener("click", e => {
     case "yes": S.start = d; S.days = {}; look = null; rolls = []; keepRolls(); saveMeta(); toast("Day count reset"); return render();
     case "no": $("confirm").innerHTML = ""; return;
   } });
-$("view").addEventListener("input", e => { if (e.target.id === "q") { q = e.target.value; showRecent(); sLim = 90; clearTimeout(sT); const term = q.trim(); sRes = null; sBusy = term.length >= 2; $("results").innerHTML = results();
-    if (sBusy) sT = setTimeout(() => findArtists(term, r => { if (q.trim() !== term) return; sRes = r; sBusy = false; if ($("sart")) $("sart").innerHTML = sartHtml(); }), 350); }
+$("view").addEventListener("input", e => { if (e.target.id === "q") { q = e.target.value; showRecent(); sLim = 90; clearTimeout(sT); const term = q.trim(); sRes = null; sBusy = term.length >= 2; SX = { al: 0, ar: 0, us: 0 }; sFull = null; findUsers(term); $("results").innerHTML = results();
+    if (sBusy) sT = setTimeout(() => findArtists(term, r => { if (q.trim() !== term) return; sRes = r; sBusy = false; if ($("sart")) $("sart").innerHTML = sartHtml(); }, 40), 350); }
   if (e.target.id === "fq") { fq = e.target.value; clearTimeout(fT); const term = fq.trim(); if (term.length < 2) { fRes = null; $("fres").innerHTML = ""; return; } fBusy = true; fRes = null; $("fres").innerHTML = fresHtml();
     fT = setTimeout(async () => { try { const r = await itunes(`search?term=${encodeURIComponent(term)}&entity=musicArtist&limit=8`); if (fq.trim() === term) fRes = r.filter(x => x.artistId); } catch { if (fq.trim() === term) fRes = "err"; } fBusy = false; if (fq.trim() === term && $("fres")) $("fres").innerHTML = fresHtml(); }, 350); }
   if (e.target.id === "acuser") unInput(e.target);
@@ -4163,7 +4401,7 @@ $("csave").addEventListener("click", async () => { if (!crop) return; const c0 =
     const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.86)), assets = await window.claude?.use?.("assets");
     if (assets) { const up = await assets.upload(blob), old = S.profile.photo; S.profile = { ...S.profile, photo: up.id, local: null }; saveMeta(); if (old) assets.delete(old).catch(() => {}); toast("Profile picture saved"); }
     else { const s2 = document.createElement("canvas"); s2.width = s2.height = 160; s2.getContext("2d").drawImage(c, 0, 0, 160, 160); S.profile = { ...S.profile, local: s2.toDataURL("image/jpeg", 0.8) }; keep(); toast("Saved on this device only"); }
-    render(); } catch { toast("That picture could not be saved"); } });
+    render(); window.__obPhoto?.(); } catch { toast("That picture could not be saved"); } });
 // Ratings chart: hold and slide to read each bar, let go on one to list those albums
 let hold = null;
 const barAt = x => [...document.querySelectorAll("#hist .hb")].find(b => { const r = b.getBoundingClientRect(); return x >= r.left - 2.5 && x <= r.right + 2.5; });
@@ -4453,6 +4691,217 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) saveR
 let RESUME = null; try { RESUME = JSON.parse(localStorage.getItem(RESK) || "null"); localStorage.removeItem(RESK); } catch {}
 /* Build 237: a quick trip out of the app (under 2 minutes) picks up where you were; a real close-and-reopen starts on Home */
 if (RESUME && Date.now() - RESUME.t < 2 * 60e3) { if (RESUME.hash && RESUME.hash !== location.hash) history.replaceState(history.state, "", RESUME.hash); } else RESUME = null;
+/* Build 259 (demo): first-run setup. Six steps that can't be skipped: welcome, profile + verified account, listening app + look, genres, artists + albums, the essentials */
+const OBKEY = "thatgood-onb";
+let ONB = null;
+const obSave = () => { try { localStorage.setItem(OBKEY, JSON.stringify({ step: ONB.step, like: [...ONB.like], hate: [...ONB.hate], ar: [...ONB.ar], al: [...ONB.al], mus: ONB.mus, look: ONB.look, ids: ONB.ids })); } catch {} };
+const obLoad = () => { let o = {}; try { o = JSON.parse(localStorage.getItem(OBKEY) || "{}"); } catch {}
+  return { step: o.step ?? 0, like: new Set(o.like ?? []), hate: new Set(o.hate ?? []), ar: new Set(o.ar ?? []), al: new Set(o.al ?? []), mus: !!o.mus, look: !!o.look, ids: o.ids ?? {},
+    reset: !!S.onb?.reset, open: new Set(), tab: "all", aLim: 24, bLim: 30, last: null, code: false, email: AU?.email ?? "", busy: false, err: "", un: S.profile?.username ?? "", unSt: S.profile?.username ? "ok" : "" }; };
+const obNeed = () => { if (S.onb?.reset) return true; if (!DEMO || S.onb?.done) return false; if (nRated(S) >= 3) { S.onb = { done: Date.now(), skipped: 1 }; keep(); return false; } return true; };
+const OBN = 7;
+const OBLOGO = { am: "data:image/webp;base64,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", sp: "data:image/webp;base64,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" };
+const obIc = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const OBI = {
+  star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+  plus: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  later: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+  three: '<rect x="3" y="6" width="7" height="12" rx="2"/><rect x="14" y="6" width="7" height="12" rx="2"/><path d="M10 9h4M10 15h4"/>',
+  list: '<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/>',
+  hand: '<path d="M9 11V6a2 2 0 0 1 4 0v5"/><path d="M13 10.5V9a2 2 0 0 1 4 0v3"/><path d="M17 11a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-1a8 8 0 0 1-6.4-3.2L3.3 15.4a2 2 0 0 1 3-2.6L9 15.5V11"/>',
+  bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  fy: '<circle cx="12" cy="12" r="9"/><path class="fp" d="M12 15.6s-3.6-2.2-3.6-4.6a2 2 0 0 1 3.6-1.2 2 2 0 0 1 3.6 1.2c0 2.4-3.6 4.6-3.6 4.6z"/>',
+  newt: '<path d="M5 9.5a5.5 5.5 0 0 1 9.3-4"/><path d="M5 9.5c0 6.4-2.6 8.2-2.6 8.2h15.2s-1.3-.9-2-3.6"/><path d="M9.6 21a1.94 1.94 0 0 0 3.4 0"/><path class="fp" d="M17.2 3h2.6v3.2H23v2.6h-3.2V12h-2.6V8.8H14V6.2h3.2z"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  chat: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  cam: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  back: '<path d="m15 18-6-6 6-6"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>' };
+let OBSVG = "";
+const obIcon = () => '<img class="wzimg" alt="" src="data:image/webp;base64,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">';
+const obArts = () => obArts.m ??= new Map(artists().map(v => [norm(v.name), v]));
+const obFeats = f => f.startsWith("f:") ? [f.slice(2)] : tuneSubs(f.slice(2)).map(x => x.slice(2));
+const obLikedBroad = () => { const b = new Set(); for (const f of ONB.like) { if (f.startsWith("b:")) b.add(f.slice(2)); else for (const [k] of GENRES) if (tuneSubs(k).includes(f)) b.add(k); } return b; };
+const obGenreScore = a => { const bs = broadOf(a), fs = featOf(a), lb = ONB._lb ??= obLikedBroad(); let s = 0;
+  for (const f of ONB.like) if (f.startsWith("f:") ? fs.includes(f.slice(2)) : bs.includes(f.slice(2))) s += f.startsWith("f:") ? 1.4 : 1;
+  for (const k of bs) if (lb.has(k)) s += .2; if (bs.length && bs.every(k => ONB.hate.has("b:" + k))) s -= 3; return s; };
+// artists to choose from: for a genre tab, the most-followed artists in it; "For you" mixes every genre you liked
+const obArtistList = () => { const tab = ONB.tab, list = topArtists().filter(v => v.best?.art);
+  const sc = v => { const a = v.best; return tab === "all" ? obGenreScore(a) : (tab.startsWith("f:") ? featOf(a).includes(tab.slice(2)) : broadOf(a).includes(tab)) ? 1 + obGenreScore(a) * .2 : -9; };
+  return list.map((v, i) => [v, sc(v) - i / 4000]).filter(x => x[1] > 0).sort((x, y) => y[1] - x[1]).map(x => x[0]); };
+const obSims = name => { const v = obArts().get(norm(name)); if (!v) return []; const seen = new Set([norm(name)]);
+  return similarTo(v.best, 14).map(b => obArts().get(norm(b.artist))).filter(x => x && x.best?.art && !seen.has(norm(x.name)) && seen.add(norm(x.name)) && !ONB.ar.has(x.name)).slice(0, 3); };
+const obTile = (v, cls = "") => { const on = ONB.ar.has(v.name);
+  return `<button class="wzat ${cls}${on ? " on" : ""}" data-oba="${esc(v.name)}" aria-pressed="${on}"><span class="wzai"><img src="${esc(src(v.best))}" alt="" loading="lazy" decoding="async"><i>${obIc(OBI.check)}</i></span><b>${esc(v.name)}</b></button>`; };
+const obGrid = () => { const list = obArtistList(), show = list.slice(0, ONB.aLim), out = [];
+  const lastI = ONB.last ? show.findIndex(v => v.name === ONB.last) : -1, sims = lastI >= 0 ? obSims(ONB.last) : [], after = lastI >= 0 ? Math.min(show.length - 1, Math.floor(lastI / 3) * 3 + 2) : -1;
+  show.forEach((v, i) => { out.push(obTile(v)); if (i === after && sims.length) out.push(`<div class="wzsim"><p>Because you followed <b>${esc(ONB.last)}</b></p><div>${sims.map(x => obTile(x, "sm")).join("")}</div></div>`); });
+  return out.join("") + (list.length > ONB.aLim ? `<button class="wzmore" data-obmore="a">Show more artists</button>` : ""); };
+// albums: the best of the artists you followed, albums that sound like them, then the top of your genres
+/* the albums step has tabs: picks from the artists you followed, each genre you love, and the highest rated overall */
+const obCnt = a => parseFloat(a.n || 0) * (/K/i.test(a.n || "") ? 1000 : 1);
+const obAlTabs = () => [["all", "For you"], ...[...ONB.like].filter(f => f.startsWith("b:")).map(f => [f.slice(2), tuneLabel(f)]), ...[...ONB.like].filter(f => f.startsWith("f:")).map(f => [f, tuneLabel(f)]), ["top", "Top rated"]];
+const obAlFor = tab => tab === "all" ? obAlbumList() : (ONB._at ??= {})[tab] ??= A.filter(a => a.art && obGenreScore(a) > -1 && obCnt(a) >= (tab === "top" ? 4000 : 400) && (tab === "top" || (tab.startsWith("f:") ? featOf(a).includes(tab.slice(2)) : broadOf(a).includes(tab)))).sort((x, y) => y.q - x.q || parseFloat(y.n) * (/K/.test(y.n) ? 1000 : 1) - parseFloat(x.n) * (/K/.test(x.n) ? 1000 : 1)).slice(0, 120);
+const obAlGrid = () => { const list = obAlFor(ONB.btab ?? "all"), show = list.slice(0, ONB.bLim);
+  return show.map(a => { const on = ONB.al.has(a.k); return `<button class="wzal${on ? " on" : ""}" data-obal="${esc(a.k)}" aria-pressed="${on}"><span class="wzac"><img src="${esc(src(a))}" alt="" loading="lazy" decoding="async"><i>${obIc(OBI.check)}</i></span><b>${esc(a.title)}</b><small>${esc(a.artist)}</small></button>`; }).join("") + (list.length > ONB.bLim ? `<button class="wzmore" data-obmore="b">Show more albums</button>` : ""); };
+const obAlbumList = () => { const key = [...ONB.ar].join("|") + "#" + [...ONB.like].join("|") + "#" + [...ONB.hate].join("|"); if (ONB._alk === key) return ONB._al; ONB._alk = key; return ONB._al = obAlbumList0(); };
+const obAlbumList0 = () => { const seen = new Set(), out = [], add = a => { if (a?.art && !seen.has(a.k) && obGenreScore(a) > -1) { seen.add(a.k); out.push(a); } };
+  const fol = [...ONB.ar].map(n => obArts().get(norm(n))).filter(Boolean);
+  for (const v of fol) v.albums.filter(a => a.art).slice(0, 2).forEach(add);
+  for (const v of fol) similarTo(v.best, 3).forEach(add);
+  A.filter(a => a.art && obGenreScore(a) > 0).sort((x, y) => obGenreScore(y) - obGenreScore(x) || y.q - x.q).slice(0, 80).forEach(add);
+  return out; };
+const obStepHtml = () => { const st = ONB.step;
+  if (st === 0) return `<div class="wzwel"><div class="wzicon"><span class="wzp1"></span><span class="wzp1 p2"></span>${obIcon()}</div>
+    <h1 class="wzh wzc">Welcome to Rekko</h1><p class="wzp wzc">Your personalized music app</p></div>
+    <p class="wzk">The essentials</p><ul class="wzl wzl0">
+    <li>${obIc(OBI.star)}<span><b>Rate what you hear</b><small>Every rating teaches Rekko your taste.</small></span></li>
+    <li>${obIc(OBI.spark)}<span><b>Fresh picks every day</b><small>Your Big 3 and For You change every day.</small></span></li>
+    <li>${obIc(OBI.later)}<span><b>Save it for later</b><small>Keep albums on your listen list for later.</small></span></li></ul>
+    <p class="wznote">First, let's create your Rekko taste profile. It takes about 2 minutes.</p>`;
+  if (st === 1) { const P = S.profile ?? {}, pic = P.local || null;
+    return `<p class="wzk">Step 1 of 5</p><h2 class="wzh">About you</h2><p class="wzp">How you'll show up to friends on Rekko.</p>
+    <div class="wzme"><label class="wzav" for="obfile">${pic ? `<img src="${esc(pic)}" alt="">` : obIc(OBI.cam)}</label><div><label class="wzphl" for="obfile">${pic ? "Change photo" : "Add a profile picture"}</label><small>Optional, but friends will know it's you.</small></div><input id="obfile" type="file" accept="image/*" hidden></div>
+    <label class="wzl1" for="obname">Name</label><input class="wzin" id="obname" maxlength="40" autocomplete="name" value="${esc(P.name ?? "")}" placeholder="Your name">
+    <label class="wzl1" for="obemail">Email</label>${AU ? `<div class="wzok">${obIc(OBI.check)}<span>Verified · ${esc(AU.email ?? "")}</span></div>`
+      : ONB.code ? `<p class="wzsub">We sent a code to <b>${esc(ONB.email)}</b>.</p><input class="wzin wzcode" id="obcode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Code"><div class="wzrow"><button class="wzsec" id="obverify"${ONB.busy ? " disabled" : ""}>${ONB.busy ? "Checking…" : "Verify"}</button><button class="wzlink" id="obreemail">Use a different email</button></div>`
+      : `<input class="wzin" id="obemail" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" value="${esc(ONB.email)}"><button class="wzsec" id="obsend"${ONB.busy ? " disabled" : ""}>${ONB.busy ? "Sending…" : `${obIc(OBI.mail)}Email me a code`}</button><p class="wzsub">Verifying keeps your taste profile safe if you switch phones. No password.</p>`}
+    ${ONB.err ? `<p class="wzerr">${esc(ONB.err)}</p>` : ""}
+    ${AU ? `<label class="wzl1" for="obuser">Username</label><div class="wzun"><span>@</span><input id="obuser" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" value="${esc(ONB.un)}" placeholder="${esc((S.profile?.name || "yourname").toLowerCase().replace(/[^a-z0-9_.]/g, "").slice(0, 20) || "yourname")}"></div><p class="wzunote ${ONB.unSt === "ok" ? "ok" : ONB.unSt === "bad" ? "bad" : ""}" id="obunote">${ONB.unNote ?? "3 to 20 letters, numbers, _ or . · You can only change it 3 times."}</p>` : ""}`; }
+  if (st === 2) { const h = document.documentElement, base = h.dataset.base || "black", acc = h.dataset.led === "acc" ? h.dataset.acc : "", m = ONB.mus ? MAPP() : "";
+    const sw = (k, v, n, c, on) => `<button class="wzsw" data-ob${k}="${v}" aria-pressed="${on}"><i style="background:${c}"></i><span>${n}</span></button>`;
+    return `<p class="wzk">Step 2 of 5</p><h2 class="wzh">How do you listen?</h2><p class="wzp">Albums open right in your app.</p>
+    <div class="wzapps"><button class="wzapp${m === "apple" ? " on" : ""}" data-obmus="apple" aria-pressed="${m === "apple"}"><img class="wzlogo" src="${OBLOGO.am}" alt=""><b>Apple Music</b></button>
+    <button class="wzapp${m === "spotify" ? " on" : ""}" data-obmus="spotify" aria-pressed="${m === "spotify"}"><img class="wzlogo sp" src="${OBLOGO.sp}" alt=""><b>Spotify</b></button></div>
+    <h2 class="wzh wzh2">Pick your look</h2><p class="wzp">Change it anytime from Home.</p>
+    <p class="wzl1">Background</p><div class="wzsws">${LOOKB.map(([v, n, c]) => sw("base", v, n, c, v === base)).join("")}</div>
+    <p class="wzl1">Accent</p><div class="wzsws">${LOOKA.map(([v, n, c]) => sw("acc", v, n, c, v === acc)).join("")}</div>
+    <div class="wzprev" aria-hidden="true">${[["Home", '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'], ["For you", OBI.fy], ["New", OBI.newt], ["Profile", '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>']].map(([l, d], i) => `<span class="wzpt${i ? "" : " on"}"><svg viewBox="0 0 24 24">${d}</svg>${l}</span>`).join("")}</div>`; }
+  if (st === 3) { const chip = (f, cls = "") => `<button class="wzch ${cls}${ONB.like.has(f) ? " on" : ""}" data-obg="${esc(f)}" aria-pressed="${ONB.like.has(f)}">${esc(tuneLabel(f))}</button>`;
+    return `<p class="wzk">${obSL(3)}</p><h2 class="wzh">What do you love?</h2><p class="wzp">Pick at least 3. Each one opens into subgenres.</p>
+    <div class="wzgs">${GENRES.map(([k]) => { const f = "b:" + k, subs = ONB.like.has(f) || ONB.open.has(k) ? tuneSubs(k) : [];
+      return `<div class="wzg${subs.length ? " open" : ""}" data-gk="${k}">${chip(f)}${subs.length ? `<div class="wzsubs">${subs.map(x => chip(x, "sub")).join("")}</div>` : ""}</div>`; }).join("")}</div>
+    <h2 class="wzh wzh2">Anything you'd skip?</h2><p class="wzp">Optional. Rekko steers away from these.</p>
+    <div class="wzhate">${GENRES.map(([k]) => `<button${ONB.like.has("b:" + k) ? " hidden" : ""} class="wzch no${ONB.hate.has("b:" + k) ? " on" : ""}" data-obh="b:${k}" aria-pressed="${ONB.hate.has("b:" + k)}">${esc(tuneLabel("b:" + k))}</button>`).join("")}</div>`; }
+  if (st === 4) { const tabs = [["all", "For you"], ...[...ONB.like].filter(f => f.startsWith("b:")).map(f => [f.slice(2), tuneLabel(f)]), ...[...ONB.like].filter(f => f.startsWith("f:")).map(f => [f, tuneLabel(f)])];
+    if (!tabs.some(t => t[0] === ONB.tab)) ONB.tab = "all";
+    return `<p class="wzk">${obSL(4)}</p><h2 class="wzh">Follow some artists</h2><p class="wzp">Pick at least 5, or as many as you like. You'll see their new releases, and they shape your picks.</p>
+    <div class="wztabs">${tabs.map(([k, l]) => `<button class="wztab${k === ONB.tab ? " on" : ""}" data-obtab="${esc(k)}">${esc(l)}</button>`).join("")}</div>
+    <div class="wzgrid" id="obgrid">${obGrid()}</div>`; }
+  if (st === 5) { const tabs = obAlTabs(); if (!tabs.some(t => t[0] === ONB.btab)) ONB.btab = "all";
+    return `<p class="wzk">${obSL(5)}</p><h2 class="wzh">Pick albums you love</h2><p class="wzp">Pick at least 3. These craft your first recommendations.</p>
+    <div class="wztabs">${tabs.map(([k, l]) => `<button class="wztab${k === ONB.btab ? " on" : ""}" data-obbt="${esc(k)}">${esc(l)}</button>`).join("")}</div>
+    <div class="wzalb" id="obalb">${obAlGrid()}</div>`; }
+  /* Build 259: the last page, a tight grid in the app's own colors */
+  const st5 = '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.5 2.9 1-6.1L3.2 9.5l6.1-.9z"/>';
+  const q = [["bll", "Listen list", OBI.later], ["fire", "Obsession", '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>'],
+    ["pin", "Top 5", '<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>'], ["cls", "Classic", '<circle cx="12" cy="8.5" r="5.5"/><path d="m8.6 13 -1.6 8 5-2.6 5 2.6-1.6-8"/>']];
+  let rk = ""; try { rk = rankBadge(TIERS.find(t => t[0] === "Gold" && t[1] === "II")); } catch {}
+  return `<p class="wzk">Last step</p><h2 class="wzh">Here's how Rekko works</h2>
+    <div class="wzinfo">
+    <div class="wzt wide"><span class="wzlead"><span class="wzduo">${obIc(OBI.home)}<em>/</em>${obIc(OBI.fy)}</span></span><span><b>Big 3 & For You</b><small>Three picks on Home and your top 50 in For You. Fresh every day.</small></span></div>
+    <div class="wzt wide"><span class="wzlead"><span class="wzstars">${[1, 1, 1, 1, 0].map(f => `<svg viewBox="0 0 24 24" class="${f ? "f" : ""}">${st5}</svg>`).join("")}</span></span><span><b>Rate & review</b><small>Shapes your taste the most. Recent ratings count extra.</small></span></div>
+    <div class="wzt sq"><div class="wzquad">${q.map(([c, l, d]) => `<span class="wzq ${c}"><i>${obIc(d)}</i>${l}</span>`).join("")}</div><b>Album buttons</b><small>Hold any of them to see what it does.</small></div>
+    <div class="wzt sq"><div class="wzrk">${rk}<span><b>Gold II</b><i><em></em></i><small>121,400 XP</small></span></div><b>XP & ranks</b><small>Rate and review to earn XP and climb the ranks.</small></div>
+    <div class="wzt half"><span class="wzti acc">${obIc(OBI.newt)}</span><span><b>New releases</b><small>From artists you follow</small></span></div>
+    <div class="wzt half"><span class="wzti red">${obIc(OBI.chat)}</span><span><b>Feedback</b><small>Tap it on Home</small></span></div>
+    </div>`; };
+// what's still needed before Continue unlocks
+const obBlock = () => { const st = ONB.step;
+  if (st === 1) { if (!(S.profile?.name ?? "").trim()) return "Add your name"; if (!AU) return "Verify your email"; if (ONB.unSt !== "ok") return "Pick a username"; return ""; }
+  if (st === 2) return !ONB.mus ? "Pick Apple Music or Spotify" : document.documentElement.dataset.led !== "acc" ? "Pick an accent color" : "";
+  if (st === 3) { const n = ONB.like.size; return n >= 3 ? "" : `Pick ${3 - n} more genre${3 - n === 1 ? "" : "s"}`; }
+  if (st === 4) { const n = ONB.ar.size; return n >= 5 ? "" : `Follow ${5 - n} more artist${5 - n === 1 ? "" : "s"}`; }
+  if (st === 5) { const n = ONB.al.size; return n >= 3 ? "" : `Pick ${3 - n} more album${3 - n === 1 ? "" : "s"}`; }
+  return ""; };
+const obFoot = () => { const b = obBlock(), st = ONB.step, lbl = st === 0 || st === obLast() ? "Let's get started" : "Continue";
+  const cnt = st === 4 ? `${ONB.ar.size} followed` : st === 5 ? `${ONB.al.size} picked` : st === 3 ? `${ONB.like.size} picked` : "";
+  return `${st > obFirst() ? `<button class="wzback" id="obback" aria-label="Back">${obIc(OBI.back)}</button>` : ""}<div class="wzgo"><button class="wznext${st === obLast() ? " big" : ""}" id="obnext"${b ? " disabled" : ""}>${b && st > 0 ? esc(b) : lbl}</button>${cnt ? `<small>${cnt}</small>` : ""}</div>`; };
+const obPaint = (anim = 0) => { const el = $("onb"); if (!el) return;
+  const f0 = obFirst(); el.querySelector(".wztop").innerHTML = Array.from({ length: obLast() - f0 + 1 }, (_, i) => `<i class="${i + f0 < ONB.step ? "on" : i + f0 === ONB.step ? "now" : ""}"></i>`).join("");
+  const sc = el.querySelector(".wzs"); sc.innerHTML = obStepHtml(); el.querySelector(".wzfoot").innerHTML = obFoot(); el.dataset.step = ONB.step;
+  if (anim) { sc.scrollTop = 0; if (!still.matches) sc.animate([{ opacity: 0, transform: `translateX(${anim * 28}px)` }, { opacity: 1, transform: "none" }], { duration: 340, easing: "cubic-bezier(.22,.9,.28,1)" }); } };
+const obFootPaint = () => { const f = $("onb")?.querySelector(".wzfoot"); if (f) f.innerHTML = obFoot(); };
+const obGo = dir => { ONB.step = Math.max(obFirst(), Math.min(obLast(), ONB.step + dir)); ONB.err = ""; obSave(); obPaint(dir); tick?.(); };
+const obUn = el => { const u = el.value.toLowerCase().replace(/^@/, "").replace(/[^a-z0-9_.]/g, ""); if (u !== el.value) el.value = u; ONB.un = u; clearTimeout(obUn.t);
+  const n = $("obunote"), note = (t, c) => { ONB.unNote = t; ONB.unSt = c; if (n) { n.textContent = t; n.className = "wzunote " + (c || ""); } obFootPaint(); };
+  if (u && u === S.profile?.username) return note("That's you.", "ok");
+  if (!u) return note("3 to 20 letters, numbers, _ or .", ""); if (!unOk(u)) return note("3 to 20 letters, numbers, _ or .", "bad");
+  note("Checking…", ""); obUn.t = setTimeout(async () => { try { const r = await sbf(`/rest/v1/profiles?username=eq.${encodeURIComponent(u)}&select=id`); if (ONB.un !== u) return;
+    const taken = r?.length && r[0].id !== AU?.uid; note(taken ? "@" + u + " is taken." : "@" + u + " is available.", taken ? "bad" : "ok"); } catch { note("Couldn't check that name. Try again.", "bad"); } }, 400); };
+const obNext = async () => { if (obBlock()) return; const st = ONB.step;
+  if (st === 1 && ONB.un !== (S.profile?.username ?? "")) { const btn = $("obnext"); btn.disabled = true; btn.textContent = "Saving…";
+    try { await sbf("/rest/v1/profiles", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal", body: { id: AU.uid, ...pubProfile(), username: ONB.un, updated_at: new Date().toISOString() } }); S.profile = { ...S.profile, username: ONB.un }; keep(); }
+    catch (e) { ONB.unSt = "bad"; ONB.unNote = e.status === 409 ? "@" + ONB.un + " is taken." : "Couldn't save: " + e.message; obPaint(); return; } }
+  if (st === obLast()) return obFinish(); obGo(1); };
+const obFinish = async () => { const btn = $("obnext"); if (btn) { btn.disabled = true; btn.textContent = "Setting up…"; }
+  const names = [...ONB.ar], need = names.filter(n => !ONB.ids[n]);
+  await Promise.race([Promise.allSettled(need.map(n => artistIdFor(n, obArts().get(norm(n))?.best).then(id => { if (id) ONB.ids[n] = id; }))), new Promise(r => setTimeout(r, 6000))]);
+  S.follow = { ...(S.follow ?? {}) }; const ids = [];
+  for (const n of names) { const id = ONB.ids[n]; if (id && !S.follow[id]) { const v = obArts().get(norm(n)); S.follow[String(id)] = { name: n, at: Date.now(), art: v?.best ? abs(src(v.best)) : "" }; ids.push(String(id)); } }
+  S.seed = { like: [...ONB.like], hate: [...ONB.hate], ar: names, al: [...ONB.al], at: Date.now() }; S.onb = { done: S.onb?.done ?? Date.now(), ...(ONB.reset ? { resetAt: Date.now() } : {}) };
+  delete S.days?.[today()]; S.fyFreeze = null; RANKS.clear(); saveMeta(); try { localStorage.removeItem(OBKEY); } catch {}
+  const el = $("onb"); ONB = null; location.hash = "#home"; render(); if (ids.length) refreshFeed(true, ids).catch?.(() => {});
+  el.classList.add("out"); setTimeout(() => { el.remove(); document.documentElement.classList.remove("onbon"); window.__land?.(); }, 420); };
+/* Build 260: Reset taste profile (in settings): two taps. Keeps your profile, friends, followed artists, albums, ratings and XP;
+   clears Top 5, obsession and everything steering your picks, then asks for genres, artists and albums again */
+const tasteReset = () => { S.tasteFrom = Date.now(); S.top = []; S.obs = null; S.tadj = {}; S.rv = {}; S.tune = null; S.seed = null;
+  S.onb = { ...(S.onb ?? {}), reset: Date.now() }; if (S.days) delete S.days[today()]; S.fyFreeze = null; RANKS.clear(); saveMeta();
+  try { localStorage.setItem(OBKEY, JSON.stringify({ step: 3, mus: true })); } catch {} editing = false; location.hash = "#home"; render(); obStart(); };
+const obFirst = () => ONB?.reset ? 3 : 0, obLast = () => ONB?.reset ? 5 : OBN - 1;
+const obSL = n => ONB?.reset ? `Step ${n - 2} of 3` : `Step ${n} of 5`;
+const obStart = () => { if (!obNeed() || $("onb")) return; ONB = obLoad(); if (ONB.reset && ONB.step < 3) ONB.step = 3;
+  document.documentElement.classList.add("onbon"); const el = document.createElement("div"); el.id = "onb"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Set up Rekko");
+  el.innerHTML = `<div class="wztop"></div><div class="wzs"></div><div class="wzfoot"></div>`; document.body.appendChild(el); obPaint();
+  el.addEventListener("input", e => { const t = e.target;
+    if (t.id === "obname") { S.profile = { ...(S.profile ?? {}), name: t.value.slice(0, 40) }; keep(); obFootPaint(); }
+    else if (t.id === "obemail") ONB.email = t.value.trim();
+    else if (t.id === "obuser") obUn(t);
+    else if (t.id === "obcode") { t.value = t.value.replace(/\D/g, "").slice(0, 8); if (t.value.length === 8) el.querySelector("#obverify")?.click(); } });
+  el.addEventListener("change", async e => { if (e.target.id !== "obfile" || !e.target.files?.[0]) return;
+    try { const url = URL.createObjectURL(e.target.files[0]), img = $("cimg"); e.target.value = ""; img.src = url; await img.decode();
+      $("cropper").hidden = false; const V = $("vp").clientWidth, min = Math.max(V / img.naturalWidth, V / img.naturalHeight);
+      crop = { img, url, V, min, s: min, ox: (V - img.naturalWidth * min) / 2, oy: (V - img.naturalHeight * min) / 2, pts: new Map() }; placeCrop(); } catch { toast("That picture could not be used"); } });
+  el.addEventListener("keydown", e => { if (e.key !== "Enter") return; const id = e.target.id; if (id === "obemail") { e.preventDefault(); el.querySelector("#obsend")?.click(); } else if (id === "obname" || id === "obuser") { e.preventDefault(); e.target.blur(); } });
+  el.addEventListener("click", async e => { const b = e.target.closest("button"); if (!b) return;
+    if (b.id === "obnext") return obNext();
+    if (b.id === "obback") return obGo(-1);
+    if (b.id === "obsend") { const em = (el.querySelector("#obemail")?.value ?? ONB.email).trim(); ONB.email = em; if (!/^\S+@\S+\.\S+$/.test(em)) { ONB.err = "Enter your email address."; return obPaint(); }
+      ONB.busy = true; ONB.err = ""; obPaint(); try { await sbf("/auth/v1/otp", { method: "POST", auth: false, body: { email: em, create_user: true } }); ONB.code = true; } catch (x) { ONB.err = x.status === 429 ? "Too many codes. Wait a minute and try again." : "Couldn't send the code: " + x.message; }
+      ONB.busy = false; obPaint(); setTimeout(() => el.querySelector("#obcode")?.focus(), 60); return; }
+    if (b.id === "obreemail") { ONB.code = false; ONB.err = ""; return obPaint(); }
+    if (b.id === "obverify") { const c = (el.querySelector("#obcode")?.value ?? "").replace(/\D/g, ""); if (c.length < 6) { ONB.err = "Enter the code from the email."; return obPaint(); }
+      ONB.busy = true; ONB.err = ""; obPaint(); try { auSet(await sbf("/auth/v1/verify", { method: "POST", auth: false, body: { type: "email", email: ONB.email, token: c } })); ONB.busy = false; ONB.code = false; obSave(); obPaint(); tick?.(); await acFirst(); }
+      catch (x) { ONB.busy = false; ONB.err = /expired|invalid/i.test(x.message) ? "That code didn't work. Check it, or send a new one." : "Couldn't verify: " + x.message; obPaint(); } return; }
+    if (b.dataset.obmus) { S.music = b.dataset.obmus; ONB.mus = true; saveMeta(); obSave(); tick?.(); el.querySelectorAll("[data-obmus]").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); return obFootPaint(); }
+    if (b.dataset.obbase) { setLook("base", b.dataset.obbase); ONB.look = true; obSave(); return obPaint(); }
+    if (b.dataset.obacc) { const v = b.dataset.obacc; if (v === "white") { const h = document.documentElement; h.dataset.led = "white"; try { localStorage.setItem("thatgood-look", JSON.stringify({ base: lookNow().base })); } catch {} } else setLook("acc", v); ONB.look = true; obSave(); return obPaint(); }
+    if (b.dataset.obg) { const f = b.dataset.obg; ONB._lb = null; ONB._at = null; ONB.like.has(f) ? ONB.like.delete(f) : (ONB.like.add(f), ONB.hate.delete(f)); const on = ONB.like.has(f); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+      /* Build 259: update in place (no redraw): a loved genre opens its subgenres under it, and leaves the skip list */
+      if (f.startsWith("b:")) { const k = f.slice(2), g = el.querySelector(`.wzg[data-gk="${k}"]`), hb = el.querySelector(`[data-obh="${f}"]`);
+        if (hb) { hb.hidden = on; hb.classList.remove("on"); hb.setAttribute("aria-pressed", false); }
+        if (!on) { for (const x of tuneSubs(k)) ONB.like.delete(x); ONB.open.delete(k); g?.querySelector(".wzsubs")?.remove(); g?.classList.remove("open"); }
+        else if (g && !g.querySelector(".wzsubs")) { const subs = tuneSubs(k); if (subs.length) { g.classList.add("open"); g.insertAdjacentHTML("beforeend", `<div class="wzsubs">${subs.map(x => `<button class="wzch sub" data-obg="${esc(x)}" aria-pressed="false">${esc(tuneLabel(x))}</button>`).join("")}</div>`); } } }
+      obSave(); tick?.(); return obFootPaint(); }
+    if (b.dataset.obh) { const f = b.dataset.obh; ONB._lb = null; ONB._at = null; ONB.hate.has(f) ? ONB.hate.delete(f) : ONB.hate.add(f); obSave(); b.classList.toggle("on", ONB.hate.has(f)); b.setAttribute("aria-pressed", ONB.hate.has(f)); return; }
+    if (b.dataset.obtab) { ONB.tab = b.dataset.obtab; ONB.aLim = 24; ONB.last = null; el.querySelectorAll(".wztab").forEach(x => x.classList.toggle("on", x === b)); $("obgrid").innerHTML = obGrid(); b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); return; }
+    if (b.dataset.obmore) { if (b.dataset.obmore === "a") { ONB.aLim += 24; $("obgrid").innerHTML = obGrid(); } else { ONB.bLim += 30; $("obalb").innerHTML = obAlGrid(); } return; }
+    if (b.dataset.obbt) { ONB.btab = b.dataset.obbt; ONB.bLim = 30; el.querySelectorAll("[data-obbt]").forEach(x => x.classList.toggle("on", x === b)); $("obalb").innerHTML = obAlGrid(); b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); return; }
+    if (b.dataset.oba) { const n = b.dataset.oba, on = !ONB.ar.has(n);
+      if (on) { ONB.ar.add(n); ONB.last = n; if (!ONB.ids[n]) artistIdFor(n, obArts().get(norm(n))?.best).then(id => { if (id && ONB) { ONB.ids[n] = id; obSave(); } }).catch(() => {}); } else { ONB.ar.delete(n); if (ONB.last === n) ONB.last = null; }
+      obSave(); tick?.(); const g = $("obgrid"); g.innerHTML = obGrid(); const t = g.querySelector(`[data-oba="${CSS.escape(n)}"]`); if (on && t && !still.matches) t.querySelector(".wzai").animate([{ transform: "scale(.86)" }, { transform: "scale(1.06)" }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(.3,1.4,.5,1)" });
+      const sim = g.querySelector(".wzsim"); if (on && sim && !still.matches) { /* the "Because you followed" row unfolds: height eases open, then the 3 artists drift in one by one */
+        const h = sim.offsetHeight, ez = "cubic-bezier(.22,.9,.28,1)"; sim.style.overflow = "hidden";
+        sim.animate([{ height: "0px", opacity: 0, paddingTop: "0px", paddingBottom: "0px", borderWidth: "0px" }, { height: h + "px", opacity: 1 }], { duration: 560, easing: ez }).finished.then(() => { sim.style.overflow = ""; }).catch(() => {});
+        sim.querySelectorAll("p, .wzat").forEach((x, i) => x.animate([{ opacity: 0, transform: "translateY(10px) scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: 180 + i * 90, easing: ez, fill: "backwards" })); }
+      return obFootPaint(); }
+    if (b.dataset.obal) { const k = b.dataset.obal; ONB.al.has(k) ? ONB.al.delete(k) : ONB.al.add(k); const on = ONB.al.has(k); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); obSave(); tick?.();
+      if (on && !still.matches) b.querySelector(".wzac").animate([{ transform: "scale(.92)" }, { transform: "scale(1.03)" }, { transform: "none" }], { duration: 340, easing: "cubic-bezier(.3,1.4,.5,1)" }); return obFootPaint(); } }); };
+window.__obPhoto = () => { if (ONB?.step === 1) obPaint(); };
+setTimeout(obStart, 0);
 render();
 if (RESUME) { const r = RESUME; requestAnimationFrame(() => { scrollTo(0, r.y || 0); const s2 = r.sheet; if (!s2) return;
   if (s2.a?.name) openArtist({ name: s2.a.name, id: s2.a.id ?? AID[s2.a.name] ?? null, from: null, more: {} }); else if (s2.o && BYK.get(s2.o)) openSheet(BYK.get(s2.o), s2.full); else return;
