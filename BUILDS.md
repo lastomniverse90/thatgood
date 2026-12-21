@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 197 · Dec 21, 2026
+- One-time button guide link, hold any button to reopen it
+
 ## Build 196 · Dec 21, 2026
 - Listened ripple uses your theme color
 
