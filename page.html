@@ -1999,6 +1999,11 @@ html[data-led=acc] #onb .wzsim p b{color:var(--acc)}
 .rstbtn:active{transform:scale(.98)}
 /* Build 285: two-tap confirms in-app instead of the iPhone pop-up */
 .acbtn{transition:background .25s,color .25s,box-shadow .25s}
+.acdel{display:block;width:100%;margin:26px 0 0;padding:14px;border-radius:14px;border:1px solid #ff453a55;background:transparent;color:#ff6b61;font:inherit;font-size:15px;font-weight:700;transition:background .25s,color .25s,border-color .25s}
+.acdel.arm{background:linear-gradient(180deg,#ff453a,#c9271e);color:#fff;border-color:transparent;animation:acArm 1.2s ease-in-out infinite}
+.acdel:disabled{opacity:.6}
+.acdelp{margin:8px 2px 0;font-size:12px;line-height:1.4;color:var(--mute);max-height:0;opacity:0;overflow:hidden;transition:max-height .3s,opacity .3s}
+.acdelp.on{max-height:60px;opacity:1}.acdelp.err{color:#ff6b61}
 .acbtn.arm{background:linear-gradient(180deg,#ff5a4f,#e5322a)!important;color:#fff!important;box-shadow:none!important;border-color:transparent!important;animation:rstPulse .9s ease-in-out infinite alternate}
 @keyframes rstPulse{from{box-shadow:0 0 0 0 #ff3b3000}to{box-shadow:0 0 0 5px #ff3b3033}}
 .psug{margin:0 0 96px}
@@ -2169,7 +2174,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 297;
+const BUILD = 298;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2189,7 +2194,7 @@ let S = blank(); try { S = { ...blank(), ...JSON.parse(localStorage.getItem(LS) 
 if (!S.ratedOffList) { for (const v of Object.values(S.albums ?? {})) if (v.stars && v.later) { v.laterXp = v.later; delete v.later; } S.ratedOffList = 1; try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} }
 if (!S.autoLib) { for (const v of Object.values(S.albums ?? {})) if (!v.saved && (v.stars || v.later || v.logged)) v.saved = v.logged || v.later || (v.on ? v.on * 864e5 : Date.now()); S.autoLib = 1; try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} }
 if (!Number.isInteger(S.start)) S.start = today();
-const keep = () => { try { S.ext = Object.fromEntries([...X.values()].filter(a => S.albums[a.k] || S.top.includes(a.k)).map(a => [a.k, a.m])); localStorage.setItem(LS, JSON.stringify(S)); } catch {} window.__acMark?.(); };
+const keep = () => { if (window.__wiped) return; try { S.ext = Object.fromEntries([...X.values()].filter(a => S.albums[a.k] || S.top.includes(a.k)).map(a => [a.k, a.m])); localStorage.setItem(LS, JSON.stringify(S)); } catch {} window.__acMark?.(); };
 // ---------- albums from Apple's catalog: discographies and new releases live beside the crate ----------
 const NORMC = new Map(); const norm = s => { s = String(s ?? ""); let v = NORMC.get(s); if (v === undefined) { v = s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim(); if (NORMC.size > 60000) NORMC.clear(); NORMC.set(s, v); } return v; };
 const cleanName = s => String(s ?? "").replace(/\s-\s*(single|ep)$/i, "").trim();
@@ -3176,7 +3181,7 @@ const profile = () => { if (pView) return libPage(); const rated = MYA(v => v.st
   ${editing || (AU && P.username) ? "" : AU ? `<button class="acnudge" id="acnudge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Pick a username so friends can find you</button>` : `<button class="acnudge" id="acnudge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.3 12.5 3.5 3.5 0 0 0 6.5 19z"/></svg>Sign in to save your crate</button>`}
   ${editing ? `<div class="edit"><div class="eg"><div class="photo"><label class="av" for="pfile" aria-label="Choose photo">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</label><div class="phacts"><label class="phch" for="pfile">Choose photo</label>${pic ? `<button class="phdel" id="nophoto" aria-label="Remove photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>` : ""}</div><input id="pfile" type="file" accept="image/*" hidden></div>
   <div class="enm"><label class="fl" for="pname">Name</label><input id="pname" maxlength="40" value="${esc(P.name ?? "")}" placeholder="" autocomplete="off"></div></div>
-  <label class="fl" for="pbio">Bio <small id="pbion" class="pbion">${(P.bio ?? "").length}/50</small></label><textarea id="pbio" class="pbiobox" maxlength="50" rows="1" autocomplete="off" enterkeyhint="done">${esc((P.bio ?? "").replace(/\s+/g, " "))}</textarea><label class="fl">Open music in</label><div class="mapp" role="radiogroup" aria-label="Open music in">${[["apple", "Apple Music"], ["spotify", "Spotify"]].map(([k, l]) => `<button role="radio" data-mapp="${k}" aria-checked="${MAPP() === k}">${l}</button>`).join("")}</div><label class="fl">Taste profile</label><div class="rstbox"><p class="rstkeep"><b>Keeps</b> your profile, friends, followed artists, albums, ratings and XP. <b>Clears</b> your Top 5, obsession and everything shaping your picks.</p><button class="rstbtn" id="rstbtn">Reset taste profile</button></div><label class="fl">Account</label><div class="acbox" id="acbox">${acInner()}</div><button class="esave" id="editp">Save</button></div>` : ""}
+  <label class="fl" for="pbio">Bio <small id="pbion" class="pbion">${(P.bio ?? "").length}/50</small></label><textarea id="pbio" class="pbiobox" maxlength="50" rows="1" autocomplete="off" enterkeyhint="done">${esc((P.bio ?? "").replace(/\s+/g, " "))}</textarea><label class="fl">Open music in</label><div class="mapp" role="radiogroup" aria-label="Open music in">${[["apple", "Apple Music"], ["spotify", "Spotify"]].map(([k, l]) => `<button role="radio" data-mapp="${k}" aria-checked="${MAPP() === k}">${l}</button>`).join("")}</div><label class="fl">Taste profile</label><div class="rstbox"><p class="rstkeep"><b>Keeps</b> your profile, friends, followed artists, albums, ratings and XP. <b>Clears</b> your Top 5, obsession and everything shaping your picks.</p><button class="rstbtn" id="rstbtn">Reset taste profile</button></div><label class="fl">Account</label><div class="acbox" id="acbox">${acInner()}</div><button class="esave" id="editp">Save</button>${AU ? `<button class="acdel" id="acdel">Delete account</button><p class="acdelp" id="acdelp">Deletes your account, profile, follows and everything saved on this phone. This can't be undone.</p>` : ""}</div>` : ""}
   <div class="t5h2"><h2 class="t5h">Top 5${S.top.length < 5 ? `<small class="t5cnt">${S.top.length}/5</small>` : ""}</h2>${S.top.length > 1 ? `<button class="t5re" id="t5re"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 4 4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"/></svg>Reorder</button>` : ""}</div>
   ${S.top.length ? fanHtml() : `<a class="slot t5one" href="#profile/rated" data-t5add aria-label="Add an album to your Top 5 from your recently rated"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>`}
 
@@ -3757,6 +3762,12 @@ const acClick = async id => {
   if (id === "acback") { AC.step = "email"; AC.err = ""; return acPaint(); }
   if (id === "acnow") return acPush();
   if (id === "acout") { const b = $(id); if (!b.classList.contains("arm")) { b.dataset.l0 ??= b.textContent; b.classList.add("arm"); b.textContent = "Are you sure?"; tick?.(); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("arm"); b.textContent = b.dataset.l0; }, 4000); return; } clearTimeout(b._t); const at = AU?.at; sbf("/auth/v1/logout", { method: "POST" }).catch(() => {}); AU = null; auSave(); AC.choice = null; S.profile = {}; keep(); try { localStorage.removeItem(DIRTY); localStorage.removeItem(OBKEY); } catch {} editing = false; location.hash = "#home"; render(); return obStart(); }
+  // Build 298: delete account. Two taps; the server removes the sign-in and (by cascade) profile, saved copy and follows; then this phone is wiped and setup starts fresh
+  if (id === "acdel") { const b = $(id); if (!AU || b.disabled) return; if (!b.classList.contains("arm")) { b.classList.add("arm"); b.textContent = "Are you absolutely sure?"; $("acdelp")?.classList.add("on"); tick?.(); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("arm"); b.textContent = "Delete account"; $("acdelp")?.classList.remove("on"); }, 5000); return; }
+    clearTimeout(b._t); b.disabled = true; b.textContent = "Deleting…";
+    try { await sbf("/rest/v1/rpc/delete_my_account", { method: "POST", body: {} }); }
+    catch (e) { b.disabled = false; b.classList.remove("arm"); b.textContent = "Delete account"; const p = $("acdelp"); if (p) { p.classList.add("on", "err"); p.textContent = e.status === 404 ? "Account deletion isn't switched on yet. Try again later." : "Couldn't delete the account: " + e.message; } return; }
+    AU = null; auSave(); window.__wiped = true; try { [LS, DIRTY, OBKEY, "thatgood-sorts", "thatgood-notifs"].forEach(k => localStorage.removeItem(k)); } catch {} location.hash = "#home"; return location.reload(); }
   if (id === "acuse") { const r = AC.choice; AC.choice = null; return acApply(r); }
   if (id === "ackeep") { const b = $(id); if (!b.classList.contains("arm")) { b.dataset.l0 ??= b.textContent; b.classList.add("arm"); b.textContent = "Replace your account's copy? Tap again"; tick?.(); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("arm"); b.textContent = b.dataset.l0; }, 4000); return; } clearTimeout(b._t); AC.choice = null; return acPush(); } };
 /* Build 249: friends. Find people by @username or name, follow them, and see their public profile */
@@ -4528,7 +4539,7 @@ $("view").addEventListener("click", e => {
   if (el.id === "xphelp" || el.dataset.xp != null) return xpHelp();
   if (el.id === "editp") { editing = !editing; AC.lim = undefined; return render(); }
   if (el.dataset.mapp) { S.music = el.dataset.mapp; saveMeta(); return render(); }
-  if (/^ac(send|verify|back|now|out|use|keep)$/.test(el.id)) return acClick(el.id);
+  if (/^ac(send|verify|back|now|out|use|keep|del)$/.test(el.id)) return acClick(el.id);
   if (el.id === "acuname") return unSave();
   if (el.dataset.t5add != null) { e.preventDefault(); t5Edit = false; t5Shown = false; return openView("rated"); }
   if (el.id === "pscancel") return psExit();
@@ -5198,11 +5209,17 @@ const obStart = () => { if (!obNeed() || $("onb")) return; ONB = obLoad(); if (O
     if (b.id === "obsin") return;
     if (b.id === "obback") return obGo(-1);
     if (b.id === "obsend") { const em = (el.querySelector("#obemail")?.value ?? ONB.email).trim(); ONB.email = em; if (!/^\S+@\S+\.\S+$/.test(em)) { ONB.err = "Enter your email address."; return obPaint(); }
-      ONB.busy = true; ONB.err = ""; obPaint(); try { await sbf("/auth/v1/otp", { method: "POST", auth: false, body: { email: em, create_user: true } }); ONB.code = true; } catch (x) { ONB.err = x.status === 429 ? "Too many codes. Wait a minute and try again." : "Couldn't send the code: " + x.message; }
+      ONB.busy = true; ONB.err = ""; obPaint();
+      // Build 298: an email that already has an account can't start a new one
+      let taken = false; try { taken = (await sbf("/rest/v1/rpc/email_taken", { method: "POST", auth: false, body: { e: em } })) === true; } catch {}
+      if (taken) { ONB.busy = false; ONB.err = "That email already has an account. Go back to the first screen and tap Sign in."; return obPaint(); }
+      ONB.t0 = Date.now(); try { await sbf("/auth/v1/otp", { method: "POST", auth: false, body: { email: em, create_user: true } }); ONB.code = true; } catch (x) { ONB.err = x.status === 429 ? "Too many codes. Wait a minute and try again." : "Couldn't send the code: " + x.message; }
       ONB.busy = false; obPaint(); setTimeout(() => el.querySelector("#obcode")?.focus(), 60); return; }
     if (b.id === "obreemail") { ONB.code = false; ONB.err = ""; return obPaint(); }
     if (b.id === "obverify") { const c = (el.querySelector("#obcode")?.value ?? "").replace(/\D/g, ""); if (c.length < 6) { ONB.err = "Enter the code from the email."; return obPaint(); }
-      ONB.busy = true; ONB.err = ""; obPaint(); try { auSet(await sbf("/auth/v1/verify", { method: "POST", auth: false, body: { type: "email", email: ONB.email, token: c } })); ONB.busy = false; ONB.code = false; obSave(); obPaint(); tick?.(); await acFirst(); }
+      ONB.busy = true; ONB.err = ""; obPaint(); try { const vr = await sbf("/auth/v1/verify", { method: "POST", auth: false, body: { type: "email", email: ONB.email, token: c } }); const ca = Date.parse(vr?.user?.created_at || ""), cf = Date.parse(vr?.user?.email_confirmed_at || "");
+        if (ca && cf && cf < (ONB.t0 || Date.now()) - 120000) { sbf("/auth/v1/logout", { method: "POST", auth: false }).catch(() => {}); ONB.busy = false; ONB.code = false; ONB.err = "That email already has an account. Go back to the first screen and tap Sign in."; return obPaint(); }
+        auSet(vr); ONB.busy = false; ONB.code = false; obSave(); obPaint(); tick?.(); await acFirst(); }
       catch (x) { ONB.busy = false; ONB.err = /expired|invalid/i.test(x.message) ? "That code didn't work. Check it, or send a new one." : "Couldn't verify: " + x.message; obPaint(); } return; }
     if (b.dataset.obmus) { S.music = b.dataset.obmus; ONB.mus = true; saveMeta(); obSave(); tick?.(); el.querySelectorAll("[data-obmus]").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); return obFootPaint(); }
     if (b.dataset.obbase) { setLook("base", b.dataset.obbase); ONB.look = true; obSave(); return obPaint(); }

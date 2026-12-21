@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 298 · Dec 21, 2026
+- Delete account; block sign-ups with a used email
+
 ## Build 297 · Dec 21, 2026
 - Resume half-finished setup after closing the app
 
