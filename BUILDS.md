@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 174 · Dec 21, 2026
+- AOTY badge on every album cover, More by shows 3 with View all and Album/EP labels, For You tabs by today's counts
+
 ## Build 173 · Dec 21, 2026
 - Full More-by discographies, For You tabs inside today's varied 50, Activity day pages, New release seen-on-open and Clear
 
