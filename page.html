@@ -1705,7 +1705,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 242;
+const BUILD = 243;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3153,9 +3153,9 @@ const spotFetch = a => { const m = spotMap(), c = m[a.k]; if (SPQ.has(a.k) || !/
     .then(j => { const u = j?.linksByPlatform?.spotify?.url || ""; m[a.k] = { u, t: Date.now() }; try { localStorage.setItem(SPK, JSON.stringify(m)); } catch {}
       if (u && MAPP() === "spotify") document.querySelectorAll(`#sheet a[data-alb="${CSS.escape(a.k)}"]`).forEach(x => x.href = u); })
     .catch(() => {}).finally(() => { clearTimeout(to); SPQ.delete(a.k); }); };
-/* Build 242: song.link closed keyless access (401 PUBLIC_API_ACCESS_DEPRECATED), so no lookup; the search opens on its Albums tab */
+/* Build 242: song.link closed keyless access (401 PUBLIC_API_ACCESS_DEPRECATED), so no lookup; plain Spotify search */
 const albLink = a => { if (MAPP() !== "spotify" || a.off) return a.link || "https://music.apple.com/us/search?term=" + encodeURIComponent(a.artist + " " + a.title);
-  const c = spotMap()[a.k]; if (c?.u) return c.u; return spotQ(a.artist + " " + a.title) + "/albums"; };
+  const c = spotMap()[a.k]; if (c?.u) return c.u; return spotQ(a.artist + " " + a.title); };
 const appName = () => MAPP() === "spotify" ? "Spotify" : "Apple Music";
 const artistPage = () => { const v = artistOf, d = v.id ? DISC.get(String(v.id)) : null, name = d?.name || v.name, crate = A.filter(b => b.artist === v.name || norm(b.artist) === norm(name)).sort((x, y) => y.year - x.year);
   const on = v.id && S.follow?.[v.id], items = d?.items ?? [], newest = items.find(x => x.kind === "Album") ?? items[0], rated = [...new Set([...crate, ...items.map(x => x.a)])].filter(b => mine(b).stars);
