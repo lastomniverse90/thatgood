@@ -1705,7 +1705,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 247;
+const BUILD = 248;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3195,10 +3195,11 @@ const unOk = u => /^[a-z0-9_.]{3,20}$/.test(u); let unT = 0;
 /* Build 246: a username can change at most 3 times, once a week (the database enforces it; this just explains it) */
 const UNMAX = 3, UNWAIT = 7 * 864e5;
 const unLim = () => { const l = AC.lim; if (!l) return { lock: false, note: "" }; const at = l.at ? Date.parse(l.at) : 0, left = UNMAX - (l.n ?? 0);
-  if (!at) return { lock: false, note: "Choose carefully: after this you can change it " + UNMAX + " times, once a week." };
+  const RULE = "Your username can only be changed " + UNMAX + " times, with a limit of once per week.";
+  if (!at) return { lock: false, note: RULE };
   if (left <= 0) return { lock: true, note: "You've used all " + UNMAX + " username changes." };
-  if (Date.now() - at < UNWAIT) return { lock: true, note: "You can change it again on " + new Date(at + UNWAIT).toLocaleDateString([], { month: "short", day: "numeric" }) + " · " + left + " change" + (left === 1 ? "" : "s") + " left." };
-  return { lock: false, note: left + " change" + (left === 1 ? "" : "s") + " left, then you wait a week after each." }; };
+  if (Date.now() - at < UNWAIT) return { lock: true, note: RULE + " Next change: " + new Date(at + UNWAIT).toLocaleDateString([], { month: "short", day: "numeric" }) + " · " + left + " left." };
+  return { lock: false, note: RULE + " " + left + " change" + (left === 1 ? "" : "s") + " left." }; };
 const unLoad = async () => { if (!AU || AC.limLoading) return; AC.limLoading = true;
   try { const r = (await sbf(`/rest/v1/profiles?id=eq.${AU.uid}&select=username,username_changed_at,username_changes`))?.[0]; AC.lim = { at: r?.username_changed_at ?? null, n: r?.username_changes ?? 0 }; }
   catch { AC.lim = null; } AC.limLoading = false; const b = $("acbox"); if (b && !AC.choice && !(document.activeElement?.id === "acuser")) b.innerHTML = acInner(); };
