@@ -1451,9 +1451,9 @@ html[data-base=light] .wi-bg,html[data-base=white] .wi-bg{fill:#f5f6f8}html[data
 .nshelf .ntile{flex:none;width:122px}.ntile.sm .t{font-size:13px}.ntile.sm .a{font-size:12px}.ntile.sm .ndot{width:9px;height:9px;top:6px;left:6px}.ntile.sm .nfit{font-size:10px;padding:1px 6px;left:5px;bottom:5px}
 .nopen .nshelf{margin:0;padding:2px 0 6px}
 /* Build 207: Top 5 fan */
-.t5h2{display:flex;align-items:center;justify-content:space-between;gap:10px}.t5h2 h2{margin-bottom:0}
-.t5re{display:inline-flex;align-items:center;gap:6px;min-height:30px;margin-top:9px;padding:0 13px 0 11px;border-radius:999px;background:#000;border:1px solid #ffffff2e;font-size:13px;font-weight:650;color:#fff;text-decoration:underline;text-decoration-color:#ffffff59;text-decoration-thickness:1px;text-underline-offset:3px}
-.t5re svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.t5re:active{transform:scale(.95)}
+.t5h2{display:flex;flex-direction:column;align-items:flex-start;gap:0}.t5h2 h2{margin-bottom:0}
+.t5re{display:inline-flex;align-items:center;gap:4px;min-height:24px;margin:3px 0 0;padding:0;background:none;border:0;font-size:12px;font-weight:600;color:var(--ink);opacity:.85;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 35%,transparent);text-decoration-thickness:1px;text-underline-offset:3px}
+.t5re svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.t5re:active{transform:scale(.95)}
 .t5fan{position:relative;isolation:isolate;z-index:0;height:214px;margin:14px -18px 0;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .fcard{position:absolute;left:50%;top:8px;width:150px;height:150px;margin-left:-75px;padding:0;border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 16px 34px -14px #000,0 0 0 1px #ffffff1c;will-change:transform;transform-origin:50% 120%}
 .fcard img,.fcard .cv{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
@@ -1468,6 +1468,7 @@ html[data-base=light] .wi-bg,html[data-base=white] .wi-bg{fill:#f5f6f8}html[data
 .t5ph{display:flex;align-items:center;justify-content:space-between}.t5ph b{font-size:19px}.t5tip{margin:6px 0 14px;font-size:13.5px}
 .t5done{min-height:32px;padding:0 16px;border-radius:999px;background:var(--acc);color:var(--acc-deep);font-weight:800;font-size:14px}
 html[data-base=light] .fcard,html[data-base=white] .fcard{box-shadow:0 16px 30px -16px #0008,0 0 0 1px #0000001a}
+.pnrow+.tastebtn.tbsm{margin-top:10px}
 </style>
 </head>
 <body>
@@ -1491,7 +1492,7 @@ html[data-base=light] .fcard,html[data-base=white] .fcard{box-shadow:0 16px 30px
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 208;
+const BUILD = 209;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2404,7 +2405,7 @@ const profile = () => { if (pView) return libPage(); const rated = MYA(v => v.st
   if (pTab === "later") body = later.length ? `<div class="grid">${sortBy("later", later).map(a => tile(a)).join("")}</div>` : `<div class="empty">Your listen list is empty. Tap <b>Listen list</b> on any album to save it here.</div>`;
   const P = S.profile, pic = P.photo ? "/_blob/" + encodeURIComponent(P.photo) : P.local;
   const RK = xpOf(), rk = RK.t[0].toLowerCase();
-  return `<div class="me"><div class="avw"><div class="avr t-${rk}${RK.p.run ? " lost" : ""}"><div class="av" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div></div>${editing ? "" : `<button class="gear" id="editp" aria-label="Edit profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Edit</span></button>`}</div><div style="flex:1;min-width:0"><div class="pnrow"><h1 style="margin:0">${esc(P.name || "Your crate")}</h1></div><p class="sub since">Digging since,<b>${esc(sayDay(S.start, { month: "long", day: "numeric", year: "numeric" }))}</b></p>${editing ? "" : `<button class="tastebtn tbsm" id="tastebtn" aria-label="Your taste: all-time stats, and influence it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span><b>Your taste</b></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>`}</div>
+  return `<div class="me"><div class="avw"><div class="avr t-${rk}${RK.p.run ? " lost" : ""}"><div class="av" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div></div>${editing ? "" : `<button class="gear" id="editp" aria-label="Edit profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Edit</span></button>`}</div><div style="flex:1;min-width:0"><div class="pnrow"><h1 style="margin:0">${esc(P.name || "Your crate")}</h1></div>${editing ? "" : `<button class="tastebtn tbsm" id="tastebtn" aria-label="Your taste: all-time stats, and influence it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span><b>Your taste</b></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>`}</div>
   ${editing ? `<button class="btn" id="editp" style="min-height:40px;padding:0 16px;font-size:15px">Done</button>` : obsChip()}</div>
   ${P.bio && !editing ? `<p class="bio">${esc(P.bio)}</p>` : ""}
   ${editing ? "" : rankLine(RK)}
@@ -3498,22 +3499,32 @@ addEventListener("pointerup", endHold); addEventListener("pointercancel", endHol
 // Touch: a short hold or a sideways move picks it up; a vertical swipe before that still scrolls the page.
 // Drop it on the trash can that appears at the bottom to unpin it.
 // Build 207: Top 5 as a fanned stack you swipe through; the front card opens the album, a side card comes to the front. Reorder lives in its own popup.
-let fanI = 0, fanD = null, fanMoved = false, t5Edit = false;
+let fanI = (() => { try { return +localStorage.getItem("thatgood-fan") || 0; } catch { return 0; } })(), fanD = null, fanMoved = false, t5Edit = false, fanPos = 0, fanSpin = 0;
 const fanT = (i, p, n) => { let o = i - p; if (n > 2) { o = ((o % n) + n) % n; if (o > n / 2) o -= n; } const ao = Math.abs(o);
   return { o, ao, t: `translateX(${(o * 62).toFixed(1)}px) translateY(${(ao * 13).toFixed(1)}px) rotate(${(o * 8).toFixed(2)}deg) scale(${(1 - Math.min(ao, 2.5) * .09).toFixed(3)})`, z: 100 - Math.round(ao * 10), f: `brightness(${(1 - Math.min(ao, 2) * .2).toFixed(2)})`, op: ao > 2.55 ? 0 : 1 }; };
 const fanCap = i => { const a = BYK.get(S.top[i]); return a ? `<b>#${i + 1} ${esc(a.title)}</b><span> · ${esc(a.artist)}</span>` : ""; };
 const fanHtml = () => { const ks = S.top.filter(k => BYK.get(k)), n = ks.length; if (fanI >= n) fanI = 0;
   return `<div class="t5fan" id="t5fan">${ks.map((k, i) => { const a = BYK.get(k), t = fanT(i, fanI, n); return `<button class="fcard${t.ao < .5 ? " front" : ""}" data-fi="${i}" data-a="${a.i}" aria-label="No. ${i + 1}: ${esc(a.title)} by ${esc(a.artist)}" style="transform:${t.t};z-index:${t.z};filter:${t.f};opacity:${t.op}">${a.art ? `<img src="${esc(srcHi(a))}" alt="" draggable="false" decoding="async">` : `<span class="cv none">${esc(a.title)}</span>`}<span class="fnum f${Math.min(i + 1, 4)}">${i + 1}</span></button>`; }).join("")}</div><p class="fcap" id="fcap" data-i="${fanI}">${fanCap(fanI)}</p>`; };
-const fanPlace = (p, anim) => { const box = $("t5fan"); if (!box) return; const cs = [...box.querySelectorAll(".fcard")], n = cs.length;
+const fanPlace = (p, anim) => { const box = $("t5fan"); if (!box) return; fanPos = p; const cs = [...box.querySelectorAll(".fcard")], n = cs.length;
   cs.forEach((c, i) => { const t = fanT(i, p, n); c.style.transition = anim ? "transform .42s cubic-bezier(.25,1,.4,1),filter .42s ease,opacity .32s ease" : "none"; c.style.transform = t.t; c.style.zIndex = t.z; c.style.filter = t.f; c.style.opacity = t.op; c.classList.toggle("front", t.ao < .5); });
   const fi = ((Math.round(p) % n) + n) % n, cap = $("fcap"); if (cap && cap.dataset.i !== String(fi)) { cap.dataset.i = fi; cap.innerHTML = fanCap(fi); cap.animate?.([{ opacity: 0, transform: "translateY(5px)" }, { opacity: 1, transform: "none" }], { duration: 280, easing: "ease-out" }); } };
-const fanGo = i => { const n = $("t5fan")?.querySelectorAll(".fcard").length || 1; const was = fanI; fanI = ((i % n) + n) % n; fanPlace(fanI, true); if (fanI !== was) tick(); };
-$("view").addEventListener("pointerdown", e => { if (!e.target.closest("#t5fan") || e.button > 0) return; fanD = { x0: e.clientX, y0: e.clientY, p0: fanI, id: e.pointerId, lx: e.clientX, lt: performance.now(), v: 0, on: false }; });
+const fanGo = i => { const n = $("t5fan")?.querySelectorAll(".fcard").length || 1; const was = fanI; fanI = ((i % n) + n) % n; try { localStorage.setItem("thatgood-fan", fanI); } catch {} fanPlace(fanI, true); if (fanI !== was) tick(); };
+// Build 209: a fast spin keeps the wheel turning and it slows to a stop on a card
+const fanStop = () => { if (fanSpin) { cancelAnimationFrame(fanSpin); fanSpin = 0; return true; } return false; };
+const fanFling = (p, v) => { fanStop(); let last = performance.now(), lastI = Math.round(p);
+  const step = now => { const dt = Math.min(40, now - last); last = now; p += v * dt; v *= Math.pow(.955, dt / 16.7);
+    if (!$("t5fan")) { fanSpin = 0; return; } const ri = Math.round(p); if (ri !== lastI) { lastI = ri; tick(); }
+    if (Math.abs(v) < .0016) { fanSpin = 0; fanGo(Math.round(p + v * 60)); return; }
+    fanPlace(p, false); fanSpin = requestAnimationFrame(step); };
+  fanSpin = requestAnimationFrame(step); };
+$("view").addEventListener("pointerdown", e => { if (!e.target.closest("#t5fan") || e.button > 0) return; const spun = fanStop(); if (spun) { fanMoved = true; setTimeout(() => { fanMoved = false; }, 250); } fanD = { x0: e.clientX, y0: e.clientY, p0: spun ? fanPos : fanI, id: e.pointerId, lx: e.clientX, lt: performance.now(), v: 0, on: false }; });
 $("view").addEventListener("pointermove", e => { const d = fanD; if (!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
   if (!d.on) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { fanD = null; return; } if (Math.abs(dx) < 6) return; d.on = true; fanMoved = true; try { $("t5fan").setPointerCapture(e.pointerId); } catch {} }
   const now = performance.now(); d.v = d.v * .5 + .5 * (e.clientX - d.lx) / Math.max(8, now - d.lt); d.lx = e.clientX; d.lt = now; fanPlace(d.p0 - dx / 100, false); });
-const fanEnd = e => { const d = fanD; if (!d || e.pointerId !== d.id) return; fanD = null; if (!d.on) return; const dx = e.clientX - d.x0, p = d.p0 - dx / 100 - Math.max(-.45, Math.min(.45, d.v * .35));
-  fanGo(Math.round(p)); setTimeout(() => { fanMoved = false; }, 60); };
+const fanEnd = e => { const d = fanD; if (!d || e.pointerId !== d.id) return; fanD = null; if (!d.on) { if (fanSpin === 0 && Math.abs(fanPos - Math.round(fanPos)) > .01) fanGo(Math.round(fanPos)); return; }
+  const dx = e.clientX - d.x0, p = d.p0 - dx / 100, stale = performance.now() - d.lt > 90, v = stale ? 0 : -d.v / 100;
+  if (Math.abs(v) > .0045) fanFling(p, Math.max(-.045, Math.min(.045, v))); else fanGo(Math.round(p + v * 90));
+  setTimeout(() => { fanMoved = false; }, 60); };
 $("view").addEventListener("click", e => { if (e.target.id === "t5pop") { t5Edit = false; const y = scrollY; render(); scrollTo(0, y); } });
 $("view").addEventListener("pointerup", fanEnd); $("view").addEventListener("pointercancel", fanEnd);
 $("view").addEventListener("click", e => { const c = e.target.closest("#t5fan .fcard"); if (!c) return; if (fanMoved) { e.stopPropagation(); e.preventDefault(); return; }
