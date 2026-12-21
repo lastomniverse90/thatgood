@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 226 · Dec 21, 2026
+- Why panel: drop critic score reason
+
 ## Build 225 · Dec 21, 2026
 - Why panel: albums first, 3 genres max, smoother thumbs; release checks at set Central times
 
