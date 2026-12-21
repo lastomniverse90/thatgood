@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 291 · Dec 21, 2026
+- Nothing behind setup shows; signed out = blank profile; logo lands center
+
 ## Build 290 · Dec 21, 2026
 - Photo crop tracks fingers; sign out clears photo
 

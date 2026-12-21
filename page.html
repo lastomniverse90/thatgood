@@ -1760,6 +1760,9 @@ html.onbon body{overscroll-behavior:none}
 html.onbon{scrollbar-width:none}
 html.onbon::-webkit-scrollbar,html.onbon body::-webkit-scrollbar{display:none}
 html.onbon .tabs{display:none!important}
+/* Build 291: while setup is up, nothing of the app behind it is drawn, so iPhone's keyboard shifts can never reveal it */
+html.onbon body>*:not(#onb):not(#splash):not(#cropper):not(#toast):not(.toast):not(script){visibility:hidden!important}
+html.onbon,html.onbon body{background:var(--bg)!important}
 html.onbon #cropper{z-index:9500}
 html.onbon .toast{z-index:9600}
 #onb{position:fixed;inset:0;z-index:9000;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);transition:opacity .4s,transform .4s cubic-bezier(.32,.72,0,1)}
@@ -2133,7 +2136,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
     h.querySelectorAll("span i").forEach((l, i) => l.animate([{ transform: "none" }, { transform: "translateY(-9px) scale(1.06)", offset: .4 }, { transform: "translateY(1.5px)", offset: .75 }, { transform: "none" }], { duration: 460, delay: 170 + i * 60, easing: E })); };
   el.addEventListener("animationend", e => { if (e.target === el) done(); });
   const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!rm) setTimeout(() => { const t = [...document.querySelectorAll(".wmicon")].find(x => { const r = x.getBoundingClientRect(); return r.width > 4 && r.top >= 0 && r.bottom <= innerHeight; }), spl = el.querySelector(".spl");
+  if (!rm) setTimeout(() => { const t = [...document.querySelectorAll("#onb .wzicon .wzimg")].find(x => { const r = x.getBoundingClientRect(); return r.width > 4 && r.top >= 0 && r.bottom <= innerHeight; }) || [...document.querySelectorAll(".wmicon")].find(x => { const r = x.getBoundingClientRect(); return r.width > 4 && r.top >= 0 && r.bottom <= innerHeight; }), spl = el.querySelector(".spl");
     if (!t || !spl || !spl.animate) { el.classList.add("out"); return; }
     tgt = t; const a = spl.getBoundingClientRect(), b = t.getBoundingClientRect(), k = b.width / a.width;
     const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
@@ -2161,7 +2164,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 290;
+const BUILD = 291;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3748,7 +3751,7 @@ const acClick = async id => {
     catch (e) { AC.busy = false; AC.err = /expired|invalid/i.test(e.message) ? "That code didn't work. Check it, or send a new one." : "Couldn't sign in: " + e.message; acPaint(); } return; }
   if (id === "acback") { AC.step = "email"; AC.err = ""; return acPaint(); }
   if (id === "acnow") return acPush();
-  if (id === "acout") { const b = $(id); if (!b.classList.contains("arm")) { b.dataset.l0 ??= b.textContent; b.classList.add("arm"); b.textContent = "Are you sure?"; tick?.(); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("arm"); b.textContent = b.dataset.l0; }, 4000); return; } clearTimeout(b._t); const at = AU?.at; sbf("/auth/v1/logout", { method: "POST" }).catch(() => {}); AU = null; auSave(); AC.choice = null; if (S.profile) { delete S.profile.local; delete S.profile.photo; keep(); } try { localStorage.removeItem(DIRTY); localStorage.removeItem(OBKEY); } catch {} editing = false; location.hash = "#home"; render(); return obStart(); }
+  if (id === "acout") { const b = $(id); if (!b.classList.contains("arm")) { b.dataset.l0 ??= b.textContent; b.classList.add("arm"); b.textContent = "Are you sure?"; tick?.(); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("arm"); b.textContent = b.dataset.l0; }, 4000); return; } clearTimeout(b._t); const at = AU?.at; sbf("/auth/v1/logout", { method: "POST" }).catch(() => {}); AU = null; auSave(); AC.choice = null; S.profile = {}; keep(); try { localStorage.removeItem(DIRTY); localStorage.removeItem(OBKEY); } catch {} editing = false; location.hash = "#home"; render(); return obStart(); }
   if (id === "acuse") { const r = AC.choice; AC.choice = null; return acApply(r); }
   if (id === "ackeep") { const b = $(id); if (!b.classList.contains("arm")) { b.dataset.l0 ??= b.textContent; b.classList.add("arm"); b.textContent = "Replace your account's copy? Tap again"; tick?.(); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("arm"); b.textContent = b.dataset.l0; }, 4000); return; } clearTimeout(b._t); AC.choice = null; return acPush(); } };
 /* Build 249: friends. Find people by @username or name, follow them, and see their public profile */
@@ -4959,9 +4962,9 @@ if (RESUME && Date.now() - RESUME.t < 2 * 60e3) { if (RESUME.hash && RESUME.hash
 /* Build 259 (demo): first-run setup. Six steps that can't be skipped: welcome, profile + verified account, listening app + look, genres, artists + albums, the essentials */
 const OBKEY = "thatgood-onb";
 let ONB = null;
-const obSave = () => { try { localStorage.setItem(OBKEY, JSON.stringify({ step: ONB.step, like: [...ONB.like], hate: [...ONB.hate], ar: [...ONB.ar], al: [...ONB.al], mus: ONB.mus, look: ONB.look, ids: ONB.ids })); } catch {} };
+const obSave = () => { try { localStorage.setItem(OBKEY, JSON.stringify({ step: ONB.step, like: [...ONB.like], hate: [...ONB.hate], ar: [...ONB.ar], al: [...ONB.al], mus: ONB.mus, look: ONB.look, ids: ONB.ids, fresh: ONB.fresh })); } catch {} };
 const obLoad = () => { let o = {}; try { o = JSON.parse(localStorage.getItem(OBKEY) || "{}"); } catch {}
-  return { step: o.step ?? 0, like: new Set(o.like ?? []), hate: new Set(o.hate ?? []), ar: new Set(o.ar ?? []), al: new Set(o.al ?? []), mus: !!o.mus, look: !!o.look, ids: o.ids ?? {},
+  return { step: o.step ?? 0, like: new Set(o.like ?? []), hate: new Set(o.hate ?? []), ar: new Set(o.ar ?? []), al: new Set(o.al ?? []), mus: !!o.mus, look: !!o.look, ids: o.ids ?? {}, fresh: o.fresh ?? 0,
     reset: !!S.onb?.reset, open: new Set(), tab: "all", aLim: 24, bLim: 30, last: null, code: false, email: AU?.email ?? "", busy: false, err: "", un: S.profile?.username ?? "", unSt: S.profile?.username ? "ok" : "" }; };
 const obNeed = () => { if (S.onb?.reset) return true; if (!AU) return true; if (!DEMO || S.onb?.done) return false; if (nRated(S) >= 3) { S.onb = { done: Date.now(), skipped: 1 }; keep(); return false; } return true; };
 const OBN = 7;
@@ -5156,6 +5159,8 @@ if (window.visualViewport) { const fit = scrollIt => { const el = $("onb"); if (
 const obFirst = () => ONB?.reset ? 3 : 0, obLast = () => ONB?.reset ? 5 : OBN - 1;
 const obSL = n => ONB?.reset ? `Step ${n - 2} of 3` : `Step ${n} of 5`;
 const obStart = () => { if (!obNeed() || $("onb")) return; ONB = obLoad(); if (ONB.reset && ONB.step < 3) ONB.step = 3; if (!AU && S.onb?.done && !ONB.reset) ONB.step = 0;
+  // Build 291: signed out means the last account's photo, name and username are gone; a new account starts blank (signing back in brings them back from the account)
+  if (!AU && !ONB.reset && (S.onb?.done || S.profile?.username || S.profile?.photo || S.profile?.local) && ONB.step <= 1 && !ONB.fresh) { S.profile = {}; ONB.fresh = 1; ONB.un = ""; ONB.unSt = ""; keep(); obSave(); }
   document.documentElement.classList.add("onbon"); scrollTo(0, 0); const el = document.createElement("div"); el.id = "onb"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Set up Rekko");
   el.innerHTML = `<div class="wztop"></div><div class="wzs"></div><div class="wzfoot"></div>`; document.body.appendChild(el); obPaint();
   el.addEventListener("pointerdown", e => { const b = e.target.closest?.("#obsin2"); if (!b || b.disabled) return; e.preventDefault(); document.activeElement?.blur?.(); obSignIn(); });
