@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 235 · Dec 21, 2026
+- Artist average beside name, white default light, bigger splash EQ
+
 ## Build 234 · Dec 21, 2026
 - New splash: EQ light and bass build, icon flies into the title
 
