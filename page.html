@@ -1792,10 +1792,12 @@ html.onbon .toast{z-index:9600}
 .wzfoot{flex:none;display:flex;gap:10px;align-items:flex-start;padding:10px 22px max(8px,calc(env(safe-area-inset-bottom) - 16px));border-top:1px solid var(--line);background:var(--bg)}
 .wzgo{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
 .wzgo small{font-size:12px;color:var(--dim)}
-/* Build 275: the count sits to the left of a shorter Continue button, in plain white */
-.wzgo:has(.wzcnt){flex-direction:row-reverse;align-items:center;gap:14px}
-.wzgo:has(.wzcnt) .wznext{flex:1;width:auto}
-.wzcnt{flex:none;min-width:84px;font-size:15px;font-weight:650;color:#fff;opacity:.5;white-space:nowrap;transition:opacity .3s;font-variant-numeric:tabular-nums}
+/* Build 279: one footer layout on every step: [back][count] then a Continue button that never changes size */
+.wzfoot{align-items:center!important;gap:12px!important;padding:8px 22px max(6px,calc(env(safe-area-inset-bottom) - 24px))!important}
+.wzfl{flex:none;width:158px;display:flex;align-items:center;gap:11px;min-height:54px}
+.wzgo{flex:1;min-width:0}
+.wznext,.wznext.big,.wznext:disabled{width:100%;height:54px;font-size:16.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 14px}
+.wzcnt{flex:none;font-size:15px;font-weight:650;color:#fff;opacity:.5;white-space:nowrap;transition:opacity .3s;font-variant-numeric:tabular-nums}
 .wzcnt b{font-weight:800}
 .wzcnt.on{opacity:1}
 .wzcnt.bump b{display:inline-block;animation:wzBump .42s cubic-bezier(.3,1.6,.5,1)}
@@ -2133,7 +2135,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 278;
+const BUILD = 279;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -5036,15 +5038,15 @@ const obStepHtml = () => { const st = ONB.step;
     </div>`; };
 // what's still needed before Continue unlocks
 const obBlock = () => { const st = ONB.step;
-  if (st === 1) { if (!(S.profile?.name ?? "").trim()) return "Add your name"; if (!AU) return "Verify your email"; if (ONB.unSt !== "ok") return "Pick a username"; return ""; }
-  if (st === 2) return !ONB.mus ? "Pick Apple Music or Spotify" : document.documentElement.dataset.led !== "acc" ? "Pick an accent color" : "";
-  if (st === 3) { const n = ONB.like.size; return n >= 3 ? "" : `Pick ${3 - n} more genre${3 - n === 1 ? "" : "s"}`; }
-  if (st === 4) { const n = ONB.ar.size; return n >= 5 ? "" : `Follow ${5 - n} more artist${5 - n === 1 ? "" : "s"}`; }
-  if (st === 5) { const n = ONB.al.size; return n >= 3 ? "" : `Pick ${3 - n} more album${3 - n === 1 ? "" : "s"}`; }
+  if (st === 1) { if (!(S.profile?.name ?? "").trim()) return "Add your name"; if (!AU) return "Verify email"; if (ONB.unSt !== "ok") return "Pick a username"; return ""; }
+  if (st === 2) return !ONB.mus ? "Pick a service" : document.documentElement.dataset.led !== "acc" ? "Pick an accent" : "";
+  if (st === 3) { const n = ONB.like.size; return n >= 3 ? "" : `Pick ${3 - n} more`; }
+  if (st === 4) { const n = ONB.ar.size; return n >= 5 ? "" : `Follow ${5 - n} more`; }
+  if (st === 5) { const n = ONB.al.size; return n >= 3 ? "" : `Pick ${3 - n} more`; }
   return ""; };
 const obFoot = () => { const b = obBlock(), st = ONB.step, lbl = st === 0 || st === obLast() ? "Let's get started" : "Continue";
   const cn = st === 4 ? ONB.ar.size : st === 5 ? ONB.al.size : st === 3 ? ONB.like.size : -1, cw = st === 4 ? "followed" : st === 3 ? "selected" : "picked", bump = cn > 0 && ONB._cn?.[st] !== undefined && ONB._cn[st] !== cn; (ONB._cn ??= {})[st] = cn;
-  return `${st > obFirst() ? `<button class="wzback" id="obback" aria-label="Back">${obIc(OBI.back)}</button>` : ""}<div class="wzgo"><button class="wznext${st === obLast() ? " big" : ""}" id="obnext"${b ? " disabled" : ""}${cn >= 0 ? ` aria-label="${esc(b && st > 0 ? b : lbl)}, ${cn} ${cw}"` : ""}>${b && st > 0 ? esc(b) : lbl}</button>${cn >= 0 ? `<span class="wzcnt${cn ? " on" : ""}${bump ? " bump" : ""}" aria-hidden="true"><b>${cn}</b> ${cw}</span>` : ""}</div>`; };
+  return `<div class="wzfl">${st > obFirst() ? `<button class="wzback" id="obback" aria-label="Back">${obIc(OBI.back)}</button>` : ""}${cn >= 0 ? `<span class="wzcnt${cn ? " on" : ""}${bump ? " bump" : ""}" aria-hidden="true"><b>${cn}</b> ${cw}</span>` : ""}</div><div class="wzgo"><button class="wznext" id="obnext"${b ? " disabled" : ""}${cn >= 0 ? ` aria-label="${esc(b && st > 0 ? b : lbl)}, ${cn} ${cw}"` : ""}>${b && st > 0 ? esc(b) : lbl}</button></div>`; };
 const obPaint = (anim = 0) => { const el = $("onb"); if (!el) return;
   const f0 = obFirst(); el.querySelector(".wztop").innerHTML = Array.from({ length: obLast() - f0 + 1 }, (_, i) => `<i class="${i + f0 < ONB.step ? "on" : i + f0 === ONB.step ? "now" : ""}"></i>`).join("");
   el.querySelector(".wztop").classList.toggle("go", anim > 0); const sc = el.querySelector(".wzs"); sc.innerHTML = obStepHtml(); el.querySelector(".wzfoot").innerHTML = obFoot(); el.dataset.step = ONB.step;
