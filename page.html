@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* Build 257: the demo copy (/demo/) saves under its own keys, separate from the main app */(()=>{if(!/\/demo\//.test(location.pathname))return;const S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem,k=x=>/^(thatgood-|crate-digger)/.test(x)?"demo:"+x:x;S.getItem=function(x){return g.call(this,k(x))};S.setItem=function(x,v){return s.call(this,k(x),v)};S.removeItem=function(x){return r.call(this,k(x))}})();</script>
 <script>(()=>{let l={};try{l=JSON.parse(localStorage.getItem("thatgood-look")||"{}")}catch(e){}const h=document.documentElement;h.dataset.base=l.base||"black";h.dataset.acc=l.acc||"blue";h.dataset.led=l.acc?"acc":"white"})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Rekko</title>
@@ -1293,6 +1294,15 @@ html.psmode .pfind #pplres{order:2;flex:1;min-height:0;max-height:none!important
 html.psmode .pfind #pplres:empty::before{content:"Type a username to find someone";display:block;padding:30px 10px;text-align:center;color:var(--dim);font-size:14px}
 html.psmode .psbar{box-shadow:0 0 0 1px var(--line)}
 html.psmode .tabs{opacity:0;visibility:hidden}
+/* Build 257: feedback */
+.wmr{display:flex;align-items:center;gap:8px;flex:none}
+.fbbtn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 10px;border-radius:999px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:13px;font-weight:700}.fbbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.fbbtn:active{transform:scale(.94)}
+.fbbody{padding:0 18px 18px;overflow-y:auto}.fbp{margin:0 0 12px;font-size:14px}
+.fbkinds{display:flex;gap:6px;margin-bottom:10px}.fbkinds button{flex:1;min-height:36px;border-radius:999px;font-size:14px;font-weight:700;color:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}.fbkinds button[aria-checked="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+#fbtext{display:block;width:100%;box-sizing:border-box;min-height:130px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;line-height:1.4;resize:none;outline:none}
+.fbcard .esave{width:100%;margin-top:12px}.fbnote{margin:8px 0 0;font-size:12px;text-align:center}
+.fbk{flex:none;align-self:flex-start;margin-top:2px;min-width:58px;text-align:center;box-sizing:border-box;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800;background:color-mix(in srgb,var(--ink) 10%,transparent)}.fbk-bug{background:#ff453a2e;color:#ff7a72}.fbk-idea{background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--acc)}
+.fbrow .fbmsg{white-space:normal!important;font-weight:600;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 #splash{position:fixed;inset:0;z-index:9999;background:#000;display:grid;place-items:center}#splash.out{animation:spCurtain .5s cubic-bezier(.75,0,.2,1) forwards;will-change:clip-path}#splash.fly{transition:background-color .5s ease}#splash.fly.go{background-color:transparent}
 .spl{position:relative;width:108px;height:108px}#splash.out .spl{animation:spLift .5s cubic-bezier(.75,0,.2,1) forwards}
 .spt{position:absolute;inset:0;border-radius:25px;overflow:hidden;box-shadow:0 0 0 1px #ffffff14,0 22px 50px -22px #ffffff40;animation:spTile .55s cubic-bezier(.2,.9,.25,1) both}
@@ -1779,7 +1789,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 256;
+const BUILD = 257;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2050,7 +2060,7 @@ const home = () => { const d = today(), on = look ?? d, b3 = big3On(on), long = 
   const wk = ALL().filter(a => mine(a).stars && mine(a).on > d - 7).length, all = MYA(v => v.stars), avg = all.length ? (all.reduce((s, a) => s + mine(a).stars, 0) / all.length).toFixed(1) : "–";
   let streak = 0; for (let x = countOf(m.get(d)) ? d : d - 1; countOf(m.get(x)); x--) streak++;
   const roll3 = rolls.length ? rolls[rolls.length - 1].map(k => BYK.get(k)).filter(Boolean) : [], fresh = look == null && follows().length ? feedItems().slice(0, 40) : [];
-  return `<div class="wmrow"><h1 class="wordmark" aria-label="REKKO"><svg class="wmicon" viewBox="0 0 1024 1024" aria-hidden="true"><rect class="wi-bg" width="1024" height="1024"/><circle class="wi-rim" cx="512" cy="512" r="372"/><circle class="wi-gap" cx="512" cy="512" r="352"/><circle class="wi-sur" cx="512" cy="512" r="330"/><circle class="wi-cone" cx="512" cy="512" r="276"/><circle class="wi-cap" cx="512" cy="512" r="112"/><ellipse class="wi-hl" cx="470" cy="462" rx="44" ry="26" transform="rotate(-30 470 462)"/><circle class="wi-glow" cx="872" cy="872" r="74"/><circle class="wi-ledb" cx="872" cy="872" r="30"/><circle class="wi-led" cx="872" cy="872" r="23"/></svg><span class="wm1"><i>R</i><i>E</i><i>K</i></span><span class="wm2"><i>K</i><i>O</i></span></h1><button class="cwheel" id="cwheel" aria-label="Colors" aria-haspopup="true"></button></div>
+  return `<div class="wmrow"><h1 class="wordmark" aria-label="REKKO"><svg class="wmicon" viewBox="0 0 1024 1024" aria-hidden="true"><rect class="wi-bg" width="1024" height="1024"/><circle class="wi-rim" cx="512" cy="512" r="372"/><circle class="wi-gap" cx="512" cy="512" r="352"/><circle class="wi-sur" cx="512" cy="512" r="330"/><circle class="wi-cone" cx="512" cy="512" r="276"/><circle class="wi-cap" cx="512" cy="512" r="112"/><ellipse class="wi-hl" cx="470" cy="462" rx="44" ry="26" transform="rotate(-30 470 462)"/><circle class="wi-glow" cx="872" cy="872" r="74"/><circle class="wi-ledb" cx="872" cy="872" r="30"/><circle class="wi-led" cx="872" cy="872" r="23"/></svg><span class="wm1"><i>R</i><i>E</i><i>K</i></span><span class="wm2"><i>K</i><i>O</i></span></h1><span class="wmr">${DEMO ? `<button class="fbbtn" id="fbopen" aria-label="Send feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg><span>Feedback</span></button>` : ""}<button class="cwheel" id="cwheel" aria-label="Colors" aria-haspopup="true"></button></span></div>
   <section class="b3">
   <p class="b3k">${look == null ? "Today · tuned to your last 3 weeks" : "Looking back"}</p>
   <h2 class="b3h">The Big 3 of ${esc(sayDay(on, { weekday: "long" }))},<br><span>${esc(sayDay(on, { month: "long", day: "numeric", year: dateOf(on).getFullYear() !== dateOf(d).getFullYear() ? "numeric" : undefined }))}</span></h2>
@@ -3382,24 +3392,47 @@ const dayStep = dir => { const n = Math.max(S.start, (look ?? today()) + dir); i
   const parts = dayParts(); if (dayAnim || !parts.length || !parts[0].animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return swap();
   dayAnim = 1; parts.forEach(e => e.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-dir * 18}px)` }], { duration: 130, easing: "ease-in", fill: "forwards" }));
   setTimeout(() => { dayAnim = 0; swap(); }, 130); };
+/* Build 257: demo flag, feedback box, and the owner's feedback inbox in notifications */
+const DEMO = /\/demo\//.test(location.pathname), FB_ADMIN = "e2acf25d-119e-4b3f-ab26-feb6762ecd9b";
+let fbKind = "idea";
+const fbOpen = () => { if (document.getElementById("fbpop")) return; tick(); const np = document.createElement("div"); np.id = "fbpop"; np.className = "npop";
+  const paint = () => `<div class="ncard fbcard" role="dialog" aria-label="Send feedback"><div class="ngrab"></div><div class="nhd"><b>Send feedback</b><span class="spacer"></span><button class="nx" id="fbx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="fbbody"><p class="muted fbp">Ideas, opinions, glitches, anything. It goes straight to the developer.</p>
+    <div class="fbkinds" role="radiogroup">${[["idea", "Idea"], ["bug", "Glitch"], ["other", "Opinion"]].map(([k, l]) => `<button role="radio" aria-checked="${fbKind === k}" data-fbk="${k}">${l}</button>`).join("")}</div>
+    <textarea id="fbtext" maxlength="2000" rows="5" placeholder="${fbKind === "bug" ? "What happened, and where in the app?" : "What's on your mind?"}"></textarea>
+    <button class="esave" id="fbsend">Send</button><p class="muted fbnote">Sends your message with the app version and phone type${AU ? " and your @username" : ""}.</p></div></div>`;
+  np.innerHTML = paint(); document.body.appendChild(np); const close = () => { np.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" }); setTimeout(() => np.remove(), 190); };
+  np.addEventListener("click", async e => { const t = e.target; if (t === np || t.closest("#fbx")) return close();
+    const k = t.closest("[data-fbk]"); if (k) { const txt = $("fbtext").value; fbKind = k.dataset.fbk; np.innerHTML = paint(); $("fbtext").value = txt; return; }
+    const sb = t.closest("#fbsend"); if (!sb || sb.disabled) return; const msg = $("fbtext").value.trim(); if (!msg) { $("fbtext").focus(); return toast("Write a few words first"); }
+    sb.disabled = true; sb.textContent = "Sending…";
+    try { await sbf("/rest/v1/feedback", { method: "POST", auth: !!AU, prefer: "return=minimal", body: { kind: fbKind, message: msg.slice(0, 2000), username: S.profile?.username ?? null, build: BUILD, app: DEMO ? "demo" : "main", device: navigator.userAgent.slice(0, 300) } }); np.querySelector(".fbbody").innerHTML = `<div class="nempty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><b>Thanks!</b><span>Your feedback was sent.</span></div>`; setTimeout(close, 1600);
+    } catch { sb.disabled = false; sb.textContent = "Send"; toast("Couldn't send. Check your connection and try again"); } });
+  addEventListener("keydown", function esc(e) { if (e.key === "Escape") { close(); removeEventListener("keydown", esc); } }); };
+const FB = { list: null, at: 0 };
+const fbLoad = async () => { if (!AU || AU.uid !== FB_ADMIN || Date.now() - FB.at < 120000) return; FB.at = Date.now();
+  try { FB.list = await sbf("/rest/v1/feedback?select=id,created_at,kind,message,username,build,app&order=id.desc&limit=40"); pbPaint(); } catch {} };
+const fbNew = () => (FB.list ?? []).filter(f => f.id > (NS.fb ?? 0));
+const fbSection = () => { if (!FB.list?.length) return ""; const n = fbNew().length;
+  return `<h3 class="nh">Feedback${n ? ` <i>${n} new</i>` : ""}</h3>${FB.list.slice(0, 20).map(f => `<div class="nrow fbrow${f.id > (NS.fb ?? 0) ? " nw" : ""}"><span class="fbk fbk-${esc(f.kind)}">${f.kind === "bug" ? "Glitch" : f.kind === "idea" ? "Idea" : "Opinion"}</span><span class="ntx"><b class="fbmsg">${esc(f.message)}</b><small>${f.username ? "@" + esc(f.username) + " · " : ""}${esc(f.app)} ${esc(f.build)} · ${esc(new Date(f.created_at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }))}</small></span></div>`).join("")}`; };
 /* Build 254: notifications on the profile: new followers and new releases, with a count in the theme color; opens as a popup you can swipe away */
 const NS = (() => { try { return JSON.parse(localStorage.getItem("thatgood-notif") || "{}"); } catch { return {}; } })(); NS.fol ??= {};
 const saveNS = () => { try { localStorage.setItem("thatgood-notif", JSON.stringify(NS)); } catch {} };
 const notifFol = () => AU && PPL.followers ? [...PPL.followers].filter(id => !NS.fol[id] && PPL.prof[id]?.username) : [];
 const notifRel = () => { try { return feedItems().filter(isNew); } catch { return []; } };
-const notifN = () => notifFol().length + notifRel().length;
+const notifN = () => notifFol().length + notifRel().length + fbNew().length;
 const pbPaint = () => { const b = $("pbadge"); if (!b) return; const n = notifN(); b.hidden = !n; b.textContent = n > 99 ? "99+" : n; const np = document.getElementById("npop"); if (np && !np.dataset.busy) np.querySelector(".nbody").innerHTML = notifBody(); };
-let notifT = 0; const notifLoad = () => { if (!AU || Date.now() - notifT < 120000) return; notifT = Date.now(); pplLoad().then(pbPaint, () => {}); };
+let notifT = 0; const notifLoad = () => { fbLoad(); if (!AU || Date.now() - notifT < 120000) return; notifT = Date.now(); pplLoad().then(pbPaint, () => {}); };
 const notifBody = () => { const f = notifFol(), r = notifRel(), seenF = AU && PPL.followers ? [...PPL.followers].filter(id => NS.fol[id] && PPL.prof[id]?.username).sort((a, b) => NS.fol[b] - NS.fol[a]).slice(0, 3) : [];
   const fRow = (id, nw) => { const p = PPL.prof[id]; return `<div class="nrow${nw ? " nw" : ""}"><button class="nmain" data-nuser="${esc(p.username)}">${pplAv(p)}<span class="ntx"><b>${esc(p.name || p.username)}</b><small>@${esc(p.username)} followed you</small></span></button>${pplBtn(id).replace("Follow<", "Follow back<")}</div>`; };
   const rRow = x => `<button class="nrow nw nrel" data-nalb="${x.a.i}">${x.a.art ? `<img src="${esc(src(x.a))}" alt="" loading="lazy">` : `<span class="cv none">${esc(x.a.title)}</span>`}<span class="ntx"><b>${esc(x.a.title)}</b><small>New ${esc(String(x.kind).toLowerCase())} · ${esc(x.a.artist)} · ${esc(sayDate(x.date))}</small></span></button>`;
-  if (!f.length && !r.length && !seenF.length) return `<div class="nempty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b>You're all caught up</b><span>New followers and new releases from artists you follow show up here.</span></div>`;
-  return (f.length || seenF.length ? `<h3 class="nh">Followers${f.length ? ` <i>${f.length} new</i>` : ""}</h3>${f.map(id => fRow(id, true)).join("")}${seenF.map(id => fRow(id, false)).join("")}` : "")
+  if (!f.length && !r.length && !seenF.length && !FB.list?.length) return `<div class="nempty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b>You're all caught up</b><span>New followers and new releases from artists you follow show up here.</span></div>`;
+  return fbSection() + (f.length || seenF.length ? `<h3 class="nh">Followers${f.length ? ` <i>${f.length} new</i>` : ""}</h3>${f.map(id => fRow(id, true)).join("")}${seenF.map(id => fRow(id, false)).join("")}` : "")
     + (r.length ? `<h3 class="nh">New releases <i>${r.length}</i></h3>${r.slice(0, 30).map(rRow).join("")}${r.length > 30 ? `<p class="muted" style="text-align:center;font-size:13px">and ${r.length - 30} more in the New tab</p>` : ""}` : ""); };
-const notifClose = () => { const np = document.getElementById("npop"); if (!np || np.dataset.closing) return; np.dataset.closing = 1; for (const id of notifFol()) NS.fol[id] = Date.now(); saveNS();
+const notifClose = () => { const np = document.getElementById("npop"); if (!np || np.dataset.closing) return; np.dataset.closing = 1; for (const id of notifFol()) NS.fol[id] = Date.now(); if (FB.list?.length) NS.fb = Math.max(NS.fb ?? 0, ...FB.list.map(f => f.id)); saveNS();
   const c = np.querySelector(".ncard"); c.animate?.([{ transform: getComputedStyle(c).transform === "none" ? "none" : getComputedStyle(c).transform, opacity: 1 }, { transform: `translateY(${np._dy > 0 ? 120 : 40}px) scale(.96)`, opacity: 0 }], { duration: 220, easing: "ease-in", fill: "forwards" });
   np.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: "forwards" }); setTimeout(() => { np.remove(); pbPaint(); }, 230); };
-const notifOpen = () => { if (document.getElementById("npop")) return; notifT = 0; notifLoad(); tick();
+const notifOpen = () => { if (document.getElementById("npop")) return; notifT = 0; FB.at = 0; notifLoad(); tick();
   const np = document.createElement("div"); np.id = "npop"; np.className = "npop"; const any = notifN();
   np.innerHTML = `<div class="ncard" role="dialog" aria-label="Notifications"><div class="ngrab"></div><div class="nhd"><b>Notifications</b><span class="spacer"></span>${notifRel().length ? `<button class="nclear" id="nclearall">Mark all read</button>` : ""}<button class="nx" id="nx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="nbody">${notifBody()}</div></div>`;
   document.body.appendChild(np);
@@ -3980,6 +4013,7 @@ $("view").addEventListener("click", e => {
   if (el.id === "acuname") return unSave();
   if (el.dataset.t5add != null) { e.preventDefault(); t5Edit = false; t5Shown = false; return openView("rated"); }
   if (el.id === "pscancel") return psExit();
+  if (el.id === "fbopen") return fbOpen();
   if (el.id === "nbell") return notifOpen();
   if (el.id === "pplopen") return openView("people");
   if (el.dataset.pexp) { PEXP[el.dataset.pexp] = !PEXP[el.dataset.pexp]; const b = $("ppllists"); if (b) b.innerHTML = pplLists(); return; }
