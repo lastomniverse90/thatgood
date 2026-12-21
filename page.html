@@ -1578,6 +1578,41 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 #sheet:not(.full) #libout{display:none}
 #sheet.full #libout2{display:none}
 #libout2{margin:16px auto 8px}
+
+/* Build 224: Why this pick */
+.whyb{display:inline-grid;place-items:center;width:22px;height:22px;margin:-3px 0 -5px 6px;padding:0;border:0;border-radius:50%;background:none;color:var(--acc);vertical-align:middle;cursor:pointer}
+.whyb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.whypop{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:20px 16px;background:#000000a6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:t5in .25s ease both}
+.whypop.out{opacity:0;transition:opacity .2s ease}
+.whycard{width:100%;max-width:430px;max-height:86vh;overflow:auto;background:var(--bg);border-radius:26px;padding:18px 18px 12px;outline:1px solid var(--line);outline-offset:-1px;box-shadow:0 30px 60px -20px #000;transition:transform .3s cubic-bezier(.2,.9,.3,1);animation:whyUp .34s cubic-bezier(.2,.9,.3,1.1) both;touch-action:pan-x}
+@keyframes whyUp{from{transform:translateY(24px) scale(.97);opacity:0}}
+.whyh{display:flex;align-items:center;gap:12px}
+.whyh img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none}
+.whyh div{flex:1;min-width:0;display:grid;gap:2px}
+.whyh b{font-size:17px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.whyh span{font-size:13px;color:var(--soft)}
+.whyx{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:0;background:none;outline:1px solid var(--line);outline-offset:-1px;color:var(--ink);cursor:pointer}
+.whyx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.whyt{margin:12px 0 14px;font-size:13px;line-height:1.4;color:var(--dim)}
+.whyl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.whyl li{display:flex;align-items:center;gap:10px;padding:11px 10px 11px 14px;border-radius:16px;outline:1px solid var(--line);outline-offset:-1px}
+.whyl li.wynone{display:block;color:var(--dim);font-size:14px}
+.wyt{flex:1;min-width:0;display:grid;gap:3px}
+.wyt b{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wyt span{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wybar{display:block;height:4px;margin-top:4px;border-radius:9px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.wybar em{display:block;height:100%;border-radius:9px;background:var(--acc)}
+.wyv{flex:none;display:flex;gap:6px}
+.rvb{position:relative;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:none;outline:1px solid var(--line);outline-offset:-1px;color:var(--dim);cursor:pointer;transition:color .2s,background .2s,outline-color .2s}
+.rvb.dbl{width:42px;border-radius:999px}
+.rvb svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.rvb svg.up{transform:rotate(180deg)}
+.rvb.dbl svg{position:absolute;left:8px;top:9px}.rvb.dbl svg.b2{left:18px;top:8px}
+.rvb.on{color:var(--acc);outline-color:color-mix(in srgb,var(--acc) 60%,transparent);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.rvb[data-rv="-1"].on{color:#ff7a7a;outline-color:#ff7a7a99;background:#ff6b6b1f}
+.rvb.on svg{fill:currentColor;fill-opacity:.25}
+.wyt span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3}
+.rvb{width:31px;height:31px}.rvb.dbl{width:39px}.rvb.dbl svg{left:7px;top:8px}.rvb.dbl svg.b2{left:16px;top:7px}.wyv{gap:5px}
 </style>
 </head>
 <body>
@@ -1601,7 +1636,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 223;
+const BUILD = 224;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1695,6 +1730,8 @@ const featOf = a => a._f ??= [...new Set([a.genre, ...String(a.sound || "").spli
 const decOf = a => a.year ? Math.floor(+a.year / 10) : -1;
 const dayTs = ts => typeof ts === "number" ? dayOf(new Date(ts)) : -Infinity;
 // the last 3 weeks count far more than anything older (about 3x for this week, easing to nearly 2x at three weeks); older ratings still shape the base
+const RVS = { "-1": -1.5, 1: 1, 2: 2.2 }, RVM = { "-1": .4, 1: 1.3, 2: 1.7 }, RVQ = { "-1": .3, 1: 1.6, 2: 2.4 };
+const qMul = d => { const r = S.rv?.["q:"]; return r && r.d < d ? RVQ[r.v] : 1; };
 const recW = age => age <= 21 ? 3 - 1.2 * Math.max(0, age - 1) / 20 : 1;
 const tasteOf = before => { const t = { g: {}, w: {}, fam: {}, ar: {}, dec: {}, n: 0, recent: 0, soft: 0, mass: 0, rated: new Set() }, sig = [];
   const nope = S.nope ?? {}, rs = Object.entries(S.albums).filter(([k, v]) => BYK.has(k) && v.stars && v.on < before && !nope[k]), mean = rs.length >= 3 ? rs.reduce((x, [, v]) => x + v.stars, 0) / rs.length : 3;
@@ -1704,11 +1741,15 @@ const tasteOf = before => { const t = { g: {}, w: {}, fam: {}, ar: {}, dec: {}, 
     let w = 0; if (v.saved && dayTs(v.saved) < before) w += .6; if (v.later && (v.later === true || dayTs(v.later) < before)) w += .4; if (v.logged && dayTs(v.logged) < before) w += .3; if (w) { t.soft++; const ts = Math.max(v.saved ?? 0, v.later === true ? 0 : v.later ?? 0, v.logged ?? 0); sig.push([a, w * (ts ? recW(before - dayTs(ts)) : 1), ts ? before - dayTs(ts) : 999, v.later ? "later" : v.logged ? "logged" : "saved"]); } }
   for (const [k, n] of Object.entries(S.nope ?? {})) { const day = dayTs(n.at); if (day >= before) continue;
     const a = BYK.get(k) ?? { artist: n.artist, genre: n.genre, sound: n.sound, year: n.year, fam: n.fam ?? -1 }; sig.push([a, -.5 * recW(before - day), before - day, "nope"]); }
+  for (const x of sig) { const r = S.rv?.["s:" + x[0].k]; if (r && r.d < before) x[1] *= RVM[r.v]; }
   for (const [a, w] of sig) { const gs = featOf(a), k = 1 / Math.sqrt(gs.length || 1); t.mass += Math.abs(w);
     gs.forEach((g, i) => t.g[g] = (t.g[g] ?? 0) + w * k * (i ? 1 : 1.6)); const ws = a.words ?? [], kw = 1 / Math.sqrt(ws.length || 1); for (const x of ws) t.w[x] = (t.w[x] ?? 0) + w * kw; t.fam[a.fam] = (t.fam[a.fam] ?? 0) + w; t.ar[a.artist] = (t.ar[a.artist] ?? 0) + w; const d = decOf(a); t.dec[d] = (t.dec[d] ?? 0) + w; }
   // your own nudges from the taste tracker: a few small steps either way, or removed outright
   const adj = S.tadj; if (adj) { const mx = o => Math.max(.001, ...Object.values(o).map(Math.abs)), gm = mx(t.g), am = mx(t.ar);
     for (const [k, v] of Object.entries(adj)) { const art = k[0] === "a", o = art ? t.ar : t.g, n = k.slice(2); if (v === "x") o[n] = 0; else o[n] = (o[n] ?? 0) + v * .15 * (art ? am : gm); } }
+  // Build 224: your votes on "why this pick" reasons, counted from the day after you vote
+  const rv = S.rv; if (rv) { const mx = o => Math.max(.001, ...Object.values(o).map(Math.abs)), M = { g: [t.g, mx(t.g)], a: [t.ar, mx(t.ar)], w: [t.w, mx(t.w)], d: [t.dec, mx(t.dec)], f: [t.fam, mx(t.fam)] };
+    for (const [k, r] of Object.entries(rv)) { const m = M[k[0]]; if (!m || !(r.d < before)) continue; const n = k.slice(2); m[0][n] = (m[0][n] ?? 0) + RVS[r.v] * .15 * m[1]; } }
   t.sig = sig; return t; };
 // how well an album fits your taste (0 = no signal either way)
 const weightOf = (t, a) => { if (!t.mass) return 0; const gs = featOf(a), k = 1 / Math.sqrt(gs.length || 1);
@@ -1755,7 +1796,7 @@ const rankOn = (d, gk = null) => { const key = d + "|" + gk + "|" + Object.keys(
   const t = tasteOf(d), ok = a => { const v = before(mine(a), d); return a.art && !v.stars && !v.logged && !mine(a).classic && !S.nope?.[a.k] && (!gk || (gk.startsWith("n:") ? featOf(a).includes(gk.slice(2)) : broadOf(a).includes(gk))); };
   let list;
   if (t.mass) { // your taste decides; AOTY score only breaks near-ties
-    list = A.filter(ok).map(a => ({ a, w: weightOf(t, a) + .04 * (a.q - 80) / 10 })).sort((x, y) => y.w - x.w).map(x => x.a);
+    list = A.filter(ok).map(a => ({ a, w: weightOf(t, a) + .04 * qMul(d) * (a.q - 80) / 10 })).sort((x, y) => y.w - x.w).map(x => x.a);
     // keep it varied: at most 2 per artist and 8 per primary genre near the top
     const per = {}, gen = {}, top = [], rest = []; for (const a of list) { if (top.length < 60 && ((per[a.artist] ?? 0) >= 2 || (gen[a.genre] ?? 0) >= 8)) { rest.push(a); continue; } per[a.artist] = (per[a.artist] ?? 0) + 1; gen[a.genre] = (gen[a.genre] ?? 0) + 1; top.push(a); }
     list = top.concat(rest);
@@ -1813,7 +1854,7 @@ const stack3 = list => { const d = look ?? today(), liked = A.filter(a => before
     <div class="csi"><b class="cst">${esc(a.title)}</b><p class="csa">${esc(a.artist)} · ${esc(a.year)}</p>
     <div class="csm"><span class="csx"><b>${esc(a.r)}</b><small>AOTY${a.n ? ` · ${esc(a.n)} ratings` : ""}</small></span>${m.stars ? `<span class="csx"><b class="ms">${starIcons(m.stars)}</b><small>Your rating</small></span>` : ""}</div>
     <div class="chips">${[a.genre, ...String(a.sound || "").split(",").map(x => x.trim())].filter((x, j, all) => x && all.findIndex(y => y.toLowerCase() === x.toLowerCase()) === j).slice(0, 4).map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>
-    ${why ? `<p class="csw">${esc(why)}</p>` : ""}<button class="csno ${S.nope?.[a.k] ? "on" : ""}" data-nope="${a.k}" aria-pressed="${!!S.nope?.[a.k]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2M9 18.1 10 14H4.2a2 2 0 0 1-1.9-2.6l2.3-7A2 2 0 0 1 6.5 3H17v11l-3.9 7.8a1.6 1.6 0 0 1-3-1z"/></svg><span>${S.nope?.[a.k] ? "Less like this tomorrow" : "Not for me"}</span></button></div></article>`; }).join("")}</div>
+    ${why ? `<p class="csw">${esc(why)}<button class="whyb" data-why="${esc(a.k)}" aria-label="Why this pick?"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></button></p>` : ""}<button class="csno ${S.nope?.[a.k] ? "on" : ""}" data-nope="${a.k}" aria-pressed="${!!S.nope?.[a.k]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2M9 18.1 10 14H4.2a2 2 0 0 1-1.9-2.6l2.3-7A2 2 0 0 1 6.5 3H17v11l-3.9 7.8a1.6 1.6 0 0 1-3-1z"/></svg><span>${S.nope?.[a.k] ? "Less like this tomorrow" : "Not for me"}</span></button></div></article>`; }).join("")}</div>
   <div class="cdots" aria-hidden="true" title="Hold and slide">${list.slice(0, 3).map((_, i) => `<i class="${MEDAL[i]} ${i ? "" : "on"}"></i>`).join("")}</div>
   <p class="chint">Swipe through your Big 3</p>`; };
 const carSync = c => { const cs = [...c.children], mid = c.scrollLeft + c.clientWidth / 2; let n = 0, best = 1e9; cs.forEach((el, i) => { const dd = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (dd < best) { best = dd; n = i; } });
@@ -2418,7 +2459,7 @@ const restoreBackup = async () => { const j = bkPending; bkPending = null; if (!
 // ---------- XP and ranks ----------
 // Worked out from what's in your crate, so it survives backups and restores, and taking something back takes its XP back too.
 // Daily limits keep it about steady digging over time, not one big binge.
-const XPV = { rate: 350, review: 500, later: 50, listened: 50, follow: 100, day: 250, away: 250 };
+const XPV = { vote: 25, rate: 350, review: 500, later: 50, listened: 50, follow: 100, day: 250, away: 250 };
 XPV.rateMax = Math.round(XPV.rate / 3); XPV.reviewMax = Math.round(XPV.review / 3);
 const TIERS = [["Bronze", "I", 0], ["Bronze", "II", 2500], ["Bronze", "III", 5500], ["Silver", "I", 10000], ["Silver", "II", 15000], ["Silver", "III", 22000], ["Gold", "I", 55000], ["Gold", "II", 95000], ["Gold", "III", 155000], ["Platinum", "I", 245000], ["Platinum", "II", 380000], ["Platinum", "III", 600000], ["Ultra", "", 1000000]];
 const TIER_TIME = { Bronze: "Day one", Silver: "About a week", Gold: "About a month", Platinum: "Several months", Ultra: "A year or more" };
@@ -2595,7 +2636,8 @@ let actMonth = null;   // [year, month] shown
 // A day from the This month list opens on its own page: every album rated or logged that day
 let actScroll = null;
 /* Build 178: a day's summary, XP first (same rules as xpOf, counted for one day) */
-const dayXp = on => { const c = { rate: 0, rev: 0, later: 0, log: 0, fol: 0 }, x = { rate: 0, rev: 0, later: 0, log: 0, fol: 0, day: 0 };
+const dayXp = on => { const c = { rate: 0, rev: 0, later: 0, log: 0, fol: 0, vote: 0 }, x = { rate: 0, rev: 0, later: 0, log: 0, fol: 0, day: 0, vote: 0 };
+  for (const r of Object.values(S.rv ?? {})) if (r.d === on && ++c.vote <= 10) x.vote += XPV.vote;
   for (const v of Object.values(S.albums ?? {})) {
     if (v.stars && v.on === on) { const n = ++c.rate; x.rate += n <= 5 ? XPV.rate : XPV.rateMax; }
     if ((v.review ?? "").trim().length >= 20 && (v.reviewed ? dayTs(v.reviewed) : v.on ?? -1) === on) { const n = ++c.rev; x.rev += n <= 3 ? XPV.review : XPV.reviewMax; }
@@ -3150,7 +3192,7 @@ const frameOf = (a, html) => { const c = frameCls(a); if (!c) return html; const
 const topBadge = (html, a) => { const i = S.top.indexOf(a.k); if (i < 0) return html; const at = html.lastIndexOf("</div>");
   return html.slice(0, at) + `<span class="t5b${i ? "" : " g"}" role="img" aria-label="Number ${i + 1} in your Top 5"><i>Top 5</i><em></em><span class="t5n"><small>No.</small><b>${i + 1}</b></span></span>` + html.slice(at); };
 const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queueMicrotask(() => loadTracks(a));
-  return `<div class="grab" id="grab" role="button" tabindex="0" aria-label="${$("sheet").classList.contains("full") ? "Shrink to half page" : "Expand to full page"}"></div><button class="upcue" id="upcue" aria-label="Open the full page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><span class="swipehint">Swipe up for the full page</span><div class="sh">${topBadge(frameOf(a, cover(a, frameCls(a), true)), a)}<div class="shx"><p class="ht" style="font-size:24px">${esc(a.title)}</p><button class="artistlink" id="artist" aria-label="More by ${esc(a.artist)}"><span class="av xs" data-pic="${esc(a.artist)}"></span>${esc(a.artist)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>${sheetWhy?.k === a.k ? `<p class="shwhy">${esc(sheetWhy.t)}</p>` : ""}</div></div>
+  return `<div class="grab" id="grab" role="button" tabindex="0" aria-label="${$("sheet").classList.contains("full") ? "Shrink to half page" : "Expand to full page"}"></div><button class="upcue" id="upcue" aria-label="Open the full page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><span class="swipehint">Swipe up for the full page</span><div class="sh">${topBadge(frameOf(a, cover(a, frameCls(a), true)), a)}<div class="shx"><p class="ht" style="font-size:24px">${esc(a.title)}</p><button class="artistlink" id="artist" aria-label="More by ${esc(a.artist)}"><span class="av xs" data-pic="${esc(a.artist)}"></span>${esc(a.artist)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>${sheetWhy?.k === a.k ? `<p class="shwhy">${esc(sheetWhy.t)}<button class="whyb" data-why="${esc(a.k)}" aria-label="Why this pick?"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></button></p>` : ""}</div></div>
   <div class="stars" id="rate" role="slider" tabindex="0" aria-label="Your rating" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${m.stars ?? 0}" aria-valuetext="${m.stars ? m.stars + " stars" : "Not rated"}">${starsRow(m.stars ?? 0)}</div>
   <p class="muted" id="ratehint">${m.stars ? starIcons(m.stars) + " · " + m.stars + (m.stars === 1 ? " star" : " stars") : "Tap or slide · this will affect your taste profile"}</p>
   <div class="llrow"><button class="ll ${m.later ? "on" : ""}" id="later" aria-pressed="${!!m.later}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>${m.later ? "On list" : "Listen list"}</span></button><a class="amhalf" href="${esc(a.link || "https://music.apple.com/us/search?term=" + encodeURIComponent(a.artist + " " + a.title))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>${a.off ? "Find it" : "Apple Music"}</a>${(() => { const on = S.obs?.kind === "album" && S.obs.k === a.k; return `<button class="obsb${on ? " on" : ""}" id="obsb" aria-pressed="${on}" aria-label="${on ? "Your current obsession. Tap to clear" : "Make this your current obsession"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></button>`; })()}${(() => { const n = S.top.indexOf(a.k) + 1; return `<button class="pinc${n ? " on" : ""}${swapOpen ? " swap" : ""}" id="pin" aria-pressed="${!!n}" aria-label="${n ? `Pinned to your top 5, No. ${n}. Tap to unpin` : S.top.length >= 5 ? "Swap into your top 5" : "Pin to your top 5"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>${n ? `<i>${n}</i>` : ""}</button>`; })()}<button class="obsb clsb${m.classic ? " on" : ""}" id="clsb" aria-pressed="${!!m.classic}" aria-label="${m.classic ? "Marked as a classic. Tap to unmark" : "Mark as a classic you already know"}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="5.5"/><path d="m8.6 13 -1.6 8 5-2.6 5 2.6-1.6-8"/></svg></button></div>${S.btnHelpSeen ? "" : `<button class="llhint" id="llhelp">What do these buttons do?</button>`}
@@ -3374,6 +3416,43 @@ document.addEventListener("click", e => {
     tb.classList.toggle("on", !on); tb.classList.remove("burst"); tb.setAttribute("aria-pressed", String(!on)); tb.setAttribute("aria-label", !on ? "Your current obsession. Tap to clear" : "Make this song your current obsession");
     void tb.offsetWidth; if (!on) tb.classList.add("burst"); ripple(tb, "#ff8a3d"); return; } }, true);
 const toast = s => { const t = $("toast"); t.textContent = s; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 1800); };
+
+
+// ---------- Build 224: Why this pick ----------
+// Breaks an album's score into the parts that built it, strongest first, and lets you vote on each one
+const reasonsOf = (a, d = today()) => { const t = tasteOf(d), out = [], fa = featOf(a); if (!t.mass) return out;
+  const rated = Object.entries(S.albums).map(([k, v]) => [BYK.get(k), v]).filter(([b, v]) => b && v.stars && b !== a);
+  const cnt = f => { const r = rated.filter(([b]) => f(b)); return r.length ? `You rated ${r.length} like this · ★${(r.reduce((x, [, v]) => x + v.stars, 0) / r.length).toFixed(1)} avg` : "From albums you saved or listed"; };
+  for (const f of fa) { const c = (t.g[f] ?? 0) * featW(a, f) / t.mass; if (c > 0) out.push({ k: "g:" + f, c, l: titleCase(f), s: cnt(b => featOf(b).includes(f)) }); }
+  const ws = a.words ?? [], kw = 1 / Math.sqrt(ws.length || 1); for (const w of ws) { const c = .35 * (t.w[w] ?? 0) * kw / t.mass; if (c > 0) out.push({ k: "w:" + w, c, l: `${titleCase(w)} mood`, s: "A feel that shows up in albums you rate well" }); }
+  { const c = .8 * (t.ar[a.artist] ?? 0) / t.mass; if (c > 0) out.push({ k: "a:" + a.artist, c, l: a.artist, s: cnt(b => b.artist === a.artist).replace("like this", "of their albums") }); }
+  { const c = .55 * (t.fam[a.fam] ?? 0) / t.mass; if (c > 0 && FAM[a.fam]) out.push({ k: "f:" + a.fam, c, l: FAM[a.fam], s: "One of the sound families you lean toward" }); }
+  { const dc = decOf(a), c = .2 * (t.dec[dc] ?? 0) / t.mass; if (c > 0 && dc > 0) out.push({ k: "d:" + dc, c, l: `${dc}0s`, s: cnt(b => decOf(b) === dc).replace("like this", "from the " + dc + "0s") }); }
+  const src = (t.sig ?? []).filter(([b, , , kind]) => b.k && b !== a && kind === "rated").map(([b, w]) => ({ b, c: w * (fa.reduce((x, f) => x + featW(b, f) * featW(a, f), 0) + (b.fam === a.fam && a.fam >= 0 ? .55 : 0) + (b.artist === a.artist ? .8 : 0)) / t.mass })).filter(x => x.c > 0).sort((x, y) => y.c - x.c).slice(0, 2);
+  for (const { b, c } of src) out.push({ k: "s:" + b.k, c: c * .6, l: `Similar to ${b.title}`, s: `${b.artist} · you rated it ${starsTxt(mine(b).stars)}` });
+  if (a.q >= 80) out.push({ k: "q:", c: .04 * (a.q - 80) / 10 * 1.5, l: "Critics and fans love it", s: a.r ? `AOTY users rate it ${a.r}` : "Rated highly across the board" });
+  return out.sort((x, y) => y.c - x.c).slice(0, 6); };
+const TH = `<path d="M17 14V2M9 18.1 10 14H4.2a2 2 0 0 1-1.9-2.6l2.3-7A2 2 0 0 1 6.5 3H17v11l-3.9 7.8a1.6 1.6 0 0 1-3-1z"/>`;
+const RVB = [[-1, "Not a good reason", `<svg viewBox="0 0 24 24">${TH}</svg>`], [1, "Good reason", `<svg class="up" viewBox="0 0 24 24">${TH}</svg>`], [2, "Great reason, use it more", `<svg class="up" viewBox="0 0 24 24">${TH}</svg><svg class="up b2" viewBox="0 0 24 24">${TH}</svg>`]];
+const whyRows = a => { const rs = reasonsOf(a), mx = Math.max(...rs.map(r => r.c), .0001);
+  return rs.length ? rs.map(r => { const v = S.rv?.[r.k]?.v; return `<li><div class="wyt"><b>${esc(r.l)}</b><span>${esc(r.s)}</span><i class="wybar"><em style="width:${Math.max(8, Math.round(r.c / mx * 100))}%"></em></i></div><div class="wyv" data-rk="${esc(r.k)}">${RVB.map(([n, l, ic]) => `<button class="rvb${n === 2 ? " dbl" : ""}${v === n ? " on" : ""}" data-rv="${n}" aria-pressed="${v === n}" aria-label="${l}">${ic}</button>`).join("")}</div></li>`; }).join("")
+    : `<li class="wynone">Rate a few albums and the reasons behind each pick show up here.</li>`; };
+const whyOpen = a => { whyClose(true); const el = document.createElement("div"); el.className = "whypop"; el.id = "whypop";
+  el.innerHTML = `<div class="whycard" role="dialog" aria-modal="true" aria-label="Why this pick"><div class="whyh">${a.art ? `<img src="${esc(src(a))}" alt="">` : ""}<div><b>Why ${esc(a.title)}</b><span>${esc(a.artist)}</span></div><button class="whyx" id="whyx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <p class="whyt">What pushed this album up your list, strongest first. Vote on each reason and Rekko leans on it more or less, starting tomorrow.</p><ul class="whyl" data-wk="${esc(a.k)}">${whyRows(a)}</ul></div>`;
+  document.body.append(el); tick(); };
+const whyClose = now => { const el = $("whypop"); if (!el) return; if (now || still.matches) return el.remove(); el.classList.add("out"); setTimeout(() => el.remove(), 220); };
+document.addEventListener("click", e => { const wb = e.target.closest?.(".whyb"); if (wb) { e.preventDefault(); e.stopPropagation(); const a = BYK.get(wb.dataset.why); if (a) whyOpen(a); return; }
+  const pop = e.target.closest?.("#whypop"); if (!pop) return; e.stopPropagation();
+  if (e.target === pop || e.target.closest("#whyx")) return whyClose();
+  const b = e.target.closest(".rvb"); if (!b) return; const k = b.parentElement.dataset.rk, n = +b.dataset.rv; S.rv ??= {};
+  if (S.rv[k]?.v === n) delete S.rv[k]; else S.rv[k] = { v: n, d: today(), at: Date.now() };
+  b.parentElement.querySelectorAll(".rvb").forEach(x => { const on = S.rv[k]?.v === +x.dataset.rv; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+  if (S.rv[k]) ripple(b, n < 0 ? "#ff6b6b" : "var(--acc)"); tick(); saveMeta(); }, true);
+{ let wy = null; document.addEventListener("pointerdown", e => { const c = e.target.closest?.(".whycard"); if (c && !e.target.closest(".rvb,#whyx")) wy = { c, y: e.clientY, t: Date.now() }; });
+  document.addEventListener("pointermove", e => { if (!wy) return; const dy = Math.max(0, e.clientY - wy.y); wy.dy = dy; wy.c.style.transition = "none"; wy.c.style.transform = `translateY(${dy}px)`; });
+  const end = () => { if (!wy) return; const { c, dy = 0, t } = wy; wy = null; c.style.transition = ""; if (dy > 110 || (dy > 40 && Date.now() - t < 250)) { c.style.transform = "translateY(120%)"; whyClose(); } else c.style.transform = ""; };
+  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end); }
 
 // ---------- routing and taps ----------
 const TABS = { home, "for-you": forYou, new: newTab, search, activity: actTab, profile };

@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 224 · Dec 21, 2026
+- Why this pick panel with reason votes that tune recommendations
+
 ## Build 223 · Dec 21, 2026
 - Song flame toggles in place with a pop
 
