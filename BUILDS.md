@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 187 · Dec 21, 2026
+- Big 3 skips albums already on the listen list
+
 ## Build 186 · Dec 21, 2026
 - More albums in Search genres and recommendations from the new datasets, AOTY + RYM badges
 
