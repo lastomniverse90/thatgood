@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 271 · Dec 21, 2026
+- Drop My Artists subtext
+
 ## Build 270 · Dec 21, 2026
 - Drop subtext on My Albums, My Songs, Added not rated
 
