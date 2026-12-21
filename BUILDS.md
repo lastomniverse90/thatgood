@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 172 · Dec 21, 2026
+- Genre lists: score only on rated albums; one-line toasts
+
 ## Build 171 · Dec 20, 2026
 - Search tab: tap in a genre goes home first, tap again for the keyboard
 

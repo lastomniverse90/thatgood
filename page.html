@@ -376,7 +376,7 @@ html.locked,html.locked body{overscroll-behavior:none}
 .ring{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 999px #000000b3;outline:2px solid #ffffffb3;outline-offset:-1px;pointer-events:none}
 .zoomrow{display:flex;align-items:center;gap:12px;max-width:320px;margin:16px auto 0;color:var(--soft);font-size:22px}
 .zoomrow input{flex:1;accent-color:var(--acc);min-height:44px}
-.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--glass);color:var(--ink);backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-hi),0 10px 30px -8px #0000008c;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;z-index:20;transition:opacity .2s}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--glass);color:var(--ink);backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-hi),0 10px 30px -8px #0000008c;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;z-index:20;transition:opacity .2s;width:max-content;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25;text-align:center;box-sizing:border-box}
 .toast[hidden]{display:block;opacity:0;pointer-events:none}
 .confirm{display:flex;gap:10px;margin-top:12px}
 /* top 5 */
@@ -1383,7 +1383,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 171;
+const BUILD = 172;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1964,7 +1964,7 @@ const results = () => { const s = q.trim().toLowerCase();
   const list = [...fresh, ...A.filter(a => (!G || inSG(a, G.k)) && (!sSub || featOf(a).includes(sSub)) && (!s || hay(a).includes(s)))].sort(G ? sgCmp[sgSort] : (a, b) => b.r - a.r);
   const genres = G && !sSub ? G.subs.slice(0, 8).map(x => titleCase(x[0])) : [];
   return `${G ? `<div class="sghead sgpage" style="--c1:${sgTint(gl.indexOf(G))}"><button class="sgback" data-sgback="1" aria-label="Back to all genres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${sSub || (sAll && G.subs.length) ? esc(G.l) : "All genres"}</button></div>` : ""}<h2>${G ? esc(sSub ? titleCase(sSub) : sAll ? "All " + G.l : G.l) : q.trim().length >= 2 ? "In your crate" : "Results"} <small>${list.length} albums</small>${G && list.length > 1 ? `<label class="fysel sgsel"><select id="sgsel" aria-label="Sort albums">${SG_SORTS.map(([v, l]) => `<option value="${v}"${sgSort === v ? " selected" : ""}>${l}</option>`).join("")}</select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>` : ""}</h2>
-  ${list.length ? `<div class="grid">${list.slice(0, sLim).map(a => tile(a, isFresh(a) ? "New · " + new Date(a.date + "T12:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : a.x ? String(a.year || "") : G && (sgSort === "new" || sgSort === "old") ? a.year + " · AOTY " + a.r : G && sgSort === "pop" ? (a.n || 0) + " ratings" : "AOTY " + a.r)).join("")}</div>${list.length > sLim ? `<button class="btn wide" id="smore" style="width:100%;margin-top:18px">Show more · ${list.length - sLim} left</button>` : ""}` : `<div class="empty">Nothing in the crate matches “${esc(q)}”.</div>`}<div id="sart">${!G ? sartHtml() : ""}</div>`; };
+  ${list.length ? `<div class="grid">${list.slice(0, sLim).map(a => tile(a, !a.r ? "" : G && (sgSort === "new" || sgSort === "old") ? a.year + " · AOTY " + a.r : G && sgSort === "pop" ? (a.n || 0) + " ratings" : "AOTY " + a.r)).join("")}</div>${list.length > sLim ? `<button class="btn wide" id="smore" style="width:100%;margin-top:18px">Show more · ${list.length - sLim} left</button>` : ""}` : `<div class="empty">Nothing in the crate matches “${esc(q)}”.</div>`}<div id="sart">${!G ? sartHtml() : ""}</div>`; };
 
 // ---------- Profile ----------
 const PVIEWS = ["albums", "artists", "unrated", "listen", "songs"];
