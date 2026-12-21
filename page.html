@@ -1079,7 +1079,7 @@ h1.wordmark span{background:linear-gradient(180deg,#ffffff 0%,#e9ebee 38%,#a9aeb
 .fyupd svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
 .fam.gold{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 10%,var(--card))}
 .fam.gold[aria-pressed=true]{background:linear-gradient(135deg,#f6dc8a,var(--gold) 55%,#b98a2e);color:#1a1205;border-color:transparent;box-shadow:0 6px 18px -10px var(--gold)}
-.aoty{position:absolute;top:6px;right:6px;z-index:2;display:inline-flex;align-items:baseline;gap:3px;padding:3px 7px;border-radius:999px;background:#000000c4;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--gold);font-size:12px;font-weight:800;letter-spacing:-.01em;box-shadow:0 0 0 1px #e9c46a55}.aoty i{font-style:normal;font-size:8px;font-weight:700;letter-spacing:.08em;color:#ffffffa8}.aoty i.ry{margin-left:4px}.aoty b.ry{font-weight:inherit;color:#7cc0ff}.aoty.two i.ry{padding-left:6px;border-left:1px solid #ffffff2e}
+.aoty{position:absolute;top:6px;right:6px;z-index:2;display:inline-flex;align-items:baseline;gap:3px;padding:3px 7px;border-radius:999px;background:#000000c4;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--gold);font-size:12px;font-weight:800;letter-spacing:-.01em;box-shadow:0 0 0 1px #e9c46a55}.aoty i{font-style:normal;font-size:8px;font-weight:700;letter-spacing:.08em;color:#ffffffa8}.bdgs{position:absolute;top:6px;right:6px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:3px;pointer-events:none}.bdgs .aoty{position:static}.aoty.rym{color:#7cc0ff;box-shadow:0 0 0 1px #7cc0ff55}
 
 .fytabs .fam,.nichetabs .fam{min-height:32px;padding:0 13px;font-size:13.5px}.fam{transition:background-color .3s var(--ease),color .3s ease,border-color .3s ease,box-shadow .3s ease}
 .fytabs{gap:6px}
@@ -1446,7 +1446,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 187;
+const BUILD = 188;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1567,7 +1567,8 @@ const starsTxt = n => n ? "★".repeat(Math.floor(n)) + (n % 1 ? "½" : "") : ""
 const row = (a, extra = "") => `<button class="row" data-a="${a.i}">${cover(a)}<div><p class="rt">${esc(a.title)}</p><p class="ra">${esc(a.artist)} · ${esc(a.year)}</p>${extra}</div><div class="rs">${a.x ? (mine(a).stars ? starIcons(mine(a).stars) : `<small>${esc(a.kind)}</small>`) : `${esc(a.r)}<small>AOTY</small>`}</div></button>`;
 // the AOTY score sits on the cover as a badge, as on For You; albums without one show none
 /* Build 186: AOTY and RYM badges together on covers, whichever the album has */
-const aotyB = a => { const ry = a.ry || (a.x ? rtOf(a)?.y : 0); return a.r || ry ? `<span class="aoty${a.r && ry ? " two" : ""}">${a.r ? `<i>AOTY</i>${esc(a.r)}` : ""}${ry ? `<i class="ry">RYM</i><b class="ry">${(+ry).toFixed(1)}</b>` : ""}</span>` : ""; };
+const aotyB = a => { const ry = a.ry || (a.x ? rtOf(a)?.y : 0); if (!a.r && !ry) return ""; // Build 188: RYM sits under AOTY
+  return `<span class="bdgs">${a.r ? `<span class="aoty"><i>AOTY</i>${esc(a.r)}</span>` : ""}${ry ? `<span class="aoty rym"><i>RYM</i>${(+ry).toFixed(1)}</span>` : ""}</span>`; };
 const tile = (a, why = "", ov = aotyB(a)) => `<button class="tile" data-a="${a.i}"><div class="cv">${a.art ? `<img src="${src(a)}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}${ov}${mine(a).stars ? `<span class="badge">${starIcons(mine(a).stars)}</span>` : ""}</div><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p>${why ? `<p class="why">${esc(why)}</p>` : ""}</button>`;
 
 // ---------- one ranking for Home's Big 3 and the For you list ----------
@@ -1957,7 +1958,7 @@ const forYou = () => { if (fyGenre === "top") fyGenre = "all"; const d = today()
   const t50 = top50On(d), inG = gk => a => broadOf(a).includes(gk);
   const pool = (isTop ? (tg ? t50.filter(inG(tg[0])) : t50).slice().sort((x, y) => (y.q || 0) - (x.q || 0)).slice(0, tg ? 50 : 10) : niche ? rankOn(d, fyGenre) : g ? t50.filter(inG(g[0])) : t50).slice(0, 50).map((a, i) => ({ a, i }));
   const nAll = Object.values(S.albums).filter(v => v.stars).length, nToday = Math.max(0, nAll - t.n), pl = n => `${n} rating${n === 1 ? "" : "s"}`;
-  const sc = a => a.r ? `<span class="aoty"><i>AOTY</i>${esc(a.r)}</span>` : "";
+  const sc = aotyB;
   const why = a => isTop ? (a.n ? `${a.n} ratings · ${a.year}` : String(a.year || "")) : t.mass ? reasonOf(a, liked) : "", n = pool.length;
   const rank = i => i < 10 ? `<span class="rk">${i + 1}</span>` : "";
   FYWHY.clear(); if (!isTop) for (const { a } of pool) { const w = why(a); if (w) FYWHY.set(a.k, w); }
@@ -2763,7 +2764,7 @@ const underOn = () => { if (UNDER || !SHSTACK.length) return UNDER; const v = SH
 const underOff = () => { UNDER?.remove(); UNDER = null; };
 // The half card and a pull-down both uncover the page this one was opened from, so show it there, softly dimmed
 const underPeek = () => { const u = underOn(); if (u) { u.classList.remove("fade"); u.style.transform = ""; u.style.setProperty("--dim", ".42"); } return u; };
-const discTile = x => { const a = x.a, m = mine(a); return `<button class="tile" data-a="${a.i}"><div class="cv"><img src="${esc(src(a))}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">${a.r ? `<span class="aoty"><i>AOTY</i>${esc(a.r)}</span>` : ""}${m.stars ? `<span class="badge">${starIcons(m.stars)}</span>` : ""}</div><p class="t">${esc(a.title)}</p><p class="a">${esc(x.date.slice(0, 4))}${x.kind === "Appears on" ? " · " + esc(a.artist) : x.a.tracks > 1 && x.kind !== "Single" ? ` · ${x.a.tracks} tracks` : ""}${x.eds ? ` · +${x.eds} edition${x.eds === 1 ? "" : "s"}` : ""}</p></button>`; };
+const discTile = x => { const a = x.a, m = mine(a); return `<button class="tile" data-a="${a.i}"><div class="cv"><img src="${esc(src(a))}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">${aotyB(a)}${m.stars ? `<span class="badge">${starIcons(m.stars)}</span>` : ""}</div><p class="t">${esc(a.title)}</p><p class="a">${esc(x.date.slice(0, 4))}${x.kind === "Appears on" ? " · " + esc(a.artist) : x.a.tracks > 1 && x.kind !== "Single" ? ` · ${x.a.tracks} tracks` : ""}${x.eds ? ` · +${x.eds} edition${x.eds === 1 ? "" : "s"}` : ""}</p></button>`; };
 const artistPage = () => { const v = artistOf, d = v.id ? DISC.get(String(v.id)) : null, name = d?.name || v.name, crate = A.filter(b => b.artist === v.name || norm(b.artist) === norm(name)).sort((x, y) => y.year - x.year);
   const on = v.id && S.follow?.[v.id], items = d?.items ?? [], newest = items.find(x => x.kind === "Album") ?? items[0], rated = [...new Set([...crate, ...items.map(x => x.a)])].filter(b => mine(b).stars);
   const avg = rated.length ? (rated.reduce((x, b) => x + mine(b).stars, 0) / rated.length).toFixed(1) : null, count = k => items.filter(x => x.kind === k).length;

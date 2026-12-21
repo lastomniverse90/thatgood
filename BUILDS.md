@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 188 · Dec 21, 2026
+- RYM badge stacked under AOTY on all covers, incl. For You and discographies
+
 ## Build 187 · Dec 21, 2026
 - Big 3 skips albums already on the listen list
 
