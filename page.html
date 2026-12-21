@@ -2161,7 +2161,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 289;
+const BUILD = 290;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3748,7 +3748,7 @@ const acClick = async id => {
     catch (e) { AC.busy = false; AC.err = /expired|invalid/i.test(e.message) ? "That code didn't work. Check it, or send a new one." : "Couldn't sign in: " + e.message; acPaint(); } return; }
   if (id === "acback") { AC.step = "email"; AC.err = ""; return acPaint(); }
   if (id === "acnow") return acPush();
-  if (id === "acout") { const b = $(id); if (!b.classList.contains("arm")) { b.dataset.l0 ??= b.textContent; b.classList.add("arm"); b.textContent = "Are you sure?"; tick?.(); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("arm"); b.textContent = b.dataset.l0; }, 4000); return; } clearTimeout(b._t); const at = AU?.at; sbf("/auth/v1/logout", { method: "POST" }).catch(() => {}); AU = null; auSave(); AC.choice = null; try { localStorage.removeItem(DIRTY); localStorage.removeItem(OBKEY); } catch {} editing = false; location.hash = "#home"; render(); return obStart(); }
+  if (id === "acout") { const b = $(id); if (!b.classList.contains("arm")) { b.dataset.l0 ??= b.textContent; b.classList.add("arm"); b.textContent = "Are you sure?"; tick?.(); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("arm"); b.textContent = b.dataset.l0; }, 4000); return; } clearTimeout(b._t); const at = AU?.at; sbf("/auth/v1/logout", { method: "POST" }).catch(() => {}); AU = null; auSave(); AC.choice = null; if (S.profile) { delete S.profile.local; delete S.profile.photo; keep(); } try { localStorage.removeItem(DIRTY); localStorage.removeItem(OBKEY); } catch {} editing = false; location.hash = "#home"; render(); return obStart(); }
   if (id === "acuse") { const r = AC.choice; AC.choice = null; return acApply(r); }
   if (id === "ackeep") { const b = $(id); if (!b.classList.contains("arm")) { b.dataset.l0 ??= b.textContent; b.classList.add("arm"); b.textContent = "Replace your account's copy? Tap again"; tick?.(); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("arm"); b.textContent = b.dataset.l0; }, 4000); return; } clearTimeout(b._t); AC.choice = null; return acPush(); } };
 /* Build 249: friends. Find people by @username or name, follow them, and see their public profile */
@@ -4638,12 +4638,17 @@ $("view").addEventListener("change", async e => { if (e.target.id === "bkfile" &
     $("cropper").hidden = false; const V = $("vp").clientWidth, min = Math.max(V / img.naturalWidth, V / img.naturalHeight);
     crop = { img, url, V, min, s: min, ox: (V - img.naturalWidth * min) / 2, oy: (V - img.naturalHeight * min) / 2, pts: new Map() }; placeCrop();
   } catch { toast("That picture could not be used"); } });
-$("vp").addEventListener("pointerdown", e => { if (!crop) return; crop.pts.set(e.pointerId, [e.clientX, e.clientY]); try { $("vp").setPointerCapture(e.pointerId); } catch {} });
-$("vp").addEventListener("pointermove", e => { if (!crop || !crop.pts.has(e.pointerId)) return; const [px, py] = crop.pts.get(e.pointerId), r = $("vp").getBoundingClientRect();
-  if (crop.pts.size === 1) { crop.ox += e.clientX - px; crop.oy += e.clientY - py; crop.pts.set(e.pointerId, [e.clientX, e.clientY]); placeCrop(); return; }
-  const [a, b] = [...crop.pts.values()], d0 = Math.hypot(a[0] - b[0], a[1] - b[1]); crop.pts.set(e.pointerId, [e.clientX, e.clientY]); const [a2, b2] = [...crop.pts.values()], d1 = Math.hypot(a2[0] - b2[0], a2[1] - b2[1]);
-  if (d0 > 0) zoomTo(crop.s * d1 / d0, (a2[0] + b2[0]) / 2 - r.left, (a2[1] + b2[1]) / 2 - r.top); });
-const lift = e => crop?.pts.delete(e.pointerId); $("vp").addEventListener("pointerup", lift); $("vp").addEventListener("pointercancel", lift);
+// Build 290: move and pinch measured from where the gesture started, so the photo stays under your fingers
+const cropG = () => { const p = [...crop.pts.values()].slice(0, 2), r = $("vp").getBoundingClientRect(); if (!p.length) { crop.g = null; return; }
+  crop.g = { n: p.length, ox: crop.ox, oy: crop.oy, s: crop.s, m: p.length > 1 ? [(p[0][0] + p[1][0]) / 2 - r.left, (p[0][1] + p[1][1]) / 2 - r.top] : [p[0][0] - r.left, p[0][1] - r.top], d: p.length > 1 ? Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) : 0 }; };
+$("vp").addEventListener("pointerdown", e => { if (!crop) return; e.preventDefault(); crop.pts.set(e.pointerId, [e.clientX, e.clientY]); try { $("vp").setPointerCapture(e.pointerId); } catch {} cropG(); });
+$("vp").addEventListener("pointermove", e => { if (!crop || !crop.pts.has(e.pointerId)) return; e.preventDefault(); crop.pts.set(e.pointerId, [e.clientX, e.clientY]);
+  const p = [...crop.pts.values()].slice(0, 2), g = crop.g; if (!g || g.n !== p.length) return cropG(); const r = $("vp").getBoundingClientRect();
+  if (p.length === 1) { crop.ox = g.ox + (p[0][0] - r.left - g.m[0]); crop.oy = g.oy + (p[0][1] - r.top - g.m[1]); return placeCrop(); }
+  const m = [(p[0][0] + p[1][0]) / 2 - r.left, (p[0][1] + p[1][1]) / 2 - r.top], d = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]); if (!g.d) return;
+  const n = Math.max(crop.min, Math.min(crop.min * 5, g.s * d / g.d)); crop.ox = m[0] - (g.m[0] - g.ox) * n / g.s; crop.oy = m[1] - (g.m[1] - g.oy) * n / g.s; crop.s = n; placeCrop(); }, { passive: false });
+const lift = e => { if (!crop) return; crop.pts.delete(e.pointerId); cropG(); }; $("vp").addEventListener("pointerup", lift); $("vp").addEventListener("pointercancel", lift);
+$("vp").addEventListener("touchstart", e => { if (crop) e.preventDefault(); }, { passive: false }); $("vp").addEventListener("touchmove", e => { if (crop) e.preventDefault(); }, { passive: false });
 $("vp").addEventListener("wheel", e => { if (!crop) return; e.preventDefault(); const r = $("vp").getBoundingClientRect(); zoomTo(crop.s * (e.deltaY < 0 ? 1.08 : 1 / 1.08), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
 $("zoom").addEventListener("input", e => crop && zoomTo(crop.min * +e.target.value));
 const closeCrop = () => { if (crop) URL.revokeObjectURL(crop.url); crop = null; $("cropper").hidden = true; };
