@@ -1469,7 +1469,7 @@ html[data-base=light] .wi-bg,html[data-base=white] .wi-bg{fill:#f5f6f8}html[data
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 203;
+const BUILD = 204;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3676,7 +3676,17 @@ for (const ev of ["gesturestart", "gesturechange"]) document.addEventListener(ev
 // the taste model changed (Build 40): rebuild today's Big 3 with it once; earlier days keep theirs
 if (S.algo !== 2) { if (S.days) delete S.days[today()]; S.algo = 2; saveMeta(); }
 try { localStorage.removeItem("thatgood-resume"); } catch {}
+/* Build 204: the screen you left (an artist page, an album, where you'd scrolled) survives a reload too: the app updating itself, or iOS closing it in the background */
+const RESK = "thatgood-resume2";
+const saveResume = () => { try { const sh = $("sheet"), k = sheetKey(); localStorage.setItem(RESK, JSON.stringify({ t: Date.now(), hash: location.hash, y: scrollY,
+  sheet: k ? { a: artistOf ? { name: artistOf.name, id: artistOf.id ?? null } : null, o: !artistOf && open ? open.k : null, full: sh.classList.contains("full"), top: sh.scrollTop } : null })); } catch {} };
+document.addEventListener("visibilitychange", () => { if (document.hidden) saveResume(); }); addEventListener("pagehide", saveResume);
+let RESUME = null; try { RESUME = JSON.parse(localStorage.getItem(RESK) || "null"); localStorage.removeItem(RESK); } catch {}
+if (RESUME && Date.now() - RESUME.t < 3 * 36e5) { if (RESUME.hash && RESUME.hash !== location.hash) history.replaceState(history.state, "", RESUME.hash); } else RESUME = null;
 render();
+if (RESUME) { const r = RESUME; requestAnimationFrame(() => { scrollTo(0, r.y || 0); const s2 = r.sheet; if (!s2) return;
+  if (s2.a?.name) openArtist({ name: s2.a.name, id: s2.a.id ?? AID[s2.a.name] ?? null, from: null, more: {} }); else if (s2.o && BYK.get(s2.o)) openSheet(BYK.get(s2.o), s2.full); else return;
+  [350, 900].forEach(t => setTimeout(() => { const sh = $("sheet"); if (!sh || $("scrim").hidden) return; if (s2.full) sh.classList.add("full"); if (s2.top) sh.scrollTop = s2.top; }, t)); }); }
 markOpen(); refreshFeed(); setTimeout(() => (window.requestIdleCallback ?? setTimeout)(warmPics), 1500); addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { markOpen(); refreshFeed(); setTimeout(cloudTick, 2500); } });
 setTimeout(cloudTick, 4000); setInterval(cloudTick, 20 * 60e3);
 }

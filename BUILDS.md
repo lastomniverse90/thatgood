@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 204 · Dec 21, 2026
+- Keep the open page across app reloads
+
 ## Build 203 · Dec 21, 2026
 - New tab redesign and theme-aware title icon
 
