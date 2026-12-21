@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 176 · Dec 21, 2026
+- Cleaner New header; floating search bar by default; no repeated count on genre pages
+
 ## Build 175 · Dec 21, 2026
 - Accent Clear notifications button; search bar no longer floats over album and artist pages
 

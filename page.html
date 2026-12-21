@@ -254,7 +254,7 @@ h2 small{font-size:14px;color:var(--dim);font-weight:500;margin-left:auto}
 label.search{position:relative}
 label.search:focus-within{z-index:31}
 html.locked label.search,html:has(#scrim:not([hidden])) label.search{z-index:auto!important}
-html.sgfloat #view>h1{display:none}
+html.sgfloat.sgin #view>h1{display:none}
 html.sgfloat label.search{position:fixed;z-index:9;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 74px);margin:0 auto;max-width:430px;border-radius:999px;padding:0 16px;
   background:color-mix(in srgb,var(--card) 84%,transparent);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff1a,0 12px 30px -12px #000c}
 html.sgfloat label.search input{min-height:44px;font-size:16px}
@@ -490,8 +490,9 @@ footer{color:var(--dim);font-size:13px;text-align:center;margin-top:36px}
 .bento .tile.big .gtag{bottom:auto;left:auto;top:40px;right:6px;font-size:11px;padding:4px 9px 4px 7px}
 .t3 .gtag{font-size:9.5px;padding:2px 6px 2px 5px;gap:4px;left:5px;bottom:5px}.gtag i{flex:none;width:7px;height:7px;border-radius:50%}
 .tile:has(.badge) .gtag{max-width:calc(100% - 96px)}
-.nhead{display:flex;align-items:center;justify-content:space-between;gap:12px}.nhead h1{flex:1;min-width:0}
-.nclr{flex:none;min-height:30px;padding:0 13px;border-radius:999px;border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;margin-top:6px}
+.nhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}.nhead h1{flex:1;min-width:0;margin:0}
+.nsub{margin:6px 0 0;font-size:14px}.nsub b{color:var(--ink);font-weight:700}
+.nclr{flex:none;align-self:center;min-height:28px;padding:0 12px;line-height:1;white-space:nowrap;border-radius:999px;border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);font:inherit;font-size:12px;font-weight:800;cursor:pointer;margin:0}
 .nclr:active{transform:scale(.96)}
 .newtag{display:inline-block;vertical-align:2px;margin-right:7px;padding:1px 7px;border-radius:999px;background:var(--acc);color:var(--acc-deep);font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .linkbtn{color:var(--acc);font-weight:700;font-size:inherit;padding:4px 2px}
@@ -1388,7 +1389,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 175;
+const BUILD = 176;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1592,7 +1593,7 @@ const carSync = c => { const cs = [...c.children], mid = c.scrollLeft + c.client
   cs.forEach((el, i) => el.classList.toggle("cur", i === n)); c.classList.add("ready");
   c.parentElement.querySelectorAll(".cdots i").forEach((d, i) => d.classList.toggle("on", i === n)); };
 document.addEventListener("scroll", e => { if (e.target?.id === "car") carSync(e.target); }, true);
-const sgFloat = () => { const inp = document.getElementById("q"), lab = inp?.closest("label.search"); const on = !!(inp && sG && !q.trim() && document.activeElement !== inp); const H = document.documentElement; if (H.classList.contains("sgfloat") === on) return;
+const sgFloat = () => { const inp = document.getElementById("q"), lab = inp?.closest("label.search"); const on = !!(inp && !q.trim() && document.activeElement !== inp); document.documentElement.classList.toggle("sgin", !!(inp && sG)); const H = document.documentElement; if (H.classList.contains("sgfloat") === on) return;
   const r0 = lab?.getBoundingClientRect(); H.classList.toggle("sgfloat", on); if (!lab || !r0 || matchMedia("(prefers-reduced-motion:reduce)").matches) return; const r1 = lab.getBoundingClientRect(); if (!r1.height) return;
   lab.animate([{ transform: `translate(${r0.left - r1.left}px,${r0.top - r1.top}px)`, opacity: .4 }, { transform: "none", opacity: 1 }], { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" }); };
 document.addEventListener("focusin", e => { if (e.target.id === "q" && document.documentElement.classList.contains("sgfloat")) { sgFloat(); scrollTo(0, 0); } });
@@ -1982,7 +1983,7 @@ const results = () => { const s = q.trim().toLowerCase();
   const fresh = !G || s ? [] : sSub ? extraOf(sSub) : sgSort === "new" && (sAll || !G.subs.length) ? newRel(G.k) : [];
   const list = [...fresh, ...A.filter(a => (!G || inSG(a, G.k)) && (!sSub || featOf(a).includes(sSub)) && (!s || hay(a).includes(s)))].sort(G ? sgCmp[sgSort] : (a, b) => b.r - a.r);
   const genres = G && !sSub ? G.subs.slice(0, 8).map(x => titleCase(x[0])) : [];
-  return `${G ? `<div class="sghead sgpage" style="--c1:${sgTint(gl.indexOf(G))}"><button class="sgback" data-sgback="1" aria-label="Back to all genres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${sSub || (sAll && G.subs.length) ? esc(G.l) : "All genres"}</button></div>` : ""}<h2>${G ? esc(sSub ? titleCase(sSub) : sAll ? "All " + G.l : G.l) : q.trim().length >= 2 ? "In your crate" : "Results"} <small>${list.length} albums</small>${G && list.length > 1 ? `<label class="fysel sgsel"><select id="sgsel" aria-label="Sort albums">${SG_SORTS.map(([v, l]) => `<option value="${v}"${sgSort === v ? " selected" : ""}>${l}</option>`).join("")}</select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>` : ""}</h2>
+  return `${G ? `<div class="sghead sgpage" style="--c1:${sgTint(gl.indexOf(G))}"><button class="sgback" data-sgback="1" aria-label="Back to all genres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${sSub || (sAll && G.subs.length) ? esc(G.l) : "All genres"}</button></div>` : ""}<h2>${G ? esc(sSub ? titleCase(sSub) : sAll ? "All " + G.l : G.l) : q.trim().length >= 2 ? "In your crate" : "Results"}${G ? "" : ` <small>${list.length} albums</small>`}${G && list.length > 1 ? `<label class="fysel sgsel"><select id="sgsel" aria-label="Sort albums">${SG_SORTS.map(([v, l]) => `<option value="${v}"${sgSort === v ? " selected" : ""}>${l}</option>`).join("")}</select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>` : ""}</h2>
   ${list.length ? `<div class="grid">${list.slice(0, sLim).map(a => tile(a, G && sgSort === "pop" && a.r ? (a.n || 0) + " ratings" : String(a.year || ""))).join("")}</div>${list.length > sLim ? `<button class="btn wide" id="smore" style="width:100%;margin-top:18px">Show more · ${list.length - sLim} left</button>` : ""}` : `<div class="empty">Nothing in the crate matches “${esc(q)}”.</div>`}<div id="sart">${!G ? sartHtml() : ""}</div>`; };
 
 // ---------- Profile ----------
@@ -2620,7 +2621,7 @@ const followByName = async (name, a, btn) => { if (followBusy.has(name)) return;
   finally { followBusy.delete(name); paintFollow(name); } };
 const paintFollow = name => { const on = followedName(name); document.querySelectorAll(`[data-fname="${CSS.escape(name)}"]`).forEach(b => { b.disabled = false; b.classList.remove("busy"); b.classList.toggle("on", on); if (b.classList.contains("mplus")) { b.textContent = ""; b.setAttribute("aria-label", (on ? "Following " : "Follow ") + name); } else b.textContent = on ? "Following" : "Follow"; }); };
 const newTab = () => { if (newView()) return artViewPage(newView()); const fl = follows();
-  return `<div class="nhead"><h1>New</h1><span id="nclrw">${nclrHtml(newCount())}</span></div><p class="muted" style="margin:-4px 0 0">${fl.length ? `Releases from the ${fl.length} artist${fl.length === 1 ? "" : "s"} you follow` : "Follow artists and their new albums, EPs and singles land here the day they drop."}</p>
+  return `<div class="nhead"><h1>New</h1><span id="nclrw">${nclrHtml(newCount())}</span></div><p class="muted nsub">${fl.length ? `From <b>${fl.length} artist${fl.length === 1 ? "" : "s"}</b> you follow` : "Follow artists and their new albums, EPs and singles land here the day they drop."}</p>
   <label class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
   <input id="fq" type="search" placeholder="Find an artist to follow" value="${esc(fq)}" autocomplete="off" aria-label="Find an artist to follow"></label>
   <div id="fres">${fresHtml()}</div>
