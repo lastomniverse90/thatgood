@@ -1813,9 +1813,7 @@ html.onbon .toast{z-index:9600}
 #onb.si .wztop{visibility:hidden}
 #onb.kb .wzsi{padding-top:10px;gap:12px}
 #onb.kb{box-shadow:0 0 0 100vmax var(--bg)}
-#onb.typing .wzfoot{display:none}
-.wzsiin{display:none}
-#onb.typing .wzsiin{display:block;width:100%}
+/* Build 293: back arrow bottom left, button bottom right, always; they only ride up with the keyboard */
 .wzfoot{border-top:0!important}
 #onb.kb .wzsi .wzicon{display:none}
 #onb.kb .wzfoot{padding-bottom:8px!important}
@@ -2164,7 +2162,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 291;
+const BUILD = 293;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -5024,8 +5022,8 @@ const obAlbumList0 = () => { const seen = new Set(), out = [], add = a => { if (
   return out; };
 const obStepHtml = () => { const st = ONB.step;
   if (st === 0 && ONB.signin) return `<div class="wzsi"><div class="wzicon">${obIcon()}</div><h2 class="wzh wzc">Welcome back</h2><p class="wzp wzc">${ONB.code ? `Enter the code we sent to <b>${esc(ONB.email)}</b>.` : "Sign in with your email. We'll send you a code, no password."}</p>
-    ${ONB.code ? `<input class="wzin wzcode" id="obsicode" inputmode="numeric" autocomplete="one-time-code" enterkeyhint="go" maxlength="12" placeholder="Code"><button class="wznext wzsiin" id="obsin2"${ONB.busy ? " disabled" : ""}>${ONB.busy ? "Checking…" : "Sign in"}</button><button class="wzlink" id="obsire">Use a different email</button>`
-      : `<input class="wzin" id="obsiemail" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" enterkeyhint="send" value="${esc(ONB.email ?? "")}"><button class="wznext wzsiin" id="obsin2"${ONB.busy ? " disabled" : ""}>${ONB.busy ? "Sending…" : "Email me a code"}</button>`}
+    ${ONB.code ? `<input class="wzin wzcode" id="obsicode" inputmode="numeric" autocomplete="one-time-code" enterkeyhint="go" maxlength="12" placeholder="Code"><button class="wzlink" id="obsire">Use a different email</button>`
+      : `<input class="wzin" id="obsiemail" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" enterkeyhint="send" value="${esc(ONB.email ?? "")}">`}
     ${ONB.err ? `<p class="wzerr">${esc(ONB.err)}</p>` : ""}</div>`;
   if (st === 0) return `<div class="wzwel"><div class="wzicon"><span class="wzp1"></span><span class="wzp1 p2"></span>${obIcon()}</div>
     <h1 class="wzh wzc">Welcome to Rekko</h1><p class="wzp wzc">Your personalized music app</p></div>
@@ -5163,7 +5161,7 @@ const obStart = () => { if (!obNeed() || $("onb")) return; ONB = obLoad(); if (O
   if (!AU && !ONB.reset && (S.onb?.done || S.profile?.username || S.profile?.photo || S.profile?.local) && ONB.step <= 1 && !ONB.fresh) { S.profile = {}; ONB.fresh = 1; ONB.un = ""; ONB.unSt = ""; keep(); obSave(); }
   document.documentElement.classList.add("onbon"); scrollTo(0, 0); const el = document.createElement("div"); el.id = "onb"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Set up Rekko");
   el.innerHTML = `<div class="wztop"></div><div class="wzs"></div><div class="wzfoot"></div>`; document.body.appendChild(el); obPaint();
-  el.addEventListener("pointerdown", e => { const b = e.target.closest?.("#obsin2"); if (!b || b.disabled) return; e.preventDefault(); document.activeElement?.blur?.(); obSignIn(); });
+  el.addEventListener("pointerdown", e => { const b = e.target.closest?.("#obsin"); if (!b || b.disabled) return; e.preventDefault(); document.activeElement?.blur?.(); obSignIn(); });
   el.addEventListener("keydown", e => { if (e.key === "Enter" && (e.target.id === "obsiemail" || e.target.id === "obsicode")) { e.preventDefault(); e.target.blur(); obSignIn(); } });
   el.addEventListener("input", e => { const t = e.target;
     if (t.id === "obname") { S.profile = { ...(S.profile ?? {}), name: t.value.slice(0, 40) }; keep(); obFootPaint(); }
@@ -5180,8 +5178,7 @@ const obStart = () => { if (!obNeed() || $("onb")) return; ONB = obLoad(); if (O
     if (b.id === "obsignin") { ONB.signin = true; ONB.code = false; ONB.err = ""; obPaint(1); setTimeout(() => el.querySelector("#obsiemail")?.focus(), 380); return; }
     if (b.id === "obsback") { if (ONB.busy) return; ONB.signin = false; ONB.code = false; ONB.err = ""; document.activeElement?.blur?.(); return obPaint(-1); }
     if (b.id === "obsire") { ONB.code = false; ONB.err = ""; return obPaint(); }
-    if (b.id === "obsin2") return;
-    if (b.id === "obsin") { document.activeElement?.blur?.(); return obSignIn(); }
+    if (b.id === "obsin") return;
     if (b.id === "obback") return obGo(-1);
     if (b.id === "obsend") { const em = (el.querySelector("#obemail")?.value ?? ONB.email).trim(); ONB.email = em; if (!/^\S+@\S+\.\S+$/.test(em)) { ONB.err = "Enter your email address."; return obPaint(); }
       ONB.busy = true; ONB.err = ""; obPaint(); try { await sbf("/auth/v1/otp", { method: "POST", auth: false, body: { email: em, create_user: true } }); ONB.code = true; } catch (x) { ONB.err = x.status === 429 ? "Too many codes. Wait a minute and try again." : "Couldn't send the code: " + x.message; }
