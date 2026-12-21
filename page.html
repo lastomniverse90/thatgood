@@ -1303,7 +1303,7 @@ html.psmode .tabs{opacity:0;visibility:hidden}
 #fbsignin{width:100%;margin-top:4px}
 #fbtext{display:block;width:100%;box-sizing:border-box;min-height:130px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;line-height:1.4;resize:none;outline:none}
 .fbcard .esave{width:100%;margin-top:12px}.fbnote{margin:8px 0 0;font-size:12px;text-align:center}
-.fbk{flex:none;align-self:flex-start;margin-top:2px;min-width:58px;text-align:center;box-sizing:border-box;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800;background:color-mix(in srgb,var(--ink) 10%,transparent)}.fbk-bug{background:#ff453a2e;color:#ff7a72}.fbk-idea{background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--acc)}
+.fbk{flex:none;align-self:center;margin-top:0;line-height:1.25;min-width:58px;text-align:center;box-sizing:border-box;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800;background:color-mix(in srgb,var(--ink) 10%,transparent)}.fbk-bug{background:#ff453a2e;color:#ff7a72}.fbk-idea{background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--acc)}
 .fbrow .fbmsg{white-space:normal!important;font-weight:600;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 #splash{position:fixed;inset:0;z-index:9999;background:#000;display:grid;place-items:center}#splash.out{animation:spCurtain .5s cubic-bezier(.75,0,.2,1) forwards;will-change:clip-path}#splash.fly{transition:background-color .5s ease}#splash.fly.go{background-color:transparent}
 .spl{position:relative;width:108px;height:108px}#splash.out .spl{animation:spLift .5s cubic-bezier(.75,0,.2,1) forwards}
@@ -1947,6 +1947,12 @@ html[data-led=acc] #onb .wzsim p b{color:var(--acc)}
 .rstbtn.arm{background:linear-gradient(180deg,#ff5a4f,#e5322a);border-color:transparent;color:#fff;animation:rstPulse .9s ease-in-out infinite alternate}
 .rstbtn:active{transform:scale(.98)}
 @keyframes rstPulse{from{box-shadow:0 0 0 0 #ff3b3000}to{box-shadow:0 0 0 5px #ff3b3033}}
+.psug{margin:0 0 96px}
+#ppllists:has(+#pplsugg .psug) .pcols{margin-bottom:18px}
+.psug .pcolh{padding:0 4px 8px}
+.psugbtns{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.psugb{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.psugb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 </style>
 </head>
 <body>
@@ -1991,7 +1997,7 @@ html[data-led=acc] #onb .wzsim p b{color:var(--acc)}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 260;
+const BUILD = 261;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3562,9 +3568,19 @@ const pplProfiles = async ids => { const need = [...new Set(ids)].filter(i => !P
   const r = await sbf(`/rest/v1/profiles?id=in.(${need.join(",")})&select=id,username,name,photo,rank`); for (const p of r ?? []) PPL.prof[p.id] = p; };
 const pplLoad = async () => { if (!AU) return; try { const r = await sbf(`/rest/v1/follows?or=(follower.eq.${AU.uid},followee.eq.${AU.uid})&select=follower,followee`);
     PPL.following = new Set(r.filter(f => f.follower === AU.uid).map(f => f.followee)); PPL.followers = new Set(r.filter(f => f.followee === AU.uid).map(f => f.follower));
-    await pplProfiles([...PPL.following, ...PPL.followers]); } catch { PPL.following ??= new Set(); PPL.followers ??= new Set(); } pplPaint(); try { pbPaint(); pfcPaint(); } catch {} };
+    await pplProfiles([...PPL.following, ...PPL.followers]); } catch { PPL.following ??= new Set(); PPL.followers ??= new Set(); } pplPaint(); try { pbPaint(); pfcPaint(); sugPaint(); } catch {} };
 /* Build 251: Friends is two side-by-side columns (followers, following) showing a few each, with a username search pinned at the bottom */
 const PEXP = { followers: false, following: false };
+/* Build 261 (main only): Suggested shows everyone who has joined, 3 at a time, with a +/- to show more or fewer */
+const SUG = { list: null, busy: false, n: 3 };
+const sugLoad = async () => { if (DEMO || !AU || SUG.busy) return; SUG.busy = true;
+  try { const r = await sbf("/rest/v1/profiles?username=not.is.null&select=id,username,name,photo,rank,updated_at&order=updated_at.desc.nullslast&limit=300"); SUG.list = r ?? []; for (const x of SUG.list) PPL.prof[x.id] ??= x; } catch { SUG.list ??= []; }
+  SUG.busy = false; sugPaint(); };
+const sugIds = () => (SUG.list ?? []).filter(x => x.id !== AU?.uid && !PPL.following?.has(x.id)).map(x => x.id);
+const sugHtml = () => { if (DEMO || !AU) return ""; if (SUG.list == null) { queueMicrotask(sugLoad); return `<section class="psug"><div class="pcolh"><b>Suggested</b></div><p class="pempty">Loading…</p></section>`; }
+  const ids = sugIds(), shown = ids.slice(0, SUG.n), more = ids.length > SUG.n, less = SUG.n > 3;
+  return `<section class="psug"><div class="pcolh"><b>Suggested</b><span>${ids.length}</span></div>${ids.length ? `<div class="plist">${shown.map(i => pplRow(PPL.prof[i])).join("")}</div>` : `<p class="pempty">You're following everyone so far.</p>`}${more || less ? `<div class="psugbtns">${less ? `<button class="psugb" data-psugg="-" aria-label="Show fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>` : ""}${more ? `<button class="psugb" data-psugg="+" aria-label="Show more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>` : ""}</div>` : ""}</section>`; };
+const sugPaint = () => { const e = $("pplsugg"); if (e) e.innerHTML = sugHtml(); };
 /* Build 260: follower and following counts under the profile buttons (followers first, 0 until someone follows) */
 const pfcHtml = () => { const a = PPL.followers?.size ?? 0, b = PPL.following?.size ?? 0; return `<span><b>${a}</b> follower${a === 1 ? "" : "s"}</span><i aria-hidden="true">·</i><span><b>${b}</b> following</span>`; };
 const pfcPaint = () => { const e = $("pfcount"); if (e) e.innerHTML = pfcHtml(); };
@@ -3577,7 +3593,7 @@ const pplRes = () => PPL.busy ? `<p class="muted">Searching…</p>` : PPL.res ==
 const peopleHtml = () => { if (!AU) return `<h1 style="margin-top:6px">Friends</h1><p class="muted">Sign in to find friends and let them follow you.</p><button class="acnudge" id="acnudge">Sign in to save your crate</button>`;
   if (PPL.following == null) queueMicrotask(pplLoad);
   return `<h1 style="margin-top:6px">Friends</h1>${S.profile?.username ? `<p class="muted" style="margin:-2px 0 12px">You're <b>@${esc(S.profile.username)}</b></p>` : `<button class="acnudge" id="acnudge">Pick a username so friends can find you</button>`}
-    <div id="ppllists">${pplLists()}</div><div class="pfind"><div id="pplres">${pplRes()}</div><div class="psrow"><label class="psbar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>@</span><input id="pplq" type="search" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Find people by username" value="${esc(PPL.q)}"></label><button class="pscancel" id="pscancel">Cancel</button></div></div><footer aria-hidden="true"></footer>`; };
+    <div id="ppllists">${pplLists()}</div><div id="pplsugg">${sugHtml()}</div><div class="pfind"><div id="pplres">${pplRes()}</div><div class="psrow"><label class="psbar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>@</span><input id="pplq" type="search" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Find people by username" value="${esc(PPL.q)}"></label><button class="pscancel" id="pscancel">Cancel</button></div></div><footer aria-hidden="true"></footer>`; };
 let pplT = 0;
 const pplSearch = v => { PPL.q = v; clearTimeout(pplT); const q = v.trim().toLowerCase().replace(/^@/, "").replace(/[^a-z0-9_.]/g, "").slice(0, 20);
   if (q.length < 2) { PPL.res = null; PPL.busy = false; return pplResPaint(); } PPL.busy = true; pplResPaint();
@@ -4270,7 +4286,8 @@ $("view").addEventListener("click", e => {
   if (el.id === "nbell") return notifOpen();
   if (el.id === "pplopen" || el.id === "pfcount") return openView("people");
   if (el.id === "rstbtn") { if (!el.classList.contains("arm")) { el.classList.add("arm"); el.textContent = "Are you absolutely sure?"; tick?.(); clearTimeout(el._t); el._t = setTimeout(() => { el.classList.remove("arm"); el.textContent = "Reset taste profile"; }, 5000); return; } clearTimeout(el._t); return tasteReset(); }
-  if (el.dataset.pexp) { PEXP[el.dataset.pexp] = !PEXP[el.dataset.pexp]; const b = $("ppllists"); if (b) b.innerHTML = pplLists(); return; }
+  if (el.dataset.psugg) { SUG.n = el.dataset.psugg === "+" ? SUG.n + 3 : 3; sugPaint(); return; }
+    if (el.dataset.pexp) { PEXP[el.dataset.pexp] = !PEXP[el.dataset.pexp]; const b = $("ppllists"); if (b) b.innerHTML = pplLists(); return; }
   if (el.dataset.user) return openView("u/" + encodeURIComponent(el.dataset.user));
   if (el.dataset.fol) return pplFollow(el.dataset.fol, el);
   if (el.dataset.uk) { const a = BYK.get(el.dataset.uk); if (a) { pushSheet(); openSheet(a, true); } else toast("That album isn't in the catalog yet"); return; }
