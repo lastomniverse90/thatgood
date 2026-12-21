@@ -2140,7 +2140,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 283;
+const BUILD = 284;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2819,6 +2819,8 @@ const SORTDEF = { songs: "top", albums: "new", unrated: "new", listen: "new", ar
 // Two sort memories: one for pages opened from Profile, one for the same pages opened from a Home card
 const PSORTS = { ...SORTDEF }, HSORTS = { ...SORTDEF, albums: "new", listen: "new" }; let pSorts = PSORTS;
 try { Object.assign(PSORTS, JSON.parse(localStorage.getItem("thatgood-sorts") || "{}")); } catch {}
+// Build 284: My Albums leads with Recently added (once, for anyone left on Recently rated)
+try { if (!PSORTS.albumsV284) { if (PSORTS.albums === "rated") PSORTS.albums = "new"; PSORTS.albumsV284 = 1; localStorage.setItem("thatgood-sorts", JSON.stringify(PSORTS)); } } catch {}
 /* Build 252: the profile lists keep only a few sorts; Diary starts on Recently rated */
 const HUBSORT = { diary: [["rated", "Recently rated"], ["new", "Recently added"], ["old", "First added"]], ratings: [["new", "Recently rated"], ["top", "Top rated"], ["old", "First rated"]], reviews: [["new", "Newest"], ["old", "Oldest"]], later: [["new", "Recently added"], ["old", "First added"]] };
 try { if (!localStorage.getItem("thatgood-sorts2")) { PSORTS.diary = "rated"; PSORTS.ratings = "new"; localStorage.setItem("thatgood-sorts2", "1"); } } catch {}
@@ -2846,7 +2848,7 @@ const gToggle = key => { tick?.(); const ez = "cubic-bezier(.22,.9,.28,1)";
   if (!r || still.matches) return done(); const h = r.offsetHeight; r.style.overflow = "hidden"; $("view").querySelector(`[data-sort="${key}:gen"] .kdd`)?.classList.remove("up");
   r.animate([{ height: h + "px", opacity: 1 }, { height: "0px", opacity: 0, marginTop: "0px" }], { duration: 300, easing: ez, fill: "forwards" }).finished.then(done, done); };
 const sortBar = (key, top = false, artists = false) => { if (HUBSORT[key]) { const o = HUBSORT[key]; return `<div class="kpills sorts" role="group" aria-label="Sort">${o.map(([v, l]) => `<button class="kpill" data-sort="${key}:${v}" aria-pressed="${pSorts[key] === v}">${l}</button>`).join("")}</div>`; } const opts = artists ? [["new", "Newest followed"], ["old", "Oldest"], ["az", "A–Z"], ["za", "Z–A"]]
-    : key === "albums" ? [["rated", "Recently rated"], ["gen", "Genre"], ["color", "Color"], ["top", "Top rated"], ["new", "Recently added"], ["old", "First added"], ["yn", "Year: newest"], ["yo", "Year: oldest"], ["az", "Artist A–Z"], ["za", "Artist Z–A"]]
+    : key === "albums" ? [["new", "Recently added"], ["gen", "Genre"], ["color", "Color"], ["rated", "Recently rated"], ["top", "Top rated"], ["old", "First added"], ["yn", "Year: newest"], ["yo", "Year: oldest"], ["az", "Artist A–Z"], ["za", "Artist Z–A"]]
     : key === "unrated" || key === "listen" ? [["new", "Recently added"], ["gen", "Genre"], ["color", "Color"], ["old", "First added"], ["yn", "Year: newest"], ["yo", "Year: oldest"], ["az", "Artist A–Z"], ["za", "Artist Z–A"]]
     : [["new", "Recently added"], ["old", "First added"], ["yn", "Year: newest"], ["yo", "Year: oldest"], ["gen", "Genre"], ["az", "Artist A–Z"], ["za", "Artist Z–A"]]; if (top && key !== "albums") opts.unshift(["top", "Top rated"]);
   return `<div class="kpills sorts" role="group" aria-label="Sort">${opts.map(([v, l]) => `<button class="kpill${v === "color" ? " kcol" : ""}" data-sort="${key}:${v}" aria-pressed="${pSorts[key] === v}">${v === "color" ? `<i class="rbw" aria-hidden="true"></i>` : ""}${gLab(key, v, l)}${v === "color" && pSorts[key] === "color" ? `<svg class="cdir${pSorts[key + "Dir"] === -1 ? " rev" : ""}" viewBox="0 0 24 24" aria-label="${pSorts[key + "Dir"] === -1 ? "Reversed" : "Rainbow order"}"><path d="M12 19V5M6 11l6-6 6 6"/></svg>` : ""}</button>`).join("")}</div>`; };
