@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 280 · Dec 21, 2026
+- Setup fills the full iPhone screen
+
 ## Build 279 · Dec 21, 2026
 - Setup footer: fixed-size button, count, lower
 

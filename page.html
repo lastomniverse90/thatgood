@@ -1793,7 +1793,9 @@ html.onbon .toast{z-index:9600}
 .wzgo{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
 .wzgo small{font-size:12px;color:var(--dim)}
 /* Build 279: one footer layout on every step: [back][count] then a Continue button that never changes size */
-.wzfoot{align-items:center!important;gap:12px!important;padding:8px 22px max(6px,calc(env(safe-area-inset-bottom) - 24px))!important}
+/* Build 280: on iPhone the setup screen can stop short of the real bottom edge; size it to the full screen so the buttons sit at the bottom */
+@supports (height:100lvh){#onb{bottom:auto;height:100lvh}}
+.wzfoot{align-items:center!important;gap:12px!important;padding:8px 22px max(8px,calc(env(safe-area-inset-bottom) - 12px))!important}
 .wzfl{flex:none;width:158px;display:flex;align-items:center;gap:11px;min-height:54px}
 .wzgo{flex:1;min-width:0}
 .wznext,.wznext.big,.wznext:disabled{width:100%;height:54px;font-size:16.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 14px}
@@ -2135,7 +2137,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 279;
+const BUILD = 280;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
