@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 268 · Dec 21, 2026
+- My Songs big card, My Artists row
+
 ## Build 267 · Dec 21, 2026
 - Tuned glow, Tune chip fix, slim Activity stats, genre picker, unrated color sort, count captions
 
