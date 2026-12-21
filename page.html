@@ -1645,6 +1645,10 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 .shwhyi{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
 .whyb{width:17px!important;height:17px!important;margin:0 0 0 5px!important;vertical-align:-3px!important}
 .whyb svg{width:16px!important;height:16px!important}
+
+/* Build 228: the plus stays with the last word */
+.whynw{white-space:nowrap}
+.whynw .whyb{margin-left:4px!important}
 </style>
 </head>
 <body>
@@ -1668,7 +1672,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 227;
+const BUILD = 228;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1770,7 +1774,7 @@ const tasteOf = before => { const t = { g: {}, w: {}, fam: {}, ar: {}, dec: {}, 
   for (const [k, v] of Object.entries(S.albums)) if (v.stars && nope[k]) t.rated.add(k);
   for (const [k, v] of rs) { t.n++; t.rated.add(k); const age = before - v.on; if (age <= 21) t.recent++; sig.push([BYK.get(k), (.6 * (v.stars - 3) + .7 * (v.stars - mean)) * recW(age) * (v.classic ? .15 : 1), age, "rated"]); }
   for (const [k, v] of Object.entries(S.albums)) { const a = BYK.get(k); if (!a || nope[k] || (v.stars && v.on < before)) continue;
-    let w = 0; if (v.saved && dayTs(v.saved) < before) w += .6; if (v.later && (v.later === true || dayTs(v.later) < before)) w += .4; if (v.logged && dayTs(v.logged) < before) w += .3; if (w) { t.soft++; const ts = Math.max(v.saved ?? 0, v.later === true ? 0 : v.later ?? 0, v.logged ?? 0); sig.push([a, w * (ts ? recW(before - dayTs(ts)) : 1), ts ? before - dayTs(ts) : 999, v.later ? "later" : v.logged ? "logged" : "saved"]); } }
+    let w = 0; if (v.saved && dayTs(v.saved) < before) w += .6; if (v.later && (v.later === true || dayTs(v.later) < before)) w += .1; if (v.logged && dayTs(v.logged) < before) w += .3; if (w) { t.soft++; const ts = Math.max(v.saved ?? 0, v.later === true ? 0 : v.later ?? 0, v.logged ?? 0); sig.push([a, w * (ts ? recW(before - dayTs(ts)) : 1), ts ? before - dayTs(ts) : 999, v.later ? "later" : v.logged ? "logged" : "saved"]); } }
   for (const [k, n] of Object.entries(S.nope ?? {})) { const day = dayTs(n.at); if (day >= before) continue;
     const a = BYK.get(k) ?? { artist: n.artist, genre: n.genre, sound: n.sound, year: n.year, fam: n.fam ?? -1 }; sig.push([a, -.5 * recW(before - day), before - day, "nope"]); }
   for (const x of sig) { const r = S.rv?.["s:" + x[0].k]; if (r && r.d < before) x[1] *= RVM[r.v]; }
@@ -1886,7 +1890,7 @@ const stack3 = list => { const d = look ?? today(), liked = A.filter(a => before
     <div class="csi"><b class="cst">${esc(a.title)}</b><p class="csa">${esc(a.artist)} · ${esc(a.year)}</p>
     <div class="csm"><span class="csx"><b>${esc(a.r)}</b><small>AOTY${a.n ? ` · ${esc(a.n)} ratings` : ""}</small></span>${m.stars ? `<span class="csx"><b class="ms">${starIcons(m.stars)}</b><small>Your rating</small></span>` : ""}</div>
     <div class="chips">${[a.genre, ...String(a.sound || "").split(",").map(x => x.trim())].filter((x, j, all) => x && all.findIndex(y => y.toLowerCase() === x.toLowerCase()) === j).slice(0, 4).map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>
-    ${why ? `<p class="csw">${esc(why)}<button class="whyb" data-why="${esc(a.k)}" aria-label="Why this pick?"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7.5v9M7.5 12h9"/></svg></button></p>` : ""}<button class="csno ${S.nope?.[a.k] ? "on" : ""}" data-nope="${a.k}" aria-pressed="${!!S.nope?.[a.k]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2M9 18.1 10 14H4.2a2 2 0 0 1-1.9-2.6l2.3-7A2 2 0 0 1 6.5 3H17v11l-3.9 7.8a1.6 1.6 0 0 1-3-1z"/></svg><span>${S.nope?.[a.k] ? "Less like this tomorrow" : "Not for me"}</span></button></div></article>`; }).join("")}</div>
+    ${why ? `<p class="csw">${whyTxt(why, a)}</p>` : ""}<button class="csno ${S.nope?.[a.k] ? "on" : ""}" data-nope="${a.k}" aria-pressed="${!!S.nope?.[a.k]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2M9 18.1 10 14H4.2a2 2 0 0 1-1.9-2.6l2.3-7A2 2 0 0 1 6.5 3H17v11l-3.9 7.8a1.6 1.6 0 0 1-3-1z"/></svg><span>${S.nope?.[a.k] ? "Less like this tomorrow" : "Not for me"}</span></button></div></article>`; }).join("")}</div>
   <div class="cdots" aria-hidden="true" title="Hold and slide">${list.slice(0, 3).map((_, i) => `<i class="${MEDAL[i]} ${i ? "" : "on"}"></i>`).join("")}</div>
   <p class="chint">Swipe through your Big 3</p>`; };
 const carSync = c => { const cs = [...c.children], mid = c.scrollLeft + c.clientWidth / 2; let n = 0, best = 1e9; cs.forEach((el, i) => { const dd = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (dd < best) { best = dd; n = i; } });
@@ -3231,7 +3235,7 @@ const frameOf = (a, html) => { const c = frameCls(a); if (!c) return html; const
 const topBadge = (html, a) => { const i = S.top.indexOf(a.k); if (i < 0) return html; const at = html.lastIndexOf("</div>");
   return html.slice(0, at) + `<span class="t5b${i ? "" : " g"}" role="img" aria-label="Number ${i + 1} in your Top 5"><i>Top 5</i><em></em><span class="t5n"><small>No.</small><b>${i + 1}</b></span></span>` + html.slice(at); };
 const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queueMicrotask(() => loadTracks(a));
-  return `<div class="grab" id="grab" role="button" tabindex="0" aria-label="${$("sheet").classList.contains("full") ? "Shrink to half page" : "Expand to full page"}"></div><button class="upcue" id="upcue" aria-label="Open the full page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><span class="swipehint">Swipe up for the full page</span><div class="sh">${topBadge(frameOf(a, cover(a, frameCls(a), true)), a)}<div class="shx"><p class="ht" style="font-size:24px">${esc(a.title)}</p><button class="artistlink" id="artist" aria-label="More by ${esc(a.artist)}"><span class="av xs" data-pic="${esc(a.artist)}"></span>${esc(a.artist)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>${sheetWhy?.k === a.k ? `<p class="shwhy shwhyi">${esc(sheetWhy.t)}<button class="whyb" data-why="${esc(a.k)}" aria-label="Why this pick?"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7.5v9M7.5 12h9"/></svg></button></p>` : ""}</div></div>
+  return `<div class="grab" id="grab" role="button" tabindex="0" aria-label="${$("sheet").classList.contains("full") ? "Shrink to half page" : "Expand to full page"}"></div><button class="upcue" id="upcue" aria-label="Open the full page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><span class="swipehint">Swipe up for the full page</span><div class="sh">${topBadge(frameOf(a, cover(a, frameCls(a), true)), a)}<div class="shx"><p class="ht" style="font-size:24px">${esc(a.title)}</p><button class="artistlink" id="artist" aria-label="More by ${esc(a.artist)}"><span class="av xs" data-pic="${esc(a.artist)}"></span>${esc(a.artist)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>${sheetWhy?.k === a.k ? `<p class="shwhy shwhyi">${whyTxt(sheetWhy.t, a)}</p>` : ""}</div></div>
   <div class="stars" id="rate" role="slider" tabindex="0" aria-label="Your rating" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${m.stars ?? 0}" aria-valuetext="${m.stars ? m.stars + " stars" : "Not rated"}">${starsRow(m.stars ?? 0)}</div>
   <p class="muted" id="ratehint">${m.stars ? starIcons(m.stars) + " · " + m.stars + (m.stars === 1 ? " star" : " stars") : "Tap or slide · this will affect your taste profile"}</p>
   <div class="llrow"><button class="ll ${m.later ? "on" : ""}" id="later" aria-pressed="${!!m.later}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>${m.later ? "On list" : "Listen list"}</span></button><a class="amhalf" href="${esc(a.link || "https://music.apple.com/us/search?term=" + encodeURIComponent(a.artist + " " + a.title))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>${a.off ? "Find it" : "Apple Music"}</a>${(() => { const on = S.obs?.kind === "album" && S.obs.k === a.k; return `<button class="obsb${on ? " on" : ""}" id="obsb" aria-pressed="${on}" aria-label="${on ? "Your current obsession. Tap to clear" : "Make this your current obsession"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></button>`; })()}${(() => { const n = S.top.indexOf(a.k) + 1; return `<button class="pinc${n ? " on" : ""}${swapOpen ? " swap" : ""}" id="pin" aria-pressed="${!!n}" aria-label="${n ? `Pinned to your top 5, No. ${n}. Tap to unpin` : S.top.length >= 5 ? "Swap into your top 5" : "Pin to your top 5"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>${n ? `<i>${n}</i>` : ""}</button>`; })()}<button class="obsb clsb${m.classic ? " on" : ""}" id="clsb" aria-pressed="${!!m.classic}" aria-label="${m.classic ? "Marked as a classic. Tap to unmark" : "Mark as a classic you already know"}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="5.5"/><path d="m8.6 13 -1.6 8 5-2.6 5 2.6-1.6-8"/></svg></button></div>${S.btnHelpSeen ? "" : `<button class="llhint" id="llhelp">What do these buttons do?</button>`}
@@ -3458,13 +3462,15 @@ const toast = s => { const t = $("toast"); t.textContent = s; t.hidden = false; 
 
 
 // ---------- Build 224: Why this pick ----------
+const whyBtn = a => `<button class="whyb" data-why="${esc(a.k)}" aria-label="Why this pick?"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7.5v9M7.5 12h9"/></svg></button>`;
+const whyTxt = (t, a) => { const x = esc(t).trimEnd(), i = x.lastIndexOf(" "); return i < 0 ? `<span class="whynw">${x}${whyBtn(a)}</span>` : x.slice(0, i + 1) + `<span class="whynw">${x.slice(i + 1)}${whyBtn(a)}</span>`; };
 // Breaks an album's score into the parts that built it, strongest first, and lets you vote on each one
 const reasonsOf = (a, d = today()) => { const t = tasteOf(d), fa = featOf(a); if (!t.mass) return [];
   const rated = Object.entries(S.albums).map(([k, v]) => [BYK.get(k), v]).filter(([b, v]) => b && v.stars && b !== a);
   const cnt = f => { const r = rated.filter(([b]) => f(b)); return r.length ? `You rated ${r.length} like this · ★${(r.reduce((x, [, v]) => x + v.stars, 0) / r.length).toFixed(1)} avg` : "From albums you saved or listed"; };
   // albums that pushed it up, the same math the reason line uses; the one the reason line names always comes first
   const named = reasonAlbum(a, A.filter(b => b !== a && mine(b).stars >= 4 && !S.nope?.[b.k])), seen = new Set(), albs = [];
-  const infl = (t.sig ?? []).filter(([b]) => b.k && b !== a).map(([b, w, , kind]) => ({ b, kind, c: w * (fa.reduce((x, f) => x + featW(b, f) * featW(a, f), 0) + (b.fam === a.fam && a.fam >= 0 ? .55 : 0) + (b.artist === a.artist ? .8 : 0)) / t.mass })).filter(x => x.c > 0).sort((x, y) => y.c - x.c);
+  const infl = (t.sig ?? []).filter(([b, , , kind]) => b.k && b !== a && kind === "rated").map(([b, w, , kind]) => ({ b, kind, c: w * (fa.reduce((x, f) => x + featW(b, f) * featW(a, f), 0) + (b.fam === a.fam && a.fam >= 0 ? .55 : 0) + (b.artist === a.artist ? .8 : 0)) / t.mass })).filter(x => x.c > 0).sort((x, y) => y.c - x.c);
   if (named) { const m = infl.find(x => x.b === named); albs.push(m ?? { b: named, kind: "rated", c: infl[0]?.c ?? .1 }); seen.add(named.k); }
   for (const x of infl) { if (albs.length >= 3) break; if (!seen.has(x.b.k)) { albs.push(x); seen.add(x.b.k); } }
   const say = x => { const v = mine(x.b); return v.stars ? `${x.b.artist} · you rated it ${starsTxt(v.stars)}` : v.later ? `${x.b.artist} · on your listen list` : `${x.b.artist} · you saved it`; };
@@ -3492,10 +3498,16 @@ document.addEventListener("click", e => { const wb = e.target.closest?.(".whyb")
   if (S.rv[k]?.v === n) delete S.rv[k]; else S.rv[k] = { v: n, d: today(), at: Date.now() };
   b.parentElement.querySelectorAll(".rvb").forEach(x => { const on = S.rv[k]?.v === +x.dataset.rv; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
   if (S.rv[k]) ripple(b, n < 0 ? "#ff6b6b" : "var(--acc)"); tick(); saveMeta(); }, true);
-{ let wy = null; document.addEventListener("pointerdown", e => { const h = e.target.closest?.(".whyh"); if (h && !e.target.closest("#whyx")) wy = { c: h.closest(".whycard"), y: e.clientY, t: Date.now() }; });
-  document.addEventListener("pointermove", e => { if (!wy) return; const dy = Math.max(0, e.clientY - wy.y); wy.dy = dy; wy.c.style.transition = "none"; wy.c.style.transform = `translateY(${dy}px)`; });
-  const end = () => { if (!wy) return; const { c, dy = 0, t } = wy; wy = null; c.style.transition = ""; if (dy > 110 || (dy > 40 && Date.now() - t < 250)) { c.style.transform = "translateY(120%)"; whyClose(); } else c.style.transform = ""; };
-  document.addEventListener("pointerup", end); document.addEventListener("pointercancel", end); }
+{ let sw = null; const scOf = c => c.classList.contains("tcard") ? c.querySelector(".tbody") ?? c : c;
+  document.addEventListener("touchstart", e => { const c = e.target.closest?.("#whypop .whycard, #tastex .tcard"); sw = c && !e.target.closest(".rvb,button.tx,input,textarea") ? { c, y: e.touches[0].clientY, x: e.touches[0].clientX, t: Date.now(), on: false, off: false } : null; }, { passive: true });
+  document.addEventListener("touchmove", e => { if (!sw || sw.off) return; const dy = e.touches[0].clientY - sw.y, dx = e.touches[0].clientX - sw.x, sc = scOf(sw.c);
+    if (!sw.on) { if (Math.abs(dx) > Math.abs(dy) || dy < -4 || (sc.scrollTop > 0 && !e.target.closest(".whyh,.thead"))) { if (Math.abs(dy) > 6 || Math.abs(dx) > 6) sw.off = true; return; } if (dy < 8) return; sw.on = true; sw.c.style.animation = "none"; sw.c.style.transition = "none"; }
+    e.preventDefault(); sw.dy = Math.max(0, dy - 8); sw.c.style.transform = `translateY(${sw.dy}px)`; }, { passive: false });
+  const end = () => { if (!sw?.on) { sw = null; return; } const { c, dy = 0, t } = sw; sw = null; const v = dy / Math.max(1, Date.now() - t);
+    c.style.transition = "transform .26s cubic-bezier(.2,.8,.2,1)";
+    if (dy > 110 || (dy > 40 && v > .5)) { c.style.transform = "translateY(110%)"; const taste = c.classList.contains("tcard"); setTimeout(() => { taste ? tasteClose() : whyClose(); setTimeout(() => { c.style.transform = c.style.transition = c.style.animation = ""; }, 480); }, 180); }
+    else { c.style.transform = ""; setTimeout(() => { c.style.transition = ""; }, 280); } };
+  document.addEventListener("touchend", end); document.addEventListener("touchcancel", end); }
 
 // ---------- routing and taps ----------
 const TABS = { home, "for-you": forYou, new: newTab, search, activity: actTab, profile };
