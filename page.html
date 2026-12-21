@@ -1818,6 +1818,12 @@ html.onbon .toast{z-index:9600}
 #onb.kb .wzsi .wzicon{display:none}
 #onb.kb .wzfoot{padding-bottom:8px!important}
 .wzsi .wzlink{align-self:center}
+.wzcd{order:2;position:relative;width:44px;height:44px;flex:none;display:grid;place-items:center}
+.wzcd svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.wzcd circle{fill:none;stroke-width:3}
+.wzcd .t{stroke:#ffffff22}
+.wzcd .f{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.wzcd b{font-size:16px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
 .wzfl{flex:none;width:158px;display:flex;align-items:center;gap:11px;min-height:54px}
 .wzgo{flex:1;min-width:0}
 .wznext,.wznext.big,.wznext:disabled{width:100%;height:54px;font-size:16.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 14px}
@@ -2162,7 +2168,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 294;
+const BUILD = 295;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -5086,17 +5092,23 @@ const obBlock = () => { const st = ONB.step;
   if (st === 3) { const n = ONB.like.size; return n >= 3 ? "" : `Pick ${3 - n} more`; }
   if (st === 4) { const n = ONB.ar.size; return n >= 5 ? "" : `Follow ${5 - n} more`; }
   if (st === 5) { const n = ONB.al.size; return n >= 3 ? "" : `Pick ${3 - n} more`; }
+  if (obCdLeft() > 0) return "Let's get started";
   return ""; };
 const obDiag = () => { if (AU?.uid !== FB_ADMIN) return ""; const pr = document.createElement("div"); pr.style.cssText = "position:fixed;bottom:0;height:env(safe-area-inset-bottom);width:1px;visibility:hidden"; document.body.appendChild(pr); const sab = pr.offsetHeight; pr.remove(); const o = $("onb")?.getBoundingClientRect();
   return `<p class="obdiag">ih ${innerHeight} · vv ${Math.round(visualViewport?.height ?? 0)} · ch ${document.documentElement.clientHeight} · sh ${screen.height} · sab ${sab} · ob ${Math.round(o?.bottom ?? 0)} · ${matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "app" : "web"}</p>`; };
 const obFoot = () => { if (ONB.step === 0 && ONB.signin) return `<div class="wzfl"><button class="wzback" id="obsback" aria-label="Back">${obIc(OBI.back)}</button></div><div class="wzgo"><button class="wznext" id="obsin"${ONB.busy ? " disabled" : ""}>${ONB.busy ? (ONB.code ? "Checking…" : "Sending…") : ONB.code ? "Sign in" : "Email me a code"}</button></div>${obDiag()}`;
   const b = obBlock(), st = ONB.step, lbl = st === 0 || st === obLast() ? "Let's get started" : "Continue";
   const cn = st === 4 ? ONB.ar.size : st === 5 ? ONB.al.size : st === 3 ? ONB.like.size : -1, cw = st === 4 ? "followed" : st === 3 ? "selected" : "picked", bump = cn > 0 && ONB._cn?.[st] !== undefined && ONB._cn[st] !== cn; (ONB._cn ??= {})[st] = cn;
-  return `<div class="wzfl">${st === 0 && !AU && !ONB.reset ? `<button class="wzsin" id="obsignin">Sign in</button>` : ""}${st > obFirst() ? `<button class="wzback" id="obback" aria-label="Back">${obIc(OBI.back)}</button>` : ""}${cn >= 0 ? `<span class="wzcnt${cn ? " on" : ""}${bump ? " bump" : ""}" aria-hidden="true"><b>${cn}</b> ${cw}</span>` : ""}</div><div class="wzgo"><button class="wznext" id="obnext"${b ? " disabled" : ""}${cn >= 0 ? ` aria-label="${esc(b && st > 0 ? b : lbl)}, ${cn} ${cw}"` : ""}>${b && st > 0 ? esc(b) : lbl}</button></div>${obDiag()}`; };
+  return `<div class="wzfl">${obCdHtml()}${st === 0 && !AU && !ONB.reset ? `<button class="wzsin" id="obsignin">Sign in</button>` : ""}${st > obFirst() ? `<button class="wzback" id="obback" aria-label="Back">${obIc(OBI.back)}</button>` : ""}${cn >= 0 ? `<span class="wzcnt${cn ? " on" : ""}${bump ? " bump" : ""}" aria-hidden="true"><b>${cn}</b> ${cw}</span>` : ""}</div><div class="wzgo"><button class="wznext" id="obnext"${b ? " disabled" : ""}${cn >= 0 ? ` aria-label="${esc(b && st > 0 ? b : lbl)}, ${cn} ${cw}"` : ""}>${b && st > 0 ? esc(b) : lbl}</button></div>${obDiag()}`; };
 const obPaint = (anim = 0) => { const el = $("onb"); if (!el) return;
   const f0 = obFirst(); el.querySelector(".wztop").innerHTML = Array.from({ length: obLast() - f0 + 1 }, (_, i) => `<i class="${i + f0 < ONB.step ? "on" : i + f0 === ONB.step ? "now" : ""}"></i>`).join("");
-  el.querySelector(".wztop").classList.toggle("go", anim > 0); el.classList.toggle("si", !!ONB.signin); setTimeout(() => window.__obFit?.(false), 0); const sc = el.querySelector(".wzs"); sc.innerHTML = obStepHtml(); el.querySelector(".wzfoot").innerHTML = obFoot(); el.dataset.step = ONB.step;
+  el.querySelector(".wztop").classList.toggle("go", anim > 0); el.classList.toggle("si", !!ONB.signin); setTimeout(() => window.__obFit?.(false), 0); if (obCdOn() && !ONB.cdEnd) { obCdStart(); el.querySelector(".wzfoot").innerHTML = obFoot(); } const sc = el.querySelector(".wzs"); sc.innerHTML = obStepHtml(); el.querySelector(".wzfoot").innerHTML = obFoot(); el.dataset.step = ONB.step;
   if (anim) { sc.scrollTop = 0; if (!still.matches) sc.animate([{ opacity: 0, transform: `translateX(${anim * 28}px)` }, { opacity: 1, transform: "none" }], { duration: 340, easing: "cubic-bezier(.22,.9,.28,1)" }); } };
+// Build 295: the last info screen holds "Let's get started" for 7 seconds, with a small countdown ring beside it
+const OBCD = 7000, obCdOn = () => ONB && !ONB.reset && ONB.step === OBN - 1, obCdLeft = () => obCdOn() && ONB.cdEnd ? Math.max(0, ONB.cdEnd - Date.now()) : 0;
+const obCdStart = () => { if (!obCdOn() || ONB.cdEnd) return; ONB.cdEnd = Date.now() + OBCD; const t = setInterval(() => { if (!ONB || !obCdOn()) return clearInterval(t); obFootPaint(); if (!obCdLeft()) clearInterval(t); }, 250); };
+const obCdHtml = () => { const left = obCdLeft(); if (!left) return ""; const n = Math.ceil(left / 1000), C = 2 * Math.PI * 19;
+  return `<span class="wzcd" aria-label="${n} seconds"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="t"/><circle cx="22" cy="22" r="19" class="f" style="stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${(C * (1 - left / OBCD)).toFixed(1)}"/></svg><b>${n}</b></span>`; };
 const obFootPaint = () => { const f = $("onb")?.querySelector(".wzfoot"); if (f) f.innerHTML = obFoot(); };
 // Build 274: swipe in from the left edge to go back a step in setup (and never slide the app behind it)
 { let g = null;
