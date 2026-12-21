@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 244 · Dec 21, 2026
+- Rekko accounts: email code sign-in and cloud save
+
 ## Build 243 · Dec 21, 2026
 - Spotify back to plain album search
 
