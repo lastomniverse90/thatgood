@@ -1580,7 +1580,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 217;
+const BUILD = 218;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2399,8 +2399,8 @@ const restoreBackup = async () => { const j = bkPending; bkPending = null; if (!
 // Daily limits keep it about steady digging over time, not one big binge.
 const XPV = { rate: 350, review: 500, later: 50, listened: 50, follow: 100, day: 250, away: 250 };
 XPV.rateMax = Math.round(XPV.rate / 3); XPV.reviewMax = Math.round(XPV.review / 3);
-const TIERS = [["Bronze", "I", 0], ["Bronze", "II", 2500], ["Bronze", "III", 5500], ["Silver", "I", 10000], ["Silver", "II", 15000], ["Silver", "III", 22000], ["Gold", "I", 34000], ["Gold", "II", 53000], ["Gold", "III", 85000], ["Platinum", "I", 135000], ["Platinum", "II", 220000], ["Platinum", "III", 360000], ["Ultra", "", 600000]];
-const TIER_TIME = { Bronze: "Day one", Silver: "About a week", Gold: "About 3 weeks", Platinum: "About 3 months", Ultra: "Over a year" };
+const TIERS = [["Bronze", "I", 0], ["Bronze", "II", 2500], ["Bronze", "III", 5500], ["Silver", "I", 10000], ["Silver", "II", 15000], ["Silver", "III", 22000], ["Gold", "I", 55000], ["Gold", "II", 95000], ["Gold", "III", 155000], ["Platinum", "I", 245000], ["Platinum", "II", 380000], ["Platinum", "III", 600000], ["Ultra", "", 1000000]];
+const TIER_TIME = { Bronze: "Day one", Silver: "About a week", Gold: "About a month", Platinum: "Several months", Ultra: "A year or more" };
 const tierName = t => t[0] + (t[1] ? " " + t[1] : "");
 const xpOf = () => { const day = new Map(), bump = (d, k) => { let o = day.get(d); if (!o) day.set(d, o = { rate: 0, rev: 0, later: 0, log: 0, fol: 0 }); return ++o[k]; }, p = { rate: 0, review: 0, later: 0, listened: 0, follow: 0, days: 0 }, c = { rate: 0, review: 0, later: 0, listened: 0, follow: 0, days: 0 };
   for (const v of Object.values(S.albums ?? {})) {
