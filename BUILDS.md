@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 173 · Dec 21, 2026
+- Full More-by discographies, For You tabs inside today's varied 50, Activity day pages, New release seen-on-open and Clear
+
 ## Build 172 · Dec 21, 2026
 - Genre lists: score only on rated albums; one-line toasts
 
