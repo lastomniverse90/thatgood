@@ -1569,7 +1569,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 .hdlow{margin:18px 0 4px;justify-content:center}
 
 /* Build 221: song obsession flame sits beside the song's stars */
-.trate .tfls{margin:0 0 0 2px;width:34px;height:34px;border-radius:50%;outline:1px solid var(--line);outline-offset:-1px}
+.trate .tfls{position:relative;margin:0 0 0 2px;width:34px;height:34px;border-radius:50%;outline:1px solid var(--line);outline-offset:-1px}
 .trate .tfls svg{width:16px;height:16px}
 .tflmark{display:grid;place-items:center;width:20px;color:#ff9a4f}
 .tflmark svg{width:15px;height:15px;fill:#ff9a4f;stroke:#ff9a4f;stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 0 4px #ff7a2a99)}
@@ -1601,7 +1601,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 222;
+const BUILD = 223;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3369,7 +3369,10 @@ document.addEventListener("click", e => {
   const tb = e.target.closest("[data-tobs]"); if (tb && open) { e.stopPropagation(); const id = tb.dataset.tobs, on = S.obs?.kind === "song" && S.obs.id === id;
     if (on) obsSet(null); else { const t = (TRK.get(open.k) || []).find(x => String(x.trackId) === id); if (!t) return;
       obsSet({ kind: "song", id, t: t.trackName, ar: t.artistName || open.artist, ak: open.k, at: open.title, art: t.artworkUrl100 || "" }); }
-    const T = $("tracks"); if (T) { T.innerHTML = trackHtml(open); if (!on) T.querySelector(`.tfl[data-tobs="${id}"]`)?.classList.add("burst"); } return; } }, true);
+    // Build 223: update in place (no tracklist re-render, so the stars don't replay) and pop like the album flame
+    const T = $("tracks"); if (T) { T.querySelectorAll(".tflmark").forEach(m => m.replaceWith(document.createElement("span"))); T.querySelectorAll(".tfl.on").forEach(x => { if (x !== tb) { x.classList.remove("on", "burst"); x.setAttribute("aria-pressed", "false"); } }); }
+    tb.classList.toggle("on", !on); tb.classList.remove("burst"); tb.setAttribute("aria-pressed", String(!on)); tb.setAttribute("aria-label", !on ? "Your current obsession. Tap to clear" : "Make this song your current obsession");
+    void tb.offsetWidth; if (!on) tb.classList.add("burst"); ripple(tb, "#ff8a3d"); return; } }, true);
 const toast = s => { const t = $("toast"); t.textContent = s; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 1800); };
 
 // ---------- routing and taps ----------
