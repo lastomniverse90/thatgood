@@ -324,6 +324,7 @@ html.sgfloat .sghead{margin-top:4px}
 html.locked,html.locked body{overscroll-behavior:none}
 .scrim{transition:background .3s}
 .sheet{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transition:max-height .5s var(--ease),border-radius .5s var(--ease),transform .5s var(--ease),padding .5s var(--ease)}
+.sheet[data-capk]:not(.full){max-height:var(--shcap)!important}
 .sheet.full{max-height:100%;height:100%;max-width:760px;border-radius:0;padding-top:max(10px,env(safe-area-inset-top));background:var(--bg)}
 .sheet.under{position:fixed;left:0;right:0;bottom:0;margin:0 auto;animation:none;pointer-events:none;overflow:hidden;transition:none}
 .sheet.under::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none}.sheet.under.fade::after{transition:opacity .42s ease}
@@ -1550,7 +1551,7 @@ html[data-base=light] .wi-bg,html[data-base=white] .wi-bg{fill:#f5f6f8}html[data
 .fcard.front{box-shadow:0 20px 40px -14px #000,0 0 0 2px var(--m,#ffffff55)}.fcard[data-fi="0"]{--m:var(--gold)}.fcard[data-fi="1"]{--m:#d5dbe3}.fcard[data-fi="2"]{--m:#d08a52}
 .fnum{position:absolute;top:8px;left:8px;min-width:26px;height:26px;padding:0 7px;display:grid;place-items:center;border-radius:999px;background:#000000b3;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:13px;font-weight:800;box-shadow:0 0 0 1.5px #ffffff59}
 .fnum.f1{color:var(--gold);box-shadow:0 0 0 1.5px var(--gold)}.fnum.f2{color:#e3e8ee;box-shadow:0 0 0 1.5px #d5dbe3}.fnum.f3{color:#e8a26a;box-shadow:0 0 0 1.5px #d08a52}
-.fcap{margin:0;text-align:center;font-size:14.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fcap b{color:var(--ink)}
+.fcap{margin:0 0 8px;text-align:center;font-size:14.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fcap b{color:var(--ink)}
 .t5pop{position:fixed;inset:0;z-index:28;display:flex;align-items:center;padding-bottom:calc(96px + env(safe-area-inset-bottom));justify-content:center;background:#000000a6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:t5in .28s ease both;touch-action:none}
 @keyframes t5in{from{opacity:0}}
 .t5card{width:min(100% - 20px,520px);margin:0 10px;touch-action:none;padding:18px 16px 16px;border-radius:26px;background:var(--bg);box-shadow:0 0 0 1px var(--line),0 -10px 40px -10px #000;animation:t5up .42s cubic-bezier(.22,1,.36,1) backwards}
@@ -2139,7 +2140,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 281;
+const BUILD = 283;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2833,8 +2834,8 @@ const sortBy = (key, list) => { const k = pSorts[key], w = whenOf[key];
   return list.slice().sort(cmp); };
 /* Build 269: Genre opens a row of broad-genre pills right under the sorts (My Albums and My Songs), easing open and shut */
 const GOPEN = {};
-const gLab = (key, v, l) => v !== "gen" || !(key === "albums" || key === "songs" || key === "unrated") ? l : `${pSorts[key] === "gen" && pSorts[key + "G"] ? esc(BROAD.find(b => b[0] === pSorts[key + "G"])?.[1] ?? l) : l}<svg class="kdd${GOPEN[key] && pSorts[key] === "gen" ? " up" : ""}" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
-const gItems = key => key === "songs" ? Object.values(S.songs ?? {}).map(v => albumByK(v.ak)).filter(Boolean) : key === "unrated" ? unrated() : libAlbums();
+const gLab = (key, v, l) => v !== "gen" || !(key === "albums" || key === "songs" || key === "unrated" || key === "listen") ? l : `${pSorts[key] === "gen" && pSorts[key + "G"] ? esc(BROAD.find(b => b[0] === pSorts[key + "G"])?.[1] ?? l) : l}<svg class="kdd${GOPEN[key] && pSorts[key] === "gen" ? " up" : ""}" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
+const gItems = key => key === "songs" ? Object.values(S.songs ?? {}).map(v => albumByK(v.ak)).filter(Boolean) : key === "unrated" ? unrated() : key === "listen" ? MYA(v => v.later) : libAlbums();
 const gRow = key => { if (pSorts[key] !== "gen" || !GOPEN[key]) return ""; const L = gItems(key), cnt = {}; for (const a of L) for (const g of broadOf(a)) cnt[g] = (cnt[g] || 0) + 1; const cur = pSorts[key + "G"] || "";
   return `<div class="gpills" id="gp-${key}"><div class="gpin">${[["", "All"], ...BROAD.filter(([g]) => cnt[g]).sort((x, y) => cnt[y[0]] - cnt[x[0]])].map(([g, l]) => `<button class="gpill" data-gpk="${key}:${g}" aria-pressed="${cur === g}">${esc(l)}<span>${g ? cnt[g] : L.length}</span></button>`).join("")}</div></div>`; };
 const gKeep = fn => { const y = scrollY, sx = $("view").querySelector(".kpills.sorts")?.scrollLeft ?? 0, gx = $("view").querySelector(".gpills")?.scrollLeft ?? 0; fn(); scrollTo(0, y); const k = $("view").querySelector(".kpills.sorts"); if (k) k.scrollLeft = sx; const g = $("view").querySelector(".gpills"); if (g) g.scrollLeft = gx; };
@@ -2846,7 +2847,7 @@ const gToggle = key => { tick?.(); const ez = "cubic-bezier(.22,.9,.28,1)";
   r.animate([{ height: h + "px", opacity: 1 }, { height: "0px", opacity: 0, marginTop: "0px" }], { duration: 300, easing: ez, fill: "forwards" }).finished.then(done, done); };
 const sortBar = (key, top = false, artists = false) => { if (HUBSORT[key]) { const o = HUBSORT[key]; return `<div class="kpills sorts" role="group" aria-label="Sort">${o.map(([v, l]) => `<button class="kpill" data-sort="${key}:${v}" aria-pressed="${pSorts[key] === v}">${l}</button>`).join("")}</div>`; } const opts = artists ? [["new", "Newest followed"], ["old", "Oldest"], ["az", "A–Z"], ["za", "Z–A"]]
     : key === "albums" ? [["rated", "Recently rated"], ["gen", "Genre"], ["color", "Color"], ["top", "Top rated"], ["new", "Recently added"], ["old", "First added"], ["yn", "Year: newest"], ["yo", "Year: oldest"], ["az", "Artist A–Z"], ["za", "Artist Z–A"]]
-    : key === "unrated" ? [["new", "Recently added"], ["gen", "Genre"], ["color", "Color"], ["old", "First added"], ["yn", "Year: newest"], ["yo", "Year: oldest"], ["az", "Artist A–Z"], ["za", "Artist Z–A"]]
+    : key === "unrated" || key === "listen" ? [["new", "Recently added"], ["gen", "Genre"], ["color", "Color"], ["old", "First added"], ["yn", "Year: newest"], ["yo", "Year: oldest"], ["az", "Artist A–Z"], ["za", "Artist Z–A"]]
     : [["new", "Recently added"], ["old", "First added"], ["yn", "Year: newest"], ["yo", "Year: oldest"], ["gen", "Genre"], ["az", "Artist A–Z"], ["za", "Artist Z–A"]]; if (top && key !== "albums") opts.unshift(["top", "Top rated"]);
   return `<div class="kpills sorts" role="group" aria-label="Sort">${opts.map(([v, l]) => `<button class="kpill${v === "color" ? " kcol" : ""}" data-sort="${key}:${v}" aria-pressed="${pSorts[key] === v}">${v === "color" ? `<i class="rbw" aria-hidden="true"></i>` : ""}${gLab(key, v, l)}${v === "color" && pSorts[key] === "color" ? `<svg class="cdir${pSorts[key + "Dir"] === -1 ? " rev" : ""}" viewBox="0 0 24 24" aria-label="${pSorts[key + "Dir"] === -1 ? "Reversed" : "Rainbow order"}"><path d="M12 19V5M6 11l6-6 6 6"/></svg>` : ""}</button>`).join("")}</div>`; };
 // Listen list dice: can't pick what to play next? Roll, the covers spin like a slot machine and land on one.
@@ -2904,9 +2905,10 @@ const libPage = () => { const back = `<button class="backlink" id="pback" style=
     ${n ? `<div class="kpills sorts" role="group" aria-label="Sort">${opts.map(([v, l]) => `<button class="kpill" data-sort="songs:${v}" aria-pressed="${k === v}">${gLab("songs", v, l)}</button>`).join("")}</div>${gRow("songs")}
     <div class="songs">${list.map((v, i) => { const a = albumByK(v.ak); return `<button class="srow"${a ? ` data-a="${a.i}"` : " disabled"}><span class="sk">${k === "top" ? i + 1 : ""}</span><span class="sart">${v.art || a?.art ? `<img src="${esc(v.art ? big(v.art) : src(a))}" alt="" loading="lazy">` : ""}</span><span><b>${esc(v.t)}</b><small>${esc(v.ar)} · ${esc(v.at)}</small></span><span class="srt">${v.s}${sStars(v.s, true)}</span></button>`; }).join("")}</div>`
     : `<div class="empty" style="margin-top:18px">No songs rated yet. Open any album, swipe up to the tracklist and tap a song to rate it.</div>`}<footer aria-hidden="true"></footer>`; }
-  if (pView === "listen") { const list = MYA(v => v.later), n = list.length;
+  if (pView === "listen") { const all = MYA(v => v.later), lg = pSorts.listen === "gen" && pSorts.listenG, list = lg ? all.filter(a => broadOf(a).includes(lg)) : all, n = all.length, wantHue = pSorts.listen === "color" && list.some(a => !HUE[a.k] && a.art);
+    if (wantHue && !hueBusy) hueBusy = ensureHues(list).then(() => { hueBusy = null; if (tabOf() === "profile" && pView === "listen" && pSorts.listen === "color") { const y = scrollY; render(); window.scrollTo(0, y); } });
     return back + `<h1 style="margin-top:6px">Listen list</h1><div class="libcount"><b>${n}</b><span>album${n === 1 ? "" : "s"} to hear next</span></div>
-    ${n ? `${lrollCard()}${sortBar("listen")}<div class="grid" style="margin-top:18px">${sortBy("listen", list).map(a => tile(a, mine(a).stars ? "" : a.year)).join("")}</div>` : `<div class="empty" style="margin-top:18px">Nothing here yet. Open any album and tap <b>Listen list</b>.</div>`}<footer aria-hidden="true"></footer>`; }
+    ${n ? `${lrollCard()}${sortBar("listen")}${gRow("listen")}${wantHue ? `<p class="muted huewait">Reading cover colors…</p>` : ""}<div class="grid${pSorts.listen === "color" && !wantHue ? " rainbow" : ""}" style="margin-top:18px">${sortBy("listen", list).map(a => tile(a, mine(a).stars ? "" : a.year)).join("")}</div>` : `<div class="empty" style="margin-top:18px">Nothing here yet. Open any album and tap <b>Listen list</b>.</div>`}<footer aria-hidden="true"></footer>`; }
   if (pView === "unrated") { const all = unrated(), ug = pSorts.unrated === "gen" && pSorts.unratedG, list = ug ? all.filter(a => broadOf(a).includes(ug)) : all, n = all.length, wantHue = pSorts.unrated === "color" && list.some(a => !HUE[a.k] && a.art);
     if (wantHue && !hueBusy) hueBusy = ensureHues(list).then(() => { hueBusy = null; if (tabOf() === "profile" && pView === "unrated" && pSorts.unrated === "color") { const y = scrollY; render(); window.scrollTo(0, y); } });
     return back + `<h1 style="margin-top:6px">Added, not rated</h1>
@@ -4128,7 +4130,11 @@ const fillMoreBy = async a => { let d = [];
       for (const it of disc.items) if (/^(Album|EP|Mixtape)$/.test(it.kind) && it.a && !seenT.has(ntitle(it.a.title))) { seenT.add(ntitle(it.a.title)); MBK.set(it.a.k, it.kind); d.push(it.a); } } } catch {}
   MB.set(a.artist, d); MBP.delete(a.artist);
   document.querySelectorAll(`.moreby[data-mbk="${CSS.escape(a.k)}"]`).forEach(el => { el.innerHTML = moreByHtml(a); fillPics?.(); });
-  document.querySelectorAll(`.edsrow[data-edk="${CSS.escape(a.k)}"]`).forEach(el => { el.innerHTML = edsHtml(a); }); };
+  document.querySelectorAll(`.edsrow[data-edk="${CSS.escape(a.k)}"]`).forEach(el => { const sh = el.closest(".sheet"), nu = edsHtml(a);
+    // Build 283: editions arriving late never grow a half-open album; they wait below, a scroll away
+    if (sh && !sh.classList.contains("full") && nu !== el.innerHTML) { sh.style.setProperty("--shcap", sh.offsetHeight + "px"); sh.dataset.capk = a.k; }
+    el.innerHTML = nu; }); };
+if (window.MutationObserver) (document.readyState === "loading" ? f => addEventListener("DOMContentLoaded", f) : f => f())(() => { const sh = $("sheet"); if (sh) new MutationObserver(() => { if (sh.dataset.capk && !sh.querySelector(`.edsrow[data-edk="${CSS.escape(sh.dataset.capk)}"]`)) { delete sh.dataset.capk; sh.style.removeProperty("--shcap"); } }).observe(sh, { childList: true }); });
 const STAR = `<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8z"/></svg>`;
 const starsRow = v => [1, 2, 3, 4, 5].map(n => `<span class="star">${STAR}<span class="fill" style="width:${Math.max(0, Math.min(1, v - n + 1)) * 34}px">${STAR}</span></span>`).join("");
 // The page behind an open album is pinned where it was, and put back exactly there on close
@@ -4507,7 +4513,7 @@ $("view").addEventListener("click", e => {
   if (el.id === "acnudge") { editing = true; render(); setTimeout(() => $("acbox")?.scrollIntoView({ block: "center", behavior: "smooth" }), 60); return; }
   if (el.id === "mylib" || el.id === "myart" || el.id === "myunr" || el.id === "mylisten" || el.id === "mysongs") return openView({ mylib: "albums", myart: "artists", myunr: "unrated", mylisten: "listen", mysongs: "songs" }[el.id]);
   if (el.id === "pback") return leaveView();
-  if (/^(albums|songs|unrated):gen$/.test(el.dataset.sort ?? "")) return gToggle(el.dataset.sort.split(":")[0]);
+  if (/^(albums|songs|unrated|listen):gen$/.test(el.dataset.sort ?? "")) return gToggle(el.dataset.sort.split(":")[0]);
   if (el.dataset.gpk != null) { const [k, g] = el.dataset.gpk.split(":"); pSorts[k + "G"] = g; gSave(); tick?.(); gKeep(render); const gr = $("view").querySelector(k === "songs" ? ".songs" : ".grid"); if (gr && !still.matches) gr.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "cubic-bezier(.22,.9,.28,1)" }); return; } if (el.dataset.sort) { const [k, v] = el.dataset.sort.split(":"); if (v === "color" && pSorts[k] === "color") pSorts[k + "Dir"] = pSorts[k + "Dir"] === -1 ? 1 : -1; pSorts[k] = v; try { localStorage.setItem(pSorts === HSORTS ? "thatgood-hsorts" : "thatgood-sorts", JSON.stringify(pSorts)); } catch {} const x = el.parentElement.scrollLeft, flip = v === "color" && el.querySelector(".cdir"); render(); const sb = $("view").querySelector(`[data-sort="${k}:${v}"]`)?.parentElement; if (sb) sb.scrollLeft = x;
     if (flip) { const r = pSorts[k + "Dir"] === -1; $("view").querySelector(".cdir")?.animate([{ transform: `rotate(${r ? 0 : 180}deg)` }, { transform: `rotate(${r ? 180 : 0}deg)` }], { duration: 450, easing: "cubic-bezier(.34,1.3,.5,1)" }); } return; }
   if (el.id === "findart") { location.hash = "new"; return; }
@@ -4653,8 +4659,8 @@ const fanLin = n => n <= 3;
 const fanClamp = (p, n) => fanLin(n) ? (p < 0 ? p * .3 : p > n - 1 ? n - 1 + (p - n + 1) * .3 : p) : p;
 const fanT = (i, p, n) => { if (fanLin(n)) { p = fanClamp(p, n); const o = i - p, ao = Math.abs(o);
     return { o, ao, t: `translateX(${(o * 158).toFixed(1)}px) scale(${(1 - Math.min(ao, 1) * .14).toFixed(3)})`, z: 100 - Math.round(ao * 10), d: Math.min(ao, 1.2) * .38, op: Math.max(0, Math.min(1, (2.3 - ao) / .8)) }; }
-  let o = i - p; o = ((o % n) + n) % n; if (o > n / 2) o -= n; const ao = Math.abs(o), edge = n / 2, op = Math.max(0, Math.min(1, (edge - ao) / (n === 4 ? .9 : .75)));
-  return { o, ao, t: `translateX(${(o * 62).toFixed(1)}px) translateY(${(ao * 13).toFixed(1)}px) rotate(${(o * 8).toFixed(2)}deg) scale(${(1 - Math.min(ao, 2.5) * .09).toFixed(3)})`, z: 100 - Math.round(ao * 10), d: Math.min(ao, 2) * .22, op }; };
+  let o = i - p; o = ((o % n) + n) % n; if (o > n / 2) o -= n; const ao = Math.abs(o), edge = n / 2, op = n === 5 ? Math.max(0, Math.min(1, (edge - ao) / .5)) : Math.max(0, Math.min(1, (edge - ao) / (n === 4 ? .9 : .75)));
+  const sp = n === 5 ? 56 : 62; return { o, ao, t: `translateX(${(o * sp).toFixed(1)}px) translateY(${(ao * 13).toFixed(1)}px) rotate(${(o * 8).toFixed(2)}deg) scale(${(1 - Math.min(ao, 2.5) * (n === 5 ? .1 : .09)).toFixed(3)})`, z: 100 - Math.round(ao * 10), d: Math.min(ao, 2) * (n === 5 ? .13 : .22), op }; };
 const fanCap = i => { const a = BYK.get(S.top[i]); return a ? `<b>#${i + 1} ${esc(a.title)}</b><span> · ${esc(a.artist)}</span>` : ""; };
 const fanHtml = () => { const ks = S.top.filter(k => BYK.get(k)), n = ks.length; if (fanI >= n) fanI = 0;
   return `<div class="t5fan${fanLin(n) ? " lin" : ""}${n < 2 ? " one" : ""}" id="t5fan">${ks.map((k, i) => { const a = BYK.get(k), t = fanT(i, fanI, n); return `<button class="fcard${t.ao < .5 ? " front" : ""}" data-fi="${i}" data-a="${a.i}" aria-label="No. ${i + 1}: ${esc(a.title)} by ${esc(a.artist)}" style="transform:${t.t};z-index:${t.z};opacity:${t.op}">${a.art ? `<img src="${esc(srcHi(a))}" alt="" draggable="false" decoding="async">` : `<span class="cv none">${esc(a.title)}</span>`}<i class="fdim" style="opacity:${t.d.toFixed(3)}"></i><span class="fnum f${Math.min(i + 1, 4)}">${i + 1}</span></button>`; }).join("")}</div><p class="fcap" id="fcap" data-i="${fanI}">${fanCap(fanI)}</p>`; };
