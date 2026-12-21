@@ -1550,6 +1550,13 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 .dsparts>.dsp{grid-column:span 2}
 .dsparts>.dsp:last-child:nth-child(3n+1){grid-column:1/-1}
 .dsparts>.dsp:nth-last-child(2):nth-child(3n+1),.dsparts>.dsp:last-child:nth-child(3n+2){grid-column:span 3}
+
+/* Build 217: Listen list icon. Clean ring with one slow orbiting highlight, no pulsing */
+.lsi{animation:none!important;background:transparent!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 30%,transparent)!important;color:var(--acc)!important}
+.lsi::after{display:none!important}
+.lsi::before{inset:0!important;border:0!important;border-radius:50%;padding:1.5px;background:conic-gradient(from 0deg,transparent 0 62%,color-mix(in srgb,var(--acc) 55%,transparent) 80%,var(--acc) 92%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:llOrbit 3.6s linear infinite!important;opacity:1!important;transform:none}
+@keyframes llOrbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.lsi::before{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1573,7 +1580,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 216;
+const BUILD = 217;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];

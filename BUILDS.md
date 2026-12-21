@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 217 · Dec 21, 2026
+- Listen list icon: slow orbiting ring
+
 ## Build 216 · Dec 21, 2026
 - Smoother XP rank curve
 
