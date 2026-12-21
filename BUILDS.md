@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 296 · Dec 21, 2026
+- Smooth countdown ring
+
 ## Build 295 · Dec 21, 2026
 - 7-second countdown on the last setup screen
 
