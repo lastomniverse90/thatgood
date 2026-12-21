@@ -47,7 +47,7 @@ html.lkfade,html.lkfade *{transition:background-color .45s ease,color .45s ease,
 :is(html[data-base=light],html[data-base=white]) .listen{background:linear-gradient(120deg,color-mix(in srgb,#ff8a3d 30%,var(--card)),var(--card) 75%)}
 #sart>h2{margin-top:30px}
 .vghost{position:fixed;margin:0;pointer-events:none;z-index:1;opacity:1;transform:none;filter:none;transition:opacity .34s ease,transform .42s cubic-bezier(.3,.6,.3,1),filter .34s ease;will-change:opacity,transform}
-.vghost.go{opacity:0;transform:translateX(var(--gx,0)) scale(.985);filter:blur(5px)}
+.vghost.go{opacity:0;transform:translateX(var(--gx,0)) scale(.985)}.vghost *{animation:none!important;transition:none!important}.vghost{filter:none!important;transition:opacity .3s ease,transform .38s cubic-bezier(.3,.6,.3,1)!important}
 .hgo{flex:none;display:inline-flex;align-items:center;gap:1px;width:auto!important;height:auto!important;margin-left:auto;padding:4px 0 4px 6px;border-radius:0;background:none!important;box-shadow:none!important;color:var(--acc);font-size:13px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;transition:transform .35s var(--ease),opacity .2s}
 .hgo svg{width:14px;height:14px;margin-right:-3px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .hcard.tap:active .hgo{transform:translateX(3px);opacity:.7}
@@ -1446,7 +1446,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 197;
+const BUILD = 198;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1468,7 +1468,7 @@ if (!S.autoLib) { for (const v of Object.values(S.albums ?? {})) if (!v.saved &&
 if (!Number.isInteger(S.start)) S.start = today();
 const keep = () => { try { S.ext = Object.fromEntries([...X.values()].filter(a => S.albums[a.k] || S.top.includes(a.k)).map(a => [a.k, a.m])); localStorage.setItem(LS, JSON.stringify(S)); } catch {} };
 // ---------- albums from Apple's catalog: discographies and new releases live beside the crate ----------
-const norm = s => String(s ?? "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+const NORMC = new Map(); const norm = s => { s = String(s ?? ""); let v = NORMC.get(s); if (v === undefined) { v = s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim(); if (NORMC.size > 60000) NORMC.clear(); NORMC.set(s, v); } return v; };
 const cleanName = s => String(s ?? "").replace(/\s-\s*(single|ep)$/i, "").trim();
 const DLX = /[(\[][^)\]]*(deluxe|edition|version|remaster|expanded|bonus|anniversary|extended|explicit|clean)[^)\]]*[)\]]/gi;
 const ntitle = s => norm(cleanName(s).replace(DLX, ""));
@@ -1476,6 +1476,8 @@ const X = new Map(), LINKID = new Map(), CRATEK = new Map();
 for (const a of A) { const m = String(a.link || "").match(/\/(\d+)(?:\?|$)/); if (m) LINKID.set(m[1], a); CRATEK.set(ntitle(a.title) + "|" + norm(a.artist), a); }
 const cidOf = a => a.x ? a.cid : String(a.link || "").match(/\/(\d+)(?:\?|$)/)?.[1];
 const ALL = () => X.size ? A.concat([...X.values()]) : A;
+// Build 198: your own albums, found from your saved entries instead of scanning the whole catalog (same order as before)
+const MYA = pred => { const out = [], xs = []; for (const [k, v] of Object.entries(S.albums)) { if (!v || !pred(v)) continue; const a = BYK.get(k); if (!a) continue; (typeof a.i === "number" ? out : xs).push(a); } out.sort((p, q) => p.i - q.i); return out.concat(xs); };
 const albumAt = i => String(i)[0] === "x" ? X.get(String(i)) : A[+i];
 const DZ = (art, n) => `https://cdn-images.dzcdn.net/images/cover/${String(art).split(":")[1]}/${n}x${n}-000000-80-0-0.jpg`;
 const isDz = a => typeof a.art === "string" && a.art.startsWith("dz:");
@@ -1692,8 +1694,8 @@ const homeCal = () => { const m = activity(), d = today(), now = dateOf(d), begi
   <div id="confirm"></div></div>`; };
 const home = () => { const d = today(), on = look ?? d, b3 = big3On(on), long = { weekday: "long", month: "long", day: "numeric" };
   const m = activity(), dayE = m.get(on), dayList = dayE ? [...new Set([...dayE.rated, ...dayE.logged])] : [];
-  const later = ALL().filter(a => mine(a).later), rated = ALL().filter(a => mine(a).stars).sort((a, b) => (mine(b).on ?? 0) - (mine(a).on ?? 0) || (mine(b).logged ?? 0) - (mine(a).logged ?? 0)).slice(0, 30);
-  const wk = ALL().filter(a => mine(a).stars && mine(a).on > d - 7).length, all = ALL().filter(a => mine(a).stars), avg = all.length ? (all.reduce((s, a) => s + mine(a).stars, 0) / all.length).toFixed(1) : "–";
+  const later = MYA(v => v.later), rated = MYA(v => v.stars).sort((a, b) => (mine(b).on ?? 0) - (mine(a).on ?? 0) || (mine(b).logged ?? 0) - (mine(a).logged ?? 0)).slice(0, 30);
+  const wk = ALL().filter(a => mine(a).stars && mine(a).on > d - 7).length, all = MYA(v => v.stars), avg = all.length ? (all.reduce((s, a) => s + mine(a).stars, 0) / all.length).toFixed(1) : "–";
   let streak = 0; for (let x = countOf(m.get(d)) ? d : d - 1; countOf(m.get(x)); x--) streak++;
   const roll3 = rolls.length ? rolls[rolls.length - 1].map(k => BYK.get(k)).filter(Boolean) : [], fresh = look == null && follows().length ? feedItems().slice(0, 40) : [];
   return `<div class="wmrow"><h1 class="wordmark" aria-label="THATGOOD"><span class="wm1">THAT</span><span class="wm2">GOOD</span></h1><button class="cwheel" id="cwheel" aria-label="Colors" aria-haspopup="true"></button></div>
@@ -1735,8 +1737,8 @@ const laterBento = list => { const n = list.length >= 9 ? 9 : list.length >= 5 ?
 // the full list under a card, built on its own so opening and closing can glide without redrawing the page
 const hExpHtml = k => { const d = today();
   if (k === "fresh") { const f = follows().length ? feedItems().slice(0, 40) : []; return f.length ? hExpand("New releases", f.length, f.map(x => tile(x.a, `${x.kind} · ${sayDate(x.date)}`)), k) : ""; }
-  if (k === "rated") { const r = ALL().filter(a => mine(a).stars).sort((a, b) => (mine(b).on ?? 0) - (mine(a).on ?? 0) || (mine(b).logged ?? 0) - (mine(a).logged ?? 0)).slice(0, 30); return r.length ? hExpand("Recently rated", r.length, r.map(a => tile(a)), k) : ""; }
-  const l = ALL().filter(a => mine(a).later); return l.length ? hExpand("Listen list", l.length, l.map(a => tile(a)), k) : ""; };
+  if (k === "rated") { const r = MYA(v => v.stars).sort((a, b) => (mine(b).on ?? 0) - (mine(a).on ?? 0) || (mine(b).logged ?? 0) - (mine(a).logged ?? 0)).slice(0, 30); return r.length ? hExpand("Recently rated", r.length, r.map(a => tile(a)), k) : ""; }
+  const l = MYA(v => v.later); return l.length ? hExpand("Listen list", l.length, l.map(a => tile(a)), k) : ""; };
 const HEASE = "cubic-bezier(.22,.9,.28,1)";
 const hCollapse = x => { if (still.matches || !x.animate) return x.remove(); x.classList.add("closing"); const h = x.getBoundingClientRect().height;
   x.animate([{ height: h + "px", opacity: 1 }, { height: "0px", opacity: 0, marginTop: "0px" }], { duration: 460, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" }).finished.catch(() => {}).then(() => x.remove()); };
@@ -2082,18 +2084,18 @@ const sortBar = (key, top = false, artists = false) => { const opts = artists ? 
 // Listen list dice: can't pick what to play next? Roll, the covers spin like a slot machine and land on one.
 // Every album comes up once before any repeats
 let lPick = null, lBag = [], lJust = false;
-const lrollCard = (spin = null) => { const list = ALL().filter(a => mine(a).later); if (lPick && !mine(BYK.get(lPick) ?? {}).later) lPick = null; const a = spin ?? (lPick ? BYK.get(lPick) : null);
+const lrollCard = (spin = null) => { const list = MYA(v => v.later); if (lPick && !mine(BYK.get(lPick) ?? {}).later) lPick = null; const a = spin ?? (lPick ? BYK.get(lPick) : null);
   return `<div class="lroll" id="lroll"><div class="dch"><div><b>Roll the dice</b><span>${a ? (spin ? "Rolling…" : "Tonight's listen") : `Can't decide? Let the dice pick from your ${list.length}`}</span></div>
   <button class="btn lrbtn${spin ? " spinning" : ""}" id="lrbtn" ${list.length < 1 || spin ? "disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>${lPick ? "Again" : "Roll"}</button></div>
   ${a ? `<button class="lpick${spin ? " spin" : lJust ? " land" : ""}" data-a="${a.i}">${cover(a)}<span><b>${esc(a.title)}</b><small>${esc(a.artist)}</small><em>${esc([a.year, a.genre].filter(Boolean).join(" · "))}</em></span>${spin ? "" : `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`}</button>` : ""}</div>`; };
-const lroll = () => { const list = ALL().filter(a => mine(a).later); if (!list.length) return; lBag = lBag.filter(k => list.some(a => a.k === k));
+const lroll = () => { const list = MYA(v => v.later); if (!list.length) return; lBag = lBag.filter(k => list.some(a => a.k === k));
   if (!lBag.length) { lBag = list.map(a => a.k).sort(() => Math.random() - .5); if (lBag.length > 1 && lBag[lBag.length - 1] === lPick) lBag.unshift(lBag.pop()); }
   const pick = lBag.pop(), paint = h => { const c = $("lroll"); if (c) c.outerHTML = h; };
   const land = () => { lPick = pick; lJust = true; paint(lrollCard()); lJust = false; };
   if (still.matches || list.length < 2) return land();
   const waits = [55, 60, 65, 75, 85, 100, 120, 145, 175]; let i = 0;
   const step = () => { if (i < waits.length) { paint(lrollCard(list[Math.floor(Math.random() * list.length)])); setTimeout(step, waits[i++]); } else { land(); tick(); } }; step(); };
-const libAlbums = () => ALL().filter(a => mine(a).saved);
+const libAlbums = () => MYA(v => v.saved);
 // Sort by color: each cover's main color, read once from a tiny copy of the image and remembered
 const HUE = (() => { try { return JSON.parse(localStorage.getItem("thatgood-hues") || "{}"); } catch { return {}; } })();
 let hueBusy = null;
@@ -2128,7 +2130,7 @@ const libPage = () => { const back = `<button class="backlink" id="pback" style=
     ${n ? `<div class="kpills sorts" role="group" aria-label="Sort">${opts.map(([v, l]) => `<button class="kpill" data-sort="songs:${v}" aria-pressed="${k === v}">${l}</button>`).join("")}</div>
     <div class="songs">${list.map((v, i) => { const a = albumByK(v.ak); return `<button class="srow"${a ? ` data-a="${a.i}"` : " disabled"}><span class="sk">${k === "top" ? i + 1 : ""}</span><span class="sart">${v.art || a?.art ? `<img src="${esc(v.art ? big(v.art) : src(a))}" alt="" loading="lazy">` : ""}</span><span><b>${esc(v.t)}</b><small>${esc(v.ar)} · ${esc(v.at)}</small></span><span class="srt">${v.s}${sStars(v.s, true)}</span></button>`; }).join("")}</div>`
     : `<div class="empty" style="margin-top:18px">No songs rated yet. Open any album, swipe up to the tracklist and tap a song to rate it.</div>`}<footer>Build ${BUILD}</footer>`; }
-  if (pView === "listen") { const list = ALL().filter(a => mine(a).later), n = list.length;
+  if (pView === "listen") { const list = MYA(v => v.later), n = list.length;
     return back + `<h1 style="margin-top:6px">Listen list</h1><div class="libcount"><b>${n}</b><span>album${n === 1 ? "" : "s"} to hear next</span></div>
     ${n ? `${lrollCard()}${sortBar("listen")}<div class="grid" style="margin-top:18px">${sortBy("listen", list).map(a => tile(a, mine(a).stars ? "" : a.year)).join("")}</div>` : `<div class="empty" style="margin-top:18px">Nothing here yet. Open any album and tap <b>Listen list</b>.</div>`}<footer>Build ${BUILD}</footer>`; }
   if (pView === "unrated") { const list = unrated(), n = list.length;
@@ -2342,7 +2344,7 @@ const xpHelp = (html) => { let d = $("xpdlg"); if (!d) { d = document.createElem
     d.addEventListener("touchend", end); d.addEventListener("touchcancel", end); }
   d.innerHTML = html ?? xpHelpHtml(); d.classList.remove("out"); d.showModal(); d.querySelector(".xph").scrollTop = 0; };
 const xpClose = () => { const d = $("xpdlg"); if (!d?.open || d.classList.contains("out")) return; if (still.matches) return d.close(); d.classList.add("out"); setTimeout(() => { d.close(); d.classList.remove("out"); }, 220); };
-const profile = () => { if (pView) return libPage(); const rated = ALL().filter(a => mine(a).stars), logged = ALL().filter(a => mine(a).logged), later = ALL().filter(a => mine(a).later);
+const profile = () => { if (pView) return libPage(); const rated = MYA(v => v.stars), logged = MYA(v => v.logged), later = MYA(v => v.later);
   const avg = rated.length ? (rated.reduce((s, a) => s + mine(a).stars, 0) / rated.length).toFixed(1) : "–";
   const dist = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5].map(n => [n, rated.filter(a => mine(a).stars === n).length]), top = Math.max(1, ...dist.map(d => d[1]));
   const gen = {}; for (const a of rated) { const f = FAM[a.fam] ?? a.genre; gen[f] = (gen[f] ?? 0) + mine(a).stars; } const gs = Object.entries(gen).sort((x, y) => y[1] - x[1]).slice(0, 5), gtop = Math.max(1, ...gs.map(g => g[1])); SNDGEN = gen;
@@ -2352,7 +2354,7 @@ const profile = () => { if (pView) return libPage(); const rated = ALL().filter(
       return head + `<button class="row drow" data-a="${a.i}"><div class="dd">${dt.getDate()}<small>${esc(dt.toLocaleDateString(undefined, { weekday: "short" }))}</small></div>${cover(a)}<div><p class="rt">${esc(a.title)}</p><p class="ra">${esc(a.artist)}</p>${mine(a).review ? `<p class="quote">“${esc(mine(a).review)}”</p>` : ""}</div><span class="mine">${starIcons(mine(a).stars)}</span></button>`; }).join("") + (all.length > 3 ? `<button class="btn wide dmore" data-dmore style="width:100%;margin-top:12px">${dAll ? "Show less" : `Show more · ${all.length - 3}`}</button>` : "")
       : `<div class="empty">Your diary is empty. Rate an album, or open one and tap Mark as listened.</div>`; }
   if (pTab === "ratings") body = rated.length ? `<div class="grid">${sortBy("ratings", rated).map(a => tile(a)).join("")}</div>` : `<div class="empty">No ratings yet. Tap the stars on any album.</div>`;
-  if (pTab === "reviews") { const rv = sortBy("reviews", ALL().filter(a => mine(a).review));
+  if (pTab === "reviews") { const rv = sortBy("reviews", MYA(v => v.review));
     body = rv.length ? rv.map(a => `<button class="row" data-a="${a.i}" style="align-items:flex-start;grid-template-columns:72px minmax(0,1fr)">${cover(a)}<div><p class="rt">${esc(a.title)}</p><p class="ra">${esc(a.artist)}${mine(a).stars ? " · " + starIcons(mine(a).stars) : ""}</p><p class="quote" style="-webkit-line-clamp:4">“${esc(mine(a).review)}”</p></div></button>`).join("") : `<div class="empty">No reviews yet. Open an album and write your thoughts under Your review.</div>`; }
   if (pTab === "later") body = later.length ? `<div class="grid">${sortBy("later", later).map(a => tile(a)).join("")}</div>` : `<div class="empty">Your listen list is empty. Tap <b>Listen list</b> on any album to save it here.</div>`;
   const P = S.profile, pic = P.photo ? "/_blob/" + encodeURIComponent(P.photo) : P.local;
@@ -2385,8 +2387,8 @@ const profile = () => { if (pView) return libPage(); const rated = ALL().filter(
   ${histPick != null ? `<div class="picked"><div class="dayhead" style="margin-top:16px"><b>${starIcons(histPick)}</b><span class="muted">${rated.filter(a => mine(a).stars === histPick).length} albums</span><span class="spacer"></span><button class="btn" id="histx" style="min-height:36px;padding:0 14px;font-size:14px">Close</button></div>
   ${rated.filter(a => mine(a).stars === histPick).length ? `<div class="grid">${rated.filter(a => mine(a).stars === histPick).sort((a, b) => b.q - a.q).map(a => tile(a)).join("")}</div>` : `<div class="empty">No albums at ${histPick} stars yet.</div>`}</div>` : ""}
   <h2 class="sndh">Top sounds <small>share of your stars</small>${Object.keys(gen).length > 5 ? `<button class="sndx" id="sndx" aria-expanded="${sndOpen}" aria-label="${sndOpen ? "Show top 5 sounds" : "Show top 10 sounds"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></button>` : ""}</h2><div class="bars" id="sndbars">${sndRows(gen)}</div>` : ""}
-  <div class="kpills ptabs" role="group" aria-label="Show">${[["diary", "Diary", logged.length], ["ratings", "Ratings", rated.length], ["reviews", "Reviews", ALL().filter(a => mine(a).review).length], ["later", "Listen list", later.length]].map(([k, l, n]) => `<button class="kpill" data-p="${k}" aria-pressed="${pTab === k}">${l}${n ? `<small>${n}</small>` : ""}</button>`).join("")}</div>
-  ${({ diary: logged, ratings: rated, reviews: ALL().filter(a => mine(a).review), later })[pTab]?.length > 1 ? sortBar(pTab, pTab === "ratings") : ""}
+  <div class="kpills ptabs" role="group" aria-label="Show">${[["diary", "Diary", logged.length], ["ratings", "Ratings", rated.length], ["reviews", "Reviews", MYA(v => v.review).length], ["later", "Listen list", later.length]].map(([k, l, n]) => `<button class="kpill" data-p="${k}" aria-pressed="${pTab === k}">${l}${n ? `<small>${n}</small>` : ""}</button>`).join("")}</div>
+  ${({ diary: logged, ratings: rated, reviews: MYA(v => v.review), later })[pTab]?.length > 1 ? sortBar(pTab, pTab === "ratings") : ""}
   <div style="margin-top:8px">${body}</div>
   <h2>Backup</h2><div class="bk">${bkPending ? `<p class="bkt"><b>Restore this backup?</b> From ${esc(new Date(bkPending.saved).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }))}: ${Object.values(bkPending.data.albums ?? {}).filter(v => v.stars).length} ratings, ${Object.keys(bkPending.data.albums ?? {}).length} albums, top 5 and profile. It replaces everything in the app now.</p>
     <div class="bka"><button class="btn" id="bk-no">Cancel</button><button class="btn pri" id="bk-yes">Restore</button></div>`
@@ -2651,13 +2653,15 @@ const feedHtml = () => { const fl = follows(); if (!fl.length) return "";
   return seg + body + `<p class="muted" style="text-align:center;margin-top:18px">${feeding ? "Checking…" : feedAt || Object.values(REL)[0] ? `Checked ${esc(agoOf(Math.max(feedAt, ...Object.values(REL).map(v => v.t))))}` : ""} · <button class="linkbtn" id="frefresh">Check now</button></p>`; };
 const agoOf = t => { const m = Math.round((Date.now() - t) / 6e4); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago"; };
 const suggest = () => { const seen = new Set(), out = [];
-  for (const a of [...S.top.map(k => BYK.get(k)).filter(Boolean), ...ALL().filter(a => mine(a).stars >= 4).sort((x, y) => mine(y).stars - mine(x).stars), ...ALL().filter(a => mine(a).later)]) if (!seen.has(a.artist)) { seen.add(a.artist); out.push(a); }
+  for (const a of [...S.top.map(k => BYK.get(k)).filter(Boolean), ...ALL().filter(a => mine(a).stars >= 4).sort((x, y) => mine(y).stars - mine(x).stars), ...MYA(v => v.later)]) if (!seen.has(a.artist)) { seen.add(a.artist); out.push(a); }
   return out.slice(0, 10); };
 // Artists to discover: one entry per artist in the crate, ranked two ways
 let ARTS = null;
 const artists = () => ARTS ??= (() => { const m = new Map(); for (const a of A) { if (!a.artist || /various artists/i.test(a.artist)) continue; const k = norm(a.artist); if (!m.has(k)) m.set(k, { name: a.artist, albums: [] }); m.get(k).albums.push(a); }
   for (const v of m.values()) { v.albums.sort((x, y) => y.q - x.q); v.best = v.albums[0]; v.cover = v.albums.find(a => a.art) ?? null; v.fans = v.albums[0].fans; v.sp = !!v.albums[0].sp; } return [...m.values()]; })();
-const followedName = name => { const n = norm(name), id = AID[name]; return !!(id && S.follow?.[id]) || Object.values(S.follow ?? {}).some(v => norm(v.name) === n); };
+// Build 198: followed names are normalised once (refreshed every half second), not once per artist checked
+let FNS = null, FNT = 0; const fnSet = () => { const n = performance.now(); if (!FNS || n - FNT > 500) { FNS = new Set(Object.values(S.follow ?? {}).map(v => norm(v.name))); FNT = n; } return FNS; };
+const followedName = name => { const id = AID[name]; return !!(id && S.follow?.[id]) || fnSet().has(norm(name)); };
 const followIdOf = name => { const id = AID[name]; if (id && S.follow?.[id]) return id; const n = norm(name); return Object.entries(S.follow ?? {}).find(([, v]) => norm(v.name) === n)?.[0] ?? null; };
 // Artists you follow leave these lists, except ones you followed on the page you're looking at: they stay, marked Following, until you leave it
 const artKeep = new Set();
@@ -2677,7 +2681,8 @@ const dayRank = (pool, d) => pool.map((v, i) => [v, (1 - i / pool.length) * .55 
 const dailyArtists = list => { const d = today(), pool = list.slice(0, 90), yest = new Set(dayRank(pool, d - 1).slice(0, 14).map(v => norm(v.name)));
   const ranked = pool.map((v, i) => [v, (1 - i / pool.length) * .55 + dayRand(d * 31 + SUGVER, norm(v.name)) * .45 - (yest.has(norm(v.name)) ? .3 : 0)]).sort((x, y) => y[1] - x[1]).map(x => x[0]);
   return ranked.concat(list.slice(90)); };
-const suggestedArtists = () => dailyArtists(suggestedRaw());
+let SGA = null; const suggestedArtists = () => { const k = [today(), Object.keys(S.albums).length, Object.keys(S.follow ?? {}).length, Object.keys(S.nope ?? {}).length, artKeep.size, RANKS.size ? 1 : 0].join("|");
+  if (SGA?.k === k && performance.now() - SGA.t < 60000) return SGA.v; const v = dailyArtists(suggestedRaw()); SGA = { k, v, t: performance.now() }; return v; };
 const suggestedRaw = () => { const t = tasteOf(today() + 1), liked = new Map(), loved = new Map();
   for (const [k, v] of Object.entries(S.albums)) { const a = BYK.get(k); if (!a || S.nope?.[k]) continue; const n = norm(a.artist);
     if (v.stars >= 4 || v.saved || v.later) liked.set(n, Math.max(liked.get(n) ?? 0, v.stars ?? 3.5));
@@ -3253,7 +3258,7 @@ const render = () => { if (drag?.moved) { renderLater = true; return; } const t 
 const ghostView = () => { document.querySelectorAll(".vghost").forEach(g => g.remove()); if (matchMedia("(prefers-reduced-motion: reduce)").matches || !shownTab) return;
   const vw = $("view"), r = vw.getBoundingClientRect(), cs = getComputedStyle(vw), di = TAB_ORDER.indexOf(tabOf()) - TAB_ORDER.indexOf(shownTab), g = vw.cloneNode(true);
   g.removeAttribute("id"); g.removeAttribute("aria-live"); g.className = "vghost"; g.setAttribute("aria-hidden", "true"); g.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
-  g.querySelectorAll("*").forEach(e => { e.style.animation = "none"; }); const h = Math.min(r.height, innerHeight - Math.max(0, r.top));
+  const h = Math.min(r.height, innerHeight - Math.max(0, r.top));
   Object.assign(g.style, { left: r.left + "px", top: Math.max(r.top, 0) + "px", width: r.width + "px", height: h + "px", overflow: "hidden", padding: cs.padding, boxSizing: cs.boxSizing });
   if (r.top < 0) g.scrollTop = -r.top; g.style.setProperty("--gx", (di > 0 ? -14 : di < 0 ? 14 : 0) + "px"); document.body.appendChild(g); if (r.top < 0) g.scrollTop = -r.top;
   requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add("go"))); setTimeout(() => g.remove(), 480); };
