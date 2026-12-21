@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 246 · Dec 21, 2026
+- Username changes: 3 max, once a week
+
 ## Build 245 · Dec 21, 2026
 - Usernames: pick, check and show @username
 
