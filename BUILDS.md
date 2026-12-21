@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 273 · Dec 21, 2026
+- Stronger full-width tuned ripple
+
 ## Build 272 · Dec 21, 2026
 - Pressed-in tuned button, white why plus
 
