@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 200 · Dec 21, 2026
+- Subwoofer load-in animation
+
 ## Build 199 · Dec 21, 2026
 - Rename to Rekko with subwoofer icon
 
