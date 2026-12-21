@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 241 · Dec 21, 2026
+- Cleaner profile editor with Save button
+
 ## Build 240 · Dec 21, 2026
 - Spotify button opens the exact album via song.link
 
