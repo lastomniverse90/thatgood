@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 289 · Dec 21, 2026
+- Sign-in keyboard fixes: solid backdrop, inline button, paste
+
 ## Build 288 · Dec 21, 2026
 - Setup fits above the keyboard
 
