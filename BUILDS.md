@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 238 · Dec 21, 2026
+- Choose Apple Music or Spotify for opening albums
+
 ## Build 237 · Dec 21, 2026
 - Steady wordmark wave; reopen on Home after a real close
 - Keep in-app links working on reload
