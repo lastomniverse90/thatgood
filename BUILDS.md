@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 212 · Dec 21, 2026
+- For You mosaic with long cards and daily order; centered reorder popup
+
 ## Build 211 · Dec 21, 2026
 - Smoother Top 5 reorder list, steeper XP ranks
 

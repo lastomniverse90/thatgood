@@ -1499,6 +1499,34 @@ html[data-base=light] .fcard,html[data-base=white] .fcard{box-shadow:0 16px 30px
 .t5pop .top5>.tile{grid-template-columns:54px minmax(0,1fr) 30px}.t5pop .top5>.tile::after{display:none}
 .t5x{grid-column:3;grid-row:1/3;justify-self:end;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--soft);font-size:18px;line-height:1;font-weight:500;cursor:pointer}
 .t5x:active{transform:scale(.88)}.top5:not(.t5pop .top5) .t5x{display:none}
+
+/* Build 212: For You mosaic */
+.bento.mosaic{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:row;gap:16px 10px}
+@media(min-width:560px){.bento.mosaic{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.bento.mosaic .tile.big.left,.bento.mosaic .tile.big.right,.bento.mosaic .tile.big.full{grid-column:auto}
+.bento.mosaic .tile.med .cap .t{font-size:15px;line-height:1.25}
+.bento.mosaic .tile.med .cap .a{font-size:13px}
+.bento.mosaic .tile.med .cv{border-radius:16px}
+.bento.mosaic .tile.long{flex-direction:row;align-items:center;gap:14px;padding:10px;border-radius:20px;overflow:hidden;isolation:isolate;background:#111;color:#fff;min-height:0;box-shadow:0 14px 34px -20px #000c}
+.bento.mosaic .tile.long .lbg{position:absolute;inset:-30%;width:160%;height:160%;object-fit:cover;filter:blur(30px) saturate(1.5);opacity:.75;z-index:-2;transform:translateZ(0)}
+.bento.mosaic .tile.long::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#000000a0,#00000055 55%,#00000030)}
+.bento.mosaic .tile.long .cv{flex:0 0 38%;max-width:150px;aspect-ratio:1/1;border-radius:14px;box-shadow:0 10px 24px -10px #000}
+.bento.mosaic .tile.long .cap{flex:1;min-width:0;margin:0;gap:4px}
+.bento.mosaic .tile.long .cap .t{font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.2;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bento.mosaic .tile.long .cap .a{font-size:14px;color:#ffffffcc}
+.bento.mosaic .tile.long .cap .why{font-size:12px;color:#ffffff99;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+
+/* Build 212: reorder popup centered, thicker rows */
+.t5pop{padding:20px 18px!important}
+.t5pop .t5tip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;margin:6px 0 18px!important}
+.t5pop .top5{gap:10px!important}
+.t5pop .top5>.tile{grid-template-columns:64px minmax(0,1fr) 30px!important;padding:12px 14px 12px 12px!important;border-radius:18px!important}
+.t5pop .top5>.tile .pw{width:64px!important;height:64px!important}
+.t5pop .top5>.tile .cv{width:64px!important;height:64px!important;border-radius:12px!important}
+.t5pop .top5>.tile .t{font-size:16px!important}
+.t5pop .top5>.tile .a{font-size:14px!important}
+.bento.mosaic .tile.long{position:relative!important}
+.bento.mosaic .tile.long .lbg{inset:-20% auto auto -20%;width:140%!important;height:140%!important;max-width:none}
 </style>
 </head>
 <body>
@@ -1522,7 +1550,7 @@ html[data-base=light] .fcard,html[data-base=white] .fcard{box-shadow:0 16px 30px
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 211;
+const BUILD = 212;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1989,6 +2017,23 @@ const before = (v, d) => ({ stars: v.stars && v.on < d ? v.stars : 0, logged: v.
 // Which For you tiles are drawn big changes each day: one every five to eight tiles, alternating sides
 let BIG = new Map();
 // Today's layout under the top 3: a big cover straight away, then big ones dropped in at uneven gaps, left or right, with the odd full-width one
+// Build 212: For You mosaic. Rows on a 6-column grid: three small, two medium, a big cover with two small beside it (either side), a long card, or a full-width cover. Planned row by row, so the last row is always full
+const fyPlan = (d, n) => { let r = (d * 2654435761 + 97) >>> 0; const rnd = () => (r = (r * 1103515245 + 12345) >>> 0) / 2 ** 32, out = []; let row = 1, last = "", sinceBig = 9, sinceL = 9;
+  const put = (cls, col, span, rs = 1, rw = row) => out.push({ cls, st: `grid-column:${col}/span ${span};grid-row:${rw}/span ${rs}` });
+  while (out.length < n) { const left = n - out.length; let k;
+    if (left === 1) k = "L"; else if (left === 2) k = "M"; else {
+      const opts = [["S", 3], ["M", 2], ["B", sinceBig > 1 ? 3.2 : 0], ["L", sinceL > 2 ? 1.8 : 0], ["F", sinceBig > 2 && sinceL > 1 ? .45 : 0]].filter(([x, w]) => w && x !== last);
+      let t = rnd() * opts.reduce((x, y) => x + y[1], 0); k = opts.find(([, w]) => (t -= w) < 0)?.[0] ?? "S";
+      if (left === 4 && k === "B") k = "S"; if (left === 4 && k === "S") k = "M"; }
+    if (k === "S") { for (let c = 0; c < 3; c++) put("", 1 + c * 2, 2); row++; }
+    else if (k === "M") { put("med", 1, 3); put("med", 4, 3); row++; }
+    else if (k === "B") { const R2 = rnd() < .5; put(R2 ? "big right" : "big left", R2 ? 3 : 1, 4, 2); put("", R2 ? 1 : 5, 2, 1, row); put("", R2 ? 1 : 5, 2, 1, row + 1); row += 2; }
+    else if (k === "L") { put("long", 1, 6); row++; }
+    else { put("big full", 1, 6); row++; }
+    sinceBig = k === "B" || k === "F" ? 0 : sinceBig + 1; sinceL = k === "L" ? 0 : sinceL + 1; last = k; }
+  return out.slice(0, n); };
+// Daily order: the top 10 keep their rank, the rest reshuffle each day
+const fyDaily = (d, list) => [...list.slice(0, 7), ...list.slice(7).map(x => [x, dayRand(d, "fyo" + x.a.k)]).sort((x, y) => x[1] - y[1]).map(x => x[0])];
 const bigOn = d => { let r = (d * 2654435761) >>> 0; const rnd = () => (r = (r * 1103515245 + 12345) >>> 0) / 2 ** 32, out = new Map(); let i = 3, side = rnd() < .5 ? 0 : 1, n = 0, last = "";
   while (i < 50) { const k = n === 1 || (n > 1 && last !== "full" && rnd() < .42) ? "full" : "big"; out.set(i, k === "full" ? "big full" : `big ${side ? "right" : "left"}`); if (k === "big" && rnd() < .7) side = 1 - side;
     last = k; n++; i += (k === "full" ? 2 : 3) + Math.floor(rnd() * 3); } return out; };
@@ -2022,7 +2067,7 @@ const gBroad = a => GSHORT[gKey(a)] ?? titleCase(a.genre || "Other");
 const gTag = a => { if (!a.genre) return ""; const i = BROAD.findIndex(x => x[0] === gKey(a));
   return `<span class="gtag"><i style="background:${i < 0 ? "var(--soft)" : sgColor(i / (BROAD.length - 1))}"></i><em>${esc(gBroad(a))}</em></span>`; };
 const gShort = g => g.length <= 14 ? g : g.replace(/\bInstrumental\b/, "Instr.").replace(/\bProgressive\b/, "Prog").replace(/\bAlternative\b/, "Alt").replace(/\bContemporary\b/, "Contemp.").replace(/\bPsychedelic\b/, "Psych").replace(/\bExperimental\b/, "Exp.").replace(/\bTraditional\b/, "Trad.");
-const fyTile = (a, why, cls = "", tag = "") => { const m = mine(a); return `<button class="tile ${cls}" data-a="${a.i}"><div class="cv">${a.art ? `<img src="${esc(src(a))}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}${tag}${gTag(a)}${clsMark(a)}${m.stars ? `<span class="badge">${starIcons(m.stars)}</span>` : ""}${doneMark(a)}</div><div class="cap"><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p>${why ? `<p class="why">${esc(why)}</p>` : ""}</div></button>`; };
+const fyTile = (a, why, cls = "", tag = "", st = "") => { const m = mine(a); return `<button class="tile ${cls}" data-a="${a.i}"${st ? ` style="${st}"` : ""}>${cls === "long" && a.art ? `<img class="lbg" src="${esc(src(a))}" alt="" aria-hidden="true" loading="lazy" decoding="async">` : ""}<div class="cv">${a.art ? `<img src="${esc(src(a))}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}${tag}${gTag(a)}${clsMark(a)}${m.stars ? `<span class="badge">${starIcons(m.stars)}</span>` : ""}${doneMark(a)}</div><div class="cap"><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p>${why ? `<p class="why">${esc(why)}</p>` : ""}</div></button>`; };
 // why an album is in your For you list: shown under the artist only when you open it from there
 const FYWHY = new Map(); let sheetWhy = null;
 // Today's 50: the best matches first, then the last stretch kept varied: every genre gets at least its best match for you,
@@ -2055,7 +2100,7 @@ const forYou = () => { if (fyGenre === "top") fyGenre = "all"; const d = today()
   <div class="fymeta"><span class="fytal">${tally}</span>${n ? `<label class="fysel"><span>Sort</span><select id="fysel" aria-label="Sort">${FY_SORTS.map(([v, l]) => `<option value="${v}"${fySort === v ? " selected" : ""}>${v === "match" && isTop ? "Rank" : l}</option>`).join("")}</select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>` : ""}</div>
   ${n && fySort !== "match" ? `<div class="grid">${fySorted(pool).map(({ a, i }) => fyTile(a, capWhy(a), "", rank(i) + sc(a))).join("")}</div>`
     : n ? `<div class="top3">${pool.slice(0, 3).map(({ a }, i) => `<button class="t3 ${MEDAL[i]}" data-a="${a.i}" aria-label="No. ${i + 1}: ${esc(a.title)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}<span class="t3n">${i + 1}</span>${sc(a)}${gTag(a)}${doneMark(a)}</span><span class="t3t">${esc(a.title)}</span><span class="t3a">${esc(a.artist)}</span></button>`).join("")}</div>
-  <div class="grid bento">${pool.slice(3).map(({ a }, j) => { const i = j + 3; return fyTile(a, capWhy(a), BIG.get(i) ?? "", rank(i) + sc(a)); }).join("")}</div>`
+  ${(() => { const rest = fyDaily(d, pool.slice(3)), plan = fyPlan(d, rest.length); return `<div class="grid bento mosaic">${rest.map(({ a, i }, j) => fyTile(a, capWhy(a), plan[j].cls, rank(i) + sc(a), plan[j].st)).join("")}</div>`; })()}`
     : `<div class="empty">You've rated everything in ${g ? esc(g[1]) : "the crate"}. Nice digging.</div>`}
   ${g && n < 50 ? `<p class="muted" style="text-align:center;margin-top:16px">That's every ${esc(g[1])} album in your crate you haven't rated yet.</p>` : ""}
   <footer>Build ${BUILD}</footer>`; };
@@ -2446,7 +2491,7 @@ const profile = () => { if (pView) return libPage(); const rated = MYA(v => v.st
   <div class="t5h2"><h2 class="t5h">Top 5 <small>${S.top.length ? "" : "optional"}</small></h2>${S.top.length > 1 ? `<button class="t5re" id="t5re"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 4 4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"/></svg>Reorder</button>` : ""}</div>
   ${S.top.length ? fanHtml() : `<div class="top5" id="top5">${[0, 1, 2, 3, 4].map(n => { const a = BYK.get(S.top[n]); return a ? `<button class="tile m${n + 1}" data-a="${a.i}" data-top="${n}" aria-label="No. ${n + 1}: ${esc(a.title)}. Drag to reorder"><div class="pw"><div class="cv">${a.art ? `<img src="${src(a)}" alt="" loading="lazy" draggable="false">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}</div><span class="plaque">${n + 1}</span></div><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p></button>` : `<a class="slot" href="#search" aria-label="Add an album to your top 5">+</a>`; }).join("")}</div>`}
   ${S.top.length ? "" : `<p class="muted" style="margin:2px 0 0;font-size:14px">Pin albums from their page</p>`}
-  ${t5Edit && S.top.length ? `<div class="t5pop${t5Shown ? " still" : ""}" id="t5pop"><div class="t5card" role="dialog" aria-label="Reorder your Top 5"><div class="t5ph"><b>Reorder Top 5</b><button class="t5done" id="t5done">Done</button></div><p class="muted t5tip">Hold an album and drag it up or down. Tap × to unpin it.</p><div class="top5" id="top5">${[0, 1, 2, 3, 4].map(n => { const a = BYK.get(S.top[n]); return a ? `<button class="tile m${n + 1}" data-a="${a.i}" data-top="${n}" aria-label="No. ${n + 1}: ${esc(a.title)}. Drag to reorder"><div class="pw"><div class="cv">${a.art ? `<img src="${src(a)}" alt="" loading="lazy" draggable="false">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}</div><span class="plaque">${n + 1}</span></div><span class="t5x" data-unpin="${n}" role="button" aria-label="Unpin ${esc(a.title)}">×</span><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p></button>` : `<a class="slot" href="#search" aria-label="Add an album to your top 5">+</a>`; }).join("")}</div><p class="muted top5hint" style="margin:10px 0 0;min-height:20px" id="t5hint" aria-live="polite"></p></div></div>` : ""}
+  ${t5Edit && S.top.length ? `<div class="t5pop${t5Shown ? " still" : ""}" id="t5pop"><div class="t5card" role="dialog" aria-label="Reorder your Top 5"><div class="t5ph"><b>Reorder Top 5</b><button class="t5done" id="t5done">Done</button></div><p class="muted t5tip">Hold and drag to reorder, or tap × to remove.</p><div class="top5" id="top5">${[0, 1, 2, 3, 4].map(n => { const a = BYK.get(S.top[n]); return a ? `<button class="tile m${n + 1}" data-a="${a.i}" data-top="${n}" aria-label="No. ${n + 1}: ${esc(a.title)}. Drag to reorder"><div class="pw"><div class="cv">${a.art ? `<img src="${src(a)}" alt="" loading="lazy" draggable="false">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}</div><span class="plaque">${n + 1}</span></div><span class="t5x" data-unpin="${n}" role="button" aria-label="Unpin ${esc(a.title)}">×</span><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p></button>` : `<a class="slot" href="#search" aria-label="Add an album to your top 5">+</a>`; }).join("")}</div><p class="muted top5hint" style="margin:10px 0 0;min-height:20px" id="t5hint" aria-live="polite"></p></div></div>` : ""}
   ${(() => { const lib = libAlbums().sort((a, b) => mine(b).saved - mine(a).saved), fl = follows(), ur = unrated();
 
     const lt = later.slice().sort((a, b) => (mine(b).later === true ? 0 : mine(b).later) - (mine(a).later === true ? 0 : mine(a).later)), chev = `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`;
