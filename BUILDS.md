@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 189 · Dec 21, 2026
+- Classic marker, album button guide, special editions clear New notifications
+
 ## Build 188 · Dec 21, 2026
 - RYM badge stacked under AOTY on all covers, incl. For You and discographies
 
