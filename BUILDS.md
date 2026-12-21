@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 194 · Dec 21, 2026
+- Smoother nav drag, genre scroll fix, pulsing Top 5 frames, no toasts, tune Less of fix
+
 ## Build 193 · Dec 21, 2026
 - Top 5 and obsession frames on album covers, diary shows 3 with Show more
 
