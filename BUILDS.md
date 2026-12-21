@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 193 · Dec 21, 2026
+- Top 5 and obsession frames on album covers, diary shows 3 with Show more
+
 ## Build 192 · Dec 21, 2026
 - Album buttons centered, ripple instead of toasts
 
