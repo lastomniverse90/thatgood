@@ -1567,6 +1567,12 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 
 /* Build 220: Tune + date row sits under the Big 3 */
 .hdlow{margin:18px 0 4px;justify-content:center}
+
+/* Build 221: song obsession flame sits beside the song's stars */
+.trate .tfls{margin:0 0 0 2px;width:34px;height:34px;border-radius:50%;outline:1px solid var(--line);outline-offset:-1px}
+.trate .tfls svg{width:16px;height:16px}
+.tflmark{display:grid;place-items:center;width:20px;color:#ff9a4f}
+.tflmark svg{width:15px;height:15px;fill:#ff9a4f;stroke:#ff9a4f;stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 0 4px #ff7a2a99)}
 </style>
 </head>
 <body>
@@ -1590,7 +1596,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 220;
+const BUILD = 221;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3071,7 +3077,7 @@ const TRK = new Map(), TRKP = new Set();
 const trackHtml = a => { const t = TRK.get(a.k); if (!t) return `<li class="muted">Loading tracks…</li>`; if (t === "err") return `<li class="muted">Couldn't load the tracklist.</li>`; if (!t.length) return `<li class="muted">${a.off ? "No tracklist on MusicBrainz yet." : "No tracklist on Apple Music."}</li>`;
   const multi = new Set(t.map(x => x.discNumber)).size > 1, mmss = ms => ms ? Math.floor(ms / 6e4) + ":" + String(Math.round(ms / 1e3) % 60).padStart(2, "0") : "", nr = t.filter(x => songOf(x.trackId)).length;
   return (nr ? "" : `<li class="thint">Tap a song to rate it</li>`) + t.map(x => { const id = String(x.trackId), sv = songOf(id)?.s, op = TOPEN === id;
-    return `<li class="trk${op ? " open" : ""}${sv ? " rated" : ""}" data-tid="${id}"><span class="tn">${multi ? x.discNumber + "." : ""}${x.trackNumber}</span><span class="tt">${esc(x.trackName)}</span><span class="tr">${sv ? `<b>★</b>${sv}` : ""}</span><span class="td">${mmss(x.trackTimeMillis)}</span>${(() => { const on = S.obs?.kind === "song" && S.obs.id === id; return op || on ? `<button class="tfl${on ? " on" : ""}" data-tobs="${id}" aria-pressed="${on}" aria-label="${on ? "Your current obsession. Tap to clear" : "Make this song your current obsession"}">${OBF}</button>` : "<span></span>"; })()}</li>${op ? `<li class="trate" data-tid="${id}">${sStars(sv ?? 0)}</li>` : ""}`; }).join("")
+    return `<li class="trk${op ? " open" : ""}${sv ? " rated" : ""}" data-tid="${id}"><span class="tn">${multi ? x.discNumber + "." : ""}${x.trackNumber}</span><span class="tt">${esc(x.trackName)}</span><span class="tr">${sv ? `<b>★</b>${sv}` : ""}</span><span class="td">${mmss(x.trackTimeMillis)}</span>${(() => { const on = S.obs?.kind === "song" && S.obs.id === id; return on && !op ? `<span class="tflmark" aria-label="Your current obsession">${OBF}</span>` : "<span></span>"; })()}</li>${op ? `<li class="trate" data-tid="${id}">${sStars(sv ?? 0)}${(() => { const on = S.obs?.kind === "song" && S.obs.id === id; return `<button class="tfl tfls${on ? " on" : ""}" data-tobs="${id}" aria-pressed="${on}" aria-label="${on ? "Your current obsession. Tap to clear" : "Make this song your current obsession"}">${OBF}</button>`; })()}</li>` : ""}`; }).join("")
     + `<li class="ttot"><span></span><span>${t.length} track${t.length === 1 ? "" : "s"} · ${Math.round(t.reduce((s, x) => s + (x.trackTimeMillis || 0), 0) / 6e4)} min${nr ? ` · ${nr} rated` : ""}</span><span></span><span></span></li>`; };
 // Song ratings: S.songs[trackId] = { s, t, ar, ak, at, art, n, on, ts }
 S.songs ??= {};
