@@ -1550,7 +1550,7 @@ html[data-base=light] .fcard,html[data-base=white] .fcard{box-shadow:0 16px 30px
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 212;
+const BUILD = 213;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2018,7 +2018,7 @@ const before = (v, d) => ({ stars: v.stars && v.on < d ? v.stars : 0, logged: v.
 let BIG = new Map();
 // Today's layout under the top 3: a big cover straight away, then big ones dropped in at uneven gaps, left or right, with the odd full-width one
 // Build 212: For You mosaic. Rows on a 6-column grid: three small, two medium, a big cover with two small beside it (either side), a long card, or a full-width cover. Planned row by row, so the last row is always full
-const fyPlan = (d, n) => { let r = (d * 2654435761 + 97) >>> 0; const rnd = () => (r = (r * 1103515245 + 12345) >>> 0) / 2 ** 32, out = []; let row = 1, last = "", sinceBig = 9, sinceL = 9;
+const fyPlan = (d, n) => { let r = (d * 2654435761 + 97) >>> 0; const rnd = () => (r = (r * 1103515245 + 12345) >>> 0) / 2 ** 32, out = []; let row = 1, last = "S", sinceBig = 9, sinceL = 9;
   const put = (cls, col, span, rs = 1, rw = row) => out.push({ cls, st: `grid-column:${col}/span ${span};grid-row:${rw}/span ${rs}` });
   while (out.length < n) { const left = n - out.length; let k;
     if (left === 1) k = "L"; else if (left === 2) k = "M"; else {

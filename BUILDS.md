@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 213 · Dec 21, 2026
+- For You: row after the top 3 is never three small squares
+
 ## Build 212 · Dec 21, 2026
 - For You mosaic with long cards and daily order; centered reorder popup
 
