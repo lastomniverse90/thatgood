@@ -1079,7 +1079,7 @@ h1.wordmark span{background:linear-gradient(180deg,#ffffff 0%,#e9ebee 38%,#a9aeb
 .fyupd svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
 .fam.gold{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 10%,var(--card))}
 .fam.gold[aria-pressed=true]{background:linear-gradient(135deg,#f6dc8a,var(--gold) 55%,#b98a2e);color:#1a1205;border-color:transparent;box-shadow:0 6px 18px -10px var(--gold)}
-.aoty{position:absolute;top:6px;right:6px;z-index:2;display:inline-flex;align-items:baseline;gap:3px;padding:3px 7px;border-radius:999px;background:#000000c4;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--gold);font-size:12px;font-weight:800;letter-spacing:-.01em;box-shadow:0 0 0 1px #e9c46a55}.aoty i{font-style:normal;font-size:8px;font-weight:700;letter-spacing:.08em;color:#ffffffa8}.bdgs{position:absolute;top:6px;right:6px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:3px;pointer-events:none}.bdgs .aoty{position:static}.aoty.rym{color:#7cc0ff;box-shadow:0 0 0 1px #7cc0ff55}
+.aoty{position:absolute;top:6px;right:6px;z-index:2;display:inline-flex;align-items:baseline;gap:3px;padding:3px 7px;border-radius:999px;background:#000000c4;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--gold);font-size:12px;font-weight:800;letter-spacing:-.01em;box-shadow:0 0 0 1px #e9c46a55}.aoty i{font-style:normal;font-size:8px;font-weight:700;letter-spacing:.08em;color:#ffffffa8}.bdgs{position:absolute;top:6px;right:6px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:3px;pointer-events:none}.bdgs .aoty{position:static}.aoty.rym{color:#7cc0ff;box-shadow:0 0 0 1px #7cc0ff55}.aoty.elite,.aoty.rym.elite{color:#ffe08a;background:linear-gradient(135deg,#2a1d02e6,#000000d0);box-shadow:0 0 0 1.25px #e8b93a,0 0 10px #f5cf6a59}.aoty.elite i{color:#f5cf6acc}
 
 .fytabs .fam,.nichetabs .fam{min-height:32px;padding:0 13px;font-size:13.5px}.fam{transition:background-color .3s var(--ease),color .3s ease,border-color .3s ease,box-shadow .3s ease}
 .fytabs{gap:6px}
@@ -1429,7 +1429,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 201;
+const BUILD = 202;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1559,7 +1559,7 @@ const row = (a, extra = "") => `<button class="row" data-a="${a.i}">${cover(a)}<
 // the AOTY score sits on the cover as a badge, as on For You; albums without one show none
 /* Build 186: AOTY and RYM badges together on covers, whichever the album has */
 const aotyB = a => { const ry = a.ry || (a.x ? rtOf(a)?.y : 0); if (!a.r && !ry) return ""; // Build 188: RYM sits under AOTY
-  return `<span class="bdgs">${a.r ? `<span class="aoty"><i>AOTY</i>${esc(a.r)}</span>` : ""}${ry ? `<span class="aoty rym"><i>RYM</i>${(+ry).toFixed(1)}</span>` : ""}</span>`; };
+  return `<span class="bdgs">${a.r ? `<span class="aoty${+a.r >= 91 ? " elite" : ""}"><i>AOTY</i>${esc(a.r)}</span>` : ""}${ry ? `<span class="aoty rym${+ry >= 4.12 ? " elite" : ""}"><i>RYM</i>${(+ry).toFixed(1)}</span>` : ""}</span>`; };
 const tile = (a, why = "", ov = aotyB(a)) => `<button class="tile" data-a="${a.i}"><div class="cv">${a.art ? `<img src="${src(a)}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}${ov}${clsMark(a)}${mine(a).stars ? `<span class="badge">${starIcons(mine(a).stars)}</span>` : ""}</div><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p>${why ? `<p class="why">${esc(why)}</p>` : ""}</button>`;
 
 // ---------- one ranking for Home's Big 3 and the For you list ----------
@@ -2498,7 +2498,7 @@ const rtOf = a => RT?.[ntitle(a.title) + "|" + norm(a.artist)] ?? null;
 const cnt = n => n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, "") + "K" : String(n);
 const rtHtml = a => { if (!RT) { rtLoad(); return ""; } const t = rtOf(a) ?? {}, ao = a.r != null && a.r !== "" ? [+a.r, String(a.n ?? "").replace(/,/g, "")] : t.a != null ? [t.a, t.an] : null;
   const box = (cls, name, big, of, sub) => `<div class="rtb ${cls}${big == null ? " none" : ""}"><span class="rtn">${name}</span><b>${big == null ? "—" : big}${big != null && of ? `<small>/${of}</small>` : ""}</b><span class="rts">${big == null ? "Not rated" : sub}</span></div>`;
-  const bx = [ao ? box("ao", "AOTY", ao[0], 100, ao[1] ? `${esc(cnt(+String(ao[1]).replace(/k$/i, "e3") || 0))} ratings` : "User score") : "", t.m != null ? box("mc", "Metacritic", t.m, 100, "Critic score") : "", t.y != null ? box("ym", "RYM", t.y.toFixed(2), 5, t.yn ? `${esc(cnt(t.yn))} ratings` : "Average") : "", t.f != null ? box("fa" + (t.f >= 10 ? " perfect" : ""), "Fantano", t.f, 10, t.f >= 10 ? "Perfect score" : "The Needle Drop") : ""].filter(Boolean);
+  const bx = [ao ? box("ao" + (+ao[0] >= 91 ? " perfect" : ""), "AOTY", ao[0], 100, ao[1] ? `${esc(cnt(+String(ao[1]).replace(/k$/i, "e3") || 0))} ratings` : "User score") : "", t.m != null ? box("mc" + (+t.m >= 92 ? " perfect" : ""), "Metacritic", t.m, 100, "Critic score") : "", t.y != null ? box("ym" + (+t.y >= 4.12 ? " perfect" : ""), "RYM", t.y.toFixed(2), 5, t.yn ? `${esc(cnt(t.yn))} ratings` : "Average") : "", t.f != null ? box("fa" + (t.f >= 10 ? " perfect" : ""), "Fantano", t.f, 10, t.f >= 10 ? "Perfect score" : "The Needle Drop") : ""].filter(Boolean);
   return bx.length ? `<div class="rts3 n${bx.length}">${bx.join("")}</div>` : ""; };
 /* Build 180: Spotify followers (from the artists dataset) when known, Deezer fans otherwise */
 let SPF = null, SPFL = null; const spfLoad = () => SPFL ??= fetch("data/spfans.json").then(r => r.ok ? r.json() : null).catch(() => null).then(j => { SPF = j || {}; document.querySelectorAll("#sheet .afans").forEach(el => { el.textContent = ""; paintFans(el.dataset.name || ""); }); });
