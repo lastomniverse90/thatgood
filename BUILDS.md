@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 227 · Dec 21, 2026
+- Why panel scrolls, inline plus, Big 3 albums show their reason
+
 ## Build 226 · Dec 21, 2026
 - Why panel: drop critic score reason
 
