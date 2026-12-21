@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 195 · Dec 21, 2026
+- Profile header tidy: Your taste under Digging since, 2-line obsession title, shorter Not for me label
+
 ## Build 194 · Dec 21, 2026
 - Smoother nav drag, genre scroll fix, pulsing Top 5 frames, no toasts, tune Less of fix
 

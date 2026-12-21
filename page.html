@@ -112,7 +112,7 @@ html.lkfade,html.lkfade *{transition:background-color .45s ease,color .45s ease,
 .obnow{display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px #ff8a3d55}
 .obnow img,.obnow>i{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;display:grid;place-items:center;background:var(--tint);font-style:normal}
 .obnow div{display:flex;flex-direction:column;gap:3px;min-width:0}
-.obnow .obstag{position:static;transform:none;align-self:flex-start;background:#ff8a3d22;color:#ffad66}
+.obnow .obstag{position:static;transform:none;align-self:flex-start;background:#ff8a3d22;color:#ffad66}.obst{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;text-wrap:balance}
 .obnow b{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .obnow small{color:var(--soft);font-size:13px}
 .obact{display:flex;gap:8px;margin:10px 0 4px}
@@ -1219,7 +1219,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .bk.cloud input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
 .cpick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 
-.since b{display:block;color:var(--ink);font-weight:700;margin-top:1px}
+.since b{display:block;color:var(--ink);font-weight:700;margin-top:1px}.tastebtn.tbsm{display:inline-flex;width:auto;max-width:100%;margin-top:10px;gap:7px;padding:6px 10px 6px 9px;border-radius:999px}.tastebtn.tbsm span{flex:none}.tastebtn.tbsm>svg{width:15px;height:15px}.tastebtn.tbsm .chev{width:13px;height:13px;margin-left:-1px}.tastebtn.tbsm b{font-size:13px}
 #splash{position:fixed;inset:0;z-index:9999;background:#000;display:grid;place-items:center;animation:spCurtain .52s cubic-bezier(.75,0,.2,1) .86s forwards;will-change:clip-path}
 .spl{position:relative;width:104px;height:104px;animation:spLift .52s cubic-bezier(.75,0,.2,1) .86s forwards}
 .spt{position:absolute;inset:0;border-radius:24px;background:linear-gradient(#1c1c1e,#000);box-shadow:0 0 0 1px #ffffff14,0 20px 50px -20px #8fd3ff55;display:grid;place-items:center;overflow:hidden;animation:spTile .7s cubic-bezier(.2,.9,.25,1) both}
@@ -1446,7 +1446,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 194;
+const BUILD = 195;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1656,7 +1656,7 @@ const stack3 = list => { const d = look ?? today(), liked = A.filter(a => before
     <div class="csi"><b class="cst">${esc(a.title)}</b><p class="csa">${esc(a.artist)} · ${esc(a.year)}</p>
     <div class="csm"><span class="csx"><b>${esc(a.r)}</b><small>AOTY${a.n ? ` · ${esc(a.n)} ratings` : ""}</small></span>${m.stars ? `<span class="csx"><b class="ms">${starIcons(m.stars)}</b><small>Your rating</small></span>` : ""}</div>
     <div class="chips">${[a.genre, ...String(a.sound || "").split(",").map(x => x.trim())].filter((x, j, all) => x && all.findIndex(y => y.toLowerCase() === x.toLowerCase()) === j).slice(0, 4).map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>
-    ${why ? `<p class="csw">${esc(why)}</p>` : ""}<button class="csno ${S.nope?.[a.k] ? "on" : ""}" data-nope="${a.k}" aria-pressed="${!!S.nope?.[a.k]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2M9 18.1 10 14H4.2a2 2 0 0 1-1.9-2.6l2.3-7A2 2 0 0 1 6.5 3H17v11l-3.9 7.8a1.6 1.6 0 0 1-3-1z"/></svg><span>${S.nope?.[a.k] ? "Less like this from tomorrow · Undo" : "Not for me"}</span></button></div></article>`; }).join("")}</div>
+    ${why ? `<p class="csw">${esc(why)}</p>` : ""}<button class="csno ${S.nope?.[a.k] ? "on" : ""}" data-nope="${a.k}" aria-pressed="${!!S.nope?.[a.k]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2M9 18.1 10 14H4.2a2 2 0 0 1-1.9-2.6l2.3-7A2 2 0 0 1 6.5 3H17v11l-3.9 7.8a1.6 1.6 0 0 1-3-1z"/></svg><span>${S.nope?.[a.k] ? "Less like this tomorrow" : "Not for me"}</span></button></div></article>`; }).join("")}</div>
   <div class="cdots" aria-hidden="true">${list.slice(0, 3).map((_, i) => `<i class="${MEDAL[i]} ${i ? "" : "on"}"></i>`).join("")}</div>
   <p class="chint">Swipe through your Big 3</p>`; };
 const carSync = c => { const cs = [...c.children], mid = c.scrollLeft + c.clientWidth / 2; let n = 0, best = 1e9; cs.forEach((el, i) => { const dd = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (dd < best) { best = dd; n = i; } });
@@ -2347,11 +2347,10 @@ const profile = () => { if (pView) return libPage(); const rated = ALL().filter(
   if (pTab === "later") body = later.length ? `<div class="grid">${sortBy("later", later).map(a => tile(a)).join("")}</div>` : `<div class="empty">Your listen list is empty. Tap <b>Listen list</b> on any album to save it here.</div>`;
   const P = S.profile, pic = P.photo ? "/_blob/" + encodeURIComponent(P.photo) : P.local;
   const RK = xpOf(), rk = RK.t[0].toLowerCase();
-  return `<div class="me"><div class="avw"><div class="avr t-${rk}${RK.p.run ? " lost" : ""}"><div class="av" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div></div>${editing ? "" : `<button class="gear" id="editp" aria-label="Edit profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Edit</span></button>`}</div><div style="flex:1;min-width:0"><div class="pnrow"><h1 style="margin:0">${esc(P.name || "Your crate")}</h1></div><p class="sub since">Digging since,<b>${esc(sayDay(S.start, { month: "long", day: "numeric", year: "numeric" }))}</b></p></div>
+  return `<div class="me"><div class="avw"><div class="avr t-${rk}${RK.p.run ? " lost" : ""}"><div class="av" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div></div>${editing ? "" : `<button class="gear" id="editp" aria-label="Edit profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Edit</span></button>`}</div><div style="flex:1;min-width:0"><div class="pnrow"><h1 style="margin:0">${esc(P.name || "Your crate")}</h1></div><p class="sub since">Digging since,<b>${esc(sayDay(S.start, { month: "long", day: "numeric", year: "numeric" }))}</b></p>${editing ? "" : `<button class="tastebtn tbsm" id="tastebtn" aria-label="Your taste: all-time stats, and influence it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span><b>Your taste</b></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>`}</div>
   ${editing ? `<button class="btn" id="editp" style="min-height:40px;padding:0 16px;font-size:15px">Done</button>` : obsChip()}</div>
   ${P.bio && !editing ? `<p class="bio">${esc(P.bio)}</p>` : ""}
   ${editing ? "" : rankLine(RK)}
-  ${editing ? "" : `<button class="tastebtn" id="tastebtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span><b>Your taste</b><small>All-time stats · influence it</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>`}
   ${editing ? `<div class="edit"><div class="photo"><div class="av">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div><label class="btn" for="pfile">Choose photo</label>${pic ? `<button class="btn" id="nophoto">Remove</button>` : ""}<input id="pfile" type="file" accept="image/*" hidden></div>
   <label class="fl" for="pname">Name</label><input id="pname" maxlength="40" value="${esc(P.name ?? "")}" placeholder="Your crate" autocomplete="off">
   <label class="fl" for="pbio">Bio</label><textarea id="pbio" maxlength="160" rows="3" placeholder="What you dig, in a line or two">${esc(P.bio ?? "")}</textarea><p class="muted" style="margin:4px 0 0">Saves as you type.</p></div>` : ""}
@@ -3297,7 +3296,7 @@ $("view").addEventListener("click", e => {
   if (el.id === "amore-btn") return artMore();
   if (el.id === "lrbtn") return lroll();
   if (el.dataset.nope) { const a = BYK.get(el.dataset.nope); if (!a) return; const on = toggleNope(a); el.classList.toggle("on", on); el.setAttribute("aria-pressed", on);
-    el.querySelector("span").textContent = on ? "Less like this from tomorrow · Undo" : "Not for me"; ripple(el, "#ff6b6b"); return; }
+    el.querySelector("span").textContent = on ? "Less like this tomorrow" : "Not for me"; ripple(el, "#ff6b6b"); return; }
   if (el.dataset.adk) { aDock = el.dataset.adk; return paintDock(); }
   if (el.dataset.agen != null) { aGen = el.dataset.agen || null; tick(); if (newView()) { artList = null; render(); } else paintDock(); return; }
   if (el.id === "adx") { aBig = !aBig; return paintDock(); }
