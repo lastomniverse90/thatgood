@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 285 · Dec 21, 2026
+- In-app two-tap sign out
+
 ## Build 284 · Dec 21, 2026
 - My Albums leads with Recently added
 

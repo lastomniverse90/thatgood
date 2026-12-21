@@ -1971,6 +1971,9 @@ html[data-led=acc] #onb .wzsim p b{color:var(--acc)}
 .rstbtn{width:100%;height:44px;border-radius:999px;border:1px solid #ff5a4f66;background:none;color:#ff6b61;font:inherit;font-weight:750;font-size:14.5px;transition:background .25s,color .25s,border-color .25s,transform .15s}
 .rstbtn.arm{background:linear-gradient(180deg,#ff5a4f,#e5322a);border-color:transparent;color:#fff;animation:rstPulse .9s ease-in-out infinite alternate}
 .rstbtn:active{transform:scale(.98)}
+/* Build 285: two-tap confirms in-app instead of the iPhone pop-up */
+.acbtn{transition:background .25s,color .25s,box-shadow .25s}
+.acbtn.arm{background:linear-gradient(180deg,#ff5a4f,#e5322a)!important;color:#fff!important;box-shadow:none!important;border-color:transparent!important;animation:rstPulse .9s ease-in-out infinite alternate}
 @keyframes rstPulse{from{box-shadow:0 0 0 0 #ff3b3000}to{box-shadow:0 0 0 5px #ff3b3033}}
 .psug{margin:0 0 96px}
 #ppllists:has(+#pplsugg .psug) .pcols{margin-bottom:18px}
@@ -2140,7 +2143,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 284;
+const BUILD = 285;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3727,9 +3730,9 @@ const acClick = async id => {
     catch (e) { AC.busy = false; AC.err = /expired|invalid/i.test(e.message) ? "That code didn't work. Check it, or send a new one." : "Couldn't sign in: " + e.message; acPaint(); } return; }
   if (id === "acback") { AC.step = "email"; AC.err = ""; return acPaint(); }
   if (id === "acnow") return acPush();
-  if (id === "acout") { if (!confirm("Sign out? Your crate stays on this phone.")) return; const at = AU?.at; sbf("/auth/v1/logout", { method: "POST" }).catch(() => {}); AU = null; auSave(); AC.choice = null; try { localStorage.removeItem(DIRTY); } catch {} return render(); }
+  if (id === "acout") { const b = $(id); if (!b.classList.contains("arm")) { b.dataset.l0 ??= b.textContent; b.classList.add("arm"); b.textContent = "Are you sure?"; tick?.(); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("arm"); b.textContent = b.dataset.l0; }, 4000); return; } clearTimeout(b._t); const at = AU?.at; sbf("/auth/v1/logout", { method: "POST" }).catch(() => {}); AU = null; auSave(); AC.choice = null; try { localStorage.removeItem(DIRTY); } catch {} return render(); }
   if (id === "acuse") { const r = AC.choice; AC.choice = null; return acApply(r); }
-  if (id === "ackeep") { if (!confirm("Replace the crate saved in your account with this phone's?")) return; AC.choice = null; return acPush(); } };
+  if (id === "ackeep") { const b = $(id); if (!b.classList.contains("arm")) { b.dataset.l0 ??= b.textContent; b.classList.add("arm"); b.textContent = "Replace your account's copy? Tap again"; tick?.(); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("arm"); b.textContent = b.dataset.l0; }, 4000); return; } clearTimeout(b._t); AC.choice = null; return acPush(); } };
 /* Build 249: friends. Find people by @username or name, follow them, and see their public profile */
 const PPL = { following: null, followers: null, prof: {}, q: "", res: null, busy: false, users: {} };
 const pplAv = p => `<span class="pav">${p?.photo ? `<img src="${esc(p.photo)}" alt="">` : esc((p?.name || p?.username || "?").charAt(0).toUpperCase())}</span>`;
