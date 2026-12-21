@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 264 · Dec 21, 2026
+- Top 5 count styling, centered add box
+
 ## Build 263 · Dec 21, 2026
 - Notification Clear all + History, single-plus Top 5, reset in Your taste, similar-artists toggle
 
