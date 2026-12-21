@@ -1488,6 +1488,17 @@ html[data-base=light] .fcard,html[data-base=white] .fcard{box-shadow:0 16px 30px
 .t5pop .top5>.tile::after{content:"";grid-column:3;grid-row:1/3;width:16px;height:11px;justify-self:end;background:linear-gradient(var(--dim),var(--dim)) 0 0/100% 2px no-repeat,linear-gradient(var(--dim),var(--dim)) 0 50%/100% 2px no-repeat,linear-gradient(var(--dim),var(--dim)) 0 100%/100% 2px no-repeat;opacity:.7}
 .t5pop .top5>.tile.m1 .cv{box-shadow:0 0 0 2px var(--onyx),0 0 0 3px var(--gold)!important}
 .t5pop .top5>.tile.lift{box-shadow:0 18px 30px -12px #000e}
+/* Build 211: smoother Reorder list */
+.t5pop.still,.t5pop.still .t5card{animation:none}
+.t5pop .top5>.tile{transition:transform .32s cubic-bezier(.2,.9,.3,1),box-shadow .2s ease,background .2s ease;will-change:transform}
+.t5pop .top5>.tile.lift{transition:box-shadow .2s ease,background .2s ease!important;z-index:5;background:color-mix(in srgb,var(--card) 88%,var(--ink));box-shadow:0 22px 36px -14px #000,0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent)}
+.t5pop .top5>.tile.lift .pw{filter:none}
+.t5pop .top5>.tile.held .cv{transform:none}
+.t5pop .top5>.tile .cv{transition:box-shadow .25s ease}
+.t5pop .top5.sorting .tile .t,.t5pop .top5.sorting .tile .a{opacity:1}
+.t5pop .top5>.tile{grid-template-columns:54px minmax(0,1fr) 30px}.t5pop .top5>.tile::after{display:none}
+.t5x{grid-column:3;grid-row:1/3;justify-self:end;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--soft);font-size:18px;line-height:1;font-weight:500;cursor:pointer}
+.t5x:active{transform:scale(.88)}.top5:not(.t5pop .top5) .t5x{display:none}
 </style>
 </head>
 <body>
@@ -1511,7 +1522,7 @@ html[data-base=light] .fcard,html[data-base=white] .fcard{box-shadow:0 16px 30px
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 210;
+const BUILD = 211;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2302,8 +2313,8 @@ const restoreBackup = async () => { const j = bkPending; bkPending = null; if (!
 // Daily limits keep it about steady digging over time, not one big binge.
 const XPV = { rate: 350, review: 500, later: 50, listened: 50, follow: 100, day: 250, away: 250 };
 XPV.rateMax = Math.round(XPV.rate / 3); XPV.reviewMax = Math.round(XPV.review / 3);
-const TIERS = [["Bronze", "I", 0], ["Bronze", "II", 2500], ["Bronze", "III", 5500], ["Silver", "I", 10000], ["Silver", "II", 15000], ["Silver", "III", 22000], ["Gold", "I", 40000], ["Gold", "II", 60000], ["Gold", "III", 85000], ["Platinum", "I", 120000], ["Platinum", "II", 160000], ["Platinum", "III", 210000], ["Ultra", "", 300000]];
-const TIER_TIME = { Bronze: "Day one", Silver: "About a week", Gold: "About a month", Platinum: "About 3 months", Ultra: "About 6 months" };
+const TIERS = [["Bronze", "I", 0], ["Bronze", "II", 2500], ["Bronze", "III", 5500], ["Silver", "I", 10000], ["Silver", "II", 15000], ["Silver", "III", 22000], ["Gold", "I", 40000], ["Gold", "II", 70000], ["Gold", "III", 115000], ["Platinum", "I", 190000], ["Platinum", "II", 320000], ["Platinum", "III", 550000], ["Ultra", "", 1000000]];
+const TIER_TIME = { Bronze: "Day one", Silver: "About a week", Gold: "About a month", Platinum: "About 5 months", Ultra: "About 2 years" };
 const tierName = t => t[0] + (t[1] ? " " + t[1] : "");
 const xpOf = () => { const day = new Map(), bump = (d, k) => { let o = day.get(d); if (!o) day.set(d, o = { rate: 0, rev: 0, later: 0, log: 0, fol: 0 }); return ++o[k]; }, p = { rate: 0, review: 0, later: 0, listened: 0, follow: 0, days: 0 }, c = { rate: 0, review: 0, later: 0, listened: 0, follow: 0, days: 0 };
   for (const v of Object.values(S.albums ?? {})) {
@@ -2435,7 +2446,7 @@ const profile = () => { if (pView) return libPage(); const rated = MYA(v => v.st
   <div class="t5h2"><h2 class="t5h">Top 5 <small>${S.top.length ? "" : "optional"}</small></h2>${S.top.length > 1 ? `<button class="t5re" id="t5re"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 4 4 7M7 4l3 3M17 20V4M17 20l-3-3M17 20l3-3"/></svg>Reorder</button>` : ""}</div>
   ${S.top.length ? fanHtml() : `<div class="top5" id="top5">${[0, 1, 2, 3, 4].map(n => { const a = BYK.get(S.top[n]); return a ? `<button class="tile m${n + 1}" data-a="${a.i}" data-top="${n}" aria-label="No. ${n + 1}: ${esc(a.title)}. Drag to reorder"><div class="pw"><div class="cv">${a.art ? `<img src="${src(a)}" alt="" loading="lazy" draggable="false">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}</div><span class="plaque">${n + 1}</span></div><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p></button>` : `<a class="slot" href="#search" aria-label="Add an album to your top 5">+</a>`; }).join("")}</div>`}
   ${S.top.length ? "" : `<p class="muted" style="margin:2px 0 0;font-size:14px">Pin albums from their page</p>`}
-  ${t5Edit && S.top.length ? `<div class="t5pop" id="t5pop"><div class="t5card" role="dialog" aria-label="Reorder your Top 5"><div class="t5ph"><b>Reorder Top 5</b><button class="t5done" id="t5done">Done</button></div><p class="muted t5tip">Hold an album and drag it to a new spot. Drop it on the trash to unpin it.</p><div class="top5" id="top5">${[0, 1, 2, 3, 4].map(n => { const a = BYK.get(S.top[n]); return a ? `<button class="tile m${n + 1}" data-a="${a.i}" data-top="${n}" aria-label="No. ${n + 1}: ${esc(a.title)}. Drag to reorder"><div class="pw"><div class="cv">${a.art ? `<img src="${src(a)}" alt="" loading="lazy" draggable="false">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}</div><span class="plaque">${n + 1}</span></div><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p></button>` : `<a class="slot" href="#search" aria-label="Add an album to your top 5">+</a>`; }).join("")}</div><p class="muted top5hint" style="margin:10px 0 0;min-height:20px" id="t5hint" aria-live="polite"></p></div></div>` : ""}
+  ${t5Edit && S.top.length ? `<div class="t5pop${t5Shown ? " still" : ""}" id="t5pop"><div class="t5card" role="dialog" aria-label="Reorder your Top 5"><div class="t5ph"><b>Reorder Top 5</b><button class="t5done" id="t5done">Done</button></div><p class="muted t5tip">Hold an album and drag it up or down. Tap × to unpin it.</p><div class="top5" id="top5">${[0, 1, 2, 3, 4].map(n => { const a = BYK.get(S.top[n]); return a ? `<button class="tile m${n + 1}" data-a="${a.i}" data-top="${n}" aria-label="No. ${n + 1}: ${esc(a.title)}. Drag to reorder"><div class="pw"><div class="cv">${a.art ? `<img src="${src(a)}" alt="" loading="lazy" draggable="false">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}</div><span class="plaque">${n + 1}</span></div><span class="t5x" data-unpin="${n}" role="button" aria-label="Unpin ${esc(a.title)}">×</span><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p></button>` : `<a class="slot" href="#search" aria-label="Add an album to your top 5">+</a>`; }).join("")}</div><p class="muted top5hint" style="margin:10px 0 0;min-height:20px" id="t5hint" aria-live="polite"></p></div></div>` : ""}
   ${(() => { const lib = libAlbums().sort((a, b) => mine(b).saved - mine(a).saved), fl = follows(), ur = unrated();
 
     const lt = later.slice().sort((a, b) => (mine(b).later === true ? 0 : mine(b).later) - (mine(a).later === true ? 0 : mine(a).later)), chev = `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`;
@@ -3423,7 +3434,7 @@ $("view").addEventListener("click", e => {
   if (el.dataset.aname && el.dataset.ahint != null) return openArtist({ name: el.dataset.aname, id: AID[el.dataset.aname] ?? null, from: null, hint: albumAt(el.dataset.ahint), more: {} });
   if (el.dataset.aname) return openArtist({ name: el.dataset.aname, id: AID[el.dataset.aname] ?? null, from: el.dataset.a2 != null ? albumAt(el.dataset.a2) : null, more: {} });
   if (el.dataset.nk) { newKind = el.dataset.nk; return paintFeed(); }
-  if (el.id === "t5re" || el.id === "t5done") { t5Edit = el.id === "t5re"; const y = scrollY; tick(); render(); scrollTo(0, y); return; }
+  if (el.id === "t5re" || el.id === "t5done") { t5Edit = el.id === "t5re"; t5Shown = false; const y = scrollY; tick(); render(); scrollTo(0, y); t5Shown = t5Edit; return; }
   if (el.dataset.nsort) { nSort = el.dataset.nsort; try { localStorage.setItem("thatgood-nsort", nSort); } catch {} tick(); return paintFeed(); }
   if (el.dataset.nstk) { const k = el.dataset.nstk; NSTK.has(k) ? NSTK.delete(k) : NSTK.add(k); tick(); return paintFeed(); }
   if (el.dataset.hday != null) { const on = +el.dataset.hday; look = on >= today() ? null : on; calOpen = false; render(); document.querySelector(".b3")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
@@ -3519,7 +3530,7 @@ addEventListener("pointerup", endHold); addEventListener("pointercancel", endHol
 // Touch: a short hold or a sideways move picks it up; a vertical swipe before that still scrolls the page.
 // Drop it on the trash can that appears at the bottom to unpin it.
 // Build 207: Top 5 as a fanned stack you swipe through; the front card opens the album, a side card comes to the front. Reorder lives in its own popup.
-let fanI = (() => { try { return +localStorage.getItem("thatgood-fan") || 0; } catch { return 0; } })(), fanD = null, fanMoved = false, t5Edit = false, fanPos = 0, fanSpin = 0;
+let t5Shown = false; let fanI = (() => { try { return +localStorage.getItem("thatgood-fan") || 0; } catch { return 0; } })(), fanD = null, fanMoved = false, t5Edit = false, fanPos = 0, fanSpin = 0;
 const fanT = (i, p, n) => { let o = i - p; if (n > 2) { o = ((o % n) + n) % n; if (o > n / 2) o -= n; } const ao = Math.abs(o);
   return { o, ao, t: `translateX(${(o * 62).toFixed(1)}px) translateY(${(ao * 13).toFixed(1)}px) rotate(${(o * 8).toFixed(2)}deg) scale(${(1 - Math.min(ao, 2.5) * .09).toFixed(3)})`, z: 100 - Math.round(ao * 10), f: `brightness(${(1 - Math.min(ao, 2) * .2).toFixed(2)})`, op: ao > 2.55 ? 0 : 1 }; };
 const fanCap = i => { const a = BYK.get(S.top[i]); return a ? `<b>#${i + 1} ${esc(a.title)}</b><span> · ${esc(a.artist)}</span>` : ""; };
@@ -3551,14 +3562,17 @@ const fanEnd = e => { const d = fanD; if (!d || e.pointerId !== d.id) return; fa
   const dx = e.clientX - d.x0, p = d.p0 - dx / 100, stale = performance.now() - d.lt > 90, v = stale ? 0 : -d.v / 100;
   if (Math.abs(v) > .006) fanFling(p, Math.max(-.045, Math.min(.045, v))); else if (Math.abs(v) > .0008) fanSettle(p, v); else fanGo(Math.round(p));
   setTimeout(() => { fanMoved = false; }, 60); };
-$("view").addEventListener("click", e => { if (e.target.id === "t5pop") { t5Edit = false; const y = scrollY; render(); scrollTo(0, y); } });
-let popD = null; const closeT5 = () => { t5Edit = false; const y = scrollY; render(); scrollTo(0, y); };
+$("view").addEventListener("click", e => { if (e.target.id === "t5pop") { t5Edit = false; t5Shown = false; const y = scrollY; render(); scrollTo(0, y); } });
+let popD = null; const closeT5 = () => { t5Edit = false; t5Shown = false; const y = scrollY; render(); scrollTo(0, y); };
 $("view").addEventListener("pointerdown", e => { const c = e.target.closest(".t5card"); if (!c || e.target.closest(".tile, button") || e.button > 0) return; popD = { c, x0: e.clientX, y0: e.clientY, id: e.pointerId, t0: performance.now() }; try { c.setPointerCapture(e.pointerId); } catch {} });
 $("view").addEventListener("pointermove", e => { const d = popD; if (!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x0, dy = e.clientY - d.y0; d.c.style.transition = "none"; d.c.style.transform = `translate(${dx}px,${dy}px) rotate(${dx / 40}deg)`; d.c.style.opacity = String(1 - Math.min(.5, Math.hypot(dx, dy) / 500)); });
 const popEnd = e => { const d = popD; if (!d || e.pointerId !== d.id) return; popD = null; const dx = e.clientX - d.x0, dy = e.clientY - d.y0, dist = Math.hypot(dx, dy), fast = dist / Math.max(1, performance.now() - d.t0) > .6;
   if (dist > 110 || (fast && dist > 40)) { const k = 700 / Math.max(dist, 1); d.c.style.transition = "transform .26s ease-in,opacity .26s ease-in"; d.c.style.transform = `translate(${dx * k}px,${dy * k}px) rotate(${dx / 20}deg)`; d.c.style.opacity = "0"; $("t5pop").style.transition = "opacity .26s"; $("t5pop").style.opacity = "0"; setTimeout(closeT5, 240); }
   else { d.c.style.transition = "transform .35s cubic-bezier(.3,1.3,.5,1),opacity .25s"; d.c.style.transform = ""; d.c.style.opacity = ""; } };
 $("view").addEventListener("pointerup", popEnd); $("view").addEventListener("pointercancel", popEnd);
+$("view").addEventListener("click", e => { const x = e.target.closest(".t5x"); if (!x) return; e.stopPropagation(); e.preventDefault(); const k = S.top[+x.dataset.unpin], gone = BYK.get(k); if (!k) return;
+  const row = x.closest(".tile"); row.style.transition = "transform .25s ease, opacity .25s ease"; row.style.transform = "translateX(40px)"; row.style.opacity = "0"; tick();
+  setTimeout(() => { S.top = S.top.filter(z => z !== k); saveMeta(); if (S.top.length < 2) { t5Edit = false; t5Shown = false; } const y = scrollY; render(); scrollTo(0, y); }, 230); }, true);
 $("view").addEventListener("pointerup", fanEnd); $("view").addEventListener("pointercancel", fanEnd);
 $("view").addEventListener("click", e => { const c = e.target.closest("#t5fan .fcard"); if (!c) return; if (fanMoved) { e.stopPropagation(); e.preventDefault(); return; }
   if (!c.classList.contains("front")) { e.stopPropagation(); e.preventDefault(); fanGo(+c.dataset.fi); } }, true);
@@ -3582,19 +3596,22 @@ const t5Trash = on => { let t = $("t5trash"); if (on) { if (!t) { document.body.
 const overTrash = (x, y) => { const c = document.querySelector("#t5trash .tcan"); if (!c) return false; const r = c.getBoundingClientRect(); return Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)) < r.width * .95; };
 const liftT5 = d => { d.moved = true; clearTimeout(d.holdT); d.tiles = t5(); d.R = d.tiles.map(el => el.getBoundingClientRect()); d.box = $("top5").getBoundingClientRect();
   d.tiles.forEach(el => el.style.transformOrigin = "0 0"); const r = d.R[d.from]; d.el.style.transformOrigin = `${d.x0 - r.left}px ${d.y0 - r.top}px`;
-  d.el.classList.remove("held"); d.el.classList.add("lift"); $("top5").classList.add("sorting"); d.el.style.transform = "scale(1.06)"; t5Trash(true); paintT5(d); };
-$("view").addEventListener("pointerdown", e => { const t = e.target.closest(".top5 .tile"); if (!t || drag || e.button > 0) return;
+  d.el.classList.remove("held"); d.el.classList.add("lift"); $("top5").classList.add("sorting"); d.el.style.transform = d.list ? "scale(1.03)" : "scale(1.06)"; if (!d.list) t5Trash(true); paintT5(d); };
+$("view").addEventListener("pointerdown", e => { const t = e.target.closest(".top5 .tile"); if (!t || drag || e.button > 0 || e.target.closest(".t5x")) return;
   drag = { el: t, from: +t.dataset.top, to: +t.dataset.top, x0: e.clientX, y0: e.clientY, ly: e.clientY, id: e.pointerId, moved: false, out: false, scroll: false, touch: e.pointerType !== "mouse" };
   try { t.setPointerCapture(e.pointerId); } catch {}
   if (drag.touch) { t.classList.add("held"); drag.holdT = setTimeout(() => { if (drag && !drag.moved && !drag.scroll) liftT5(drag); }, 180); } });
 $("view").addEventListener("pointermove", e => { const d = drag; if (!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
   if (d.scroll) { scrollBy(0, d.ly - e.clientY); d.ly = e.clientY; return; }
-  if (!d.moved && d.el.closest(".t5pop")) { if (Math.hypot(dx, dy) > 5) liftT5(d); else return; }
+  if (!d.moved && d.el.closest(".t5pop")) { if (Math.hypot(dx, dy) > 5) { d.list = true; liftT5(d); } else return; }
   if (!d.moved) { if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) { clearTimeout(d.holdT); d.el.classList.remove("held"); if (d.touch) { d.scroll = true; d.ly = e.clientY; } else drag = null; return; }
     if (Math.abs(dx) > 5) liftT5(d); else return; }
   const x = e.clientX, y = e.clientY, B = d.box;
   const wasOut = d.out; d.out = overTrash(x, y); $("t5trash")?.classList.toggle("hot", d.out); if (d.out && !wasOut) tick();
-  if (!d.out) { let best = d.to, bd = Infinity; d.R.forEach((r, i) => { const inside = x >= r.left && x <= r.right && y >= r.top && y <= r.bottom, dist = inside ? -1 : Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.width / 2)); if (dist < bd) { bd = dist; best = i; } }); d.to = best; }
+  // Build 211: in the Reorder list the row moves straight up and down under your finger and takes the spot its middle is over
+  if (d.list) { if (!d.out) { const r0 = d.R[d.from], cy = r0.top + r0.height / 2 + dy; let best = d.to, bd = Infinity; d.R.forEach((r, i) => { const dd = Math.abs(cy - (r.top + r.height / 2)); if (dd < bd) { bd = dd; best = i; } }); if (best !== d.to) tick(); d.to = best; }
+    d.el.style.transform = `translate(0,${dy}px) scale(${d.out ? .92 : 1.03})`; d.el.classList.toggle("out", d.out); paintT5(d); return; }
+  if (!d.out) { let best = d.to, bd = Infinity; d.R.forEach((r, i) => { const inside = x >= r.left && x <= r.right && y >= r.top && y <= r.bottom, dist = inside ? -1 : Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)); if (dist < bd) { bd = dist; best = i; } }); d.to = best; }
   const sc = d.out ? Math.min(1, 70 / d.R[d.from].width) : d.R[d.to].width / d.R[d.from].width;
   d.el.style.transform = `translate(${dx}px,${dy}px) scale(${(sc * 1.06).toFixed(3)})`; d.el.classList.toggle("out", d.out); paintT5(d); });
 const endDrag = e => { const d = drag; if (!d || e.pointerId !== d.id) return; drag = null; clearTimeout(d.holdT); d.el.classList.remove("held"); t5Trash(false);

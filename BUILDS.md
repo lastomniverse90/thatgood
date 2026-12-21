@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 211 · Dec 21, 2026
+- Smoother Top 5 reorder list, steeper XP ranks
+
 ## Build 210 · Dec 21, 2026
 - Profile header layout, list reorder popup, gentler spin stop
 
