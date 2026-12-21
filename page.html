@@ -2057,7 +2057,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 265;
+const BUILD = 266;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -5003,8 +5003,19 @@ const obStart = () => { if (!obNeed() || $("onb")) return; ONB = obLoad(); if (O
     if (b.dataset.obtab) { ONB.tab = b.dataset.obtab; ONB.aLim = 24; ONB.last = null; el.querySelectorAll(".wztab").forEach(x => x.classList.toggle("on", x === b)); $("obgrid").innerHTML = obGrid(); b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); return; }
     if (b.dataset.obmore) { if (b.dataset.obmore === "a") { ONB.aLim += 24; $("obgrid").innerHTML = obGrid(); } else { ONB.bLim += 30; $("obalb").innerHTML = obAlGrid(); } return; }
     if (b.dataset.obbt) { ONB.btab = b.dataset.obbt; ONB.bLim = 30; el.querySelectorAll("[data-obbt]").forEach(x => x.classList.toggle("on", x === b)); $("obalb").innerHTML = obAlGrid(); b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); return; }
-    if (b.dataset.obsimt) { ONB.simOpen = ONB.simOpen === false; obSave(); tick?.(); const g = $("obgrid"); g.innerHTML = obGrid(); const sim = g.querySelector(".wzsim");
-      if (ONB.simOpen && sim && !still.matches) sim.querySelectorAll(".wzat").forEach((x, i) => x.animate([{ opacity: 0, transform: "translateY(8px) scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: i * 70, easing: "cubic-bezier(.22,.9,.28,1)", fill: "backwards" })); return; }
+    if (b.dataset.obsimt) { if (ONB._simBusy) return; const g = $("obgrid"), ez = "cubic-bezier(.22,.9,.28,1)", opening = ONB.simOpen === false; tick?.();
+      const flip = () => { ONB.simOpen = opening; obSave(); g.innerHTML = obGrid(); return g.querySelector(".wzsim"); };
+      if (still.matches) { flip(); return; }
+      let sim = g.querySelector(".wzsim"); const h0 = sim.offsetHeight; ONB._simBusy = true;
+      const svg = sim.querySelector(".wzsimt svg"); svg?.animate([{ transform: "none" }, { transform: "rotate(180deg)" }], { duration: 320, easing: ez });
+      if (!opening) { /* Build 266: minimizing eases shut: the artists fade and sink while the card folds to its header */
+        const hh = sim.querySelector(".wzsimh").offsetHeight, cs = getComputedStyle(sim), h1 = hh + parseFloat(cs.paddingTop) + 12 + parseFloat(cs.borderTopWidth) * 2;
+        sim.style.overflow = "hidden"; sim.querySelectorAll(".wzat").forEach((x, i) => x.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(6px) scale(.95)" }], { duration: 220, delay: i * 40, easing: "ease-in", fill: "forwards" }));
+        sim.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: 420, delay: 80, easing: ez, fill: "forwards" }).finished.then(() => { flip(); ONB._simBusy = false; }, () => { flip(); ONB._simBusy = false; });
+        return; }
+      sim = flip(); const h1 = sim.offsetHeight; sim.style.overflow = "hidden";
+      sim.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: 460, easing: ez }).finished.then(() => { sim.style.overflow = ""; ONB._simBusy = false; }, () => { ONB._simBusy = false; });
+      sim.querySelectorAll(".wzat").forEach((x, i) => x.animate([{ opacity: 0, transform: "translateY(8px) scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: 120 + i * 70, easing: ez, fill: "backwards" })); return; }
     if (b.dataset.oba) { const n = b.dataset.oba, on = !ONB.ar.has(n), inSim = !!b.closest(".wzsim");
       if (on) { ONB.ar.add(n); if (!inSim) { ONB.last = n; ONB.simOpen = true; } if (!ONB.ids[n]) artistIdFor(n, obArts().get(norm(n))?.best).then(id => { if (id && ONB) { ONB.ids[n] = id; obSave(); } }).catch(() => {}); } else { ONB.ar.delete(n); if (ONB.last === n) ONB.last = null; }
       obSave(); tick?.(); const g = $("obgrid"); g.innerHTML = obGrid(); const t = g.querySelector(`[data-oba="${CSS.escape(n)}"]`); if (on && t && !still.matches) t.querySelector(".wzai").animate([{ transform: "scale(.86)" }, { transform: "scale(1.06)" }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(.3,1.4,.5,1)" });
