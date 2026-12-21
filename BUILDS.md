@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 276 · Dec 21, 2026
+- Setup progress bars fill fully
+
 ## Build 275 · Dec 21, 2026
 - Setup count as white text beside Continue
 
