@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 262 · Dec 21, 2026
+- Feedback inbox open/pin/clear, keep page position after feedback
+
 ## Build 261 · Dec 21, 2026
 - Suggested people on Friends, centered feedback badge (Build 261, main only)
 
