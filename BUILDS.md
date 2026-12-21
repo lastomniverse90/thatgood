@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 232 · Dec 21, 2026
+- Stacked Tune/date buttons, rated-only Recently rated, songs row first, faster fan, help note once, swipe Tune
+
 ## Build 230 · Dec 21, 2026
 - 3-star ratings count slightly positive; My Albums no longer feeds taste
 
