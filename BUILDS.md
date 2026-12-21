@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 182 · Dec 21, 2026
+- Album ratings show only the sources that have a score
+
 ## Build 181 · Dec 21, 2026
 - Listen list button fits, discography first with foldable similar artists, clearer Metacritic label
 

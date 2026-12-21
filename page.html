@@ -443,7 +443,7 @@ html.locked,html.locked body{overscroll-behavior:none}
 .relwrap.on .relpm svg{transform:rotate(180deg)}.relwrap.on .relpm svg .v{transform:scaleY(0);opacity:0}
 .relbody{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),opacity .35s ease}.relbody>div{overflow:hidden;min-height:0}
 .relwrap.on .relbody{grid-template-rows:1fr;opacity:1}
-.rts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.rts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.rts3.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.rts3.n1{grid-template-columns:1fr}.rts3.n1 .rtb{flex-direction:row;align-items:baseline;gap:12px;padding:12px 16px}.rts3.n1 .rtb b{font-size:30px}.rts3.n1 .rts{margin-left:auto}
 .rtb{padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:1px;min-width:0}
 .rtn{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .rtb b{font-size:24px;font-weight:850;letter-spacing:-.03em;line-height:1.15}.rtb b small{font-size:12px;font-weight:600;color:var(--dim);margin-left:1px}
@@ -1437,7 +1437,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 181;
+const BUILD = 182;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2472,7 +2472,8 @@ const rtOf = a => RT?.[ntitle(a.title) + "|" + norm(a.artist)] ?? null;
 const cnt = n => n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, "") + "K" : String(n);
 const rtHtml = a => { if (!RT) { rtLoad(); return ""; } const t = rtOf(a) ?? {}, ao = a.r != null && a.r !== "" ? [+a.r, String(a.n ?? "").replace(/,/g, "")] : t.a != null ? [t.a, t.an] : null;
   const box = (cls, name, big, of, sub) => `<div class="rtb ${cls}${big == null ? " none" : ""}"><span class="rtn">${name}</span><b>${big == null ? "—" : big}${big != null && of ? `<small>/${of}</small>` : ""}</b><span class="rts">${big == null ? "Not rated" : sub}</span></div>`;
-  return `<div class="rts3">${box("ao", "AOTY", ao?.[0], 100, ao?.[1] ? `${esc(cnt(+String(ao[1]).replace(/k$/i, "e3") || 0))} ratings` : "User score")}${box("mc", "Metacritic", t.m, 100, t.mu != null ? `Critics · Fans ${t.mu}` : "Critic score")}${box("ym", "RYM", t.y != null ? t.y.toFixed(2) : null, 5, t.yn ? `${esc(cnt(t.yn))} ratings` : "Average")}</div>`; };
+  const bx = [ao ? box("ao", "AOTY", ao[0], 100, ao[1] ? `${esc(cnt(+String(ao[1]).replace(/k$/i, "e3") || 0))} ratings` : "User score") : "", t.m != null ? box("mc", "Metacritic", t.m, 100, t.mu != null ? `Critics · Fans ${t.mu}` : "Critic score") : "", t.y != null ? box("ym", "RYM", t.y.toFixed(2), 5, t.yn ? `${esc(cnt(t.yn))} ratings` : "Average") : ""].filter(Boolean);
+  return bx.length ? `<div class="rts3 n${bx.length}">${bx.join("")}</div>` : ""; };
 /* Build 180: Spotify followers (from the artists dataset) when known, Deezer fans otherwise */
 let SPF = null, SPFL = null; const spfLoad = () => SPFL ??= fetch("data/spfans.json").then(r => r.ok ? r.json() : null).catch(() => null).then(j => { SPF = j || {}; document.querySelectorAll("#sheet .afans").forEach(el => { el.textContent = ""; paintFans(el.dataset.name || ""); }); });
 const fansInfo = name => { const k = norm(name), v = artists().find(x => norm(x.name) === k); if (SPF?.[k]) return [SPF[k], true]; if (v?.fans) return [v.fans, v.sp]; const d = FANS[k] || PIC[k]?.[2] || 0; return [d, false]; };
