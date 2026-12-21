@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 183 · Dec 21, 2026
+- Stay on the artist page when returning to the app; similar artists always open with a swipe cue
+
 ## Build 182 · Dec 21, 2026
 - Album ratings show only the sources that have a score
 
