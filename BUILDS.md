@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 258 · Dec 21, 2026
+- Feedback: signed-in only, smooth type switch, swipe to close, red button
+
 ## Build 257 · Dec 21, 2026
 - Demo copy at /demo/ with feedback box; feedback inbox in notifications
 
