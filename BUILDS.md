@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 219 · Dec 21, 2026
+- Listen list without gradient, slower rank shine
+
 ## Build 218 · Dec 21, 2026
 - Harder XP ranks from Gold up
 
