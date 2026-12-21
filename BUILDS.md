@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 236 · Dec 21, 2026
+- Splash landing thump and title wave; smaller artist average
+
 ## Build 235 · Dec 21, 2026
 - Artist average beside name, white default light, bigger splash EQ
 
