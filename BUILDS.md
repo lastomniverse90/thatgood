@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 222 · Dec 21, 2026
+- Half card: Delete from My Albums under the scores
+
 ## Build 221 · Dec 21, 2026
 - Song obsession flame beside the song stars
 

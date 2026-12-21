@@ -1573,6 +1573,11 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 .trate .tfls svg{width:16px;height:16px}
 .tflmark{display:grid;place-items:center;width:20px;color:#ff9a4f}
 .tflmark svg{width:15px;height:15px;fill:#ff9a4f;stroke:#ff9a4f;stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 0 4px #ff7a2a99)}
+
+/* Build 222: on the half card, Delete from My Albums sits under the scores */
+#sheet:not(.full) #libout{display:none}
+#sheet.full #libout2{display:none}
+#libout2{margin:16px auto 8px}
 </style>
 </head>
 <body>
@@ -1596,7 +1601,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 221;
+const BUILD = 222;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3157,6 +3162,7 @@ const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queue
   <p class="muted" style="font-size:13px;margin:10px 0 0">To change the order instead, drag them on your profile.</p></div>` : ""}
   <a class="btn pri wide" href="${esc(a.link || "https://music.apple.com/us/search?term=" + encodeURIComponent(a.artist + " " + a.title))}" target="_blank" rel="noopener">${a.off ? "Search Internet Archive" : "Open in Apple Music"}</a>${a.off ? `<a class="btn wide" href="https://soundcloud.com/search?q=${encodeURIComponent(a.artist + " " + a.title)}" target="_blank" rel="noopener">Search SoundCloud</a><p class="muted offsrc">Not on streaming services. Info from MusicBrainz; DatPiff's mixtape archive lives on the Internet Archive now.</p>` : ""}</div>
   <div class="rtrow" data-rtk="${esc(a.k)}">${rtHtml(a)}</div>
+  ${m.saved && tabOf() === "profile" && (pView === "albums" || pView === "unrated") && !SHSTACK.length ? `<button class="libout lohalf" id="libout2" aria-label="Delete from My Albums"><span class="lotc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg></span>Delete from My Albums</button>` : ""}
   <div class="edsrow" data-edk="${esc(a.k)}">${edsHtml(a)}</div>
   <dl class="facts">${a.x ? `<dt>Released</dt><dd>${esc(a.date ? sayDate(a.date) : a.year)}</dd><dt>Type</dt><dd>${esc(a.kind)}${a.tracks ? ` · ${a.tracks} track${a.tracks === 1 ? "" : "s"}` : ""}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd>` : `<dt>Released</dt><dd>${esc(a.year)}</dd><dt>Type</dt><dd>${esc(catKind(a))}${TRK.get(a.k)?.length ? ` · ${TRK.get(a.k).length} tracks` : ""}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd><dt>Sound</dt><dd>${esc(a.sound)}</dd>${a.words.length ? `<dt>Vibe</dt><dd>${esc(a.words.join(", "))}</dd>` : ""}<dt>Family</dt><dd>${FAM[a.fam]}</dd>`}</dl>
   <h2 class="revh" style="margin-top:26px">Your review <small>${m.review ? (m.reviewed ? esc(sayDay(dayOf(new Date(m.reviewed)), { month: "short", day: "numeric" })) : "") : "optional"}</small></h2>
@@ -3796,7 +3802,7 @@ $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return 
   if (el.dataset.swap != null) { const i = +el.dataset.swap, out = BYK.get(S.top[i]); S.top = S.top.map((k, j) => j === i ? a.k : k); swapOpen = false; saveMeta(); toast(`${a.title} is now No. ${i + 1}` + (out ? ` · ${out.title} is out` : "")); }
   if (el.dataset.mball) { const b2 = BYK.get(el.dataset.mball) ?? a; MBX.has(b2.artist) ? MBX.delete(b2.artist) : MBX.add(b2.artist); el.closest(".moreby").innerHTML = moreByHtml(b2); return; }
   if (el.id === "artist" || el.id === "artistall") { pushSheet(); artistOf = { name: a.artist, id: a.x ? a.artistId : AID[a.artist] ?? null, from: a, more: {} }; swapOpen = false; setFull(true); $("sheet").innerHTML = sheet(a); sheetEl.scrollTop = 0; showArtist(artistOf); return; }
-  if (el.id === "libout") { setMine(a, { saved: null }); toast("Removed from My Albums"); }
+  if (el.id === "libout" || el.id === "libout2") { setMine(a, { saved: null }); toast("Removed from My Albums"); }
   if (el.id === "later") setMine(a, { later: m.later ? 0 : Date.now() });
   $("sheet").innerHTML = sheet(a); if (el.id === "later" && !m.later) popLater(); if (el.id === "later") ripple($("later"), "var(--acc)"); if (el.id === "pin") ripple($("pin"), "#cfd6df"); if (el.id === "log") ripple($("log"), "var(--acc)"); });
 // Adding to the listen list: the pill pops and throws a few sparks
