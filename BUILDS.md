@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 230 · Dec 21, 2026
+- 3-star ratings count slightly positive; My Albums no longer feeds taste
+
 ## Build 229 · Dec 21, 2026
 - Listen list auto-saves no longer count as saves in taste
 
