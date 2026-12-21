@@ -1279,6 +1279,15 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .nrel img,.nrel .cv{flex:0 0 46px;width:46px;height:46px;border-radius:10px;object-fit:cover}
 .ntx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.ntx b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ntx small{font-size:12.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nempty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 20px 30px;text-align:center;color:var(--soft);font-size:13.5px}.nempty b{color:var(--ink);font-size:16px}.nempty svg{width:34px;height:34px;fill:none;stroke:var(--dim);stroke-width:1.6;margin-bottom:4px}
+/* Build 255: full-screen Friends search */
+.psrow{display:flex;align-items:center;gap:10px}.psrow .psbar{flex:1;min-width:0}
+.pscancel{display:none;flex:none;font-size:15px;font-weight:600;color:var(--ink);padding:8px 2px}
+html.psmode .pfind{top:0;bottom:auto!important;left:0;right:0;max-width:none;height:100vh;margin:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) max(14px,env(safe-area-inset-right)) 12px max(14px,env(safe-area-inset-left));box-sizing:border-box;background:var(--bg);transition:none;animation:t5in .2s ease both}
+html.psmode .pfind .psrow{order:1;flex:none}html.psmode .pscancel{display:block}
+html.psmode .pfind #pplres{order:2;flex:1;min-height:0;max-height:none!important;overflow-y:auto;margin:12px 0 0;padding:0;background:none;box-shadow:none}
+html.psmode .pfind #pplres:empty::before{content:"Type a username to find someone";display:block;padding:30px 10px;text-align:center;color:var(--dim);font-size:14px}
+html.psmode .psbar{box-shadow:0 0 0 1px var(--line)}
+html.psmode .tabs{opacity:0;visibility:hidden}
 #splash{position:fixed;inset:0;z-index:9999;background:#000;display:grid;place-items:center}#splash.out{animation:spCurtain .5s cubic-bezier(.75,0,.2,1) forwards;will-change:clip-path}#splash.fly{transition:background-color .5s ease}#splash.fly.go{background-color:transparent}
 .spl{position:relative;width:108px;height:108px}#splash.out .spl{animation:spLift .5s cubic-bezier(.75,0,.2,1) forwards}
 .spt{position:absolute;inset:0;border-radius:25px;overflow:hidden;box-shadow:0 0 0 1px #ffffff14,0 22px 50px -22px #ffffff40;animation:spTile .55s cubic-bezier(.2,.9,.25,1) both}
@@ -1765,7 +1774,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 254;
+const BUILD = 255;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3317,18 +3326,24 @@ const pplRes = () => PPL.busy ? `<p class="muted">Searching…</p>` : PPL.res ==
 const peopleHtml = () => { if (!AU) return `<h1 style="margin-top:6px">Friends</h1><p class="muted">Sign in to find friends and let them follow you.</p><button class="acnudge" id="acnudge">Sign in to save your crate</button>`;
   if (PPL.following == null) queueMicrotask(pplLoad);
   return `<h1 style="margin-top:6px">Friends</h1>${S.profile?.username ? `<p class="muted" style="margin:-2px 0 12px">You're <b>@${esc(S.profile.username)}</b></p>` : `<button class="acnudge" id="acnudge">Pick a username so friends can find you</button>`}
-    <div id="ppllists">${pplLists()}</div><div class="pfind"><div id="pplres">${pplRes()}</div><label class="psbar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>@</span><input id="pplq" type="search" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Find people by username" value="${esc(PPL.q)}"></label></div><footer aria-hidden="true"></footer>`; };
+    <div id="ppllists">${pplLists()}</div><div class="pfind"><div id="pplres">${pplRes()}</div><div class="psrow"><label class="psbar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>@</span><input id="pplq" type="search" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Find people by username" value="${esc(PPL.q)}"></label><button class="pscancel" id="pscancel">Cancel</button></div></div><footer aria-hidden="true"></footer>`; };
 let pplT = 0;
 const pplSearch = v => { PPL.q = v; clearTimeout(pplT); const q = v.trim().toLowerCase().replace(/^@/, "").replace(/[^a-z0-9_.]/g, "").slice(0, 20);
   if (q.length < 2) { PPL.res = null; PPL.busy = false; return pplResPaint(); } PPL.busy = true; pplResPaint();
   pplT = setTimeout(async () => { try { const r = await sbf(`/rest/v1/profiles?username=ilike.*${encodeURIComponent(q.replace(/_/g, "\\_"))}*&select=id,username,name,photo,rank&limit=20`);
       if (PPL.q !== v) return; for (const p of r) PPL.prof[p.id] = p; PPL.res = r.filter(p => p.id !== AU?.uid); } catch { PPL.res = []; } PPL.busy = false; pplResPaint(); }, 300); };
 const pplResPaint = () => { const b = $("pplres"); if (b) b.innerHTML = pplRes(); pfPos(); };
-/* Build 253: while typing, the Friends search bar rides just above the keyboard instead of jumping up the page */
-const pfPos = () => { const f = document.querySelector(".pfind"), r = $("pplres"); if (!f) return; const vv = window.visualViewport, on = document.activeElement?.id === "pplq" && vv && vv.height < innerHeight * .85;
-  if (!on) { f.style.bottom = ""; if (r) r.style.maxHeight = ""; return; } const gap = Math.max(0, innerHeight - vv.offsetTop - vv.height); f.style.bottom = gap + 10 + "px"; if (r) r.style.maxHeight = Math.max(120, vv.height - 140) + "px"; };
+/* Build 255: tapping the Friends search opens a full-screen search with the bar at the top, sized to the visible area above the keyboard (iPhone moves bottom-pinned bars around) */
+let psY = 0;
+const psOn = () => document.documentElement.classList.contains("psmode");
+const pfPos = () => { const f = document.querySelector(".pfind"); if (!f) return; const vv = window.visualViewport;
+  if (!psOn() || !vv) { f.style.top = ""; f.style.height = ""; return; } f.style.top = vv.offsetTop + "px"; f.style.height = vv.height + "px"; };
+const psEnter = () => { if (psOn()) return; psY = scrollY; document.documentElement.classList.add("psmode"); pfPos(); };
+const psExit = (clear = true) => { if (!psOn()) return; document.documentElement.classList.remove("psmode"); const q = $("pplq"); if (clear) { PPL.q = ""; PPL.res = null; PPL.busy = false; if (q) q.value = ""; const r = $("pplres"); if (r) r.innerHTML = ""; } q?.blur(); pfPos(); scrollTo(0, psY); };
 if (window.visualViewport) { visualViewport.addEventListener("resize", pfPos); visualViewport.addEventListener("scroll", pfPos); }
-addEventListener("focusin", e => { if (e.target.id === "pplq") { pfPos(); setTimeout(pfPos, 120); setTimeout(pfPos, 400); } }); addEventListener("focusout", e => { if (e.target.id === "pplq") setTimeout(pfPos, 120); });
+addEventListener("focusin", e => { if (e.target.id === "pplq") { psEnter(); setTimeout(pfPos, 100); setTimeout(pfPos, 350); } });
+addEventListener("focusout", e => { if (e.target.id === "pplq") setTimeout(() => { if (document.activeElement?.id !== "pplq" && !PPL.q.trim()) psExit(); else pfPos(); }, 160); });
+addEventListener("hashchange", () => { if (psOn()) { document.documentElement.classList.remove("psmode"); PPL.q = ""; PPL.res = null; } });
 const pplPaint = () => { const l = $("ppllists"); if (l) l.innerHTML = pplLists(); pplResPaint(); if (pView?.startsWith("u:") && tabOf() === "profile") { const y = scrollY; render(); scrollTo(0, y); } };
 const pplFollow = async (id, b) => { if (!AU || !id) return; if (!PPL.following) await pplLoad(); const on = PPL.following.has(id);
   on ? PPL.following.delete(id) : PPL.following.add(id); document.querySelectorAll(`[data-fol="${CSS.escape(id)}"]`).forEach(x => { x.classList.toggle("on", !on); x.textContent = on ? "Follow" : "Following"; x.setAttribute("aria-pressed", String(!on)); });
@@ -3958,6 +3973,7 @@ $("view").addEventListener("click", e => {
   if (/^ac(send|verify|back|now|out|use|keep)$/.test(el.id)) return acClick(el.id);
   if (el.id === "acuname") return unSave();
   if (el.dataset.t5add != null) { e.preventDefault(); t5Edit = false; t5Shown = false; return openView("rated"); }
+  if (el.id === "pscancel") return psExit();
   if (el.id === "nbell") return notifOpen();
   if (el.id === "pplopen") return openView("people");
   if (el.dataset.pexp) { PEXP[el.dataset.pexp] = !PEXP[el.dataset.pexp]; const b = $("ppllists"); if (b) b.innerHTML = pplLists(); return; }
