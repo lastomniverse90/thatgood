@@ -4079,7 +4079,7 @@ const saveResume = () => { try { const sh = $("sheet"), k = sheetKey(); localSto
 document.addEventListener("visibilitychange", () => { if (document.hidden) saveResume(); }); addEventListener("pagehide", saveResume);
 let RESUME = null; try { RESUME = JSON.parse(localStorage.getItem(RESK) || "null"); localStorage.removeItem(RESK); } catch {}
 /* Build 237: a quick trip out of the app (under 2 minutes) picks up where you were; a real close-and-reopen starts on Home */
-if (RESUME && Date.now() - RESUME.t < 2 * 60e3) { if (RESUME.hash && RESUME.hash !== location.hash) history.replaceState(history.state, "", RESUME.hash); } else { RESUME = null; if (location.hash && location.hash !== "#home") history.replaceState(history.state, "", location.pathname + location.search); }
+if (RESUME && Date.now() - RESUME.t < 2 * 60e3) { if (RESUME.hash && RESUME.hash !== location.hash) history.replaceState(history.state, "", RESUME.hash); } else RESUME = null;
 render();
 if (RESUME) { const r = RESUME; requestAnimationFrame(() => { scrollTo(0, r.y || 0); const s2 = r.sheet; if (!s2) return;
   if (s2.a?.name) openArtist({ name: s2.a.name, id: s2.a.id ?? AID[s2.a.name] ?? null, from: null, more: {} }); else if (s2.o && BYK.get(s2.o)) openSheet(BYK.get(s2.o), s2.full); else return;
