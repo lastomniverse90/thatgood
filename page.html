@@ -435,6 +435,12 @@ html.locked,html.locked body{overscroll-behavior:none}
 .hg2 .c.today{box-shadow:inset 0 0 0 2px var(--acc)}
 .hg2 .c.sel{outline:2px solid var(--ink);outline-offset:2px}
 .dayx{animation:up .2s ease-out}
+.rts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.rtb{padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:1px;min-width:0}
+.rtn{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.rtb b{font-size:24px;font-weight:850;letter-spacing:-.03em;line-height:1.15}.rtb b small{font-size:12px;font-weight:600;color:var(--dim);margin-left:1px}
+.rts{font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtb.ao .rtn{color:var(--gold)}.rtb.mc .rtn{color:#ffcc33}.rtb.ym .rtn{color:#4fa8ff}.rtb.none b{color:var(--dim);font-weight:600}
 .eds{margin-top:14px;animation:up .25s ease-out}.eds>p{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
 .edb{width:100%;display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:left;margin-top:6px}
 .edb img,.edb .cv{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none}.edb div{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -1420,11 +1426,11 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 179;
+const BUILD = 180;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
-const A = RAW.map(([title, artist, year, r, n, genre, sound, fam, link, tags, art, fans], i) => ({ i, title, artist, year, r, n, genre, sound, fam: Math.min(fam, 19), link: link || null, art, fans: fans || 0, g: String(genre).toLowerCase(), words: String(tags).split(",").map(s => s.trim().toLowerCase()).filter(Boolean), k: artist + "|" + title }));
+const A = RAW.map(([title, artist, year, r, n, genre, sound, fam, link, tags, art, fans, sp], i) => ({ i, title, artist, year, r, n, genre, sound, fam: Math.min(fam, 19), link: link || null, art, fans: fans || 0, sp: !!sp, g: String(genre).toLowerCase(), words: String(tags).split(",").map(s => s.trim().toLowerCase()).filter(Boolean), k: artist + "|" + title }));
 const BYK = new Map(A.map(a => [a.k, a]));
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -2445,8 +2451,19 @@ const PICK = "thatgood-artist-pics"; let PIC = {}; try { PIC = JSON.parse(localS
 if (!localStorage.getItem("thatgood-pics-v2")) { for (const k in PIC) if (!PIC[k][0]) delete PIC[k]; try { localStorage.setItem(PICK, JSON.stringify(PIC)); localStorage.setItem("thatgood-pics-v2", "1"); } catch {} }
 const keepPics = () => { try { localStorage.setItem(PICK, JSON.stringify(PIC)); } catch {} };
 const FANS = {}, FASKED = new Set();
-const fansOf = name => artists().find(v => norm(v.name) === norm(name))?.fans || FANS[norm(name)] || PIC[norm(name)]?.[2] || 0;
-const paintFans = name => { const el = document.querySelector(`#sheet .afans[data-n="${CSS.escape(norm(name))}"]`); if (el && !el.textContent) { const f = fansOf(name); if (f) el.textContent = fansTxt(f) + " on Deezer"; } };
+const fansOf = name => fansInfo(name)[0];
+/* Build 180: three ratings inside every album: AOTY, Metacritic, Rate Your Music */
+let RT = null, RTL = null; const rtLoad = () => RTL ??= fetch("data/ratings.json").then(r => r.ok ? r.json() : null).catch(() => null).then(j => { RT = j || {}; document.querySelectorAll("#sheet .rtrow").forEach(el => { const a = BYK.get(el.dataset.rtk); if (a) el.innerHTML = rtHtml(a); }); });
+const rtOf = a => RT?.[ntitle(a.title) + "|" + norm(a.artist)] ?? null;
+const cnt = n => n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, "") + "K" : String(n);
+const rtHtml = a => { if (!RT) { rtLoad(); return ""; } const t = rtOf(a) ?? {}, ao = a.r != null && a.r !== "" ? [+a.r, String(a.n ?? "").replace(/,/g, "")] : t.a != null ? [t.a, t.an] : null;
+  const box = (cls, name, big, of, sub) => `<div class="rtb ${cls}${big == null ? " none" : ""}"><span class="rtn">${name}</span><b>${big == null ? "—" : big}${big != null && of ? `<small>/${of}</small>` : ""}</b><span class="rts">${big == null ? "Not rated" : sub}</span></div>`;
+  return `<div class="rts3">${box("ao", "AOTY", ao?.[0], 100, ao?.[1] ? `${esc(cnt(+String(ao[1]).replace(/k$/i, "e3") || 0))} ratings` : "User score")}${box("mc", "Metacritic", t.m, 100, t.mu != null ? `Users ${t.mu}/10` : "Critics")}${box("ym", "RYM", t.y != null ? t.y.toFixed(2) : null, 5, t.yn ? `${esc(cnt(t.yn))} ratings` : "Average")}</div>`; };
+/* Build 180: Spotify followers (from the artists dataset) when known, Deezer fans otherwise */
+let SPF = null, SPFL = null; const spfLoad = () => SPFL ??= fetch("data/spfans.json").then(r => r.ok ? r.json() : null).catch(() => null).then(j => { SPF = j || {}; document.querySelectorAll("#sheet .afans").forEach(el => { el.textContent = ""; paintFans(el.dataset.name || ""); }); });
+const fansInfo = name => { const k = norm(name), v = artists().find(x => norm(x.name) === k); if (SPF?.[k]) return [SPF[k], true]; if (v?.fans) return [v.fans, v.sp]; const d = FANS[k] || PIC[k]?.[2] || 0; return [d, false]; };
+const fansLine = name => { const [n, sp] = fansInfo(name); return n ? fansTxt(n, sp) + (sp ? " on Spotify" : " on Deezer") : ""; };
+const paintFans = name => { if (!name) return; const el = document.querySelector(`#sheet .afans[data-n="${CSS.escape(norm(name))}"]`); if (el && !el.textContent) el.textContent = fansLine(name); };
 const picOf = name => { const c = PIC[norm(name)]; return c && c[0] ? c[0] : null; };
 const picFresh = name => { const c = PIC[norm(name)]; return c && Date.now() - c[1] < (c[0] ? 30 : 3) * DAY; };
 const bare = s => norm(s).replace(/^the /, "");
@@ -2583,14 +2600,14 @@ const suggest = () => { const seen = new Set(), out = [];
 // Artists to discover: one entry per artist in the crate, ranked two ways
 let ARTS = null;
 const artists = () => ARTS ??= (() => { const m = new Map(); for (const a of A) { if (!a.artist || /various artists/i.test(a.artist)) continue; const k = norm(a.artist); if (!m.has(k)) m.set(k, { name: a.artist, albums: [] }); m.get(k).albums.push(a); }
-  for (const v of m.values()) { v.albums.sort((x, y) => y.r - x.r); v.best = v.albums[0]; v.cover = v.albums.find(a => a.art) ?? null; v.fans = v.albums[0].fans; } return [...m.values()]; })();
+  for (const v of m.values()) { v.albums.sort((x, y) => y.r - x.r); v.best = v.albums[0]; v.cover = v.albums.find(a => a.art) ?? null; v.fans = v.albums[0].fans; v.sp = !!v.albums[0].sp; } return [...m.values()]; })();
 const followedName = name => { const n = norm(name), id = AID[name]; return !!(id && S.follow?.[id]) || Object.values(S.follow ?? {}).some(v => norm(v.name) === n); };
 const followIdOf = name => { const id = AID[name]; if (id && S.follow?.[id]) return id; const n = norm(name); return Object.entries(S.follow ?? {}).find(([, v]) => norm(v.name) === n)?.[0] ?? null; };
 // Artists you follow leave these lists, except ones you followed on the page you're looking at: they stay, marked Following, until you leave it
 const artKeep = new Set();
 const showArt = v => !followedName(v.name) || artKeep.has(norm(v.name));
 // Top artists: the most popular, by fans on Deezer (the same artist under two spellings counts once)
-const fansTxt = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "") + "M fans" : n >= 1e3 ? Math.round(n / 1e3) + "K fans" : n + " fans";
+const fansTxt = (n, sp = false) => { const w = sp ? " followers" : " fans"; return (n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "") + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : n) + w; };
 let TOPS = null;
 const topArtists = () => TOPS ??= (() => { const seen = new Set(); return artists().filter(v => v.cover && v.fans > 0).sort((x, y) => y.fans - x.fans || y.best.r - x.best.r)
   .filter(v => { const k = bare(v.name); if (seen.has(k)) return false; seen.add(k); return true; })
@@ -2609,7 +2626,7 @@ const suggestedRaw = () => { const t = tasteOf(today() + 1), liked = new Map(), 
   for (const [k, v] of Object.entries(S.albums)) { const a = BYK.get(k); if (!a || S.nope?.[k]) continue; const n = norm(a.artist);
     if (v.stars >= 4 || v.saved || v.later) liked.set(n, Math.max(liked.get(n) ?? 0, v.stars ?? 3.5));
     if (v.stars >= 4) { const b = loved.get(n); if (!b || v.stars > b.s || (v.stars === b.s && (v.on ?? 0) > b.on)) loved.set(n, { a, s: v.stars, on: v.on ?? 0 }); } }
-  if (!t.mass) return topArtists().filter(showArt).map(v => ({ ...v, why: fansTxt(v.fans) }));
+  if (!t.mass) return topArtists().filter(showArt).map(v => ({ ...v, why: fansTxt(v.fans, v.sp) }));
   const g = Object.entries(t.g).filter(([, w]) => w > 0).sort((x, y) => y[1] - x[1]).map(([f]) => f);
   return artists().filter(v => v.cover && showArt(v)).map(v => { const w = Math.max(...v.albums.slice(0, 4).map(a => weightOf(t, a))), mine2 = liked.get(norm(v.name));
       const fav = loved.get(norm(v.name)), share = g.filter(f => v.albums.some(a => featOf(a).includes(f))).slice(0, 2).map(titleCase);
@@ -2633,7 +2650,7 @@ const artShelves = () => { const sg = suggestedArtists().slice(0, 14), tp = topA
   <h2>Top artists ${more("top")}</h2><div class="ashelf">${tp.map((v, i) => artCard(v, `No. ${i + 1} · AOTY ${v.avg}`)).join("")}</div>`; };
 // View all: every artist, no cap. Rows come in 40 at a time as you scroll toward the end
 const ART_PAGE = 40; let artList = null;
-const artBuild = v => v === "top" ? topArtists().filter(showArt).map((x, i) => [x, fansTxt(x.fans), i + 1]).filter(([x]) => artGenF(x)) : suggestedArtists().filter(artGenF).map(x => [x, x.why, 0]);
+const artBuild = v => v === "top" ? topArtists().filter(showArt).map((x, i) => [x, fansTxt(x.fans, x.sp), i + 1]).filter(([x]) => artGenF(x)) : suggestedArtists().filter(artGenF).map(x => [x, x.why, 0]);
 const artViewPage = v => { const [title, sub] = ART_VIEWS[v], list = artBuild(v); artList = { v, list, n: Math.min(list.length, artList?.v === v ? artList.n : ART_PAGE) };
   return `<button class="backlink" id="artback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>New</button><h1 style="margin-top:6px">${title}</h1><p class="muted" style="margin:-4px 0 0">${sub}</p>
   ${artGenPills(v === "top" ? topArtists().filter(showArt) : suggestedArtists())}<p class="acount">${list.length.toLocaleString()} artist${list.length === 1 ? "" : "s"}${aGen ? " in " + esc(GENRES.find(g => g[0] === aGen)?.[1] ?? "") : ""}</p><div class="alist" id="alist">${list.slice(0, artList.n).map(([x, why, n]) => artRow(x, why, n)).join("")}</div>${artList.n < list.length ? `<div class="amore" id="amore" aria-hidden="true"><span></span><span></span><span></span></div>` : ""}<footer>Build ${BUILD}</footer>`; };
@@ -2648,7 +2665,7 @@ const DOCKS = [["following", "Following"], ["suggested", "Suggested"], ["top", "
 const dockHtml = () => { const fl = follows(); if (aDock === "following" && !fl.length || !aDock) aDock = "suggested";
   const seg = DOCKS.filter(([k]) => k !== "following" || fl.length).map(([k, l]) => `<button class="adk" data-adk="${k}" aria-pressed="${aDock === k}">${l}${k === "following" ? `<small>${fl.length}</small>` : ""}</button>`).join("");
   const base = aDock === "following" ? null : aDock === "top" ? topArtists().filter(showArt) : suggestedArtists(), list = base && base.filter(v => !aBig || artGenF(v)).slice(0, aBig ? 14 : 20);
-  const why = (v, i) => aDock === "top" ? `No. ${base.indexOf(v) + 1} · ${fansTxt(v.fans)}` : v.why;
+  const why = (v, i) => aDock === "top" ? `No. ${base.indexOf(v) + 1} · ${fansTxt(v.fans, v.sp)}` : v.why;
   const all = aDock === "following" ? "" : `<a class="mini mall" href="#new/${aDock}"><span class="av">›</span><span>View all</span></a>`;
   const body = aDock === "following"
     ? aBig ? `<div class="fgrid">${fl.map(([id, v]) => `<button class="fol" data-artist="${id}" data-name="${esc(v.name)}">${avatar(v.art, v.name)}<span>${esc(v.name)}</span></button>`).join("")}</div>`
@@ -2713,7 +2730,7 @@ const artistPage = () => { const v = artistOf, d = v.id ? DISC.get(String(v.id))
   return `<div class="grab" id="grab" role="button" tabindex="0" aria-label="${$("sheet").classList.contains("full") ? "Shrink to half page" : "Expand to full page"}"></div>
   ${v.from ? `<button class="backlink" id="backalb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>${esc(v.from.title)}</button>` : ""}
   <div class="ahead"><span class="av big" data-pic="${esc(name)}">${newest ? `<img src="${esc(src(newest.a))}" alt="">` : crate[0]?.art ? `<img src="${esc(src(crate[0]))}" alt="">` : esc(name.charAt(0))}</span>
-  <div><p class="rank">Artist</p><p class="ht" style="font-size:28px">${esc(name)}</p><p class="afans" data-n="${esc(norm(name))}">${fansOf(name) ? fansTxt(fansOf(name)) + " on Deezer" : (FASKED.has(name) || (FASKED.add(name), PICQ.add(name), queueMicrotask(pumpPics)), "")}</p></div></div>
+  <div><p class="rank">Artist</p><p class="ht" style="font-size:28px">${esc(name)}</p><p class="afans" data-n="${esc(norm(name))}" data-name="${esc(name)}">${(spfLoad(), fansOf(name)) ? fansLine(name) : (FASKED.has(name) || (FASKED.add(name), PICQ.add(name), queueMicrotask(pumpPics)), "")}</p></div></div>
   <div class="chips" style="margin-top:12px">${d ? KINDS.slice(0, 3).map(([k, l]) => count(k) ? `<span class="chip">${count(k)} ${count(k) === 1 ? l.slice(0, -1) : l}</span>` : "").join("") : ""}${avg ? `<span class="chip">you: ${avg} ★ avg</span>` : ""}</div>
   <div class="sacts" style="margin-top:16px"><button class="btn ${on ? "on" : "pri"}" id="afollow" ${v.id ? "" : "disabled"}>${on ? "Following" : "Follow"}</button>
   <a class="btn" href="${esc(v.id ? "https://music.apple.com/us/artist/" + v.id : "https://music.apple.com/us/search?term=" + encodeURIComponent(name))}" target="_blank" rel="noopener">Apple Music</a></div>
@@ -2845,8 +2862,9 @@ const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queue
   <div class="swaprow">${S.top.map((k, i) => { const b = BYK.get(k); return `<button class="swapc m${i + 1}" data-swap="${i}" aria-label="Replace No. ${i + 1}, ${esc(b?.title ?? "")}"><div class="pw"><div class="cv">${b?.art ? `<img src="${src(b)}" alt="" draggable="false">` : ""}</div><span class="plaque">${i + 1}</span></div><p class="t">${esc(b?.title ?? "")}</p></button>`; }).join("")}</div>
   <p class="muted" style="font-size:13px;margin:10px 0 0">To change the order instead, drag them on your profile.</p></div>` : ""}
   <a class="btn pri wide" href="${esc(a.link || "https://music.apple.com/us/search?term=" + encodeURIComponent(a.artist + " " + a.title))}" target="_blank" rel="noopener">${a.off ? "Search Internet Archive" : "Open in Apple Music"}</a>${a.off ? `<a class="btn wide" href="https://soundcloud.com/search?q=${encodeURIComponent(a.artist + " " + a.title)}" target="_blank" rel="noopener">Search SoundCloud</a><p class="muted offsrc">Not on streaming services. Info from MusicBrainz; DatPiff's mixtape archive lives on the Internet Archive now.</p>` : ""}</div>
+  <div class="rtrow" data-rtk="${esc(a.k)}">${rtHtml(a)}</div>
   <div class="edsrow" data-edk="${esc(a.k)}">${edsHtml(a)}</div>
-  <dl class="facts">${a.x ? `<dt>Released</dt><dd>${esc(a.date ? sayDate(a.date) : a.year)}</dd><dt>Type</dt><dd>${esc(a.kind)}${a.tracks ? ` · ${a.tracks} track${a.tracks === 1 ? "" : "s"}` : ""}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd>` : `<dt>AOTY score</dt><dd><b>${esc(a.r)}</b> from ${esc(a.n)} ratings</dd><dt>Released</dt><dd>${esc(a.year)}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd><dt>Sound</dt><dd>${esc(a.sound)}</dd>${a.words.length ? `<dt>Vibe</dt><dd>${esc(a.words.join(", "))}</dd>` : ""}<dt>Family</dt><dd>${FAM[a.fam]}</dd>`}</dl>
+  <dl class="facts">${a.x ? `<dt>Released</dt><dd>${esc(a.date ? sayDate(a.date) : a.year)}</dd><dt>Type</dt><dd>${esc(a.kind)}${a.tracks ? ` · ${a.tracks} track${a.tracks === 1 ? "" : "s"}` : ""}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd>` : `<dt>Released</dt><dd>${esc(a.year)}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd><dt>Sound</dt><dd>${esc(a.sound)}</dd>${a.words.length ? `<dt>Vibe</dt><dd>${esc(a.words.join(", "))}</dd>` : ""}<dt>Family</dt><dd>${FAM[a.fam]}</dd>`}</dl>
   <h2 class="revh" style="margin-top:26px">Your review <small>${m.review ? (m.reviewed ? esc(sayDay(dayOf(new Date(m.reviewed)), { month: "short", day: "numeric" })) : "") : "optional"}</small></h2>
   <textarea class="review" id="review" maxlength="2000" placeholder="Thoughts on ${esc(a.title)}? What stuck, what didn't, favorite tracks…">${esc(m.review ?? "")}</textarea>
   <div class="revbar"><p class="revsaved" id="revsaved">${m.review ? "Saved · only you can see it" : "Only you can see it"}</p><button class="revsave${m.review ? " done" : ""}" id="revsave" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>${m.review ? "Saved" : "Save"}</span></button></div>

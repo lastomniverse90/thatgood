@@ -17,3 +17,5 @@ Open the site in Safari, tap Share, then **Add to Home Screen**. It opens full s
 ## Album data
 
 Scores and genres: Album of the Year user scores, from the public "AOTY 5000 highest user-rated albums" dataset (2024 snapshot), plus the original crate. Covers: Deezer and Apple Music.
+
+Album ratings (`data/ratings.json`): AOTY top user albums by year (1955–2024), Metacritic best albums of all time, and Rate Your Music top 5,000, from public datasets. Artist followers (`data/spfans.json`): a public Spotify artists dataset; Deezer fans where it has none.
