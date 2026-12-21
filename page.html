@@ -39,7 +39,7 @@ html.lkfade,html.lkfade *{transition:background-color .45s ease,color .45s ease,
 :is(html[data-base=light],html[data-base=white]) .ll{color:#e65a00;background:linear-gradient(135deg,#ff8a3d2e,#ff5f2e1a);border-color:#ff7a2a}
 :is(html[data-base=light],html[data-base=white]) .rkmax b{color:var(--ink)}
 :is(html[data-base=light],html[data-base=white]) .fam.gold:not([aria-pressed=true]){color:#a87300;background:color-mix(in srgb,#f0b72a 20%,var(--card));border-color:#e0a826}
-:is(html[data-base=light],html[data-base=white]) .revsaved.dirty,:is(html[data-base=light],html[data-base=white]) .aoty.dsc i{color:#e0600a}
+:is(html[data-base=light],html[data-base=white]) .revsaved.dirty{color:#e0600a}
 :is(html[data-base=light],html[data-base=white]) .xpmaxn{color:var(--dim)}
 :is(html[data-base=light],html[data-base=white]) .sg{background:linear-gradient(120deg,color-mix(in srgb,var(--c1) 24%,var(--card)),var(--card) 78%) padding-box,linear-gradient(120deg,var(--c1),var(--c2)) border-box;box-shadow:0 10px 24px -18px var(--c1)}
 :is(html[data-base=light],html[data-base=white]) .sg::after{background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 22%,var(--card)),var(--card) 85%)}
@@ -483,7 +483,7 @@ footer{color:var(--dim);font-size:13px;text-align:center;margin-top:36px}
 .seg button{font-size:14px}
 .nrow{grid-template-columns:72px minmax(0,1fr) auto}
 .nmeta{color:var(--dim);font-size:13px;margin:2px 0 0}
-.aoty.dsc i{color:#ffb36b}.scnote{font-size:12px;color:var(--dim)}
+
 .kpills.agp{margin:12px -18px 4px;gap:6px}.kpills.agp .kpill{min-height:32px;padding:0 13px;font-size:13px}
 .gtag{position:absolute;left:6px;bottom:6px;z-index:2;display:inline-flex;align-items:center;gap:5px;max-width:calc(100% - 12px);padding:3px 7px 3px 5px;border-radius:999px;background:#000000b8;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#ececea;font-size:10px;font-weight:700;letter-spacing:-.005em;white-space:nowrap;box-shadow:0 0 0 1px #ffffff1a}
 .gtag em{font-style:normal;min-width:0;overflow:hidden;text-overflow:ellipsis}
@@ -1389,7 +1389,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 176;
+const BUILD = 177;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2086,14 +2086,7 @@ let cloud = (() => { try { return JSON.parse(localStorage.getItem(CK)) ?? {}; } 
 const saveCloud = () => { try { localStorage.setItem(CK, JSON.stringify(cloud)); } catch {} };
 const CLOUD_EVERY = 12 * 3600e3;
 const gh = (path, opt = {}) => fetch(`https://api.github.com/repos/${cloud.repo}${path}`, { ...opt, cache: "no-store", headers: { Authorization: `Bearer ${cloud.token}`, Accept: opt.raw ? "application/vnd.github.raw+json" : "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opt.body ? { "Content-Type": "application/json" } : {}) } });
-// Live scores: a daily GitHub job in the backup repo saves Discogs ratings for new releases
-// from followed artists (scores/scores.json). Read with the cloud backup key, at most every 3 hours
-const SCK = "thatgood-scores"; let SC = { t: 0, items: {} }; try { SC = JSON.parse(localStorage.getItem(SCK)) ?? SC; } catch {}
-const liveOf = a => (a?.k && SC.items?.[a.k]) || null;
-const dscOf = a => { const d = liveOf(a)?.d; return d?.avg && d.n >= 3 ? d : null; };
-const loadScores = async (force = false) => { if (!cloud.token || !cloud.repo || (!force && Date.now() - SC.t < 3 * 36e5)) return;
-  try { const r = await gh("/contents/scores/scores.json", { raw: true }); if (!r.ok) return; const j = await r.json();
-    SC = { t: Date.now(), up: j.updated, items: j.items ?? {} }; localStorage.setItem(SCK, JSON.stringify(SC)); paintFeed(); } catch {} };
+localStorage.removeItem("thatgood-scores");
 const b64 = t => { const u = new TextEncoder().encode(t); let s = ""; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
 const hashOf = t => { let h = 2166136261; for (let i = 0; i < t.length; i++) h = Math.imul(h ^ t.charCodeAt(i), 16777619); return (h >>> 0).toString(36); };
 const ghPut = async (path, text, msg, raw64 = null) => { const head = await gh(`/contents/${path}`); const sha = head.ok ? (await head.json()).sha : undefined;
@@ -2525,8 +2518,8 @@ const feedHtml = () => { const fl = follows(); if (!fl.length) return "";
   const groups = [["Coming soon", x => x.date > t], ["Out today", x => x.date === t], ["This week", x => x.date < t && x.date >= wk], ["This month", x => x.date < wk && x.date >= mo], ["Earlier", x => x.date < mo]];
   const seg = `<div class="kpills" role="group" aria-label="Show">${KTAB.map(([k, l]) => { const n = all.filter(x => kindMatch(x.kind, k)).length; return `<button class="kpill" data-nk="${k}" aria-pressed="${newKind === k}">${l}${n && k !== "all" ? `<small>${n}</small>` : ""}</button>`; }).join("")}</div>`;
   const body = !list.length ? `<div class="empty" style="margin-top:14px">${feeding ? "Checking Apple Music for new releases…" : feedErr && !all.length ? `Couldn't reach Apple Music. <button class="linkbtn" id="frefresh">Try again</button>` : all.length ? "Nothing of this kind in the last four months." : "No releases from these artists in the last four months. New ones show up here the day they drop."}</div>`
-    : groups.map(([h, f]) => { const g = list.filter(f); return g.length ? `<h2>${h} <small>${g.length}</small></h2>` + g.map(x => `<button class="row nrow" data-a="${x.a.i}">${cover(x.a)}<div><p class="rt">${isNew(x) ? `<span class="newtag">New</span>` : ""}${esc(x.a.title)}</p><p class="ra">${esc(x.a.artist)}</p><p class="nmeta">${esc(x.kind)} · ${esc(sayDate(x.date))}${x.a.tracks ? ` · ${x.a.tracks} track${x.a.tracks === 1 ? "" : "s"}` : ""}</p></div><div class="rs">${mine(x.a).stars ? starIcons(mine(x.a).stars) : dscOf(x.a) ? `${dscOf(x.a).avg.toFixed(1)}<small>Discogs</small>` : mine(x.a).later ? `<small>Later</small>` : ""}</div></button>`).join("") : ""; }).join("");
-  return seg + body + `<p class="muted" style="text-align:center;margin-top:18px">${feeding ? "Checking…" : feedAt || Object.values(REL)[0] ? `Checked ${esc(agoOf(Math.max(feedAt, ...Object.values(REL).map(v => v.t))))}` : ""} · <button class="linkbtn" id="frefresh">Check now</button>${SC.up ? `<br><span class="scnote">Discogs scores update daily · ${esc(agoOf(Date.parse(SC.up)))}</span>` : ""}</p>`; };
+    : groups.map(([h, f]) => { const g = list.filter(f); return g.length ? `<h2>${h} <small>${g.length}</small></h2>` + g.map(x => `<button class="row nrow" data-a="${x.a.i}">${cover(x.a)}<div><p class="rt">${isNew(x) ? `<span class="newtag">New</span>` : ""}${esc(x.a.title)}</p><p class="ra">${esc(x.a.artist)}</p><p class="nmeta">${esc(x.kind)} · ${esc(sayDate(x.date))}${x.a.tracks ? ` · ${x.a.tracks} track${x.a.tracks === 1 ? "" : "s"}` : ""}</p></div><div class="rs">${mine(x.a).stars ? starIcons(mine(x.a).stars) : mine(x.a).later ? `<small>Later</small>` : ""}</div></button>`).join("") : ""; }).join("");
+  return seg + body + `<p class="muted" style="text-align:center;margin-top:18px">${feeding ? "Checking…" : feedAt || Object.values(REL)[0] ? `Checked ${esc(agoOf(Math.max(feedAt, ...Object.values(REL).map(v => v.t))))}` : ""} · <button class="linkbtn" id="frefresh">Check now</button></p>`; };
 const agoOf = t => { const m = Math.round((Date.now() - t) / 6e4); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago"; };
 const suggest = () => { const seen = new Set(), out = [];
   for (const a of [...S.top.map(k => BYK.get(k)).filter(Boolean), ...ALL().filter(a => mine(a).stars >= 4).sort((x, y) => mine(y).stars - mine(x).stars), ...ALL().filter(a => mine(a).later)]) if (!seen.has(a.artist)) { seen.add(a.artist); out.push(a); }
@@ -2657,7 +2650,7 @@ const underOn = () => { if (UNDER || !SHSTACK.length) return UNDER; const v = SH
 const underOff = () => { UNDER?.remove(); UNDER = null; };
 // The half card and a pull-down both uncover the page this one was opened from, so show it there, softly dimmed
 const underPeek = () => { const u = underOn(); if (u) { u.classList.remove("fade"); u.style.transform = ""; u.style.setProperty("--dim", ".42"); } return u; };
-const discTile = x => { const a = x.a, m = mine(a); return `<button class="tile" data-a="${a.i}"><div class="cv"><img src="${esc(src(a))}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">${a.r ? `<span class="aoty"><i>AOTY</i>${esc(a.r)}</span>` : dscOf(a) ? `<span class="aoty dsc"><i>Discogs</i>${dscOf(a).avg.toFixed(1)}</span>` : ""}${m.stars ? `<span class="badge">${starIcons(m.stars)}</span>` : ""}</div><p class="t">${esc(a.title)}</p><p class="a">${esc(x.date.slice(0, 4))}${x.kind === "Appears on" ? " · " + esc(a.artist) : x.a.tracks > 1 && x.kind !== "Single" ? ` · ${x.a.tracks} tracks` : ""}${x.eds ? ` · +${x.eds} edition${x.eds === 1 ? "" : "s"}` : ""}</p></button>`; };
+const discTile = x => { const a = x.a, m = mine(a); return `<button class="tile" data-a="${a.i}"><div class="cv"><img src="${esc(src(a))}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">${a.r ? `<span class="aoty"><i>AOTY</i>${esc(a.r)}</span>` : ""}${m.stars ? `<span class="badge">${starIcons(m.stars)}</span>` : ""}</div><p class="t">${esc(a.title)}</p><p class="a">${esc(x.date.slice(0, 4))}${x.kind === "Appears on" ? " · " + esc(a.artist) : x.a.tracks > 1 && x.kind !== "Single" ? ` · ${x.a.tracks} tracks` : ""}${x.eds ? ` · +${x.eds} edition${x.eds === 1 ? "" : "s"}` : ""}</p></button>`; };
 const artistPage = () => { const v = artistOf, d = v.id ? DISC.get(String(v.id)) : null, name = d?.name || v.name, crate = A.filter(b => b.artist === v.name || norm(b.artist) === norm(name)).sort((x, y) => y.year - x.year);
   const on = v.id && S.follow?.[v.id], items = d?.items ?? [], newest = items.find(x => x.kind === "Album") ?? items[0], rated = [...new Set([...crate, ...items.map(x => x.a)])].filter(b => mine(b).stars);
   const avg = rated.length ? (rated.reduce((x, b) => x + mine(b).stars, 0) / rated.length).toFixed(1) : null, count = k => items.filter(x => x.kind === k).length;
@@ -2784,10 +2777,6 @@ const toggleNope = a => { S.nope ??= {}; const was = !!S.nope[a.k];
 // Top 5 badge on the album page cover: gold for No. 1, silver for 2-5
 const topBadge = (html, a) => { const i = S.top.indexOf(a.k); if (i < 0) return html; const at = html.lastIndexOf("</div>");
   return html.slice(0, at) + `<span class="t5b${i ? "" : " g"}" role="img" aria-label="Number ${i + 1} in your Top 5"><i>Top 5</i><em></em><span class="t5n"><small>No.</small><b>${i + 1}</b></span></span>` + html.slice(at); };
-// Discogs row on an Apple album's page
-const liveFacts = a => { const v = liveOf(a), d = dscOf(a);
-  const dd = d ? `<b>${d.avg.toFixed(2)}</b> ★ from ${d.n.toLocaleString()} rating${d.n === 1 ? "" : "s"}` : v?.d ? "Not rated on Discogs yet" : "Updated daily for releases from artists you follow";
-  return `<dt>Discogs</dt><dd>${dd}</dd>`; };
 const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queueMicrotask(() => loadTracks(a));
   return `<div class="grab" id="grab" role="button" tabindex="0" aria-label="${$("sheet").classList.contains("full") ? "Shrink to half page" : "Expand to full page"}"></div><button class="upcue" id="upcue" aria-label="Open the full page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><span class="swipehint">Swipe up for the full page</span><div class="sh">${topBadge(cover(a, "", true), a)}<div class="shx"><p class="ht" style="font-size:24px">${esc(a.title)}</p><button class="artistlink" id="artist" aria-label="More by ${esc(a.artist)}"><span class="av xs" data-pic="${esc(a.artist)}"></span>${esc(a.artist)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>${sheetWhy?.k === a.k ? `<p class="shwhy">${esc(sheetWhy.t)}</p>` : ""}</div></div>
   <div class="stars" id="rate" role="slider" tabindex="0" aria-label="Your rating" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${m.stars ?? 0}" aria-valuetext="${m.stars ? m.stars + " stars" : "Not rated"}">${starsRow(m.stars ?? 0)}</div>
@@ -2800,7 +2789,7 @@ const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queue
   <div class="swaprow">${S.top.map((k, i) => { const b = BYK.get(k); return `<button class="swapc m${i + 1}" data-swap="${i}" aria-label="Replace No. ${i + 1}, ${esc(b?.title ?? "")}"><div class="pw"><div class="cv">${b?.art ? `<img src="${src(b)}" alt="" draggable="false">` : ""}</div><span class="plaque">${i + 1}</span></div><p class="t">${esc(b?.title ?? "")}</p></button>`; }).join("")}</div>
   <p class="muted" style="font-size:13px;margin:10px 0 0">To change the order instead, drag them on your profile.</p></div>` : ""}
   <a class="btn pri wide" href="${esc(a.link || "https://music.apple.com/us/search?term=" + encodeURIComponent(a.artist + " " + a.title))}" target="_blank" rel="noopener">${a.off ? "Search Internet Archive" : "Open in Apple Music"}</a>${a.off ? `<a class="btn wide" href="https://soundcloud.com/search?q=${encodeURIComponent(a.artist + " " + a.title)}" target="_blank" rel="noopener">Search SoundCloud</a><p class="muted offsrc">Not on streaming services. Info from MusicBrainz; DatPiff's mixtape archive lives on the Internet Archive now.</p>` : ""}</div>
-  <dl class="facts">${a.x ? `<dt>Released</dt><dd>${esc(a.date ? sayDate(a.date) : a.year)}</dd><dt>Type</dt><dd>${esc(a.kind)}${a.tracks ? ` · ${a.tracks} track${a.tracks === 1 ? "" : "s"}` : ""}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd>${liveFacts(a)}` : `<dt>AOTY score</dt><dd><b>${esc(a.r)}</b> from ${esc(a.n)} ratings</dd><dt>Released</dt><dd>${esc(a.year)}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd><dt>Sound</dt><dd>${esc(a.sound)}</dd>${a.words.length ? `<dt>Vibe</dt><dd>${esc(a.words.join(", "))}</dd>` : ""}<dt>Family</dt><dd>${FAM[a.fam]}</dd>`}</dl>
+  <dl class="facts">${a.x ? `<dt>Released</dt><dd>${esc(a.date ? sayDate(a.date) : a.year)}</dd><dt>Type</dt><dd>${esc(a.kind)}${a.tracks ? ` · ${a.tracks} track${a.tracks === 1 ? "" : "s"}` : ""}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd>` : `<dt>AOTY score</dt><dd><b>${esc(a.r)}</b> from ${esc(a.n)} ratings</dd><dt>Released</dt><dd>${esc(a.year)}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd><dt>Sound</dt><dd>${esc(a.sound)}</dd>${a.words.length ? `<dt>Vibe</dt><dd>${esc(a.words.join(", "))}</dd>` : ""}<dt>Family</dt><dd>${FAM[a.fam]}</dd>`}</dl>
   <h2 class="revh" style="margin-top:26px">Your review <small>${m.review ? (m.reviewed ? esc(sayDay(dayOf(new Date(m.reviewed)), { month: "short", day: "numeric" })) : "") : "optional"}</small></h2>
   <textarea class="review" id="review" maxlength="2000" placeholder="Thoughts on ${esc(a.title)}? What stuck, what didn't, favorite tracks…">${esc(m.review ?? "")}</textarea>
   <div class="revbar"><p class="revsaved" id="revsaved">${m.review ? "Saved · only you can see it" : "Only you can see it"}</p><button class="revsave${m.review ? " done" : ""}" id="revsave" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>${m.review ? "Saved" : "Save"}</span></button></div>
@@ -3052,9 +3041,9 @@ bar.addEventListener("touchend", () => tick(), { passive: true }); bar.addEventL
 addEventListener("resize", () => { lensX = null; moveLens(); });
 // Tapping the tab you're on starts it over: any open album or artist page closes, New and Search clear their searches, and the page goes back to the top
 // Recent searches: the last 10, newest first, shown under the bar when it's focused and empty
-let RECENT = []; try { RECENT = JSON.parse(localStorage.getItem("thatgood-recent") || "[]").slice(0, 10); } catch {}
+let RECENT = []; try { RECENT = JSON.parse(localStorage.getItem("thatgood-recent") || "[]").slice(0, 8); } catch {}
 const saveRecent = () => { try { localStorage.setItem("thatgood-recent", JSON.stringify(RECENT)); } catch {} };
-const addRecent = t => { t = (t || "").trim(); if (t.length < 2) return; RECENT = [t, ...RECENT.filter(x => x.toLowerCase() !== t.toLowerCase())].slice(0, 10); saveRecent(); };
+const addRecent = t => { t = (t || "").trim(); if (t.length < 2) return; RECENT = [t, ...RECENT.filter(x => x.toLowerCase() !== t.toLowerCase())].slice(0, 8); saveRecent(); };
 const recentHtml = () => RECENT.length ? `<div class="rech"><span>Recent searches</span><button data-rqc>Clear all</button></div>${RECENT.map((t, i) => `<div class="recr"><button class="rq" data-rq="${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(t)}</button><button class="rqx" data-rqx="${i}" aria-label="Remove ${esc(t)}">×</button></div>`).join("")}` : `<div class="recn">No recent searches yet</div>`;
 const showRecent = () => { const r = $("recent"), qi = $("q"); if (!r || !qi) return; const on = document.activeElement === qi && !qi.value.trim() && RECENT.length > 0; if (on) { if (r.hidden || r.dataset.n !== String(RECENT.length)) r.innerHTML = recentHtml(); r.dataset.n = RECENT.length; } r.hidden = !on; };
 const runRecent = t => { const qi = $("q"); if (!qi) return; addRecent(t); qi.value = t; qi.dispatchEvent(new Event("input", { bubbles: true })); showRecent(); };
@@ -3450,7 +3439,7 @@ for (const ev of ["gesturestart", "gesturechange"]) document.addEventListener(ev
 if (S.algo !== 2) { if (S.days) delete S.days[today()]; S.algo = 2; saveMeta(); }
 try { localStorage.removeItem("thatgood-resume"); } catch {}
 render();
-markOpen(); refreshFeed(); setTimeout(loadScores, 1200); setTimeout(() => (window.requestIdleCallback ?? setTimeout)(warmPics), 1500); addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { markOpen(); refreshFeed(); loadScores(); setTimeout(cloudTick, 2500); } });
+markOpen(); refreshFeed(); setTimeout(() => (window.requestIdleCallback ?? setTimeout)(warmPics), 1500); addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { markOpen(); refreshFeed(); setTimeout(cloudTick, 2500); } });
 setTimeout(cloudTick, 4000); setInterval(cloudTick, 20 * 60e3);
 }
 </script>
