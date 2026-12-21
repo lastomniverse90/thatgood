@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 179 · Dec 21, 2026
+- Special edition links in albums, rank tracker on day summary, plus/minus toggle
+
 ## Build 178 · Dec 21, 2026
 - Activity: daily XP summary card
 
