@@ -1564,6 +1564,9 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 .rkchip::after{animation-name:rkShine2;animation-duration:4.2s;animation-timing-function:cubic-bezier(.45,0,.35,1)}
 @keyframes rkShine2{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
 @media(prefers-reduced-motion:reduce){.rkchip::after{animation:none}}
+
+/* Build 220: Tune + date row sits under the Big 3 */
+.hdlow{margin:18px 0 4px;justify-content:center}
 </style>
 </head>
 <body>
@@ -1587,7 +1590,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 219;
+const BUILD = 220;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1851,12 +1854,12 @@ const home = () => { const d = today(), on = look ?? d, b3 = big3On(on), long = 
   let streak = 0; for (let x = countOf(m.get(d)) ? d : d - 1; countOf(m.get(x)); x--) streak++;
   const roll3 = rolls.length ? rolls[rolls.length - 1].map(k => BYK.get(k)).filter(Boolean) : [], fresh = look == null && follows().length ? feedItems().slice(0, 40) : [];
   return `<div class="wmrow"><h1 class="wordmark" aria-label="REKKO"><svg class="wmicon" viewBox="0 0 1024 1024" aria-hidden="true"><rect class="wi-bg" width="1024" height="1024"/><circle class="wi-rim" cx="512" cy="512" r="372"/><circle class="wi-gap" cx="512" cy="512" r="352"/><circle class="wi-sur" cx="512" cy="512" r="330"/><circle class="wi-cone" cx="512" cy="512" r="276"/><circle class="wi-cap" cx="512" cy="512" r="112"/><ellipse class="wi-hl" cx="470" cy="462" rx="44" ry="26" transform="rotate(-30 470 462)"/><circle class="wi-glow" cx="872" cy="872" r="74"/><circle class="wi-ledb" cx="872" cy="872" r="30"/><circle class="wi-led" cx="872" cy="872" r="23"/></svg><span class="wm1">REK</span><span class="wm2">KO</span></h1><button class="cwheel" id="cwheel" aria-label="Colors" aria-haspopup="true"></button></div>
-  <div class="hdrow"><button class="datebtn ${calOpen ? "on" : ""}" id="cal" aria-expanded="${calOpen}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><b>${esc(look == null ? sayDay(on, { month: "short", day: "numeric" }) : sayDay(on, long))}</b><span>Day ${Math.max(1, on - S.start + 1)}</span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${look == null ? `<button class="tunebtn${S.tune?.d === d + 1 ? " on" : ""}" id="tunebtn" aria-label="${S.tune?.d === d + 1 ? "Tomorrow is tuned. Edit" : "Tune tomorrow's picks"}"><span class="tpl"><svg viewBox="0 0 24 24" aria-hidden="true">${S.tune?.d === d + 1 ? '<path d="m5 12.5 4.5 4.5L19 7.5"/>' : '<path d="M12 5v14M5 12h14"/>'}</svg></span><b>${S.tune?.d === d + 1 ? "Tuned" : "Tune tomorrow"}</b></button>` : ""}</div>
-  ${calOpen ? homeCal() : ""}
   <section class="b3">
   <p class="b3k">${look == null ? "Today · tuned to your last 3 weeks" : "Looking back"}</p>
   <h2 class="b3h">The Big 3 of ${esc(sayDay(on, { weekday: "long" }))},<br><span>${esc(sayDay(on, { month: "long", day: "numeric", year: dateOf(on).getFullYear() !== dateOf(d).getFullYear() ? "numeric" : undefined }))}</span></h2>
   ${b3.length ? stack3(b3) : `<div class="empty">You've rated every album in the crate.</div>`}
+  <div class="hdrow hdlow">${look == null ? `<button class="tunebtn${S.tune?.d === d + 1 ? " on" : ""}" id="tunebtn" aria-label="${S.tune?.d === d + 1 ? "Tomorrow is tuned. Edit" : "Tune tomorrow's picks"}"><span class="tpl"><svg viewBox="0 0 24 24" aria-hidden="true">${S.tune?.d === d + 1 ? '<path d="m5 12.5 4.5 4.5L19 7.5"/>' : '<path d="M12 5v14M5 12h14"/>'}</svg></span><b>${S.tune?.d === d + 1 ? "Tuned" : "Tune tomorrow"}</b></button>` : ""}<button class="datebtn ${calOpen ? "on" : ""}" id="cal" aria-expanded="${calOpen}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><b>${esc(look == null ? sayDay(on, { month: "short", day: "numeric" }) : sayDay(on, long))}</b><span>Day ${Math.max(1, on - S.start + 1)}</span><svg class="dchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  ${calOpen ? homeCal() : ""}
   ${look == null ? `<a class="seeall" href="#for-you">See all 50 recommended <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>` : `<button class="btn pri wide" id="now" style="width:100%;margin-top:16px">Back to today</button>`}
   </section>
   ${look != null ? `<h2>What you rated that day <small>${dayList.length || ""}</small></h2>${dayList.length ? dayList.map(a => row(a, mine(a).stars ? `<span class="mine">${starIcons(mine(a).stars)}</span>` : `<p class="ra" style="font-size:14px;color:var(--dim)">Logged</p>`)).join("") : `<div class="empty">Nothing rated or logged on this day.</div>`}` : `

@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 220 · Dec 21, 2026
+- Home: Tune and date row moved under the Big 3
+
 ## Build 219 · Dec 21, 2026
 - Listen list without gradient, slower rank shine
 
