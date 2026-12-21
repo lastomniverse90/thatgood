@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 178 · Dec 21, 2026
+- Activity: daily XP summary card
+
 ## Build 177 · Dec 21, 2026
 - Remove Discogs ratings; cap recent searches at 8
 

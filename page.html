@@ -435,6 +435,26 @@ html.locked,html.locked body{overscroll-behavior:none}
 .hg2 .c.today{box-shadow:inset 0 0 0 2px var(--acc)}
 .hg2 .c.sel{outline:2px solid var(--ink);outline-offset:2px}
 .dayx{animation:up .2s ease-out}
+.dsum{margin-top:12px;border-radius:22px;padding:18px;background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--acc) 30%,transparent),transparent 60%),var(--card);border:1px solid var(--line)}
+.dsxp{display:flex;flex-direction:column;gap:2px}.dsxp span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.dsxp b{font-size:44px;line-height:1.05;font-weight:850;letter-spacing:-.04em}.dsxp small{font-size:14px;color:var(--dim)}
+.dsparts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.dsp{padding:10px;border-radius:14px;background:color-mix(in srgb,var(--ink) 6%,transparent);display:flex;flex-direction:column;gap:1px;min-width:0}
+.dsp b{font-size:22px;font-weight:800;letter-spacing:-.02em}.dsp span{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dsp em{font-style:normal;font-size:12px;font-weight:700;color:var(--acc)}.dsp em.o{color:var(--dim);font-weight:500}
+.dshl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin-top:8px}
+.dshl>*{padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--ink) 6%,transparent);text-align:left;display:flex;flex-direction:column;min-width:0}
+.dshl span{font-size:12px;color:var(--dim)}.dshl b{font-size:16px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dshl small{font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dscov{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.dsrest .dscov{margin-top:8px}
+.dsc{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--line)}.dsc img{width:100%;height:100%;object-fit:cover;display:block}
+.dsc span{font-size:10px;padding:4px;display:block}.dsc i{position:absolute;right:3px;bottom:3px;font-style:normal;font-size:10px;font-weight:800;padding:1px 5px;border-radius:999px;background:rgba(0,0,0,.65);color:#fff}
+.dsmore{aspect-ratio:1;border-radius:10px;border:1px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--acc);font-weight:800;font-size:13px}
+.dsmore svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.dsmore[aria-expanded="true"] svg{transform:rotate(135deg)}
+.dsrest{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),opacity .35s ease}
+.dsrest>div{overflow:hidden;min-height:0}.dsrest.on{grid-template-rows:1fr;opacity:1}
+.dxp{color:var(--acc);font-weight:750}
 .heat2{padding:14px 14px 14px!important;border-radius:22px!important}
 .mhead{margin-bottom:12px}.mhead .ib{width:40px;height:40px;border-radius:50%;background:var(--tint)}.mhead .ib:disabled{opacity:.3}
 .mhead b{font-size:18px;letter-spacing:-.02em}
@@ -1389,7 +1409,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 177;
+const BUILD = 178;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2317,12 +2337,34 @@ const lvl = n => n === 0 ? 0 : n <= 2 ? 1 : n <= 4 ? 2 : n <= 7 ? 3 : 4;
 let actMonth = null;   // [year, month] shown
 // A day from the This month list opens on its own page: every album rated or logged that day
 let actScroll = null;
+/* Build 178: a day's summary, XP first (same rules as xpOf, counted for one day) */
+const dayXp = on => { const c = { rate: 0, rev: 0, later: 0, log: 0, fol: 0 }, x = { rate: 0, rev: 0, later: 0, log: 0, fol: 0, day: 0 };
+  for (const v of Object.values(S.albums ?? {})) {
+    if (v.stars && v.on === on) { const n = ++c.rate; x.rate += n <= 5 ? XPV.rate : XPV.rateMax; }
+    if ((v.review ?? "").trim().length >= 20 && (v.reviewed ? dayTs(v.reviewed) : v.on ?? -1) === on) { const n = ++c.rev; x.rev += n <= 3 ? XPV.review : XPV.reviewMax; }
+    const lt = v.later || v.laterXp; if (lt && lt !== true && dayTs(lt) === on) { if (++c.later <= 10) x.later += XPV.later; }
+    if (v.logged && !v.stars && dayTs(v.logged) === on) { if (++c.log <= 10) x.log += XPV.listened; } }
+  for (const f of Object.values(S.follow ?? {})) if (f.at && dayTs(f.at) === on) { if (++c.fol <= 10) x.fol += XPV.follow; }
+  if (c.rate || c.rev) x.day = XPV.day;
+  const songs = Object.values(S.songs ?? {}).filter(v => v.on === on || (v.on == null && dayTs(v.ts) === on));
+  return { c, x, songs, xp: Object.values(x).reduce((a, b) => a + b, 0), n: c.rate + c.rev + c.later + c.log + c.fol + songs.length }; };
+const fmtN = n => n.toLocaleString();
+const daySum = (on, e) => { const z = dayXp(on), list = [...new Set([...e.rated, ...e.logged])].sort((a, b) => (mine(b).stars ?? 0) - (mine(a).stars ?? 0));
+  const avg = e.rated.length ? (e.rated.reduce((s2, a) => s2 + (mine(a).stars ?? 0), 0) / e.rated.length).toFixed(1) : null, top = e.rated.length ? list[0] : null;
+  const parts = [["Rated", z.c.rate, z.x.rate], ["Reviewed", z.c.rev, z.x.rev], ["Songs rated", z.songs.length, 0], ["Logged", z.c.log, z.x.log], ["Listen list", z.c.later, z.x.later], ["Followed", z.c.fol, z.x.fol], ["Active day", z.x.day ? 1 : 0, z.x.day]].filter(q => q[1]);
+  if (!z.n && !list.length) return "";
+  const mini = a => `<button class="dsc" data-a="${a.i}" aria-label="${esc(a.title)}">${a.art ? `<img src="${isDz(a) ? DZ(a.art, 250) : src(a)}" alt="" decoding="async">` : `<span>${esc(a.title)}</span>`}${mine(a).stars ? `<i>${mine(a).stars}★</i>` : ""}</button>`;
+  return `<div class="dsum"><div class="dsxp"><span>XP gained</span><b>+${fmtN(z.xp)}</b><small>from ${z.n} thing${z.n === 1 ? "" : "s"}</small></div>
+  <div class="dsparts">${parts.map(([l, n, xp]) => `<div class="dsp"><b>${n}</b><span>${l}</span>${xp ? `<em>+${fmtN(xp)}</em>` : `<em class="o">&nbsp;</em>`}</div>`).join("")}</div>
+  ${avg || top ? `<div class="dshl">${avg ? `<div><span>Avg rating</span><b>${avg} ★</b></div>` : ""}${top ? `<button data-a="${top.i}"><span>Top of the day</span><b>${esc(top.title)}</b><small>${esc(top.artist)} · ${mine(top).stars} ★</small></button>` : ""}</div>` : ""}
+  ${list.length ? `<div class="dscov">${list.slice(0, 4).map(mini).join("")}${list.length > 4 ? `<button class="dsmore" data-dsx aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>${list.length - 4}</span></button>` : ""}</div>
+  ${list.length > 4 ? `<div class="dsrest"><div><div class="dscov">${list.slice(4).map(mini).join("")}</div></div></div>` : ""}` : ""}</div>`; };
 const actDayView = () => { const [t, v, on] = location.hash.slice(1).split("/"); return t === "activity" && v === "day" && /^\d+$/.test(on ?? "") ? +on : null; };
 const actDayPage = on => { const x = activity().get(on) ?? { logged: [], rated: [] }, list = [...new Set([...x.rated, ...x.logged])].sort((a, b) => (mine(b).stars ?? 0) - (mine(a).stars ?? 0)), n = list.length;
   const avg = x.rated.length ? (x.rated.reduce((s2, a) => s2 + (mine(a).stars ?? 0), 0) / x.rated.length).toFixed(1) : null;
   return `<button class="backlink" id="actback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Activity</button>
-  <h1 style="margin-top:6px">${esc(sayDay(on, { weekday: "long", month: "long", day: "numeric" }))}</h1><p class="muted" style="margin:-4px 0 0">${n} album${n === 1 ? "" : "s"}${x.rated.length ? ` · ${x.rated.length} rated` : ""}${avg ? ` · avg ${avg} ★` : ""}</p>
-  ${n ? `<div class="grid" style="margin-top:18px">${list.map(a => tile(a, mine(a).stars ? "" : "Logged, not rated")).join("")}</div>` : `<div class="empty" style="margin-top:18px">Nothing logged on this day.</div>`}<footer>Build ${BUILD}</footer>`; };
+  <h1 style="margin-top:6px">${esc(sayDay(on, { weekday: "long", month: "long", day: "numeric" }))}</h1><p class="muted" style="margin:-4px 0 0">Your day in music</p>
+  ${daySum(on, x) || `<div class="empty" style="margin-top:18px">Nothing logged on this day.</div>`}<footer>Build ${BUILD}</footer>`; };
 const actTab = () => { const dv = actDayView(); if (dv != null) return actDayPage(dv); const m = activity(), d = today(), begin = Math.min(d, S.start ?? d, ...m.keys()), total = [...m.values()].reduce((x, e) => x + countOf(e), 0);
   let cur = 0; for (let on = countOf(m.get(d)) ? d : d - 1; countOf(m.get(on)); on--) cur++;
   let best = 0, run = 0; for (let on = begin; on <= d; on++) { run = countOf(m.get(on)) ? run + 1 : 0; best = Math.max(best, run); }
@@ -2348,13 +2390,13 @@ const actTab = () => { const dv = actDayView(); if (dv != null) return actDayPag
   <button class="ib" id="mnext" aria-label="Month after" ${canNext ? "" : "disabled"}><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>
   <div class="cal"><div class="wd3" aria-hidden="true">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(x => `<span>${x}</span>`).join("")}</div><div class="hg3">${cells}</div></div>
   <div class="legend">Less <span class="c"></span><span class="c l1"></span><span class="c l2"></span><span class="c l3"></span><span class="c l4"></span> More</div></div>
-  ${e ? `<div class="dayx" id="dayx"><div class="dayhead"><b>${esc(sayDay(actDay, { weekday: "long", month: "long", day: "numeric" }))}</b><span class="muted">${albumsOf(e).length} album${albumsOf(e).length === 1 ? "" : "s"}</span></div>
-  ${countOf(e) ? rows(albumsOf(e))
+  ${e ? `<div class="dayx" id="dayx"><div class="dayhead"><b>${esc(sayDay(actDay, { weekday: "long", month: "long", day: "numeric" }))}</b></div>
+  ${daySum(actDay, e) ? daySum(actDay, e)
     : `<div class="empty" style="margin-top:8px">Nothing logged ${actDay === d ? "yet today. Rate or log an album and this square fills in." : "on this day."}</div>`}</div>`
-    : `<p class="muted" style="margin-top:18px">Tap a day to see what you rated.</p>`}
+    : `<p class="muted" style="margin-top:18px">Tap a day to see its summary.</p>`}
   <h2>This month</h2>
   <div style="margin-top:6px">${days.length ? days.map(([on, x]) => { const list = albumsOf(x), n = list.length;
-    return `<button class="daycard" data-day="${on}"><span class="c l${lvl(countOf(x))}"></span><div><p class="rt">${esc(sayDay(on, { weekday: "short", month: "short", day: "numeric" }))}</p><p class="ra" style="font-size:14px">${n} album${n === 1 ? "" : "s"}${x.rated.length ? " · avg " + (x.rated.reduce((s2, a) => s2 + (mine(a).stars ?? 0), 0) / x.rated.length).toFixed(1) + " ★" : ""}</p></div><div class="minis">${list.slice(0, 4).map(a => a.art ? `<div class="cv"><img src="${isDz(a) ? DZ(a.art, 250) : src(a)}" alt="Cover of ${esc(a.title)}" decoding="async"></div>` : cover(a)).join("")}</div></button>`; }).join("")
+    return `<button class="daycard" data-day="${on}"><span class="c l${lvl(countOf(x))}"></span><div><p class="rt">${esc(sayDay(on, { weekday: "short", month: "short", day: "numeric" }))}</p><p class="ra" style="font-size:14px"><b class="dxp">+${fmtN(dayXp(on).xp)} XP</b> · ${n} album${n === 1 ? "" : "s"}${x.rated.length ? " · avg " + (x.rated.reduce((s2, a) => s2 + (mine(a).stars ?? 0), 0) / x.rated.length).toFixed(1) + " ★" : ""}</p></div><div class="minis">${list.slice(0, 4).map(a => a.art ? `<div class="cv"><img src="${isDz(a) ? DZ(a.art, 250) : src(a)}" alt="Cover of ${esc(a.title)}" decoding="async"></div>` : cover(a)).join("")}</div></button>`; }).join("")
     : `<div class="empty" style="margin-top:8px">Nothing this month yet.</div>`}</div>
   <footer>Build ${BUILD}</footer>`; };
 
@@ -3159,6 +3201,7 @@ $("view").addEventListener("click", e => {
   if (el.dataset.sgall) { const d0 = sgDepth(); sAll = true; sLim = 90; render(); scrollTo(0, 0); sgPush(d0); return; }
   if (el.dataset.sg) { const d0 = sgDepth(); if (!sG) sBrowseY = scrollY; sG = el.dataset.sg; sSub = el.dataset.sub || null; sAll = false; sLim = 90; render(); scrollTo(0, 0); sgPush(d0); return; }
   if (el.dataset.sgback) { if (history.state?.sgnav && history.state.sgnav === sgDepth()) { history.back(); return; } const G0 = sgList().find(g => g.k === sG); if (sSub || (sAll && G0?.subs.length)) { sSub = null; sAll = false; sLim = 90; render(); scrollTo(0, 0); } else { sG = null; sSub = null; sAll = false; sLim = 90; render(); scrollTo(0, sBrowseY); } return; }
+  if (el.dataset.dsx != null) { const r = el.closest(".dsum")?.querySelector(".dsrest"); if (r) { const on = !r.classList.contains("on"); r.classList.toggle("on", on); el.setAttribute("aria-expanded", String(on)); } return; }
   if (el.id === "smore") { sLim += 90; const y = scrollY; render(); scrollTo(0, y); return; }
   if (el.dataset.p) { pTab = el.dataset.p; return render(); }
   if (el.dataset.k) { actKind = el.dataset.k; return render(); }
