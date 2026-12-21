@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 185 · Dec 21, 2026
+- Even album buttons, shorter listen list label, ranking by blended scores and mood words
+
 ## Build 184 · Dec 21, 2026
 - Fantano ratings with gold perfect 10s, plain Metacritic critic score, screen stays put when you come back to the app
 
