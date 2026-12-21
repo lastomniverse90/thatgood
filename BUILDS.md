@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 206 · Dec 21, 2026
+- Listen list follows the theme colour
+
 ## Build 205 · Dec 21, 2026
 - Pulsing unseen dots, gentler follow animation
 
