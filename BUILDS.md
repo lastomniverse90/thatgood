@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 240 · Dec 21, 2026
+- Spotify button opens the exact album via song.link
+
 ## Build 239 · Dec 21, 2026
 - Short bio under your name, 50 characters
 
