@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 229 · Dec 21, 2026
+- Listen list auto-saves no longer count as saves in taste
+
 ## Build 228 · Dec 21, 2026
 - Plus stays with the reason text, swipe to close panels, lighter listen list weight
 
