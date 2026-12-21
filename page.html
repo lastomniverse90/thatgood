@@ -2174,7 +2174,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 298;
+const BUILD = 299;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3716,6 +3716,7 @@ const acPush = async (bg) => { if (!AU || acBusy) return; acBusy = true; clearTi
 const acGet = async () => (await sbf(`/rest/v1/user_state?id=eq.${AU.uid}&select=state,updated_at`))?.[0] ?? null;
 const acApply = r => { try { localStorage.setItem(LS, JSON.stringify(r.state.S)); for (const [k, v] of Object.entries(r.state.x ?? {})) localStorage.setItem(k, v); localStorage.removeItem(DIRTY); localStorage.setItem(SYNH, hashS(r.state.S)); } catch {}
   AU.sync = Date.parse(r.updated_at) || Date.now(); auSave(); location.reload(); };
+const acWipe = () => { AU = null; auSave(); window.__wiped = true; try { [LS, DIRTY, OBKEY, SYNH, "thatgood-sorts", "thatgood-notifs", "thatgood-notif"].forEach(k => localStorage.removeItem(k)); } catch {} location.hash = "#home"; location.reload(); };
 const acFirst = async () => { const r = await acGet(); if (!r) return acPush(); if (isEmpty(S)) return acApply(r); if (isEmpty(r.state?.S)) return acPush(); AC.choice = r; acPaint(); };
 const acCheck = async () => { if (!AU || acBusy || AC.choice) return; try { if (localStorage.getItem(DIRTY)) return acPush();
   const r = (await sbf(`/rest/v1/user_state?id=eq.${AU.uid}&select=updated_at`))?.[0]; if (r && Date.parse(r.updated_at) > (AU.sync ?? 0) + 2000) { const f = await acGet(); if (f) acApply(f); } } catch {} };
@@ -3761,13 +3762,16 @@ const acClick = async id => {
     catch (e) { AC.busy = false; AC.err = /expired|invalid/i.test(e.message) ? "That code didn't work. Check it, or send a new one." : "Couldn't sign in: " + e.message; acPaint(); } return; }
   if (id === "acback") { AC.step = "email"; AC.err = ""; return acPaint(); }
   if (id === "acnow") return acPush();
-  if (id === "acout") { const b = $(id); if (!b.classList.contains("arm")) { b.dataset.l0 ??= b.textContent; b.classList.add("arm"); b.textContent = "Are you sure?"; tick?.(); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("arm"); b.textContent = b.dataset.l0; }, 4000); return; } clearTimeout(b._t); const at = AU?.at; sbf("/auth/v1/logout", { method: "POST" }).catch(() => {}); AU = null; auSave(); AC.choice = null; S.profile = {}; keep(); try { localStorage.removeItem(DIRTY); localStorage.removeItem(OBKEY); } catch {} editing = false; location.hash = "#home"; render(); return obStart(); }
+  if (id === "acout") { const b = $(id); if (!b.classList.contains("arm")) { b.dataset.l0 ??= b.textContent; b.classList.add("arm"); b.textContent = "Are you sure?"; tick?.(); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("arm"); b.textContent = b.dataset.l0; }, 4000); return; } clearTimeout(b._t);
+    // Build 299: an account's ratings belong to that account. Save the latest to it, then clear this phone so the next account starts clean
+    b.disabled = true; b.textContent = "Saving…"; if (localStorage.getItem(DIRTY) || hashS(S) !== localStorage.getItem(SYNH)) { await acPush(); if (localStorage.getItem(DIRTY) || AC.err) { b.disabled = false; b.classList.remove("arm"); b.textContent = b.dataset.l0; AC.err = "Couldn't save your latest changes to your account, so you're still signed in. Check your connection and try again."; return acPaint(); } }
+    sbf("/auth/v1/logout", { method: "POST", keepalive: true }).catch(() => {}); acWipe(); }
   // Build 298: delete account. Two taps; the server removes the sign-in and (by cascade) profile, saved copy and follows; then this phone is wiped and setup starts fresh
   if (id === "acdel") { const b = $(id); if (!AU || b.disabled) return; if (!b.classList.contains("arm")) { b.classList.add("arm"); b.textContent = "Are you absolutely sure?"; $("acdelp")?.classList.add("on"); tick?.(); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("arm"); b.textContent = "Delete account"; $("acdelp")?.classList.remove("on"); }, 5000); return; }
     clearTimeout(b._t); b.disabled = true; b.textContent = "Deleting…";
     try { await sbf("/rest/v1/rpc/delete_my_account", { method: "POST", body: {} }); }
     catch (e) { b.disabled = false; b.classList.remove("arm"); b.textContent = "Delete account"; const p = $("acdelp"); if (p) { p.classList.add("on", "err"); p.textContent = e.status === 404 ? "Account deletion isn't switched on yet. Try again later." : "Couldn't delete the account: " + e.message; } return; }
-    AU = null; auSave(); window.__wiped = true; try { [LS, DIRTY, OBKEY, "thatgood-sorts", "thatgood-notifs"].forEach(k => localStorage.removeItem(k)); } catch {} location.hash = "#home"; return location.reload(); }
+    return acWipe(); }
   if (id === "acuse") { const r = AC.choice; AC.choice = null; return acApply(r); }
   if (id === "ackeep") { const b = $(id); if (!b.classList.contains("arm")) { b.dataset.l0 ??= b.textContent; b.classList.add("arm"); b.textContent = "Replace your account's copy? Tap again"; tick?.(); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("arm"); b.textContent = b.dataset.l0; }, 4000); return; } clearTimeout(b._t); AC.choice = null; return acPush(); } };
 /* Build 249: friends. Find people by @username or name, follow them, and see their public profile */
@@ -5169,8 +5173,8 @@ const obSignIn = async () => { const el = $("onb"); if (!el || ONB.busy) return;
   catch (x) { ONB.busy = false; ONB.err = /expired|invalid/i.test(x.message) ? "That code didn't work. Check it, or send a new one." : "Couldn't sign in: " + x.message; return obPaint(); }
   try { localStorage.removeItem(OBKEY); } catch {}
   const r = await acGet().catch(() => null);
-  if (r && !isEmpty(r.state?.S)) { r.state.S.onb = { ...(r.state.S.onb ?? {}), done: r.state.S.onb?.done ?? Date.now() }; delete r.state.S.onb.reset; return acApply(r); }
-  S.onb = { ...(S.onb ?? {}), done: S.onb?.done ?? Date.now() }; delete S.onb.reset; saveMeta(); acPush?.(); ONB = null; location.hash = "#home"; render();
+  if (r?.state?.S) { r.state.S.onb = { ...(r.state.S.onb ?? {}), done: r.state.S.onb?.done ?? Date.now() }; delete r.state.S.onb.reset; return acApply(r); }
+  S = { ...blank(), onb: { done: Date.now() } }; keep(); acPush?.(); ONB = null; location.hash = "#home"; render();
   el.classList.add("out"); setTimeout(() => { el.remove(); document.documentElement.classList.remove("onbon"); window.__land?.(); }, 420); };
 { const pin = () => { if (document.documentElement.classList.contains("onbon") && scrollY && !document.activeElement?.matches?.("input,textarea")) scrollTo(0, 0); };
   addEventListener("scroll", pin, { passive: true });
@@ -5185,7 +5189,7 @@ const obFirst = () => ONB?.reset ? 3 : 0, obLast = () => ONB?.reset ? 5 : OBN - 
 const obSL = n => ONB?.reset ? `Step ${n - 2} of 3` : `Step ${n} of 5`;
 const obStart = () => { if (!obNeed() || $("onb")) return; ONB = obLoad(); if (ONB.reset && ONB.step < 3) ONB.step = 3; if (!AU && S.onb?.done && !ONB.reset) ONB.step = 0;
   // Build 291: signed out means the last account's photo, name and username are gone; a new account starts blank (signing back in brings them back from the account)
-  if (!AU && !ONB.reset && (S.onb?.done || S.profile?.username || S.profile?.photo || S.profile?.local) && ONB.step <= 1 && !ONB.fresh) { S.profile = {}; ONB.un = ""; ONB.unSt = ""; keep(); }
+  if (!AU && !ONB.reset && (S.onb?.done || S.profile?.username || S.profile?.photo || S.profile?.local || !isEmpty(S)) && ONB.step <= 1 && !ONB.fresh) { S = blank(); try { [DIRTY, SYNH, "thatgood-sorts", "thatgood-notifs", "thatgood-notif"].forEach(k => localStorage.removeItem(k)); } catch {} ONB.un = ""; ONB.unSt = ""; keep(); }
   if (!ONB.fresh) { ONB.fresh = 1; obSave(); }
   document.documentElement.classList.add("onbon"); scrollTo(0, 0); const el = document.createElement("div"); el.id = "onb"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Set up Rekko");
   el.innerHTML = `<div class="wztop"></div><div class="wzs"></div><div class="wzfoot"></div>`; document.body.appendChild(el); obPaint();

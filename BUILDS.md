@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 299 · Dec 21, 2026
+- Keep each account's ratings separate on sign out/in
+
 ## Build 298 · Dec 21, 2026
 - Delete account; block sign-ups with a used email
 
