@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 208 · Dec 21, 2026
+- Quicker fan swipe, restyled Reorder, theme-coloured splash light
+
 ## Build 207 · Dec 21, 2026
 - Top 5 fan stack with swipe and reorder popup
 
