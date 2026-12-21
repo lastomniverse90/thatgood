@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 237 · Dec 21, 2026
+- Steady wordmark wave; reopen on Home after a real close
+
 ## Build 236 · Dec 21, 2026
 - Splash landing thump and title wave; smaller artist average
 
