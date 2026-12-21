@@ -154,7 +154,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:10px}
 a{color:inherit}
 img{max-width:100%;display:block}
-#view{max-width:760px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+#view{max-width:760px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
 h1{font-size:34px;line-height:1.05;letter-spacing:-.035em;margin:8px 0 2px;font-weight:800;background:linear-gradient(100deg,var(--ink) 30%,var(--acc) 130%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:2px}
 #view.enter>*{animation:rise .5s var(--ease) both}#view.enter.sr>*{animation:slr .56s cubic-bezier(.2,.75,.25,1) both}#view.enter.sl>*{animation:sll .56s cubic-bezier(.2,.75,.25,1) both}@keyframes slr{from{opacity:0;transform:translateX(22px) scale(.992);filter:blur(5px)}60%{filter:blur(0)}}@keyframes sll{from{opacity:0;transform:translateX(-22px) scale(.992);filter:blur(5px)}60%{filter:blur(0)}}#view.enter>*:nth-child(2){animation-delay:.03s}#view.enter>*:nth-child(3){animation-delay:.06s}#view.enter>*:nth-child(n+4){animation-delay:.09s}
 h1.wordmark{font-size:36px;letter-spacing:-.045em;font-weight:900}
@@ -515,6 +515,7 @@ html.locked,html.locked body{overscroll-behavior:none}
 .minis{display:flex;gap:4px}
 .minis .cv{width:36px;border-radius:6px;box-shadow:none}
 footer{color:var(--dim);font-size:13px;text-align:center;margin-top:36px}
+footer[aria-hidden]{margin:0;height:0}
 /* New tab, following and artist pages */
 .tab{font-size:11px}
 .tbadge{position:absolute;top:5px;left:calc(50% + 4px);min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:var(--acc);color:var(--acc-deep);font-size:11px;font-weight:800;line-height:17px;text-align:center;box-shadow:0 0 0 2px var(--bg)}
@@ -1724,7 +1725,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 249;
+const BUILD = 250;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2715,12 +2716,6 @@ const profile = () => { if (pView) return libPage(); const rated = MYA(v => v.st
   <div class="kpills ptabs" role="group" aria-label="Show">${[["diary", "Diary", logged.length], ["ratings", "Ratings", rated.length], ["reviews", "Reviews", MYA(v => v.review).length], ["later", "Listen list", later.length]].map(([k, l, n]) => `<button class="kpill" data-p="${k}" aria-pressed="${pTab === k}">${l}${n ? `<small>${n}</small>` : ""}</button>`).join("")}</div>
   ${({ diary: logged, ratings: rated, reviews: MYA(v => v.review), later })[pTab]?.length > 1 ? sortBar(pTab, pTab === "ratings") : ""}
   <div style="margin-top:8px">${body}</div>
-  <h2>Backup</h2><div class="bk">${bkPending ? `<p class="bkt"><b>Restore this backup?</b> From ${esc(new Date(bkPending.saved).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }))}: ${Object.values(bkPending.data.albums ?? {}).filter(v => v.stars).length} ratings, ${Object.keys(bkPending.data.albums ?? {}).length} albums, top 5 and profile. It replaces everything in the app now.</p>
-    <div class="bka"><button class="btn" id="bk-no">Cancel</button><button class="btn pri" id="bk-yes">Restore</button></div>`
-  : `<p class="bkt">Save a copy of everything: ratings, reviews, diary, listen list, top 5, profile and photo. ${S.lastBackup ? `Last backup ${esc(new Date(S.lastBackup).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }))}.` : "No backup yet."}</p>
-    <div class="bka"><button class="btn pri" id="bk-save">${IN_CLAUDE ? "Copy backup" : "Save backup"}</button><label class="btn" for="bkfile">Restore</label><input id="bkfile" type="file" accept=".json,application/json,text/plain" hidden></div>
-    <p class="muted" style="font-size:13px;margin:10px 0 0">${IN_CLAUDE ? "Copies your backup as text. Paste it into Notes or a file to keep it." : "Opens the share sheet: pick Save to Files to keep it in iCloud Drive, or send it anywhere."} <button class="linkb" id="bk-paste">${bkPaste ? "Hide paste box" : "Restore from pasted text"}</button></p>
-    ${bkPaste ? `<textarea class="review" id="bktext" placeholder="Paste a Rekko backup here" style="min-height:90px;margin-top:10px"></textarea><div class="bka"><button class="btn" id="bk-load">Check backup</button></div>` : ""}`}</div>
   <footer aria-hidden="true"></footer>`; };
 
 // ---------- Activity: a dot for each day, darker the more you log and rate ----------
@@ -3299,6 +3294,15 @@ const userHtml = name => { if (!AU) return peopleHtml(); const U = PPL.users[nam
     ${p.top?.length ? `<h2>Top 5</h2><div class="utop">${p.top.slice(0, 5).map((x, i) => `<button class="ut" data-uk="${esc(x.k)}"><span class="utc">${cov(x)}<i>${i + 1}</i></span><b>${esc(x.t)}</b><small>${esc(x.a)}</small></button>`).join("")}</div>` : ""}
     <h2>Recent ratings <small>${p.recent?.length ?? 0}</small></h2>${p.recent?.length ? `<div class="ulist">${p.recent.map(x => `<button class="urec" data-uk="${esc(x.k)}">${cov(x)}<span class="ptx"><b>${esc(x.t)}</b><small>${esc(x.a)}${x.d ? " · " + esc(new Date(x.d).toLocaleDateString([], { month: "short", day: "numeric" })) : ""}</small>${x.r ? `<q>${esc(x.r)}</q>` : ""}</span><span class="ustar">${starIcons(x.s)}</span></button>`).join("")}</div>` : `<p class="muted pnone">No ratings yet.</p>`}
     <footer aria-hidden="true"></footer>`; };
+/* Build 250: stepping between days slides the day's content out and the next day's in, instead of redrawing at once */
+let dayAnim = 0;
+const dayParts = () => { const v = $("view"); if (!v) return []; const b3 = v.querySelector(".b3"); return [...(b3 ? [...b3.children].filter(e => !e.classList.contains("hdrow")) : []), ...[...v.children].filter(e => !e.classList.contains("wmrow") && !e.classList.contains("b3") && e.tagName !== "FOOTER"), ...v.querySelectorAll(".hdrow .datebtn b, .hdrow .datebtn span")]; };
+const dayStep = dir => { const n = Math.max(S.start, (look ?? today()) + dir); if (n === (look ?? today()) || (n >= today() && look == null)) return; tick();
+  const swap = () => { look = n >= today() ? null : n; calOpen = false; const y = scrollY; render(); scrollTo(0, y);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; dayParts().forEach((e, i) => e.animate?.([{ opacity: 0, transform: `translateX(${dir * 22}px)` }, { opacity: 1, transform: "none" }], { duration: 320, delay: Math.min(i, 4) * 18, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" })); };
+  const parts = dayParts(); if (dayAnim || !parts.length || !parts[0].animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return swap();
+  dayAnim = 1; parts.forEach(e => e.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-dir * 18}px)` }], { duration: 130, easing: "ease-in", fill: "forwards" }));
+  setTimeout(() => { dayAnim = 0; swap(); }, 130); };
 /* Build 238: open albums and artists in Apple Music or Spotify (Profile, gear) */
 const MAPP = () => S.music === "spotify" ? "spotify" : "apple";
 const spotQ = q => "https://open.spotify.com/search/" + encodeURIComponent(q);
@@ -3905,7 +3909,7 @@ $("view").addEventListener("click", e => {
   if (el.id === "t5re" || el.id === "t5done") { t5Edit = el.id === "t5re"; t5Shown = false; const y = scrollY; tick(); render(); scrollTo(0, y); t5Shown = t5Edit; return; }
   if (el.dataset.nsort) { nSort = el.dataset.nsort; try { localStorage.setItem("thatgood-nsort", nSort); } catch {} tick(); return paintFeed(); }
   if (el.dataset.nstk) { const k = el.dataset.nstk; NSTK.has(k) ? NSTK.delete(k) : NSTK.add(k); tick(); return paintFeed(); }
-  if (el.dataset.dstep) { const n = Math.max(S.start, (look ?? today()) + +el.dataset.dstep); look = n >= today() ? null : n; calOpen = false; return render(); }
+  if (el.dataset.dstep) return dayStep(+el.dataset.dstep);
   if (el.dataset.hday != null) { const on = +el.dataset.hday; look = on >= today() ? null : on; calOpen = false; render(); document.querySelector(".b3")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   if (el.dataset.shelf) { const sh = el.closest("h2")?.nextElementSibling; if (sh?.classList.contains("shelf")) sh.scrollBy({ left: +el.dataset.shelf * sh.clientWidth * .8, behavior: "smooth" }); return; }
   if (el.dataset.fyt != null) { const x = $("view").querySelector(".fytabs")?.scrollLeft ?? 0, nx = $("view").querySelector(".toptabs")?.scrollLeft ?? 0; fySwap(el, () => { fyTopG = el.dataset.fyt || null; render(); const tb = $("view").querySelector(".fytabs"); if (tb) tb.scrollLeft = x; const nt = $("view").querySelector(".toptabs"); if (nt) nt.scrollLeft = nx; }, true); return; }
