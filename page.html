@@ -1740,7 +1740,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 251;
+const BUILD = 252;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2398,19 +2398,24 @@ let pScroll = null;
 const openView = v => { pSorts = PSORTS; pPushed = true; pScroll = scrollY; location.hash = "profile/" + v; };
 const leaveView = () => { if (pPushed && history.length > 1) { pPushed = false; history.back(); } else location.replace("#profile"); };
 // sorting for every list on the profile
-const SORTDEF = { songs: "top", albums: "new", unrated: "new", listen: "new", artists: "az", diary: "new", ratings: "top", reviews: "new", later: "new" };
+const SORTDEF = { songs: "top", albums: "new", unrated: "new", listen: "new", artists: "az", diary: "rated", ratings: "new", reviews: "new", later: "new" };
 // Two sort memories: one for pages opened from Profile, one for the same pages opened from a Home card
 const PSORTS = { ...SORTDEF }, HSORTS = { ...SORTDEF, albums: "new", listen: "new" }; let pSorts = PSORTS;
 try { Object.assign(PSORTS, JSON.parse(localStorage.getItem("thatgood-sorts") || "{}")); } catch {}
+/* Build 252: the profile lists keep only a few sorts; Diary starts on Recently rated */
+const HUBSORT = { diary: [["rated", "Recently rated"], ["new", "Recently added"], ["old", "First added"]], ratings: [["new", "Recently rated"], ["top", "Top rated"], ["old", "First rated"]], reviews: [["new", "Newest"], ["old", "Oldest"]], later: [["new", "Recently added"], ["old", "First added"]] };
+try { if (!localStorage.getItem("thatgood-sorts2")) { PSORTS.diary = "rated"; PSORTS.ratings = "new"; localStorage.setItem("thatgood-sorts2", "1"); } } catch {}
+for (const [k, o] of Object.entries(HUBSORT)) for (const S2 of [PSORTS, HSORTS]) if (!o.some(([v]) => v === S2[k])) S2[k] = o[0][0];
 try { Object.assign(HSORTS, JSON.parse(localStorage.getItem("thatgood-hsorts") || "{}")); } catch {}
 const whenOf = { albums: a => mine(a).saved ?? 0, unrated: a => mine(a).saved ?? 0, listen: a => laterAt(a), later: a => laterAt(a), diary: a => mine(a).logged ?? 0, ratings: a => (mine(a).on ?? 0) * 864e5 + (mine(a).logged ?? 0) % 864e5, reviews: a => mine(a).reviewed ?? 0 };
 const laterAt = a => { const v = mine(a).later; return v === true ? 0 : v ?? 0; };
 const sortBy = (key, list) => { const k = pSorts[key], w = whenOf[key];
-  const cmp = { new: (a, b) => w(b) - w(a), old: (a, b) => w(a) - w(b), az: (a, b) => a.artist.localeCompare(b.artist) || a.title.localeCompare(b.title), za: (a, b) => b.artist.localeCompare(a.artist) || a.title.localeCompare(b.title), top: (a, b) => (mine(b).stars ?? 0) - (mine(a).stars ?? 0) || b.r - a.r,
+  const rtOf = a => { const m = mine(a); return m.stars ? (m.rt ?? (m.on ?? 0) * 864e5) : -1; };
+  const cmp = { rated: (a, b) => rtOf(b) - rtOf(a) || w(b) - w(a), new: (a, b) => w(b) - w(a), old: (a, b) => w(a) - w(b), az: (a, b) => a.artist.localeCompare(b.artist) || a.title.localeCompare(b.title), za: (a, b) => b.artist.localeCompare(a.artist) || a.title.localeCompare(b.title), top: (a, b) => (mine(b).stars ?? 0) - (mine(a).stars ?? 0) || b.r - a.r,
     yn: (a, b) => (+b.year || 0) - (+a.year || 0) || w(b) - w(a), yo: (a, b) => (+a.year || 9999) - (+b.year || 9999) || w(b) - w(a),
     gen: (a, b) => gBroad(a).localeCompare(gBroad(b)) || String(a.genre).localeCompare(String(b.genre)) || a.artist.localeCompare(b.artist), color: (a, b) => (colKey(a) - colKey(b)) * (pSorts[key + "Dir"] === -1 ? -1 : 1) || a.artist.localeCompare(b.artist) }[k] ?? ((a, b) => w(b) - w(a));
   return list.slice().sort(cmp); };
-const sortBar = (key, top = false, artists = false) => { const opts = artists ? [["new", "Newest followed"], ["old", "Oldest"], ["az", "A–Z"], ["za", "Z–A"]]
+const sortBar = (key, top = false, artists = false) => { if (HUBSORT[key]) { const o = HUBSORT[key]; return `<div class="kpills sorts" role="group" aria-label="Sort">${o.map(([v, l]) => `<button class="kpill" data-sort="${key}:${v}" aria-pressed="${pSorts[key] === v}">${l}</button>`).join("")}</div>`; } const opts = artists ? [["new", "Newest followed"], ["old", "Oldest"], ["az", "A–Z"], ["za", "Z–A"]]
     : [["new", "Recently added"], ["old", "First added"], ["yn", "Year: newest"], ["yo", "Year: oldest"], ["gen", "Genre"], ["az", "Artist A–Z"], ["za", "Artist Z–A"]]; if (top) opts.unshift(["top", "Top rated"]); if (key === "albums") opts.splice(top ? 1 : 0, 0, ["color", "Color"]);
   return `<div class="kpills sorts" role="group" aria-label="Sort">${opts.map(([v, l]) => `<button class="kpill${v === "color" ? " kcol" : ""}" data-sort="${key}:${v}" aria-pressed="${pSorts[key] === v}">${v === "color" ? `<i class="rbw" aria-hidden="true"></i>` : ""}${l}${v === "color" && pSorts[key] === "color" ? `<svg class="cdir${pSorts[key + "Dir"] === -1 ? " rev" : ""}" viewBox="0 0 24 24" aria-label="${pSorts[key + "Dir"] === -1 ? "Reversed" : "Rainbow order"}"><path d="M12 19V5M6 11l6-6 6 6"/></svg>` : ""}</button>`).join("")}</div>`; };
 // Listen list dice: can't pick what to play next? Roll, the covers spin like a slot machine and land on one.
@@ -2689,7 +2694,7 @@ const profile = () => { if (pView) return libPage(); const rated = MYA(v => v.st
   const gen = {}; for (const a of rated) { const f = FAM[a.fam] ?? a.genre; gen[f] = (gen[f] ?? 0) + mine(a).stars; } const gs = Object.entries(gen).sort((x, y) => y[1] - x[1]).slice(0, 5), gtop = Math.max(1, ...gs.map(g => g[1])); SNDGEN = gen;
   let body = "";
   if (pTab === "diary") { const all = sortBy("diary", logged), list = dAll ? all : all.slice(0, 3), flat = pSorts.diary === "az" || pSorts.diary === "za"; let m = "";
-    body = list.length ? list.map(a => { const dt = new Date(mine(a).logged), mm = dt.toLocaleDateString(undefined, { month: "long", year: "numeric" }), head = !flat && mm !== m ? `<p class="month">${esc(mm)}</p>` : ""; m = mm;
+    body = list.length ? list.map(a => { const mA = mine(a), dt = pSorts.diary === "rated" && mA.stars ? (mA.rt ? new Date(mA.rt) : mA.on != null ? dateOf(mA.on) : new Date(mA.logged)) : new Date(mA.logged), mm = dt.toLocaleDateString(undefined, { month: "long", year: "numeric" }), head = !flat && mm !== m ? `<p class="month">${esc(mm)}</p>` : ""; m = mm;
       return head + `<button class="row drow" data-a="${a.i}"><div class="dd">${dt.getDate()}<small>${esc(dt.toLocaleDateString(undefined, { weekday: "short" }))}</small></div>${cover(a)}<div><p class="rt">${esc(a.title)}</p><p class="ra">${esc(a.artist)}</p>${mine(a).review ? `<p class="quote">“${esc(mine(a).review)}”</p>` : ""}</div><span class="mine">${starIcons(mine(a).stars)}</span></button>`; }).join("") + (all.length > 3 ? `<button class="btn wide dmore" data-dmore style="width:100%;margin-top:12px">${dAll ? "Show less" : `Show more · ${all.length - 3}`}</button>` : "")
       : `<div class="empty">Your diary is empty. Rate an album, or open one and tap Mark as listened.</div>`; }
   if (pTab === "ratings") body = rated.length ? `<div class="grid">${sortBy("ratings", rated).map(a => tile(a)).join("")}</div>` : `<div class="empty">No ratings yet. Tap the stars on any album.</div>`;

@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 252 · Dec 21, 2026
+- Profile: Diary defaults to recently rated, fewer sorts
+
 ## Build 251 · Dec 21, 2026
 - Friends: side-by-side followers/following, username search at bottom
 
