@@ -1259,6 +1259,26 @@ h2.shh{display:flex;align-items:center;gap:6px}
 @keyframes kdotp{50%{transform:scale(1.35);box-shadow:0 0 12px 3px color-mix(in srgb,var(--acc) 60%,transparent)}}
 .kpill.khot[aria-pressed="false"]{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 70%,transparent)}
 .pfind{transition:bottom .18s ease}
+/* Build 254: profile buttons + notifications */
+.pacts .tastebtn.tbsm{flex:1;min-width:0;width:auto}
+.pacts .pfr svg,.pacts .pbell svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pbell{position:relative!important;left:auto!important;top:auto!important;overflow:visible}.pbell:active svg{transform:rotate(-14deg)!important}
+.pbadge{position:absolute;top:-5px;right:-6px;min-width:19px;height:19px;padding:0 5px;box-sizing:border-box;display:grid;place-items:center;border-radius:999px;background:var(--acc);color:var(--acc-deep,#000);font-size:11px;font-weight:800;line-height:1;box-shadow:0 0 0 2.5px var(--bg),0 0 10px -1px color-mix(in srgb,var(--acc) 70%,transparent);animation:pbin .4s cubic-bezier(.34,1.56,.64,1)}
+.pbadge[hidden]{display:none}@keyframes pbin{from{transform:scale(.3);opacity:0}}
+.npop{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 12px max(20px,env(safe-area-inset-bottom));background:rgba(0,0,0,.65);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:t5in .25s ease both}
+.ncard{position:relative;width:min(100%,520px);max-height:min(78vh,640px);display:flex;flex-direction:column;border-radius:26px;background:var(--bg);box-shadow:0 0 0 1px var(--line),0 24px 60px -20px #000;animation:t5up .4s cubic-bezier(.22,1,.36,1) backwards;touch-action:none}
+.ngrab{width:38px;height:5px;margin:9px auto 0;border-radius:3px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.nhd{display:flex;align-items:center;gap:8px;padding:8px 14px 10px 20px}.nhd b{font-size:20px;letter-spacing:-.01em}.nhd .spacer{flex:1}
+.nclear{min-height:30px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.nx{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;color:var(--soft);background:color-mix(in srgb,var(--ink) 8%,transparent)}.nx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.nbody{overflow-y:auto;overscroll-behavior:contain;padding:0 12px 14px;touch-action:pan-y}
+.nh{display:flex;align-items:center;gap:8px;margin:10px 8px 6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}.nh i{font-style:normal;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);letter-spacing:0;text-transform:none;font-size:11.5px}
+.nrow{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px 9px 18px;border-radius:16px;text-align:left;color:inherit}.nrow+.nrow{margin-top:2px}.nrow.nw{background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.nrow.nw::before{content:"";position:absolute;left:6px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--acc)}
+.nmain{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;color:inherit}.nrow .pav{flex-basis:42px;width:42px;height:42px}
+.nrel img,.nrel .cv{flex:0 0 46px;width:46px;height:46px;border-radius:10px;object-fit:cover}
+.ntx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.ntx b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ntx small{font-size:12.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nempty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 20px 30px;text-align:center;color:var(--soft);font-size:13.5px}.nempty b{color:var(--ink);font-size:16px}.nempty svg{width:34px;height:34px;fill:none;stroke:var(--dim);stroke-width:1.6;margin-bottom:4px}
 #splash{position:fixed;inset:0;z-index:9999;background:#000;display:grid;place-items:center}#splash.out{animation:spCurtain .5s cubic-bezier(.75,0,.2,1) forwards;will-change:clip-path}#splash.fly{transition:background-color .5s ease}#splash.fly.go{background-color:transparent}
 .spl{position:relative;width:108px;height:108px}#splash.out .spl{animation:spLift .5s cubic-bezier(.75,0,.2,1) forwards}
 .spt{position:absolute;inset:0;border-radius:25px;overflow:hidden;box-shadow:0 0 0 1px #ffffff14,0 22px 50px -22px #ffffff40;animation:spTile .55s cubic-bezier(.2,.9,.25,1) both}
@@ -1745,7 +1765,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 253;
+const BUILD = 254;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2710,7 +2730,7 @@ const profile = () => { if (pView) return libPage(); const rated = MYA(v => v.st
   const RK = xpOf(), rk = RK.t[0].toLowerCase();
   return `<div class="me"><div class="avw"><div class="avr t-${rk}${RK.p.run ? " lost" : ""}"><div class="av" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div></div></div><div class="pname"><div class="pnrow"><h1 style="margin:0">${esc(P.name || "Your crate")}</h1></div>${P.username ? `<p class="puser">@${esc(P.username)}</p>` : ""}${P.bio && !editing ? `<p class="pbio">${esc(P.bio.replace(/\s+/g, " "))}</p>` : ""}</div>
   ${obsChip()}</div>
-  ${editing ? "" : `<div class="pacts"><button class="gear" id="editp" aria-label="Edit profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="tastebtn tbsm" id="tastebtn" aria-label="Your taste: all-time stats, and influence it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span><b>Your taste</b></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><button class="pplbtn" id="pplopen" aria-label="Friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><b>Friends</b></button></div>`}
+  ${editing ? "" : `<div class="pacts"><button class="gear" id="editp" aria-label="Edit profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="gear pbell" id="nbell" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>${notifLoad() ?? ""}<span class="pbadge" id="pbadge"${notifN() ? "" : " hidden"}>${notifN() > 99 ? "99+" : notifN()}</span></button><button class="gear pfr" id="pplopen" aria-label="Friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg></button><button class="tastebtn tbsm" id="tastebtn" aria-label="Your taste: all-time stats, and influence it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span><b>Your taste</b></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>`}
   ${editing ? "" : rankLine(RK)}
   ${editing || (AU && P.username) ? "" : AU ? `<button class="acnudge" id="acnudge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Pick a username so friends can find you</button>` : `<button class="acnudge" id="acnudge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.3 12.5 3.5 3.5 0 0 0 6.5 19z"/></svg>Sign in to save your crate</button>`}
   ${editing ? `<div class="edit"><div class="eg"><div class="photo"><label class="av" for="pfile" aria-label="Choose photo">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</label><div class="phacts"><label class="phch" for="pfile">Choose photo</label>${pic ? `<button class="phdel" id="nophoto" aria-label="Remove photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>` : ""}</div><input id="pfile" type="file" accept="image/*" hidden></div>
@@ -2980,7 +3000,8 @@ const isNew = x => { if (FRESH.has(x.a.k)) return true; if ((S.relSeen ?? []).in
 // A release stops counting as new once you open it, or when you clear them all
 const newCount = () => feedItems().filter(isNew).length;
 const nclrHtml = n => n ? `<button class="nclr" id="nclr">Clear notifications</button>` : "";
-const badge = () => { const n = newCount(), b = $("nbadge"); if (b) { b.hidden = !n; b.textContent = n > 9 ? "9+" : n; } const w = $("nclrw"); if (w) w.innerHTML = nclrHtml(n); };
+const badge0 = () => { const n = newCount(), b = $("nbadge"); if (b) { b.hidden = !n; b.textContent = n > 9 ? "9+" : n; } const w = $("nclrw"); if (w) w.innerHTML = nclrHtml(n); };
+const badge = () => { badge0(); try { pbPaint(); } catch {} };
 const markSeen = () => { const list = feedItems().filter(isNew); if (!list.length) return;
   S.relSeen = [...new Set([...(S.relSeen ?? []), ...list.map(x => x.cid)])].slice(-3000); saveMeta(); };
 const seenOne = a => { const hit = a && feedItems().filter(x => x.a === a && isNew(x)); if (!hit?.length) return; hit.forEach(x => FRESH.delete(x.a.k));
@@ -3284,7 +3305,7 @@ const pplProfiles = async ids => { const need = [...new Set(ids)].filter(i => !P
   const r = await sbf(`/rest/v1/profiles?id=in.(${need.join(",")})&select=id,username,name,photo,rank`); for (const p of r ?? []) PPL.prof[p.id] = p; };
 const pplLoad = async () => { if (!AU) return; try { const r = await sbf(`/rest/v1/follows?or=(follower.eq.${AU.uid},followee.eq.${AU.uid})&select=follower,followee`);
     PPL.following = new Set(r.filter(f => f.follower === AU.uid).map(f => f.followee)); PPL.followers = new Set(r.filter(f => f.followee === AU.uid).map(f => f.follower));
-    await pplProfiles([...PPL.following, ...PPL.followers]); } catch { PPL.following ??= new Set(); PPL.followers ??= new Set(); } pplPaint(); };
+    await pplProfiles([...PPL.following, ...PPL.followers]); } catch { PPL.following ??= new Set(); PPL.followers ??= new Set(); } pplPaint(); try { pbPaint(); } catch {} };
 /* Build 251: Friends is two side-by-side columns (followers, following) showing a few each, with a username search pinned at the bottom */
 const PEXP = { followers: false, following: false };
 const pplCell = p => !p?.username ? "" : `<button class="pcell" data-user="${esc(p.username)}">${pplAv(p)}<span class="ptx"><b>${esc(p.name || p.username)}</b><small>@${esc(p.username)}</small></span></button>`;
@@ -3341,6 +3362,41 @@ const dayStep = dir => { const n = Math.max(S.start, (look ?? today()) + dir); i
   const parts = dayParts(); if (dayAnim || !parts.length || !parts[0].animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return swap();
   dayAnim = 1; parts.forEach(e => e.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-dir * 18}px)` }], { duration: 130, easing: "ease-in", fill: "forwards" }));
   setTimeout(() => { dayAnim = 0; swap(); }, 130); };
+/* Build 254: notifications on the profile: new followers and new releases, with a count in the theme color; opens as a popup you can swipe away */
+const NS = (() => { try { return JSON.parse(localStorage.getItem("thatgood-notif") || "{}"); } catch { return {}; } })(); NS.fol ??= {};
+const saveNS = () => { try { localStorage.setItem("thatgood-notif", JSON.stringify(NS)); } catch {} };
+const notifFol = () => AU && PPL.followers ? [...PPL.followers].filter(id => !NS.fol[id] && PPL.prof[id]?.username) : [];
+const notifRel = () => { try { return feedItems().filter(isNew); } catch { return []; } };
+const notifN = () => notifFol().length + notifRel().length;
+const pbPaint = () => { const b = $("pbadge"); if (!b) return; const n = notifN(); b.hidden = !n; b.textContent = n > 99 ? "99+" : n; const np = document.getElementById("npop"); if (np && !np.dataset.busy) np.querySelector(".nbody").innerHTML = notifBody(); };
+let notifT = 0; const notifLoad = () => { if (!AU || Date.now() - notifT < 120000) return; notifT = Date.now(); pplLoad().then(pbPaint, () => {}); };
+const notifBody = () => { const f = notifFol(), r = notifRel(), seenF = AU && PPL.followers ? [...PPL.followers].filter(id => NS.fol[id] && PPL.prof[id]?.username).sort((a, b) => NS.fol[b] - NS.fol[a]).slice(0, 3) : [];
+  const fRow = (id, nw) => { const p = PPL.prof[id]; return `<div class="nrow${nw ? " nw" : ""}"><button class="nmain" data-nuser="${esc(p.username)}">${pplAv(p)}<span class="ntx"><b>${esc(p.name || p.username)}</b><small>@${esc(p.username)} followed you</small></span></button>${pplBtn(id).replace("Follow<", "Follow back<")}</div>`; };
+  const rRow = x => `<button class="nrow nw nrel" data-nalb="${x.a.i}">${x.a.art ? `<img src="${esc(src(x.a))}" alt="" loading="lazy">` : `<span class="cv none">${esc(x.a.title)}</span>`}<span class="ntx"><b>${esc(x.a.title)}</b><small>New ${esc(String(x.kind).toLowerCase())} · ${esc(x.a.artist)} · ${esc(sayDate(x.date))}</small></span></button>`;
+  if (!f.length && !r.length && !seenF.length) return `<div class="nempty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b>You're all caught up</b><span>New followers and new releases from artists you follow show up here.</span></div>`;
+  return (f.length || seenF.length ? `<h3 class="nh">Followers${f.length ? ` <i>${f.length} new</i>` : ""}</h3>${f.map(id => fRow(id, true)).join("")}${seenF.map(id => fRow(id, false)).join("")}` : "")
+    + (r.length ? `<h3 class="nh">New releases <i>${r.length}</i></h3>${r.slice(0, 30).map(rRow).join("")}${r.length > 30 ? `<p class="muted" style="text-align:center;font-size:13px">and ${r.length - 30} more in the New tab</p>` : ""}` : ""); };
+const notifClose = () => { const np = document.getElementById("npop"); if (!np || np.dataset.closing) return; np.dataset.closing = 1; for (const id of notifFol()) NS.fol[id] = Date.now(); saveNS();
+  const c = np.querySelector(".ncard"); c.animate?.([{ transform: getComputedStyle(c).transform === "none" ? "none" : getComputedStyle(c).transform, opacity: 1 }, { transform: `translateY(${np._dy > 0 ? 120 : 40}px) scale(.96)`, opacity: 0 }], { duration: 220, easing: "ease-in", fill: "forwards" });
+  np.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: "forwards" }); setTimeout(() => { np.remove(); pbPaint(); }, 230); };
+const notifOpen = () => { if (document.getElementById("npop")) return; notifT = 0; notifLoad(); tick();
+  const np = document.createElement("div"); np.id = "npop"; np.className = "npop"; const any = notifN();
+  np.innerHTML = `<div class="ncard" role="dialog" aria-label="Notifications"><div class="ngrab"></div><div class="nhd"><b>Notifications</b><span class="spacer"></span>${notifRel().length ? `<button class="nclear" id="nclearall">Mark all read</button>` : ""}<button class="nx" id="nx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="nbody">${notifBody()}</div></div>`;
+  document.body.appendChild(np);
+  np.addEventListener("click", e => { const t = e.target; if (t === np || t.closest("#nx")) return notifClose();
+    if (t.closest("#nclearall")) { markSeen(); try { paintFeed(); } catch {} for (const id of notifFol()) NS.fol[id] = Date.now(); saveNS(); badge(); np.querySelector(".nbody").innerHTML = notifBody(); t.closest("#nclearall").remove(); return; }
+    const fb = t.closest("[data-fol]"); if (fb) return pplFollow(fb.dataset.fol, fb);
+    const u = t.closest("[data-nuser]"); if (u) { notifClose(); return openView("u/" + encodeURIComponent(u.dataset.nuser)); }
+    const al = t.closest("[data-nalb]"); if (al) { const a = feedItems().find(x => x.a.i === al.dataset.nalb)?.a; notifClose(); if (a) setTimeout(() => { pushSheet?.(); openSheet(a, true); }, 240); } });
+  const c = np.querySelector(".ncard"), body = np.querySelector(".nbody"); let d = null;
+  c.addEventListener("pointerdown", e => { if (e.target.closest("button") && !e.target.closest(".ngrab")) { d = { y0: e.clientY, x0: e.clientX, id: e.pointerId, soft: true }; return; } d = { y0: e.clientY, x0: e.clientX, id: e.pointerId }; });
+  c.addEventListener("pointermove", e => { if (!d || e.pointerId !== d.id) return; const dy = e.clientY - d.y0, dx = e.clientX - d.x0;
+    if (!d.on) { if (Math.abs(dy) < 8 || Math.abs(dx) > Math.abs(dy)) return; if (dy < 0 || body.scrollTop > 0) { d = null; return; } d.on = true; np.dataset.busy = 1; try { c.setPointerCapture(e.pointerId); } catch {} }
+    np._dy = dy; c.style.transition = "none"; c.style.transform = `translateY(${Math.max(0, dy)}px)`; np.style.background = `rgba(0,0,0,${Math.max(.2, .65 - dy / 600)})`; });
+  const end = e => { if (!d || e.pointerId !== d.id) return; const on = d.on, dy = e.clientY - d.y0; d = null; delete np.dataset.busy; if (!on) return;
+    if (dy > 90) return notifClose(); c.style.transition = "transform .35s cubic-bezier(.22,1,.36,1)"; c.style.transform = ""; np.style.background = ""; };
+  c.addEventListener("pointerup", end); c.addEventListener("pointercancel", end); };
+addEventListener("keydown", e => { if (e.key === "Escape" && document.getElementById("npop")) notifClose(); });
 /* Build 238: open albums and artists in Apple Music or Spotify (Profile, gear) */
 const MAPP = () => S.music === "spotify" ? "spotify" : "apple";
 const spotQ = q => "https://open.spotify.com/search/" + encodeURIComponent(q);
@@ -3902,6 +3958,7 @@ $("view").addEventListener("click", e => {
   if (/^ac(send|verify|back|now|out|use|keep)$/.test(el.id)) return acClick(el.id);
   if (el.id === "acuname") return unSave();
   if (el.dataset.t5add != null) { e.preventDefault(); t5Edit = false; t5Shown = false; return openView("rated"); }
+  if (el.id === "nbell") return notifOpen();
   if (el.id === "pplopen") return openView("people");
   if (el.dataset.pexp) { PEXP[el.dataset.pexp] = !PEXP[el.dataset.pexp]; const b = $("ppllists"); if (b) b.innerHTML = pplLists(); return; }
   if (el.dataset.user) return openView("u/" + encodeURIComponent(el.dataset.user));
