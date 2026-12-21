@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 294 · Dec 21, 2026
+- Sign-in buttons stay in the footer; back keeps welcome buttons
+
 ## Build 293 · Dec 21, 2026
 - Sign-in button stays in one place
 
