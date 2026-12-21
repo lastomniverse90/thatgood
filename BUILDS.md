@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 249 · Dec 21, 2026
+- Friends, day arrows, smoother Top 5 carousel, reorder fixes, stable New order
+
 ## Build 248 · Dec 21, 2026
 - Clearer username limit text
 
