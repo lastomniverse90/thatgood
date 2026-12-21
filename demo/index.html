@@ -1772,10 +1772,10 @@ html.onbon .toast{z-index:9600}
 .wzh2{font-size:22px;margin-top:30px}
 .wzp{color:var(--dim);font-size:15px;line-height:1.45;margin:0 0 18px}
 .wzc{text-align:center}
-.wzwel{display:flex;flex-direction:column;align-items:center;padding:18px 0 10px}
-.wzicon{position:relative;width:112px;height:112px;margin:8px 0 26px}
-.wzicon svg{position:relative;width:100%;height:100%;border-radius:26px;display:block;box-shadow:0 18px 40px -12px #000c;animation:obBeat 2.4s ease-in-out infinite}
-.wzp1{position:absolute;inset:0;border-radius:30px;border:2px solid var(--ink);opacity:0;animation:obRing 2.4s ease-out infinite}
+.wzwel{display:flex;flex-direction:column;align-items:center;padding:4px 0 6px}
+.wzicon{position:relative;width:92px;height:92px;margin:10px 0 22px}
+.wzicon svg{position:relative;width:100%;height:100%;border-radius:22px;display:block;box-shadow:0 18px 40px -12px #000c;animation:obBeat 2.4s ease-in-out infinite}
+.wzp1{position:absolute;inset:0;border-radius:22px;border:2px solid var(--ink);opacity:0;animation:obRing 2.4s ease-out infinite}
 .wzp1.p2{animation-delay:1.2s}
 @keyframes obBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.06)}24%{transform:scale(.99)}36%{transform:scale(1.03)}}
 @keyframes obRing{0%{opacity:.45;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
@@ -1784,6 +1784,8 @@ html.onbon .toast{z-index:9600}
 .wzl li>svg{flex:none;width:22px;height:22px;margin-top:1px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .wzl b{display:block;font-size:15.5px;margin-bottom:2px}.wzl small{display:block;color:var(--dim);font-size:13.5px;line-height:1.4}
 .wzl2 li{padding:12px 15px}
+.wzl0{gap:8px}.wzl0 li{padding:12px 15px;align-items:center}.wzl0 li>svg{margin-top:0}
+[data-step="0"] .wzs{padding-top:12px;padding-bottom:12px}[data-step="0"] .wzh{font-size:29px}[data-step="0"] .wzp{margin-bottom:14px}
 .wzplus{font-style:normal;display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;border:1.5px solid currentColor;font-size:12px;line-height:1;font-weight:700;vertical-align:-2px}
 .wznote{text-align:center;color:var(--ink);font-weight:600;font-size:15px;margin:6px 8px 0}
 .wzfoot{flex:none;display:flex;gap:10px;align-items:flex-start;padding:12px 22px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
@@ -1802,11 +1804,14 @@ html.onbon .toast{z-index:9600}
 .wzphl{display:block;font-weight:700;font-size:15.5px;cursor:pointer}.wzme small{color:var(--dim);font-size:13px}
 .wzl1{display:block;font-size:13px;font-weight:700;color:var(--dim);margin:14px 0 7px}
 .wzin{width:100%;box-sizing:border-box;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:0 15px;outline:none}
-.wzin:focus{border-color:var(--dim)}
+.wzin:focus,.wzun input:focus{border-color:var(--dim);outline:none!important;box-shadow:none!important}
 .wzcode{letter-spacing:.3em;font-size:20px;font-weight:700;text-align:center}
 .wzsec{margin-top:10px;width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
 .wzsec svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.wzrow{display:flex;flex-direction:column;align-items:center}
+.wzrow{display:flex;flex-direction:column;align-items:center;margin-top:6px}
+.wzrow .wzsec{margin-top:8px}
+.wzsub+.wzcode{margin-top:12px}
+.wzcode::placeholder{letter-spacing:normal;font-weight:500;font-size:16px}
 .wzlink{background:none;border:0;color:var(--dim);font:inherit;font-size:13.5px;padding:12px;text-decoration:underline}
 .wzsub{color:var(--dim);font-size:13px;line-height:1.4;margin:8px 2px 0}
 .wzerr{color:#ff6b61;font-size:13.5px;margin:10px 2px 0}
@@ -4641,18 +4646,17 @@ const obAlbumList0 = () => { const seen = new Set(), out = [], add = a => { if (
 const obStepHtml = () => { const st = ONB.step;
   if (st === 0) return `<div class="wzwel"><div class="wzicon"><span class="wzp1"></span><span class="wzp1 p2"></span>${obIcon()}</div>
     <h1 class="wzh wzc">Welcome to Rekko</h1><p class="wzp wzc">Your personalized music app</p></div>
-    <p class="wzk">The essentials</p><ul class="wzl">
-    <li>${obIc(OBI.star)}<span><b>Rate what you hear</b><small>Every star you give teaches Rekko your taste. The more you rate, the sharper it gets.</small></span></li>
-    <li>${obIc(OBI.spark)}<span><b>Fresh picks every day</b><small>Your Big 3 and For You change daily, tuned most to the last 3 weeks of what you love.</small></span></li>
-    <li>${obIc(OBI.plus)}<span><b>See why it's picked</b><small>Tap <em class="wzplus">+</em> next to a reason to see all of them, and vote on the logic.</small></span></li>
-    <li>${obIc(OBI.later)}<span><b>Save it for later</b><small>Add albums to your listen list so nothing slips by.</small></span></li></ul>
+    <p class="wzk">The essentials</p><ul class="wzl wzl0">
+    <li>${obIc(OBI.star)}<span><b>Rate what you hear</b><small>Every rating teaches Rekko your taste.</small></span></li>
+    <li>${obIc(OBI.spark)}<span><b>Fresh picks every day</b><small>Your Big 3 and For You change every day.</small></span></li>
+    <li>${obIc(OBI.later)}<span><b>Save it for later</b><small>Keep albums on your listen list for later.</small></span></li></ul>
     <p class="wznote">First, let's create your Rekko taste profile. It takes about 2 minutes.</p>`;
   if (st === 1) { const P = S.profile ?? {}, pic = P.local || null;
     return `<p class="wzk">Step 1 of 4</p><h2 class="wzh">About you</h2><p class="wzp">How you'll show up to friends on Rekko.</p>
     <div class="wzme"><label class="wzav" for="obfile">${pic ? `<img src="${esc(pic)}" alt="">` : obIc(OBI.cam)}</label><div><label class="wzphl" for="obfile">${pic ? "Change photo" : "Add a profile picture"}</label><small>Optional, but friends will know it's you.</small></div><input id="obfile" type="file" accept="image/*" hidden></div>
     <label class="wzl1" for="obname">Name</label><input class="wzin" id="obname" maxlength="40" autocomplete="name" value="${esc(P.name ?? "")}" placeholder="Your name">
     <label class="wzl1" for="obemail">Email</label>${AU ? `<div class="wzok">${obIc(OBI.check)}<span>Verified · ${esc(AU.email ?? "")}</span></div>`
-      : ONB.code ? `<p class="wzsub">We sent a 6-digit code to <b>${esc(ONB.email)}</b>.</p><input class="wzin wzcode" id="obcode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"><div class="wzrow"><button class="wzsec" id="obverify"${ONB.busy ? " disabled" : ""}>${ONB.busy ? "Checking…" : "Verify"}</button><button class="wzlink" id="obreemail">Use a different email</button></div>`
+      : ONB.code ? `<p class="wzsub">We sent a code to <b>${esc(ONB.email)}</b>.</p><input class="wzin wzcode" id="obcode" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Code"><div class="wzrow"><button class="wzsec" id="obverify"${ONB.busy ? " disabled" : ""}>${ONB.busy ? "Checking…" : "Verify"}</button><button class="wzlink" id="obreemail">Use a different email</button></div>`
       : `<input class="wzin" id="obemail" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" value="${esc(ONB.email)}"><button class="wzsec" id="obsend"${ONB.busy ? " disabled" : ""}>${ONB.busy ? "Sending…" : `${obIc(OBI.mail)}Email me a code`}</button><p class="wzsub">Verifying keeps your taste profile safe if you switch phones. No password.</p>`}
     ${ONB.err ? `<p class="wzerr">${esc(ONB.err)}</p>` : ""}
     ${AU ? `<label class="wzl1" for="obuser">Username</label><div class="wzun"><span>@</span><input id="obuser" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20" value="${esc(ONB.un)}" placeholder="${esc((S.profile?.name || "yourname").toLowerCase().replace(/[^a-z0-9_.]/g, "").slice(0, 20) || "yourname")}"></div><p class="wzunote ${ONB.unSt === "ok" ? "ok" : ONB.unSt === "bad" ? "bad" : ""}" id="obunote">${ONB.unNote ?? "3 to 20 letters, numbers, _ or . · You can only change it 3 times."}</p>` : ""}`; }
@@ -4733,7 +4737,7 @@ const obStart = () => { if (!obNeed() || $("onb")) return; ONB = obLoad();
     if (t.id === "obname") { S.profile = { ...(S.profile ?? {}), name: t.value.slice(0, 40) }; keep(); obFootPaint(); }
     else if (t.id === "obemail") ONB.email = t.value.trim();
     else if (t.id === "obuser") obUn(t);
-    else if (t.id === "obcode") { t.value = t.value.replace(/\D/g, "").slice(0, 6); if (t.value.length === 6) el.querySelector("#obverify")?.click(); } });
+    else if (t.id === "obcode") { t.value = t.value.replace(/\D/g, "").slice(0, 8); if (t.value.length === 8) el.querySelector("#obverify")?.click(); } });
   el.addEventListener("change", async e => { if (e.target.id !== "obfile" || !e.target.files?.[0]) return;
     try { const url = URL.createObjectURL(e.target.files[0]), img = $("cimg"); e.target.value = ""; img.src = url; await img.decode();
       $("cropper").hidden = false; const V = $("vp").clientWidth, min = Math.max(V / img.naturalWidth, V / img.naturalHeight);
@@ -4746,7 +4750,7 @@ const obStart = () => { if (!obNeed() || $("onb")) return; ONB = obLoad();
       ONB.busy = true; ONB.err = ""; obPaint(); try { await sbf("/auth/v1/otp", { method: "POST", auth: false, body: { email: em, create_user: true } }); ONB.code = true; } catch (x) { ONB.err = x.status === 429 ? "Too many codes. Wait a minute and try again." : "Couldn't send the code: " + x.message; }
       ONB.busy = false; obPaint(); setTimeout(() => el.querySelector("#obcode")?.focus(), 60); return; }
     if (b.id === "obreemail") { ONB.code = false; ONB.err = ""; return obPaint(); }
-    if (b.id === "obverify") { const c = (el.querySelector("#obcode")?.value ?? "").replace(/\D/g, ""); if (c.length < 6) { ONB.err = "Enter the 6-digit code from the email."; return obPaint(); }
+    if (b.id === "obverify") { const c = (el.querySelector("#obcode")?.value ?? "").replace(/\D/g, ""); if (c.length < 6) { ONB.err = "Enter the code from the email."; return obPaint(); }
       ONB.busy = true; ONB.err = ""; obPaint(); try { auSet(await sbf("/auth/v1/verify", { method: "POST", auth: false, body: { type: "email", email: ONB.email, token: c } })); ONB.busy = false; ONB.code = false; obSave(); obPaint(); tick?.(); await acFirst(); }
       catch (x) { ONB.busy = false; ONB.err = /expired|invalid/i.test(x.message) ? "That code didn't work. Check it, or send a new one." : "Couldn't verify: " + x.message; obPaint(); } return; }
     if (b.dataset.obmus) { S.music = b.dataset.obmus; ONB.mus = true; saveMeta(); obSave(); tick?.(); el.querySelectorAll("[data-obmus]").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); return obFootPaint(); }
