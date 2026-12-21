@@ -2046,6 +2046,9 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 /* Build 273: stronger ripple that rolls across the whole tuned bar */
 .tunebtn.on::before,.tunebtn.on::after{width:780px;height:780px;margin:-390px 0 0 -390px;background:radial-gradient(circle,transparent 40%,color-mix(in srgb,var(--acc) 22%,transparent) 44%,color-mix(in srgb,var(--acc) 62%,transparent) 47.5%,transparent 51%);animation:tWaveOn 3s cubic-bezier(.3,.55,.45,1) infinite}
 @keyframes tWaveOn{0%{transform:scale(.03);opacity:0}8%{opacity:1}70%{opacity:.85}100%{transform:scale(1);opacity:0}}
+/* Build 277: icon sits right above the day arrow */
+.hdlow .tunebtn .tpl{left:11px}
+.tunebtn:not(.on)::before,.tunebtn:not(.on)::after,.tunebtn.on::before,.tunebtn.on::after{left:25px}
 .tunebtn.thunk{animation:tThunk .5s cubic-bezier(.3,1.4,.5,1)}
 .tunebtn.thunk .tpl svg{animation:tPop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes tThunk{30%{transform:scale(.965) translateY(1px)}70%{transform:scale(1.008)}}
@@ -2130,7 +2133,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 276;
+const BUILD = 277;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
