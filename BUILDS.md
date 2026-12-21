@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 300 · Dec 21, 2026
+- Friends' profiles mirror yours; calmer small Top 5 wheel
+
 ## Build 299 · Dec 21, 2026
 - Keep each account's ratings separate on sign out/in
 
