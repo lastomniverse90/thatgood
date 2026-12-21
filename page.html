@@ -1527,6 +1527,23 @@ html[data-base=light] .fcard,html[data-base=white] .fcard{box-shadow:0 16px 30px
 .t5pop .top5>.tile .a{font-size:14px!important}
 .bento.mosaic .tile.long{position:relative!important}
 .bento.mosaic .tile.long .lbg{inset:-20% auto auto -20%;width:140%!important;height:140%!important;max-width:none}
+
+/* Build 214: no gray. Boxes and buttons share the page color, outlined by a hairline */
+html,html[data-base]{--card:var(--bg)!important;--tint:var(--bg)!important;--l0:var(--bg)!important}
+html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
+.acard,.addlib,.adk[aria-pressed="true"],.alist,.bk,.btn,.c,.chip,.dicecard,.edb,.edit,.fam,.fbtn.on,.fpill.on,.freshbtn,.gear,.hcal,.hcard,.heat2,.hg2 .c.fut,.hg3 .c,.hmc,.hq0,.hstats>div,.kpill,.kpill small,.lbt,.lib,.libc,.mhead .ib,.nfold,.nsort,.obnow,.obsc,.obseg,.recent,.review,.rtb,.sa,.seeall,.seg,.sgback,.srow .sart,.stat,.t5pop .top5>.tile,.txstats>div,/* Artists strip on New: compact by default */
+.adock,/* Home: date button,/* activity */
+.heat,/* search */
+.search,/* top 5 */
+.swap,Big 3 stack,calendar,dashboard */
+.datebtn{outline:1px solid var(--line);outline-offset:-1px}
+
+.relart.ghost .av,.relart.ghost b,.aseg,.fysel,.sndx,.tib,.tchip,.tgc,.tgx,.tsubs,.tastebtn,.txb,.txs,.txdec span,.txundo,.hplus,.cs .chip,.csno,.zx,.bhi,.sgall,.sgsub,.xpme,.xpgo li,.xptoday li,.t5drag,.hq0{background:transparent!important;outline:1px solid var(--line);outline-offset:-1px}
+
+/* Build 214: Big 3 dots scrubber */
+.cdots{margin-top:5px!important;touch-action:none;width:max-content;margin-left:auto;margin-right:auto;padding:9px 14px;border-radius:999px;cursor:pointer;transition:transform .32s cubic-bezier(.2,.9,.3,1.3),background .25s ease,box-shadow .25s ease,gap .25s ease;-webkit-user-select:none;user-select:none}
+.cdots.scrub{transform:scale(1.35);gap:11px;background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:0 10px 26px -10px #000c,inset 0 0 0 1px var(--glass-edge)}
+.cdots.scrub i{transition:width .22s cubic-bezier(.2,.9,.3,1),background .2s}
 </style>
 </head>
 <body>
@@ -1550,7 +1567,7 @@ html[data-base=light] .fcard,html[data-base=white] .fcard{box-shadow:0 16px 30px
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 213;
+const BUILD = 214;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -1763,12 +1780,23 @@ const stack3 = list => { const d = look ?? today(), liked = A.filter(a => before
     <div class="csm"><span class="csx"><b>${esc(a.r)}</b><small>AOTY${a.n ? ` · ${esc(a.n)} ratings` : ""}</small></span>${m.stars ? `<span class="csx"><b class="ms">${starIcons(m.stars)}</b><small>Your rating</small></span>` : ""}</div>
     <div class="chips">${[a.genre, ...String(a.sound || "").split(",").map(x => x.trim())].filter((x, j, all) => x && all.findIndex(y => y.toLowerCase() === x.toLowerCase()) === j).slice(0, 4).map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>
     ${why ? `<p class="csw">${esc(why)}</p>` : ""}<button class="csno ${S.nope?.[a.k] ? "on" : ""}" data-nope="${a.k}" aria-pressed="${!!S.nope?.[a.k]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2M9 18.1 10 14H4.2a2 2 0 0 1-1.9-2.6l2.3-7A2 2 0 0 1 6.5 3H17v11l-3.9 7.8a1.6 1.6 0 0 1-3-1z"/></svg><span>${S.nope?.[a.k] ? "Less like this tomorrow" : "Not for me"}</span></button></div></article>`; }).join("")}</div>
-  <div class="cdots" aria-hidden="true">${list.slice(0, 3).map((_, i) => `<i class="${MEDAL[i]} ${i ? "" : "on"}"></i>`).join("")}</div>
+  <div class="cdots" aria-hidden="true" title="Hold and slide">${list.slice(0, 3).map((_, i) => `<i class="${MEDAL[i]} ${i ? "" : "on"}"></i>`).join("")}</div>
   <p class="chint">Swipe through your Big 3</p>`; };
 const carSync = c => { const cs = [...c.children], mid = c.scrollLeft + c.clientWidth / 2; let n = 0, best = 1e9; cs.forEach((el, i) => { const dd = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (dd < best) { best = dd; n = i; } });
   cs.forEach((el, i) => el.classList.toggle("cur", i === n)); c.classList.add("ready");
   c.parentElement.querySelectorAll(".cdots i").forEach((d, i) => d.classList.toggle("on", i === n)); };
 document.addEventListener("scroll", e => { if (e.target?.id === "car") carSync(e.target); }, true);
+// Build 214: hold the Big 3 dots and slide across them, like the iOS Home Screen page dots
+let CD = null;
+const cdGo = (n, smooth = true) => { const c = $("car"), el = c?.children[n]; if (!el) return; c.scrollTo({ left: el.offsetLeft - (c.clientWidth - el.offsetWidth) / 2, behavior: smooth ? "smooth" : "auto" }); };
+const cdAt = x => { const ds = [...CD.row.querySelectorAll("i")]; let n = 0, b = 1e9; ds.forEach((d, i) => { const r = d.getBoundingClientRect(), dd = Math.abs(x - (r.left + r.width / 2)); if (dd < b) { b = dd; n = i; } }); return n; };
+const cdScrub = on => { CD.on = on; CD.row.classList.toggle("scrub", on); if (on) tick(); };
+document.addEventListener("pointerdown", e => { const row = e.target.closest?.(".cdots"); if (!row) return; CD = { row, x: e.clientX, on: false, id: e.pointerId }; CD.cur = cdAt(e.clientX);
+  CD.t = setTimeout(() => { if (CD) cdScrub(true); }, 180); try { row.setPointerCapture(e.pointerId); } catch {} });
+document.addEventListener("pointermove", e => { if (!CD || e.pointerId !== CD.id) return; if (!CD.on && Math.abs(e.clientX - CD.x) > 6) { clearTimeout(CD.t); cdScrub(true); }
+  if (!CD.on) return; const n = cdAt(e.clientX); if (n !== CD.cur) { CD.cur = n; cdGo(n); if (CD.moved) tick(); } CD.moved = true; });
+const cdEnd = e => { if (!CD || (e && e.pointerId !== CD.id)) return; clearTimeout(CD.t); if (!CD.on) cdGo(cdAt(CD.x)); CD.row.classList.remove("scrub"); CD = null; };
+document.addEventListener("pointerup", cdEnd); document.addEventListener("pointercancel", cdEnd);
 const sgFloat = () => { const inp = document.getElementById("q"), lab = inp?.closest("label.search"); const on = !!(inp && !q.trim() && document.activeElement !== inp); document.documentElement.classList.toggle("sgon", !!(inp && sG)); const H = document.documentElement; if (H.classList.contains("sgfloat") === on) return;
   const r0 = lab?.getBoundingClientRect(); H.classList.toggle("sgfloat", on); if (!lab || !r0 || matchMedia("(prefers-reduced-motion:reduce)").matches) return; const r1 = lab.getBoundingClientRect(); if (!r1.height) return;
   lab.animate([{ transform: `translate(${r0.left - r1.left}px,${r0.top - r1.top}px)`, opacity: .4 }, { transform: "none", opacity: 1 }], { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" }); };
@@ -2033,7 +2061,7 @@ const fyPlan = (d, n) => { let r = (d * 2654435761 + 97) >>> 0; const rnd = () =
     sinceBig = k === "B" || k === "F" ? 0 : sinceBig + 1; sinceL = k === "L" ? 0 : sinceL + 1; last = k; }
   return out.slice(0, n); };
 // Daily order: the top 10 keep their rank, the rest reshuffle each day
-const fyDaily = (d, list) => [...list.slice(0, 7), ...list.slice(7).map(x => [x, dayRand(d, "fyo" + x.a.k)]).sort((x, y) => x[1] - y[1]).map(x => x[0])];
+const fyDaily = (d, list) => [...list.slice(0, 2), ...list.slice(2).map(x => [x, dayRand(d, "fyo" + x.a.k)]).sort((x, y) => x[1] - y[1]).map(x => x[0])];
 const bigOn = d => { let r = (d * 2654435761) >>> 0; const rnd = () => (r = (r * 1103515245 + 12345) >>> 0) / 2 ** 32, out = new Map(); let i = 3, side = rnd() < .5 ? 0 : 1, n = 0, last = "";
   while (i < 50) { const k = n === 1 || (n > 1 && last !== "full" && rnd() < .42) ? "full" : "big"; out.set(i, k === "full" ? "big full" : `big ${side ? "right" : "left"}`); if (k === "big" && rnd() < .7) side = 1 - side;
     last = k; n++; i += (k === "full" ? 2 : 3) + Math.floor(rnd() * 3); } return out; };
@@ -2089,7 +2117,7 @@ const forYou = () => { if (fyGenre === "top") fyGenre = "all"; const d = today()
   const nAll = Object.values(S.albums).filter(v => v.stars).length, nToday = Math.max(0, nAll - t.n), pl = n => `${n} rating${n === 1 ? "" : "s"}`;
   const sc = aotyB;
   const why = a => isTop ? (a.n ? `${a.n} ratings · ${a.year}` : String(a.year || "")) : t.mass ? reasonOf(a, liked) : "", n = pool.length;
-  const rank = i => i < 10 ? `<span class="rk">${i + 1}</span>` : "";
+  const rank = i => i < (fySort === "match" && !isTop ? 5 : 10) ? `<span class="rk">${i + 1}</span>` : "";
   FYWHY.clear(); if (!isTop) for (const { a } of pool) { const w = why(a); if (w) FYWHY.set(a.k, w); }
   const capWhy = a => isTop ? why(a) : "";
   const tally = isTop ? `Highest AOTY scores in today's 50` : nAll ? `<b>${nAll}</b> rated · last 3 weeks count most` : t.mass ? `<b>${t.soft}</b> saved · rate albums to sharpen it` : "Rate a few albums to tune it";

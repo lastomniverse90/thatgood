@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 214 · Dec 21, 2026
+- Black-on-black surfaces, fixed top 5 on For You, hold-and-slide Big 3 dots
+
 ## Build 213 · Dec 21, 2026
 - For You: row after the top 3 is never three small squares
 
