@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 306 · Dec 22, 2026
+- Blue and white photo ring and XP bar over 1 billion XP
+
 ## Build 305 · Dec 22, 2026
 - Tab bar can't drift; lighter cover badges; first-days note on Home; no 1M limit on Give XP
 
