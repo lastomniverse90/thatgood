@@ -693,7 +693,7 @@ html{min-height:100%;overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adju
 .bento .tile:not(.big):not(.gold) .cap .a{font-size:12px;line-height:1.3}
 .bento .tile:not(.big):not(.gold) .cap .why{font-size:12px;line-height:1.3;margin-top:1px}
 .bento .tile.gold .cap{gap:3px;margin-top:12px}
-.bento .tile.big .cap{position:absolute;left:12px;right:12px;bottom:12px;z-index:1;margin:0;gap:3px}
+.bento .tile.big .cap{position:absolute;left:12px;right:12px;bottom:12px;z-index:4;margin:0;gap:3px}
 .bento .tile.big .cap .t,.bento .tile.big .cap .a,.bento .tile.big .cap .why{position:static;left:auto;right:auto;bottom:auto}
 .bento .tile.big .cap .t{font-size:17px;line-height:1.2;-webkit-line-clamp:2}
 .bento .tile.big .cap .a{font-size:13px}
@@ -1405,6 +1405,11 @@ html.psmode .tabs{opacity:0;visibility:hidden}
 .afans{margin:3px 0 0;font-size:13px;font-weight:600;color:var(--soft)}.afans:empty{display:none}
 
 /* Listen list dice (theme colour, like the list) */
+.lrw{position:relative;height:148px;margin:14px -14px 0;overflow:hidden;cursor:pointer;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 70%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 70%,transparent 100%)}
+.lri{position:absolute;left:50%;top:8px;width:132px;height:132px;margin-left:-66px;border-radius:14px;overflow:hidden;background:var(--line);will-change:transform,opacity;box-shadow:0 8px 18px -10px #000c}.lri img{display:block;width:100%;height:100%;object-fit:cover}.lri span{display:grid;place-items:center;height:100%;padding:8px;text-align:center;font-size:13px;font-weight:700}
+.lri.hit{animation:lrHit .6s var(--ease)}@keyframes lrHit{40%{transform:scale(1.07)}}
+.lrcap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:74px;padding:4px 8px 0;text-align:center}.lrcap b{font-size:17px;line-height:1.25;color:var(--ink);text-wrap:balance}.lrcap small{font-size:14px;color:var(--soft)}.lrcap em{font-style:normal;font-size:13px;color:var(--dim)}
+.lrcap.land>*{animation:lrCap .45s var(--ease) backwards}.lrcap.land small{animation-delay:.07s}.lrcap.land em{animation-delay:.14s}@keyframes lrCap{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){.lri.hit,.lrcap.land>*{animation:none}}
 .lroll{margin-top:16px;background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 16%,var(--card)),var(--card) 70%);border:1px solid color-mix(in srgb,var(--acc) 33%,transparent);border-radius:20px;padding:14px}
 .lrbtn{min-height:42px;padding:0 16px;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 78%,#fff),var(--acc) 50%,color-mix(in srgb,var(--acc) 70%,#000));color:var(--acc-deep);flex:none}
 .lrbtn svg{fill:none;stroke:currentColor;stroke-width:2.2;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}.lrbtn:active svg,.lrbtn.spinning svg{transform:rotate(200deg) scale(.9)}
@@ -1499,11 +1504,11 @@ html.psmode .tabs{opacity:0;visibility:hidden}
 .qkcl{position:absolute;top:4px;right:4px;width:44px;height:44px;display:grid;place-items:center;color:var(--dim)}.qkcl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.qkcl:active{transform:scale(.9)}.qkc:not(.done) .qkq{padding-right:34px}.qkf{display:flex;justify-content:center;margin-top:4px}.qkx{min-height:44px;padding:0;font-size:14px;font-weight:600;color:var(--dim)}@keyframes qkIn{from{opacity:0;transform:translateY(6px)}}@media(prefers-reduced-motion:reduce){.qkc{animation:none}}
 :is(html[data-base=light],html[data-base=white]) .qkc{background:#fff}:is(html[data-base=light],html[data-base=white]) .qko button{background:#0000000a}
 /* Build 331: a Big 3 album you've rated is shaded green, with a small white check in the corner */
-.csc .dn{background:linear-gradient(180deg,#0b5a2ea0,#094a26a6 55%,#052c14c7)!important;place-items:end;padding:13px;animation:dnShade .5s ease}
-.csc .dn svg{width:24px!important;min-width:0;filter:drop-shadow(0 1px 4px #000a)}.csc .dn circle{display:none}.csc .dn path{stroke:#fff;stroke-width:4;transform:translate(24px,24.5px) scale(1.9) translate(-24px,-24.5px);transform-origin:0 0}
+.dn{background:linear-gradient(180deg,#0b5a2ea0,#094a26a6 55%,#052c14c7)!important;place-items:end!important;padding:13px!important;animation:dnShade .5s ease}
+.dn svg{width:24px!important;min-width:0!important;filter:drop-shadow(0 1px 4px #000a)}.dn circle{display:none}.dn path{stroke:#fff;stroke-width:4;transform:translate(24px,24.5px) scale(1.9) translate(-24px,-24.5px);transform-origin:0 0}
 .csc .s3n{z-index:4}
-@keyframes dnShade{from{opacity:0}}@media(prefers-reduced-motion:reduce){.csc .dn{animation:none}}
-.bento .tile.big .dn{align-items:center!important;justify-items:center!important;padding:0!important}.bento .tile.big .dn svg{width:26%!important}
+@keyframes dnShade{from{opacity:0}}@media(prefers-reduced-motion:reduce){.dn{animation:none}}
+.t3 .dn{padding:8px!important}.t3 .dn svg{width:17px!important}.t3n{z-index:4}.tile .dn{padding:9px!important}.tile .dn svg{width:19px!important}.tile:not(.big):has(.dn) .badge{z-index:4;right:auto;left:7px}.tile:not(.big):has(.dn) .gtag{display:none}.tile .rk{z-index:4}.tile.big :is(.badge,.cap),.tile.big>.cap{z-index:4}.tile.big:has(.badge) .dn{padding:11px 11px 42px!important}:is(.csc,.t3 .cv,.tile .cv):has(.dn) img{filter:saturate(.4)}
 @keyframes dnIn{from{opacity:0}}
 
 /* Top 5 badge on the album page */
@@ -2328,15 +2333,13 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 333;
+const BUILD = 334;
 const RAW = __DATA__;
-/* Build 332, main only while it is being tried out (LAB): estimated moods, stars read against your own average, and the quick question */
+/* Build 332, main only while it is being tried out (LAB): stars read against your own average, and the quick question */
 const LAB = !/\/demo\//.test(location.pathname);
-// moods for albums that came without any, worked out from their styles and the artist's other albums. They count half and are never shown as fact
-const MOODV = ["aggressive", "alienation", "angry", "anthemic", "anxious", "apocalyptic", "atmospheric", "autumn", "bittersweet", "calm", "chaotic", "cold", "dark", "dense", "depressive", "dissonant", "energetic", "epic", "ethereal", "existential", "futuristic", "happy", "heavy", "hedonistic", "hypnotic", "introspective", "lonely", "longing", "lush", "manic", "mechanical", "meditative", "melancholic", "mellow", "melodic", "minimalistic", "misanthropic", "mysterious", "nature", "nihilistic", "nocturnal", "noisy", "ominous", "optimistic", "party", "passionate", "pastoral", "peaceful", "pessimistic", "playful", "psychedelic", "quirky", "raw", "rebellious", "repetitive", "rhythmic", "romantic", "sad", "satirical", "sensual", "sentimental", "soft", "sombre", "soothing", "space", "spiritual", "summer", "surreal", "suspenseful", "triumphant", "uplifting", "warm", "winter"], MOODC = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!#$%()*+-.:;=?@[]^_", moodE = e => LAB && e ? [...e].map(c => MOODV[MOODC.indexOf(c)]).filter(Boolean) : [];
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
-const A = RAW.map(([title, artist, year, r, n, genre, sound, fam, link, tags, art, fans, sp, q, ds, ry, kd, hm, pp, we], i) => ({ i, we: moodE(we), hm: hm ?? "", pp: pp || 0, kd: kd || "", un: !q && !r, title, artist, year, r, n, genre, sound, fam: Math.min(fam, 19), link: link || null, art, fans: fans || 0, sp: !!sp, q: q || (+r || 60), ds: !!ds, ry: ry || 0, g: String(genre).toLowerCase(), words: String(tags).split(",").map(s => s.trim().toLowerCase()).filter(Boolean), k: artist + "|" + title }));
+const A = RAW.map(([title, artist, year, r, n, genre, sound, fam, link, tags, art, fans, sp, q, ds, ry, kd, hm, pp], i) => ({ i, hm: hm ?? "", pp: pp || 0, kd: kd || "", un: !q && !r, title, artist, year, r, n, genre, sound, fam: Math.min(fam, 19), link: link || null, art, fans: fans || 0, sp: !!sp, q: q || (+r || 60), ds: !!ds, ry: ry || 0, g: String(genre).toLowerCase(), words: String(tags).split(",").map(s => s.trim().toLowerCase()).filter(Boolean), k: artist + "|" + title }));
 const BYK = new Map(A.map(a => [a.k, a]));
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -2450,7 +2453,7 @@ const starW = s => s >= 3 ? .15 + (s - 3) * .925 : -(3 - s) * 1.1;
 // from 20 ratings on, a star is read against your own average (3.5 is the middle): a tough rater's 3 counts like an easy rater's 4.
 // The shift is at most one star, and 3 stars or more never counts against an album
 const RELN = 20, starRel = (s, mean, n) => { if (!LAB || n < RELN) return s; const v = s + Math.max(-1, Math.min(1, 3.5 - mean)); return Math.min(5, Math.max(s >= 3 ? 3 : .5, v)); };
-const moodW = a => a.words?.length ? [a.words, 1 / Math.sqrt(a.words.length)] : a.we?.length ? [a.we, .5 / Math.sqrt(a.we.length)] : [[], 1];
+const moodW = a => a.words?.length ? [a.words, 1 / Math.sqrt(a.words.length)] : [[], 1]; // real mood words only: estimates never got past 95% right, so there are none
 const recW = age => age <= 21 ? 3 - 1.2 * Math.max(0, age - 1) / 20 : 1;
 const tasteOf = before => { const t = { g: {}, b: {}, w: {}, fam: {}, ar: {}, dec: {}, n: 0, recent: 0, soft: 0, mass: 0, rated: new Set() }, sig = [];
   /* Build 260: after a taste reset, only what you do from then on counts (ratings, reviews and your albums all stay) */
@@ -2553,7 +2556,7 @@ const QKS = [
 const qkOn = d => { const a = LAB && S.ask; return a && a.v && d > a.d && d <= a.d + 7 && QKS.some(q => q.id === a.id) ? a : null; };
 // from -1 to 1: how far an album leans to the side you chose
 const qkFit = (an, a, t) => { const q = QKS.find(x => x.id === an.id); if (q.f) return q.f(a, t) * an.v; const [ws] = moodW(a); if (!ws.length) return 0;
-  const n = side => ws.reduce((x, w) => x + (q.w[side].includes(w) ? 1 : 0), 0), v = (n(1) - n(0)) * an.v; return Math.max(-1, Math.min(1, v / 2)) * (a.words?.length ? 1 : .7); };
+  const n = side => ws.reduce((x, w) => x + (q.w[side].includes(w) ? 1 : 0), 0), v = (n(1) - n(0)) * an.v; return Math.max(-1, Math.min(1, v / 2)); };
 const qkWhy = (a, d) => { const an = qkOn(d); return an && qkFit(an, a, tasteOf(d)) >= .35 ? `You asked for “${QKS.find(q => q.id === an.id).o[an.v < 0 ? 0 : 1].toLowerCase()}” this week.` : ""; };
 const QKM = 2600; let qkT = 0;
 const qkCard = () => { if (!LAB) return ""; const d = today(), an = S.ask; if (an && d < an.d + 7) { if (an.d !== d || an.v == null || !(Date.now() - an.at < QKM)) return ""; const q = QKS.find(x => x.id === an.id); return `<div class="qkw" id="qkw"><div class="qkc done" id="qkc" role="status"><p class="qkq">${an.v ? `Got it: ${esc(q.o[an.v < 0 ? 0 : 1].toLowerCase())}` : "Got it: keeping it mixed"}</p><p class="qks">${an.v ? `Your picks lean that way from tomorrow through ${esc(sayDay(d + 7, { weekday: "long" }))}.` : "Your picks carry on as they are."}</p><button class="qkx" data-qk="undo">Change</button></div></div>`; }
@@ -3202,19 +3205,33 @@ const sortBar = (key, top = false, artists = false) => { if (HUBSORT[key]) { con
     : [["new", "Recently added"], ["old", "First added"], ["yn", "Year: newest"], ["yo", "Year: oldest"], ["gen", "Genre"], ["az", "Artist A–Z"], ["za", "Artist Z–A"]]; if (top && key !== "albums" && key !== "clist") opts.unshift(["top", "Top rated"]);
   return `<div class="kpills sorts" role="group" aria-label="Sort">${opts.map(([v, l]) => `<button class="kpill${v === "color" ? " kcol" : ""}" data-sort="${key}:${v}" aria-pressed="${pSorts[key] === v}">${v === "color" ? `<i class="rbw" aria-hidden="true"></i>` : ""}${gLab(key, v, l)}${v === "color" && pSorts[key] === "color" ? `<svg class="cdir${pSorts[key + "Dir"] === -1 ? " rev" : ""}" viewBox="0 0 24 24" aria-label="${pSorts[key + "Dir"] === -1 ? "Reversed" : "Rainbow order"}"><path d="M12 19V5M6 11l6-6 6 6"/></svg>` : ""}</button>`).join("")}</div>`; };
 // Listen list dice: can't pick what to play next? Roll, the covers spin like a slot machine and land on one.
-// Every album comes up once before any repeats
-let lPick = null, lBag = [], lJust = false;
-const lrollCard = (spin = null) => { const list = MYA(v => v.later); if (lPick && !mine(BYK.get(lPick) ?? {}).later) lPick = null; const a = spin ?? (lPick ? BYK.get(lPick) : null);
-  return `<div class="lroll" id="lroll"><div class="dch"><div><b>Roll the dice</b><span>${a ? (spin ? "Rolling…" : "Tonight's listen") : `Can't decide? Let the dice pick from your ${list.length}`}</span></div>
-  <button class="btn lrbtn${spin ? " spinning" : ""}" id="lrbtn" ${list.length < 1 || spin ? "disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>${lPick ? "Again" : "Roll"}</button></div>
-  ${a ? `<button class="lpick${spin ? " spin" : lJust ? " land" : ""}" data-a="${a.i}">${cover(a)}<span><b>${esc(a.title)}</b><small>${esc(a.artist)}</small><em>${esc([a.year, a.genre].filter(Boolean).join(" · "))}</em></span>${spin ? "" : `<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`}</button>` : ""}</div>`; };
-const lroll = () => { const list = MYA(v => v.later); if (!list.length) return; lBag = lBag.filter(k => list.some(a => a.k === k));
-  if (!lBag.length) { lBag = list.map(a => a.k).sort(() => Math.random() - .5); if (lBag.length > 1 && lBag[lBag.length - 1] === lPick) lBag.unshift(lBag.pop()); }
-  const pick = lBag.pop(), paint = h => { const c = $("lroll"); if (c) c.outerHTML = h; };
-  const land = () => { lPick = pick; lJust = true; paint(lrollCard()); lJust = false; };
-  if (still.matches || list.length < 2) return land();
-  const waits = [55, 60, 65, 75, 85, 100, 120, 145, 175]; let i = 0;
-  const step = () => { if (i < waits.length) { paint(lrollCard(list[Math.floor(Math.random() * list.length)])); setTimeout(step, waits[i++]); } else { land(); tick(); } }; step(); };
+// Build 334: the covers run past on a flat wheel, fading out at both edges, and slow to a stop on one. Two rolls a day; the pick stays up until midnight.
+// Recent picks sit out until the rest of the list has had a turn
+const LRMAX = 2, LRSTEP = 128; let lSpin = false;
+const lrDay = () => S.lr?.d === today() ? S.lr : { d: today(), n: 0, k: null, past: S.lr?.past ?? [], s: [] };
+const lrItem = (a, mid) => `<div class="lri${mid ? " on" : ""}"${mid ? "" : ' aria-hidden="true"'}>${a.art ? `<img src="${esc(src(a))}" alt="${mid ? `Cover of ${esc(a.title)}` : ""}" decoding="async">` : `<span>${esc(a.title)}</span>`}</div>`;
+const lrPut = (el, d) => { const f = Math.min(1, Math.abs(d)); el.style.transform = `translate3d(${(d * LRSTEP).toFixed(2)}px,0,0) scale(${(1 - .2 * f).toFixed(4)})`; el.style.opacity = (1 - .45 * f).toFixed(3); el.style.zIndex = f < .5 ? 2 : 1; };
+const lrCap = (a, land) => `<button class="lrcap${land ? " land" : ""}" data-a="${a.i}"><b>${esc(a.title)}</b><small>${esc(a.artist)}</small><em>${esc([a.year, a.genre].filter(Boolean).join(" · "))}</em></button>`;
+const lrollCard = () => { const list = MYA(v => v.later), r = lrDay(), a = r.k && mine(BYK.get(r.k) ?? {}).later ? BYK.get(r.k) : null, left = LRMAX - r.n, side = (r.s ?? []).map(k => BYK.get(k)).filter(Boolean);
+  const row = a ? [side[0] ?? null, side[1] ?? null, a, side[2] ?? null, side[3] ?? null] : [];
+  return `<div class="lroll" id="lroll"><div class="dch"><div><b>Roll the dice</b><span id="lrsub">${left < 1 ? (a ? "Tonight's listen. New rolls tomorrow" : "New rolls tomorrow") : a ? "Tonight's listen. 1 roll left today" : left < LRMAX ? "1 roll left today" : `Can't decide? Let the dice pick from your ${list.length}`}</span></div>
+  ${left > 0 ? `<button class="btn lrbtn" id="lrbtn" ${list.length < 1 ? "disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>${r.n ? "Again" : "Roll"}</button>` : ""}</div>
+  <div class="lrbox" id="lrbox">${a ? `<div class="lrw" data-a="${a.i}">${row.map((x, i) => x ? lrItem(x, i === 2).replace('class="lri', `style="transform:translate3d(${(i - 2) * LRSTEP}px,0,0) scale(${i === 2 ? 1 : .8});opacity:${i === 2 ? 1 : .55};z-index:${i === 2 ? 2 : 1}" class="lri`) : "").join("")}</div>${lrCap(a)}` : ""}</div></div>`; };
+const lroll = async () => { const list = MYA(v => v.later), r = lrDay(); if (!list.length || lSpin || r.n >= LRMAX) return; lSpin = true;
+  const past = (r.past ?? []).slice(-Math.min(40, list.length - 1)).filter(k => list.length > 1), pool = list.filter(a => !past.includes(a.k)), pick = (pool.length ? pool : list)[Math.floor(Math.random() * (pool.length || list.length))];
+  // the wheel: up to 14 different covers in a shuffled loop, never the same one twice in a row, with the pick near the end
+  const some = list.filter(a => a !== pick).sort(() => Math.random() - .5).slice(0, 14), N = 34, wheel = []; for (let i = 0; i < N + 3; i++) wheel.push(i === N ? pick : some.length ? some[i % some.length] : pick);
+  const side = some.length ? [wheel[N - 2], wheel[N - 1], wheel[N + 1], wheel[N + 2]] : []; // counted and saved as it starts, so closing the app can't undo a roll
+  const old = r.k && mine(BYK.get(r.k) ?? {}).later ? BYK.get(r.k) : null; S.lr = { d: today(), n: r.n + 1, k: pick.k, s: side.map(a => a.k), past: [...(r.past ?? []), pick.k].slice(-40) }; saveMeta(); tick?.();
+  const box = $("lrbox"), stop = () => { lSpin = false; const c = $("lroll"); if (c) { c.outerHTML = lrollCard(); const cap = document.querySelector("#lroll .lrcap"); cap?.classList.add("land"); document.querySelector("#lroll .lri.on")?.classList.add("hit"); } tick?.(); };
+  if (!box || still.matches || list.length < 2) return stop();
+  if (old) wheel[0] = old; const btn = $("lrbtn"); if (btn) { btn.disabled = true; btn.classList.add("spinning"); } const sub = $("lrsub"); if (sub) sub.textContent = "Rolling…";
+  const h0 = box.offsetHeight; box.innerHTML = `<div class="lrw">${wheel.map(a => lrItem(a)).join("")}</div><div class="lrcap ph"></div>`; const h1 = box.offsetHeight, els = [...box.querySelectorAll(".lri")];
+  const put = p => { for (let i = 0; i < els.length; i++) { const d = i - p, v = Math.abs(d) < 2.7; if (v) { if (els[i]._v !== 1) { els[i].style.visibility = "visible"; els[i]._v = 1; } lrPut(els[i], d); } else if (els[i]._v !== 0) { els[i].style.visibility = "hidden"; els[i]._v = 0; } } }; put(0);
+  if (h0 < h1) { box.style.overflow = "hidden"; box.animate([{ height: h0 + "px", opacity: 0 }, { height: h1 + "px", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.3,0,.1,1)" }).finished.catch(() => {}).then(() => { box.style.overflow = ""; }); }
+  await Promise.race([Promise.all(els.map(e => e.querySelector("img")?.decode?.().catch(() => {}))), new Promise(z => setTimeout(z, 1200))]); if (!box.isConnected) { lSpin = false; return; }
+  // eases up to speed, then a long smooth slowdown
+  const T = 5200, t0 = performance.now(); const go = now => { if (!box.isConnected) { lSpin = false; return; } const t = Math.min(1, Math.max(0, (now - t0) / T)), u = Math.pow(t, 1.35), p = N * (1 - Math.pow(1 - u, 3)); put(p); t < 1 ? requestAnimationFrame(go) : stop(); }; requestAnimationFrame(go); };
 const libAlbums = () => MYA(v => v.saved);
 // Sort by color: each cover's main color, read once from a tiny copy of the image and remembered
 const HUE = (() => { try { return JSON.parse(localStorage.getItem("thatgood-hues") || "{}"); } catch { return {}; } })();

@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 334 · Dec 22, 2026
+- Dice wheel, two rolls a day; green shade on For You; estimated moods removed
+
 ## Build 333 · Dec 22, 2026
 - Lighter green on rated Big 3; main: question closes itself, stricter moods
 
