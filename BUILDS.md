@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 301 · Dec 22, 2026
+- Friend's recent ratings collapse to 3 with +/-
+
 ## Build 300 · Dec 21, 2026
 - Friends' profiles mirror yours; calmer small Top 5 wheel
 

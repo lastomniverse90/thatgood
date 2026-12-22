@@ -2000,6 +2000,14 @@ html[data-led=acc] #onb .wzsim p b{color:var(--acc)}
 /* Build 285: two-tap confirms in-app instead of the iPhone pop-up */
 .acbtn{transition:background .25s,color .25s,box-shadow .25s}
 /* Build 300: another person's profile */
+/* Build 301: friend's recent ratings show 3, the rest slide open under a +/- */
+.urmore{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .42s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+.urmore>div{overflow:hidden;min-height:0}.urmore .ulist{margin-top:8px}
+.urmore.on{grid-template-rows:1fr;opacity:1}
+.urbtns{justify-content:center}
+.urpm svg path{transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s;transform-origin:12px 12px}
+.urpm.on svg path.v{transform:rotate(90deg);opacity:0}
+@media(prefers-reduced-motion:reduce){.urmore,.urpm svg path{transition:none}}
 .uacts{margin:14px 0 0}.uacts .ufol{width:100%;height:40px;border-radius:12px;font-size:14.5px}.uself{margin:0}
 .ufc{margin-top:10px}
 .me.uv .obs.ro{cursor:pointer}
@@ -2179,7 +2187,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 300;
+const BUILD = 301;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3844,6 +3852,7 @@ const userLoad = async name => { const U = PPL.users[name] = { loading: true }; 
     const f = await sbf(`/rest/v1/follows?or=(follower.eq.${p.id},followee.eq.${p.id})&select=follower,followee`); if (!PPL.following) await pplLoad();
     const fs = new Set(f.filter(x => x.followee === p.id).map(x => x.follower)), fg = new Set(f.filter(x => x.follower === p.id).map(x => x.followee)); PPL.users[name] = { p, fs, fg, followers: fs.size, following: fg.size }; }
   catch { PPL.users[name] = { err: true }; } pplPaint(); };
+const UREC = {};
 const rkFromXp = xp => { xp = Math.max(0, +xp || 0); let i = 0; while (TIERS[i + 1] && xp >= TIERS[i + 1][2]) i++; return { xp, t: TIERS[i], next: TIERS[i + 1] ?? null, now: {}, p: { run: 0 } }; };
 const ufLists = name => { const U = PPL.users[name]; if (!U?.fs) return ""; return `<div class="pcols">${pplCol("ufo", "Followers", U.fs, "No followers yet")}${pplCol("ufg", "Following", U.fg, "Not following anyone yet")}</div>`; };
 const userFolHtml = name => { if (!AU) return peopleHtml(); const U = PPL.users[name]; if (!U) { queueMicrotask(() => userLoad(name)); return `<p class="muted" style="margin-top:20px">Loading…</p>`; }
@@ -3863,7 +3872,8 @@ const userHtml = name => { if (!AU) return peopleHtml(); const U = PPL.users[nam
   ${rankLine(RK).replace(/ data-xp/g, "").replace(/<button class="rkq"[^>]*>\?<\/button>/, "").replace('<button class="rkchip', '<span class="rkchip').replace(/<\/span><\/button><div class="rkmid">/, '</span></span><div class="rkmid">')}
   <div class="t5h2"><h2 class="t5h">Top 5</h2></div>
   ${top.length ? fanHtml() : `<p class="muted pnone">No Top 5 yet.</p>`}
-  <h2>Recent ratings <small>${p.recent?.length ?? 0}</small></h2>${p.recent?.length ? `<div class="ulist">${p.recent.map(x => `<button class="urec" data-uk="${esc(x.k)}">${cov(x)}<span class="ptx"><b>${esc(x.t)}</b><small>${esc(x.a)}${x.d ? " · " + esc(new Date(x.d).toLocaleDateString([], { month: "short", day: "numeric" })) : ""}</small>${x.r ? `<q>${esc(x.r)}</q>` : ""}</span><span class="ustar">${starIcons(x.s)}</span></button>`).join("")}</div>` : `<p class="muted pnone">No ratings yet.</p>`}
+  <h2>Recent ratings <small>${p.recent?.length ?? 0}</small></h2>${p.recent?.length ? (() => { const row = x => `<button class="urec" data-uk="${esc(x.k)}">${cov(x)}<span class="ptx"><b>${esc(x.t)}</b><small>${esc(x.a)}${x.d ? " · " + esc(new Date(x.d).toLocaleDateString([], { month: "short", day: "numeric" })) : ""}</small>${x.r ? `<q>${esc(x.r)}</q>` : ""}</span><span class="ustar">${starIcons(x.s)}</span></button>`, rs = p.recent, more = rs.length > 3, open = more && UREC[p.id];
+    return `<div class="ulist">${rs.slice(0, 3).map(row).join("")}</div>${more ? `<div class="urmore${open ? " on" : ""}" id="urmore"><div><div class="ulist">${rs.slice(3).map(row).join("")}</div></div></div><div class="psugbtns urbtns"><button class="psugb urpm${open ? " on" : ""}" data-urpm="${esc(p.id)}" aria-expanded="${!!open}" aria-label="${open ? "Show fewer" : `Show ${rs.length - 3} more`}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="v" d="M12 6v12"/><path d="M6 12h12"/></svg></button></div>` : ""}`; })() : `<p class="muted pnone">No ratings yet.</p>`}
     <footer aria-hidden="true"></footer>`; };
 /* Build 250: stepping between days slides the day's content out and the next day's in, instead of redrawing at once */
 let dayAnim = 0;
@@ -4566,6 +4576,8 @@ $("view").addEventListener("click", e => {
   if (el.id === "nbell") return notifOpen();
   if (el.id === "pplopen" || el.id === "pfcount") return openView("people");
   if (el.id === "rstbtn") { if (!el.classList.contains("arm")) { el.classList.add("arm"); el.textContent = "Are you absolutely sure?"; tick?.(); clearTimeout(el._t); el._t = setTimeout(() => { el.classList.remove("arm"); el.textContent = "Reset taste profile"; }, 5000); return; } clearTimeout(el._t); return tasteReset(); }
+  if (el.dataset.urpm) { const id = el.dataset.urpm, on = UREC[id] = !UREC[id], w = $("urmore"); w?.classList.toggle("on", on); el.classList.toggle("on", on); el.setAttribute("aria-expanded", on); el.setAttribute("aria-label", on ? "Show fewer" : "Show more"); tick?.();
+    if (!on && w) { const r = w.getBoundingClientRect(); if (r.top < 0) scrollBy({ top: r.top - 80, behavior: still.matches ? "auto" : "smooth" }); } return; }
   if (el.dataset.psugg) { SUG.n = el.dataset.psugg === "+" ? SUG.n + 3 : 3; sugPaint(); return; }
     if (el.dataset.pexp) { PEXP[el.dataset.pexp] = !PEXP[el.dataset.pexp]; const b = $("ppllists"); if (b) b.innerHTML = pplLists(); const u = $("ufflists"); if (u && pView?.startsWith("uf:")) u.innerHTML = ufLists(pView.slice(3)); return; }
   if (el.dataset.user) return openView("u/" + encodeURIComponent(el.dataset.user));
