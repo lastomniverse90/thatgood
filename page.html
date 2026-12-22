@@ -2156,6 +2156,22 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 .gpill:active{transform:scale(.96)}
 .kpill .kdd{transition:transform .3s cubic-bezier(.22,.9,.28,1)}
 .kpill .kdd.up{transform:rotate(180deg)}
+/* Build 303: Give XP (owner only) */
+.gxb{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;height:40px;margin-top:10px;border-radius:12px;border:0;font:inherit;font-weight:750;font-size:14.5px;color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 38%,transparent)}
+.gxb svg{width:15px;height:15px;fill:currentColor}
+.gxm{margin:18px 0 6px}
+.gxl{display:flex;gap:4px;overflow-x:auto;margin:14px -20px 0;padding:0 16px 4px;scrollbar-width:none}.gxl::-webkit-scrollbar{display:none}
+.gxu{flex:0 0 72px;min-width:0;display:grid;justify-items:center;gap:6px;padding:8px 2px;border:0;border-radius:14px;background:none;color:var(--soft);font:inherit;font-size:12.5px;font-weight:600}
+.gxu>span:last-child{max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gxa{width:46px;height:46px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#ffffff14;color:var(--ink);font-size:17px;font-weight:750}.gxa img{width:100%;height:100%;object-fit:cover}
+.gxu[aria-pressed=true]{color:var(--ink)}.gxu[aria-pressed=true] .gxa{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--acc)}
+.gxs{display:grid;justify-items:center;gap:2px;margin:14px 0 16px;text-align:center}.gxs b{font-size:30px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.gxs span{font-weight:650}.gxs small{color:var(--soft);font-size:13px}
+.gxt{display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:12px;background:#ffffff0f}
+.gxt button{height:36px;border:0;border-radius:9px;background:none;color:var(--soft);font:inherit;font-size:14px;font-weight:650}.gxt button[aria-pressed=true]{background:#ffffff1f;color:var(--ink)}.gxt button:disabled{opacity:.4}
+.gxn{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.gxn button{height:46px;border:1px solid #ffffff1f;border-radius:12px;background:none;color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums}.gxn button:active{background:#ffffff1a}
+.gxgo{width:100%;min-height:50px;padding:6px 14px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font:inherit;font-size:16px;font-weight:750}.gxgo:disabled{opacity:.4}
+.gxf{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:34px;margin-top:6px;font-size:13.5px;color:var(--soft)}.gxf button{padding:8px 0 8px 12px;border:0;background:none;color:var(--ink);font:inherit;font-weight:650}
 </style>
 </head>
 <body>
@@ -2200,7 +2216,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 302;
+const BUILD = 303;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3103,6 +3119,8 @@ XPV.rateMax = Math.round(XPV.rate / 3); XPV.reviewMax = Math.round(XPV.review / 
 const TIERS = [["Bronze", "I", 0], ["Bronze", "II", 2500], ["Bronze", "III", 5500], ["Silver", "I", 10000], ["Silver", "II", 15000], ["Silver", "III", 22000], ["Gold", "I", 55000], ["Gold", "II", 95000], ["Gold", "III", 155000], ["Platinum", "I", 245000], ["Platinum", "II", 380000], ["Platinum", "III", 600000], ["Ultra", "", 1000000]];
 const TIER_TIME = { Bronze: "Day one", Silver: "About a week", Gold: "About a month", Platinum: "Several months", Ultra: "A year or more" };
 const tierName = t => t[0] + (t[1] ? " " + t[1] : "");
+const BONKEY = "thatgood-bonus";
+const bonusRec = () => { try { const b = JSON.parse(localStorage.getItem(BONKEY) || "null"); return b && AU && b.u === AU.uid ? b : null; } catch { return null; } };
 const xpOf = () => { const day = new Map(), bump = (d, k) => { let o = day.get(d); if (!o) day.set(d, o = { rate: 0, rev: 0, later: 0, log: 0, fol: 0 }); return ++o[k]; }, p = { rate: 0, review: 0, later: 0, listened: 0, follow: 0, days: 0 }, c = { rate: 0, review: 0, later: 0, listened: 0, follow: 0, days: 0 };
   for (const v of Object.values(S.albums ?? {})) {
     if (v.stars && v.on != null) { c.rate++; const n = bump(v.on, "rate"); p.rate += n <= 5 ? XPV.rate : XPV.rateMax; }
@@ -3116,8 +3134,8 @@ const xpOf = () => { const day = new Map(), bump = (d, k) => { let o = day.get(d
   for (const d of act) if (d < td && d > last) last = d; p.away = away; p.awayXp = away * XPV.away;
   // missed days in a row right before today, while nothing's been done yet today: show the warning until you do something
   let run = 0; if (!act.has(td)) for (let d = td - 1; d >= t0 && !act.has(d); d--) run++; p.run = run;
-  const xp = Math.max(0, p.rate + p.review + p.later + p.listened + p.follow + p.days - p.awayXp); let i = 0; while (i < TIERS.length - 1 && xp >= TIERS[i + 1][2]) i++;
-  return { xp, p, c, i, t: TIERS[i], next: TIERS[i + 1] ?? null, now: day.get(td) ?? { rate: 0, rev: 0 } }; };
+  const earned = Math.max(0, p.rate + p.review + p.later + p.listened + p.follow + p.days - p.awayXp), bonus = bonusRec()?.n ?? 0, xp = earned + bonus; let i = 0; while (i < TIERS.length - 1 && xp >= TIERS[i + 1][2]) i++;
+  return { xp, earned, bonus, p, c, i, t: TIERS[i], next: TIERS[i + 1] ?? null, now: day.get(td) ?? { rate: 0, rev: 0 } }; };
 const fmtXp = n => Math.round(n).toLocaleString("en-US");
 const markOpen = () => { const d = today(); S.open ??= []; if (S.xpFrom == null) S.xpFrom = d; if (!S.open.includes(d)) { S.open.push(d); if (S.open.length > 900) S.open.splice(0, S.open.length - 900); keep(); } };
 const ROMAN = { I: 1, II: 2, III: 3 };
@@ -3170,7 +3188,7 @@ const xpHelpHtml = () => { const r = xpOf(), pl = (n, one, many = one + "s") => 
   <p class="xpme">${rankBadge(r.t)}<span><b>${tierName(r.t)}</b> · ${fmtXp(r.xp)} XP${r.next ? `<br><small>${fmtXp(r.next[2] - r.xp)} XP to ${tierName(r.next)}</small>` : ""}</span></p>
   ${r.next ? (() => { const need = r.next[2] - r.xp, n = v => Math.max(1, Math.ceil(need / v)); return `<h3>To reach ${tierName(r.next)}</h3><p class="xpneed"><b>${fmtXp(need)} XP</b> to go. That's about:</p><ul class="xpgo"><li><b>${fmtXp(n(XPV.rate))}</b><span>album${n(XPV.rate) === 1 ? "" : "s"} rated</span></li><li class="xpor" aria-hidden="true">or</li><li><b>${fmtXp(n(XPV.review))}</b><span>review${n(XPV.review) === 1 ? "" : "s"} written</span></li></ul>`; })() : ""}
   <h3>Today</h3><ul class="xptoday"><li class="${(r.now.rate ?? 0) >= 5 ? "max" : ""}"><span>Full-XP ratings</span><b>${Math.min(5, r.now.rate ?? 0)} / 5</b></li><li class="${(r.now.rev ?? 0) >= 3 ? "max" : ""}"><span>Full-XP reviews</span><b>${Math.min(3, r.now.rev ?? 0)} / 3</b></li></ul>${(r.now.rate ?? 0) >= 5 || (r.now.rev ?? 0) >= 3 ? `<p class="xpmaxn">Daily max reached. Anything past it earns ⅓ XP (${XPV.rateMax} a rating, ${XPV.reviewMax} a review) until midnight.</p>` : ""}
-  <h3>Earn</h3><ul class="xpl">${row("Rate an album", "+" + XPV.rate, pl(r.c.rate, "album rated", "albums rated"), r.p.rate)}${row("Write a review", "+" + XPV.review, pl(r.c.review, "review"), r.p.review)}${row("Add to listen list", "+50", pl(r.c.later, "album added", "albums added"), r.p.later)}${row("Mark as listened", "+50", pl(r.c.listened, "album logged", "albums logged"), r.p.listened)}${row("Follow an artist", "+100", pl(r.c.follow, "artist followed", "artists followed"), r.p.follow)}${row("Active day bonus", "+250", pl(r.c.days, "active day"), r.p.days)}</ul>
+  <h3>Earn</h3><ul class="xpl">${row("Rate an album", "+" + XPV.rate, pl(r.c.rate, "album rated", "albums rated"), r.p.rate)}${row("Write a review", "+" + XPV.review, pl(r.c.review, "review"), r.p.review)}${row("Add to listen list", "+50", pl(r.c.later, "album added", "albums added"), r.p.later)}${row("Mark as listened", "+50", pl(r.c.listened, "album logged", "albums logged"), r.p.listened)}${row("Follow an artist", "+100", pl(r.c.follow, "artist followed", "artists followed"), r.p.follow)}${row("Active day bonus", "+250", pl(r.c.days, "active day"), r.p.days)}${r.bonus ? `<li><span>Bonus from Rekko</span><b>+${fmtXp(r.bonus)}</b><small>Added to your account</small></li>` : ""}</ul>
   <h3>Lose</h3><ul class="xpl"><li class="neg"><span>Each day with no activity</span><b>−250</b><small>${r.p.away ? `${pl(r.p.away, "day")} missed · −${fmtXp(r.p.awayXp)} XP` : "No days missed"}</small></li></ul>
   <h3>Good to know</h3><ul class="xpn"><li>Full XP for your first 5 ratings and 3 reviews a day, then ⅓ XP each (${XPV.rateMax} a rating, ${XPV.reviewMax} a review). Reviews need at least 20 characters.</li><li>Undoing an action takes back the XP it earned.</li></ul>
   <h3>Ranks</h3><ol class="xpr">${TIERS.map((t, i) => `<li class="t-${t[0].toLowerCase()} ${i === r.i ? "cur" : i < r.i ? "done" : ""}">${rankBadge(t)}<span>${tierName(t)}${t[1] === "I" || t[0] === "Ultra" ? `<small>${TIER_TIME[t[0]]}</small>` : ""}</span><b>${fmtXp(t[2])}</b></li>`).join("")}</ol></div>`; };
@@ -3225,7 +3243,7 @@ const profile = () => { if (pView) return libPage(); const rated = MYA(v => v.st
   return `<div class="me"><div class="avw"><div class="avr t-${rk}${RK.p.run ? " lost" : ""}"><div class="av" aria-hidden="true">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</div></div></div><div class="pname"><div class="pnrow"><h1 style="margin:0">${esc(P.name || "Your crate")}</h1></div>${P.username ? `<p class="puser">@${esc(P.username)}</p>` : ""}${P.bio && !editing ? `<p class="pbio">${esc(P.bio.replace(/\s+/g, " "))}</p>` : ""}</div>
   ${obsChip()}</div>
   ${editing ? "" : `<div class="pacts"><button class="gear" id="editp" aria-label="Edit profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="gear pbell" id="nbell" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>${notifLoad() ?? ""}<span class="pbadge" id="pbadge"${notifN() ? "" : " hidden"}>${notifN() > 99 ? "99+" : notifN()}</span></button><button class="gear pfr" id="pplopen" aria-label="Friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.5"/><path d="M2.5 21a6.5 6.5 0 0 1 13 0"/><path d="M17.5 15.2a6.5 6.5 0 0 1 4 5.8"/><path class="fp" d="M17.2 2h2.6v3.2H23v2.6h-3.2V11h-2.6V7.8H14V5.2h3.2z"/></svg></button><button class="tastebtn tbsm" id="tastebtn" aria-label="Your taste: all-time stats, and influence it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span><b>Your taste</b></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div><button class="pfc" id="pfcount" aria-label="Friends">${pfcHtml()}</button>`}
-  ${editing ? "" : rankLine(RK)}
+  ${editing ? "" : rankLine(RK)}${editing ? "" : gxBtn(AU?.uid)}
   ${editing || (AU && P.username) ? "" : AU ? `<button class="acnudge" id="acnudge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Pick a username so friends can find you</button>` : `<button class="acnudge" id="acnudge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.3 12.5 3.5 3.5 0 0 0 6.5 19z"/></svg>Sign in to save your crate</button>`}
   ${editing ? `<div class="edit"><div class="eg"><div class="photo"><label class="av" for="pfile" aria-label="Choose photo">${pic ? `<img src="${esc(pic)}" alt="">` : "♪"}</label><div class="phacts"><label class="phch" for="pfile">Choose photo</label>${pic ? `<button class="phdel" id="nophoto" aria-label="Remove photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>` : ""}</div><input id="pfile" type="file" accept="image/*" hidden></div>
   <div class="enm"><label class="fl" for="pname">Name</label><input id="pname" maxlength="40" value="${esc(P.name ?? "")}" placeholder="" autocomplete="off"></div></div>
@@ -3746,7 +3764,7 @@ const pubProfile = () => { const P = S.profile ?? {}, card = (k, a) => ({ k, t: 
   const top = (S.top ?? []).map(k => card(k, BYK.get(k)));
   const recent = Object.entries(S.albums ?? {}).filter(([, v]) => v.stars || (!DEMO && v.review && v.rp)).sort((x, y) => (y[1].rt ?? (y[1].on ?? 0) * 864e5) - (x[1].rt ?? (x[1].on ?? 0) * 864e5)).slice(0, DEMO ? 30 : 300)
     .map(([k, v], i) => { const c = card(k, BYK.get(k)); if (i >= 30) { delete c.art; delete c.y; } return { ...c, s: v.stars ?? null, r: DEMO ? v.review ?? null : v.rp ? v.review ?? null : null, ...(!DEMO && v.rp && v.review ? { rp: 1 } : {}), d: v.rt ?? (v.on ? v.on * 864e5 : v.reviewed ?? null) }; });
-  let rank = null, xp = 0; try { const R = xpOf(); rank = tierName(R.t); xp = Math.round(R.xp ?? 0); } catch {}
+  let rank = null, xp = 0; try { const R = xpOf(); rank = tierName(R.t); xp = Math.round(R.earned ?? 0); } catch {}
   return { ...(P.username ? { username: P.username } : {}), name: P.name || null, bio: P.bio || null, photo: P.local && P.local.length < 15e4 ? P.local : null, top, obs: S.obs ?? null, rank, xp, recent }; };
 const snap = () => { const x = {}; for (const k of SYNCX) { const v = localStorage.getItem(k); if (v != null) x[k] = v; } return { v: 1, S, x }; };
 const isEmpty = st => !Object.values(st?.albums ?? {}).some(v => v.stars || v.later || v.logged);
@@ -3886,9 +3904,23 @@ const userLoad = async name => { const U = PPL.users[name] = { loading: true }; 
     const p = (await sbf(`/rest/v1/profiles?username=eq.${encodeURIComponent(name)}&select=*`))?.[0]; if (!p) { PPL.users[name] = { missing: true }; return pplPaint(); }
     p.recent = (Array.isArray(p.recent) ? p.recent : []).slice(0, 30).map(x => ({ ...x, s: cmStar(x.s), r: DEMO || x.rp ? x.r : null }));
     const f = await sbf(`/rest/v1/follows?or=(follower.eq.${p.id},followee.eq.${p.id})&select=follower,followee`); if (!PPL.following) await pplLoad();
-    const fs = new Set(f.filter(x => x.followee === p.id).map(x => x.follower)), fg = new Set(f.filter(x => x.follower === p.id).map(x => x.followee)); PPL.users[name] = { p, fs, fg, followers: fs.size, following: fg.size }; }
+    const fs = new Set(f.filter(x => x.followee === p.id).map(x => x.follower)), fg = new Set(f.filter(x => x.follower === p.id).map(x => x.followee)); PPL.users[name] = { p, fs, fg, followers: fs.size, following: fg.size };
+    const ob = p.obs ? [p.obs.kind === "album" ? p.obs.k : p.obs.ak].filter(Boolean).map(k => ({ k })) : [];
+    ukFetch([...ob, ...(p.top ?? []), ...p.recent]).then(n => { if (n && ob.length && PPL.users[name]?.p === p) pplPaint(); }).catch(() => {}); }
   catch { PPL.users[name] = { err: true }; } pplPaint(); };
 const UREC = {};
+/* Build 303: albums a friend added from Apple Music aren't on this phone yet, so fetch them by their Apple id */
+const UKA = new Map(), ukGet = k => BYK.get(k) ?? UKA.get(k) ?? null;
+const ukFetch = async cards => { const need = [...new Map(cards.filter(c => /^am:/.test(c?.k ?? "") && !ukGet(c.k)).map(c => [c.k, c])).values()]; if (!need.length) return 0; let n = 0;
+  const put = (k, m) => { const a = register(m); UKA.set(k, a); n++; };
+  for (const c of need) if (c.k.startsWith("am:mb-") && c.t) put(c.k, [c.k.slice(3), 0, c.t, c.a ?? "", c.y ? String(c.y) : "", "", "", "", 0, 0]);
+  const ids = need.map(c => c.k.slice(3)).filter(x => /^\d+$/.test(x));
+  for (let i = 0; i < ids.length; i += 50) for (const r of await itunes(`lookup?id=${ids.slice(i, i + 50).join(",")}&country=US`)) if (r.collectionId && r.wrapperType === "collection") put("am:" + r.collectionId, metaOf(r));
+  return n; };
+const ukOpen = async (k, card) => { const show = a => { pushSheet(); openSheet(a, true); }, had = ukGet(k); if (had) return show(had);
+  if (!/^am:/.test(k)) return toast("That album isn't in the catalog yet"); const at = location.hash; toast("Opening…");
+  try { await ukFetch([{ k, ...card }]); } catch { return toast("Couldn't load that album. Check your connection."); }
+  const a = ukGet(k); if (location.hash !== at || !$("scrim").hidden) return; a ? show(a) : toast("Apple Music doesn't have that album anymore"); };
 const rkFromXp = xp => { xp = Math.max(0, +xp || 0); let i = 0; while (TIERS[i + 1] && xp >= TIERS[i + 1][2]) i++; return { xp, t: TIERS[i], next: TIERS[i + 1] ?? null, now: {}, p: { run: 0 } }; };
 const ufLists = name => { const U = PPL.users[name]; if (!U?.fs) return ""; return `<div class="pcols">${pplCol("ufo", "Followers", U.fs, "No followers yet")}${pplCol("ufg", "Following", U.fg, "Not following anyone yet")}</div>`; };
 const userFolHtml = name => { if (!AU) return peopleHtml(); const U = PPL.users[name]; if (!U) { queueMicrotask(() => userLoad(name)); return `<p class="muted" style="margin-top:20px">Loading…</p>`; }
@@ -3898,12 +3930,12 @@ const userFolHtml = name => { if (!AU) return peopleHtml(); const U = PPL.users[
 const userHtml = name => { if (!AU) return peopleHtml(); const U = PPL.users[name]; if (!U) { queueMicrotask(() => userLoad(name)); return `<p class="muted" style="margin-top:20px">Loading @${esc(name)}…</p>`; }
   if (U.loading) return `<p class="muted" style="margin-top:20px">Loading @${esc(name)}…</p>`;
   if (U.missing || U.err) return `<div class="empty" style="margin-top:22px">${U.err ? "Couldn't load this profile. Check your connection." : `No one is @${esc(name)} right now.`}</div>`;
-  const p = U.p, me = p.id === AU.uid, RK = rkFromXp(p.xp), rk = RK.t[0].toLowerCase(), o = p.obs ? obsInfo(p.obs) : null, ok = p.obs ? (p.obs.kind === "album" ? p.obs.k : p.obs.ak) : null;
+  const p = U.p, me = p.id === AU.uid, RK = rkFromXp((p.xp || 0) + (p.bonus_xp || 0)), rk = RK.t[0].toLowerCase(), o = p.obs ? obsInfo(p.obs) : null, ok = p.obs ? (p.obs.kind === "album" ? p.obs.k : p.obs.ak) : null;
   const cov = x => x.art ? `<img src="${esc(x.art)}" alt="" loading="lazy">` : `<span class="ucn">${esc((x.t || "?").slice(0, 18))}</span>`;
   const top = (p.top ?? []).slice(0, 5); if (FANXID !== p.id) { FANXID = p.id; fanI = 0; } FANX = top;
   return `<div class="me uv"><div class="avw"><div class="avr t-${rk}"><div class="av" aria-hidden="true">${p.photo ? `<img src="${esc(p.photo)}" alt="">` : "♪"}</div></div></div><div class="pname"><div class="pnrow"><h1 style="margin:0">${esc(p.name || p.username)}</h1></div><p class="puser">@${esc(p.username)}</p>${p.bio ? `<p class="pbio">${esc(p.bio.replace(/\s+/g, " "))}</p>` : ""}</div>
   ${o ? `<button class="obs ro"${ok ? ` data-uk="${esc(ok)}"` : ""} aria-label="Obsessed with ${esc(o.title)} by ${esc(o.sub)}"><span class="obsl">${OBF}Obsessed</span><span class="obsc">${o.img ? `<img src="${esc(o.img)}" alt="">` : `<i>♪</i>`}<em class="obstag">${o.kind === "album" ? "Album" : "Song"}</em></span><b class="obst">${esc(o.title)}</b></button>` : ""}</div>
-  <div class="uacts">${me ? `<p class="muted uself">This is how friends see your profile.</p>` : pplBtn(p.id).replace('class="pfol', 'class="pfol ufol')}</div>
+  <div class="uacts">${me ? `<p class="muted uself">This is how friends see your profile.</p>` : pplBtn(p.id).replace('class="pfol', 'class="pfol ufol')}${gxBtn(p.id)}</div>
   <button class="pfc ufc" data-ufl="${esc(p.username)}" aria-label="Followers and following"><span><b id="ufc">${U.followers}</b> follower${U.followers === 1 ? "" : "s"}</span><i aria-hidden="true">·</i><span><b>${U.following}</b> following</span></button>
   ${rankLine(RK).replace(/ data-xp/g, "").replace(/<button class="rkq"[^>]*>\?<\/button>/, "").replace('<button class="rkchip', '<span class="rkchip').replace(/<\/span><\/button><div class="rkmid">/, '</span></span><div class="rkmid">')}
   <div class="t5h2"><h2 class="t5h">Top 5</h2></div>
@@ -3924,6 +3956,41 @@ const dayStep = dir => { const n = Math.max(S.start, (look ?? today()) + dir); i
 const DEMO = /\/demo\//.test(location.pathname), FB_ADMIN = "e2acf25d-119e-4b3f-ab26-feb6762ecd9b";
 let fbKind = "idea";
 /* Build 258: feedback needs a signed-in account; switching type no longer redraws the box; swipe down to close */
+/* Build 303: the owner can give any account bonus XP. The database checks who's asking too, so hiding the button isn't the lock */
+const GX = { id: null, amt: 0, take: false, list: null, err: "", busy: false, done: "" };
+const gxBtn = id => id && AU?.uid === FB_ADMIN ? `<button class="gxb" data-gxopen="${esc(id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Give XP</button>` : "";
+const gxP = () => GX.list?.find(p => p.id === GX.id), gxTot = p => p.id === AU.uid ? Math.round(xpOf().earned) + (p.bonus_xp || 0) : (p.xp || 0) + (p.bonus_xp || 0);
+const gxHtml = () => { const p = gxP(), head = `<span class="xpgrab" aria-hidden="true"></span><div class="xphh"><b>Give XP</b><button class="xpx" data-xpx aria-label="Close">✕</button></div>`;
+  if (!GX.list || !p) return head + `<p class="muted gxm">${GX.err ? esc(GX.err) : GX.list ? "That account doesn't have a profile yet." : "Loading accounts…"}</p>`;
+  const now = gxTot(p), delta = GX.take ? -Math.min(GX.amt, p.bonus_xp || 0) : GX.amt, a = rkFromXp(now), b = rkFromXp(now + delta), who = p.id === AU.uid ? "yourself" : "@" + p.username;
+  return head + `<div class="gxl" role="group" aria-label="Account">${GX.list.map(x => `<button class="gxu" data-gxu="${esc(x.id)}" aria-pressed="${x.id === p.id}"><span class="gxa">${x.photo ? `<img src="${esc(x.photo)}" alt="">` : esc((x.name || x.username || "?")[0].toUpperCase())}</span><span>${x.id === AU.uid ? "You" : esc(x.username)}</span></button>`).join("")}</div>
+  <div class="gxs"><b>${fmtXp(now + delta)} XP</b><span>${tierName(b.t)}${b.t !== a.t ? ` · ${delta < 0 ? "down" : "up"} from ${tierName(a.t)}` : ""}</span><small>${p.bonus_xp ? `${fmtXp(p.bonus_xp)} bonus so far` : "No bonus so far"}</small></div>
+  <div class="gxt" role="group" aria-label="Give or take back"><button data-gxt="0" aria-pressed="${!GX.take}">Give</button><button data-gxt="1" aria-pressed="${GX.take}"${p.bonus_xp ? "" : " disabled"}>Take back</button></div>
+  <div class="gxn">${[100, 500, 1000, 5000].map(n => `<button data-gxn="${n}">${GX.take ? "−" : "+"}${fmtXp(n)}</button>`).join("")}</div>
+  <button class="gxgo" data-gxgo${GX.amt && delta && !GX.busy ? "" : " disabled"}>${GX.busy ? "Saving…" : !GX.amt ? "Tap an amount" : GX.take ? `Take back ${fmtXp(-delta)} XP` : `Give ${esc(who)} ${fmtXp(delta)} XP`}</button>
+  <div class="gxf"><span role="status">${esc(GX.err || GX.done)}</span>${GX.amt ? `<button data-gxc>Clear</button>` : ""}</div>`; };
+const gxPaint = () => { const h = document.querySelector("#xpdlg .gxw"); if (!h) return; const x = h.querySelector(".gxl")?.scrollLeft ?? 0; h.innerHTML = gxHtml(); const l = h.querySelector(".gxl"); if (l) l.scrollLeft = x; };
+const gxOpen = async id => { if (AU?.uid !== FB_ADMIN) return; Object.assign(GX, { id, amt: 0, take: false, err: "", done: "", busy: false }); xpHelp(`<div class="xph gxw">${gxHtml()}</div>`);
+  try { const l = await sbf("/rest/v1/profiles?username=not.is.null&select=id,username,name,photo,xp,bonus_xp&order=updated_at.desc.nullslast&limit=500"); GX.list = [...l.filter(p => p.id === AU.uid), ...l.filter(p => p.id !== AU.uid)]; GX.err = "";
+  } catch (e) { GX.list = null; GX.err = /bonus_xp/.test(e.message) ? "Bonus XP isn't set up in Supabase yet. Run the SQL once, then try again." : "Couldn't load accounts. Check your connection."; }
+  gxPaint(); document.querySelector('#xpdlg .gxu[aria-pressed="true"]')?.scrollIntoView({ block: "nearest", inline: "center" }); };
+const gxGo = async () => { const p = gxP(); if (!p || GX.busy || !GX.amt) return; const d = GX.take ? -Math.min(GX.amt, p.bonus_xp || 0) : GX.amt; GX.busy = true; GX.err = GX.done = ""; gxPaint();
+  try { const n = await sbf("/rest/v1/rpc/give_xp", { method: "POST", body: { target: p.id, amount: d } }); p.bonus_xp = +n || 0; GX.amt = 0; GX.take = false; const who = p.id === AU.uid ? "you" : "@" + p.username;
+    GX.done = d > 0 ? `${fmtXp(d)} XP given to ${who}` : `${fmtXp(-d)} XP taken back from ${who}`; tick?.();
+    for (const U of Object.values(PPL.users)) if (U.p?.id === p.id) U.p.bonus_xp = p.bonus_xp; if (p.id === AU.uid) bonusSet(p.bonus_xp, true);
+    if (tabOf() === "profile") { const y = scrollY; render(); scrollTo(0, y); }
+  } catch (e) { GX.err = navigator.onLine === false ? "You're offline. Nothing was given." : /NOT_ALLOWED/.test(e.message) ? "Only your account can do this." : "That didn't go through. Reopen this to check the total before trying again."; }
+  GX.busy = false; gxPaint(); };
+document.addEventListener("click", e => { const b = e.target.closest?.("[data-gxopen],[data-gxu],[data-gxt],[data-gxn],[data-gxgo],[data-gxc]"); if (!b || b.disabled) return; const d = b.dataset;
+  if (d.gxopen) return gxOpen(d.gxopen); if (GX.busy) return; if ("gxgo" in d) return gxGo(); GX.done = GX.err = "";
+  if (d.gxu) { GX.id = d.gxu; GX.amt = 0; GX.take = false; } else if (d.gxt) { GX.take = d.gxt === "1"; GX.amt = 0; } else if (d.gxn) GX.amt = Math.min(1e6, GX.amt + +d.gxn, GX.take ? gxP()?.bonus_xp || 0 : 1e6); else GX.amt = 0; tick?.(); gxPaint(); });
+/* everyone: pick up bonus XP that was added to this account */
+const bonusSet = (n, quiet) => { const was = bonusRec(); if (was?.n === n) return; try { localStorage.setItem(BONKEY, JSON.stringify({ u: AU.uid, n })); } catch {} if (!was && !n) return;
+  if (!quiet) { if (was && n > was.n) toast(`You got ${fmtXp(n - was.n)} bonus XP`); if (tabOf() === "profile" && !pView && !editing && $("scrim").hidden) { const y = scrollY; render(); scrollTo(0, y); } }
+  clearTimeout(acT); acT = setTimeout(acPush, 3000); };
+let bonAt = 0;
+const bonusLoad = async () => { if (!AU || ONB || Date.now() - bonAt < 60e3) return; bonAt = Date.now(); const u = AU.uid; try { const r = (await sbf(`/rest/v1/profiles?id=eq.${u}&select=bonus_xp`))?.[0]; if (r && AU?.uid === u) bonusSet(r.bonus_xp || 0); } catch {} };
+setTimeout(bonusLoad, 5000); document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(bonusLoad, 1500); });
 const FBK = [["idea", "Idea", "What's on your mind?"], ["bug", "Glitch", "What happened, and where in the app?"], ["other", "Opinion", "What do you think?"]];
 /* Build 267: Genre on My Albums opens a small picker of broad genres to sort through your albums */
 const genPick = () => { if (document.getElementById("gpop")) return; tick?.(); const L = libAlbums(), cnt = {}; for (const a of L) for (const k of broadOf(a)) cnt[k] = (cnt[k] || 0) + 1;
@@ -4388,7 +4455,7 @@ addEventListener("hashchange", () => { if (tabOf() === "activity" && actDayView(
 document.addEventListener("click", e => { const w = e.target.closest("#cwheel"); if (w) { e.stopPropagation(); lookOpen(w); } }, true);
 // ---------- Current obsession: one album or song pinned beside your name ----------
 const OBF = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`;
-const obsInfo = (o = S.obs) => { if (!o) return null; if (o.kind === "album") { const a = albumByK(o.k); return a ? { kind: "album", title: a.title, sub: a.artist, img: a.art ? src(a) : "", a } : null; }
+const obsInfo = (o = S.obs) => { if (!o) return null; if (o.kind === "album") { const a = albumByK(o.k) ?? UKA.get(o.k); return a ? { kind: "album", title: a.title, sub: a.artist, img: a.art ? src(a) : "", a } : null; }
   const a = albumByK(o.ak); return { kind: "song", title: o.t, sub: o.ar, img: o.art ? o.art.replace(/100x100/, "200x200") : a?.art ? src(a) : "", a }; };
 const obsChip = () => { const o = obsInfo();
   return o ? `<button class="obs" id="obs" aria-label="Current obsession: ${o.kind}, ${esc(o.title)} by ${esc(o.sub)}"><span class="obsl">${OBF}Obsessed</span><span class="obsc">${o.img ? `<img src="${esc(o.img)}" alt="">` : `<i>♪</i>`}<em class="obstag">${o.kind === "album" ? "Album" : "Song"}</em></span><b class="obst">${esc(o.title)}</b></button>`
@@ -4644,7 +4711,7 @@ $("view").addEventListener("click", e => {
   if (el.dataset.user) return openView("u/" + encodeURIComponent(el.dataset.user));
   if (el.dataset.ufl) return openView("uf/" + encodeURIComponent(el.dataset.ufl));
   if (el.dataset.fol) return pplFollow(el.dataset.fol, el);
-  if (el.dataset.uk) { const a = BYK.get(el.dataset.uk); if (a) { pushSheet(); openSheet(a, true); } else toast("That album isn't in the catalog yet"); return; }
+  if (el.dataset.uk) { const k = el.dataset.uk, U = Object.values(PPL.users).find(u => u.p && [...(u.p.top ?? []), ...(u.p.recent ?? [])].some(c => c.k === k)), c = U && [...(U.p.top ?? []), ...(U.p.recent ?? [])].find(c => c.k === k); ukOpen(k, c); return; }
   if (el.id === "acnudge") { editing = true; render(); setTimeout(() => $("acbox")?.scrollIntoView({ block: "center", behavior: "smooth" }), 60); return; }
   if (el.id === "mylib" || el.id === "myart" || el.id === "myunr" || el.id === "mylisten" || el.id === "mysongs") return openView({ mylib: "albums", myart: "artists", myunr: "unrated", mylisten: "listen", mysongs: "songs" }[el.id]);
   if (el.id === "pback") return leaveView();
@@ -4834,10 +4901,10 @@ $("view").addEventListener("pointermove", e => { const d = fanD; if (!d || e.poi
 /* Build 300: with 1-3 albums the wheel takes a longer drag per album and flings less, so it's calmer */
 const fanPx = () => fanLin($("t5fan")?.querySelectorAll(".fcard").length || 5) ? 190 : 100;
 const fanEnd = e => { const d = fanD; if (!d || e.pointerId !== d.id) return; fanD = null; if (!d.on) { if (fanSpin === 0 && Math.abs(fanPos - Math.round(fanPos)) > .01) fanGo(Math.round(fanPos)); return; }
+  setTimeout(() => { fanMoved = false; }, 60); // every drag ends here, small wheels too
   const dx = e.clientX - d.x0, px = fanPx(), lin = px > 100, p = d.p0 - dx / px, stale = performance.now() - d.lt > 90, v = stale ? 0 : -d.v / px * (lin ? .6 : 1);
   if (lin) { const bi = Math.round(p), si = Math.round(d.p0); return fanGo(bi === si && Math.abs(v) > .0015 ? bi + Math.sign(v) : Math.max(si - 1, Math.min(si + 1, bi))); }
-  if (Math.abs(v) > .006) fanFling(p, Math.max(-.045, Math.min(.045, v))); else if (Math.abs(v) > .0008) fanSettle(p, v); else fanGo(Math.round(p));
-  setTimeout(() => { fanMoved = false; }, 60); };
+  if (Math.abs(v) > .006) fanFling(p, Math.max(-.045, Math.min(.045, v))); else if (Math.abs(v) > .0008) fanSettle(p, v); else fanGo(Math.round(p)); };
 $("view").addEventListener("click", e => { if (e.target.id === "t5pop") { t5Edit = false; t5Shown = false; const y = scrollY; render(); scrollTo(0, y); } });
 let popD = null; const closeT5 = () => { t5Edit = false; t5Shown = false; const y = scrollY; render(); scrollTo(0, y); };
 $("view").addEventListener("pointerdown", e => { const c = e.target.closest(".t5card"); if (!c || e.target.closest(".tile, button") || e.button > 0) return; popD = { c, x0: e.clientX, y0: e.clientY, id: e.pointerId, t0: performance.now() }; try { c.setPointerCapture(e.pointerId); } catch {} });
