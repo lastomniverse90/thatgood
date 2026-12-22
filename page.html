@@ -393,8 +393,6 @@ html.locked,html.locked body{overscroll-behavior:none}
 .ring{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 999px #000000b3;outline:2px solid #ffffffb3;outline-offset:-1px;pointer-events:none}
 .zoomrow{display:flex;align-items:center;gap:12px;max-width:320px;margin:16px auto 0;color:var(--soft);font-size:22px}
 .zoomrow input{flex:1;accent-color:var(--acc);min-height:44px}
-.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--glass);color:var(--ink);backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);border:1px solid var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-hi),0 10px 30px -8px #0000008c;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;z-index:20;transition:opacity .2s;width:max-content;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25;text-align:center;box-sizing:border-box}
-.toast[hidden]{display:block;opacity:0;pointer-events:none}
 .confirm{display:flex;gap:10px;margin-top:12px}
 /* top 5 */
 .swap{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;animation:up .35s var(--ease)}
@@ -1392,7 +1390,7 @@ html.psmode .tabs{opacity:0;visibility:hidden}
 .fpill.on{background:var(--tint);color:var(--ink)}.fpill:active,.fbtn:active{transform:scale(.94)}
 .arank{width:34px;flex:none;text-align:center;font-weight:800;font-size:12.5px;letter-spacing:-.02em;color:var(--dim);font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){#splash{animation:spFade .35s ease .45s forwards}.spl,.spt,.spcone,.spr{animation:none}.spr{display:none}.spled{animation:none;opacity:1}.speq{display:none}@keyframes spFade{to{opacity:0}}}
-@media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.toast,.lens,.tab,.tile,.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){.sheet,#view.enter>*{animation:none}.lens,.tab,.tile,.btn{transition:none}}
 
 /* Artists strip on New: compact by default */
 .adock{overflow:hidden;margin:16px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 0 10px}
@@ -1838,10 +1836,9 @@ html.onbon{scrollbar-width:none}
 html.onbon::-webkit-scrollbar,html.onbon body::-webkit-scrollbar{display:none}
 html.onbon .tabs{display:none!important}
 /* Build 291: while setup is up, nothing of the app behind it is drawn, so iPhone's keyboard shifts can never reveal it */
-html.onbon body>*:not(#onb):not(#splash):not(#cropper):not(#toast):not(.toast):not(script){visibility:hidden!important}
+html.onbon body>*:not(#onb):not(#splash):not(#cropper):not(script){visibility:hidden!important}
 html.onbon,html.onbon body{background:var(--bg)!important}
 html.onbon #cropper{z-index:9500}
-html.onbon .toast{z-index:9600}
 #onb{position:fixed;inset:0;z-index:9000;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);transition:opacity .4s,transform .4s cubic-bezier(.32,.72,0,1)}
 #onb.out{opacity:0;transform:scale(1.03);pointer-events:none}
 .wztop{display:flex;gap:6px;padding:12px 22px 4px;flex:none}
@@ -2367,10 +2364,9 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="vp" id="vp"><img id="cimg" alt="Your photo" draggable="false"><div class="ring"></div></div>
 <label class="zoomrow"><span aria-hidden="true">−</span><input type="range" id="zoom" min="1" max="5" step="0.01" value="1" aria-label="Zoom"><span aria-hidden="true">+</span></label>
 <div class="acts"><button class="btn" id="ccancel">Cancel</button><button class="btn pri" id="csave">Save photo</button></div></div></div>
-<div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 346;
+const BUILD = 347;
 const RAW = __DATA__;
 /* Build 332, main only while it is being tried out (LAB): stars read against your own average, and the quick question */
 const LAB = !/\/demo\//.test(location.pathname);
@@ -2450,7 +2446,7 @@ let DB = null, BASE = null;
 const docId = a => a.x ? "x" + a.cid : "a" + a.i;
 const saveAlbum = a => { keep(); if (!DB) return; const v = S.albums[a.k];
   const p = v && (v.stars || v.later || v.logged || v.review || v.saved) ? DB.doc(BASE + "/" + docId(a)).set({ k: a.k, ...v }) : DB.doc(BASE + "/" + docId(a)).delete();
-  p.catch(() => toast("Saved on this device only")); };
+  p.catch(() => {}); };
 let metaTimer = 0;
 const saveMeta = () => { keep(); if (!DB) return; clearTimeout(metaTimer); metaTimer = setTimeout(() => DB.doc(BASE + "/meta").set({ start: S.start, days: S.days, seen: S.seen, top: S.top, follow: S.follow ?? {}, ext: S.ext ?? {}, relSeen: (S.relSeen ?? []).slice(-1500), profile: { name: S.profile.name ?? "", bio: S.profile.bio ?? "", photo: S.profile.photo ?? null } }).catch(() => {}), 600); };
 (async () => {
@@ -2865,7 +2861,7 @@ const tuneGo = (to, dir) => { const el = $("tunex"), b0 = el.querySelector(".tbo
   const swap = () => { el.innerHTML = tuneHtml(); const b1 = el.querySelector(".tbody"); if (!still.matches) b1.animate([{ opacity: 0, transform: `translateX(${dir * 28}px)` }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.22,.9,.28,1)" }); };
   if (still.matches || !b0?.animate) return swap(); b0.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-dir * 22}px)` }], { duration: 160, easing: "ease-in", fill: "forwards" }).finished.then(swap, swap); };
 const tuneClick = e => { const el = e.target.closest("button"); if (!el) return; const ft = $("tunex").querySelector(".tfoot .btn.pri");
-  if (el.dataset.ta) { const k = el.dataset.ta, on = TN.albums.has(k); if (!on && TN.albums.size >= 5) return toast("Up to 5 albums"); on ? TN.albums.delete(k) : TN.albums.add(k); el.setAttribute("aria-pressed", String(!on)); tick(); if (ft) ft.textContent = tuneNext(); return; }
+  if (el.dataset.ta) { const k = el.dataset.ta, on = TN.albums.has(k); if (!on && TN.albums.size >= 5) return nudge(el); on ? TN.albums.delete(k) : TN.albums.add(k); el.setAttribute("aria-pressed", String(!on)); tick(); if (ft) ft.textContent = tuneNext(); return; }
   if (el.dataset.tl) { const id = el.dataset.tl, on = TN.list === id; TN.list = on ? null : id; for (const b of $("tunex").querySelectorAll(".tl")) b.setAttribute("aria-pressed", String(b.dataset.tl === TN.list)); tick(); if (ft) ft.textContent = tuneNext(); return; }
   if (el.dataset.tf) { const f = el.dataset.tf, set = TN.step === 2 ? TN.more : TN.less, other = TN.step === 2 ? TN.less : TN.more, on = set.has(f); on ? set.delete(f) : (set.add(f), other.delete(f)); tick(); if (ft) ft.textContent = set.size ? `Next · ${set.size} picked` : "Skip";
     const box = $("tunex").querySelectorAll(`[data-tf="${CSS.escape(f)}"]`); box.forEach(b => b.setAttribute("aria-pressed", String(!on)));
@@ -2885,7 +2881,7 @@ const tuneClick = e => { const el = e.target.closest("button"); if (!el) return;
   if (act === "clear") { TN.albums.clear(); TN.more.clear(); TN.less.clear(); TN.list = null; if (S.tune?.d === today() + 1) { delete S.tune; RANKS.clear(); saveMeta(); } TN.had = false;
     const tb = $("tunebtn"); if (tb) { tb.classList.remove("on"); tb.setAttribute("aria-label", "Tune tomorrow's picks"); const tl = tb.querySelector("b"); if (tl) tl.textContent = "Tune tomorrow"; const ic = tb.querySelector(".tpl svg"); if (ic) ic.innerHTML = '<path d="M12 5v14M5 12h14"/>'; }
     return tuneGo(1, -1); }
-  if (act === "save") { const n = tuneN(); if (!n && S.tune?.d === today() + 1) { delete S.tune; RANKS.clear(); saveMeta(); } if (n) { S.tune = { d: today() + 1, albums: [...TN.albums], more: [...TN.more], less: [...TN.less], ...(TN.list ? { list: TN.list } : {}), at: Date.now() }; RANKS.clear(); saveMeta(); toast(`${sayDay(today() + 1, { weekday: "long" })}'s picks are tuned`); } tuneClose(); if (tabOf() === "home") { const y = scrollY; render(); quietView(); scrollTo(0, y); if (n && !still.matches) { const tb = document.getElementById("tunebtn"); if (tb?.classList.contains("on")) { tb.classList.add("thunk"); navigator.vibrate?.(12); setTimeout(() => tb.classList.remove("thunk"), 600); } } } } };
+  if (act === "save") { const n = tuneN(); if (!n && S.tune?.d === today() + 1) { delete S.tune; RANKS.clear(); saveMeta(); } if (n) { S.tune = { d: today() + 1, albums: [...TN.albums], more: [...TN.more], less: [...TN.less], ...(TN.list ? { list: TN.list } : {}), at: Date.now() }; RANKS.clear(); saveMeta(); } tuneClose(); if (tabOf() === "home") { const y = scrollY; render(); quietView(); scrollTo(0, y); if (n && !still.matches) { const tb = document.getElementById("tunebtn"); if (tb?.classList.contains("on")) { tb.classList.add("thunk"); navigator.vibrate?.(12); setTimeout(() => tb.classList.remove("thunk"), 600); } } } } };
 addEventListener("keydown", e => { if (e.key === "Escape" && TN && !$("tunex")?.hidden) tuneClose(); });
 
 // ---------- Your taste: all-time stats, with a gentle way to influence it ----------
@@ -2936,7 +2932,7 @@ const tasteClick = e => { const el = e.target.closest("button"); if (!el) return
   if (el.dataset.txact === "edit") { TX.edit = !TX.edit; tastePaint(); const b = $("tastex").querySelectorAll(".txc"); if (TX.edit && !still.matches) b.forEach((c, i) => c.animate([{ opacity: 0, transform: "translateX(10px)" }, { opacity: 1, transform: "none" }], { duration: 320, delay: Math.min(i, 10) * 25, easing: "cubic-bezier(.22,.9,.28,1)", fill: "backwards" })); return; }
   if (el.dataset.txact === "rst") { if (!el.classList.contains("arm")) { el.classList.add("arm"); el.textContent = "Are you absolutely sure?"; tick?.(); clearTimeout(el._t); el._t = setTimeout(() => { el.classList.remove("arm"); el.textContent = "Reset taste profile"; }, 5000); return; } clearTimeout(el._t); tasteClose(); return setTimeout(tasteReset, 260); }
   if (el.dataset.txact === "reset" && !el.classList.contains("arm")) { el.classList.add("arm"); el.parentElement.classList.add("arm"); tick?.(); clearTimeout(el._t); el._t = setTimeout(() => { el.classList.remove("arm"); el.parentElement?.classList.remove("arm"); }, 4000); return; }
-  if (el.dataset.txact === "reset") { clearTimeout(el._t); delete S.tadj; toast("Back to your natural taste"); return tasteSave(); }
+  if (el.dataset.txact === "reset") { clearTimeout(el._t); delete S.tadj; return tasteSave(); }
   if (el.dataset.tx) { const k = el.dataset.tx, d = el.dataset.d, row = el.closest(".txr"); S.tadj ??= {};
     if (d === "x") { S.tadj[k] = "x"; tSaveQuiet(); tick(); const done = () => { row.remove(); $("txgone").innerHTML = tGoneHtml(); };
       if (still.matches || !row.animate) return done(); row.animate([{ height: row.offsetHeight + "px", opacity: 1 }, { height: "0px", opacity: 0, paddingTop: "0px", paddingBottom: "0px" }], { duration: 340, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" }).finished.then(done, done); return; }
@@ -3503,7 +3499,7 @@ const backupText = async () => { const P = S.profile; let photo = P.local ?? nul
   const { photo: _, local: __, ...prof } = P;
   return JSON.stringify({ app: "REKKO", v: 1, saved: new Date().toISOString(), data: { ...S, profile: prof }, photo }); };
 const readBackup = text => { try { const j = JSON.parse(text); if (!["THATGOOD", "REKKO"].includes(j?.app) || !j.data || typeof j.data.albums !== "object") throw 0; bkPending = j; bkPaste = false; render(); $("view").querySelector(".bk")?.scrollIntoView({ block: "center", behavior: "smooth" }); }
-  catch { toast("That is not a Rekko backup"); } };
+  catch { } };
 // Cloud backup: a copy of everything goes to your own private GitHub repo, at most once an hour and only when
 // something changed. The key lives only on this phone (never in a backup file, never in the app's code).
 const CK = "thatgood-cloud";
@@ -3532,7 +3528,7 @@ const profileMd = () => { const P = S.profile, rows = Object.entries(S.albums), 
     "## Top 5", "", ...(S.top.length ? S.top.map((k, i) => `${i + 1}. ${nm(k)}`) : ["_None pinned_"]), "",
     "## Recently rated", "", ...(recent.length ? recent.map(([k, v]) => `- ${st(v.stars)} ${nm(k)}${v.review ? ` · “${String(v.review).slice(0, 80).replace(/\s+/g, " ")}${String(v.review).length > 80 ? "…" : ""}”` : ""}`) : ["_Nothing yet_"]), ""].join("\n"); };
 const hasData = () => Object.keys(S.albums ?? {}).length > 0 || (S.top ?? []).length > 0;
-const cloudBackup = async (manual = false) => { if (!cloud.repo || !cloud.token || cloudBusy) return; if (!hasData()) { if (manual) toast("Nothing to back up yet"); return; } cloudBusy = true;
+const cloudBackup = async (manual = false) => { if (!cloud.repo || !cloud.token || cloudBusy) return; if (!hasData()) { return; } cloudBusy = true;
   try { profFolder(); const text = await backupText(), h = hashOf(text.replace(/"saved":"[^"]*",?/, ""));
     if (!manual && h === cloud.hash) { cloud.checked = Date.now(); saveCloud(); return; }
     const d = new Date(), day = d.toLocaleDateString("en-CA"), half = d.getHours() < 12 ? "am" : "pm", n = Object.values(S.albums).filter(v => v.stars).length;
@@ -3541,20 +3537,20 @@ const cloudBackup = async (manual = false) => { if (!cloud.repo || !cloud.token 
     await ghPut(`${dir}/history/${day.slice(0, 4)}/${day}-${half}.json`, body, m2); await ghPut(`${dir}/latest.json`, body, m2); await ghPut(`${dir}/profile.md`, profileMd(), m2);
     const ph = JSON.parse(body).photo, phh = ph ? hashOf(ph) : null;
     if (ph && phh !== cloud.photo && /^data:image\/\w+;base64,/.test(ph)) { await ghPut(`${dir}/photo.jpg`, "", `${who}: profile picture`, ph.split(",")[1]); cloud.photo = phh; }
-    Object.assign(cloud, { last: Date.now(), checked: Date.now(), hash: h, err: null }); saveCloud(); if (manual) toast("Backed up to GitHub");
-  } catch (e) { cloud.err = cloudWhy(e); saveCloud(); if (manual) toast("Cloud backup failed"); }
+    Object.assign(cloud, { last: Date.now(), checked: Date.now(), hash: h, err: null }); saveCloud(); 
+  } catch (e) { cloud.err = cloudWhy(e); saveCloud(); }
   finally { cloudBusy = false; if (tabOf() === "profile" && !viewOf()) { const y = scrollY; render(); scrollTo(0, y); } } };
 /* Build 249: accounts + the nightly Supabase copy replace the phone's GitHub backup; its key is removed from this phone */
 try { localStorage.removeItem("thatgood-cloud"); } catch {}
 const cloudTick = () => {}, cloudTickOld = () => { if (cloud.repo && cloud.token && Date.now() - Math.max(cloud.last ?? 0, cloud.checked ?? 0) >= CLOUD_EVERY) cloudBackup(); };
 const cloudConnect = async (repo, token) => { repo = repo.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\.git$|\/$/g, ""); token = token.trim();
-  if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !token) return toast("Enter the repo as name/repo and paste the key");
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !token) return; 
   cloud.repo = repo; cloudBusy = true; render();
   try { const r = await fetch(`https://api.github.com/repos/${repo}`, { cache: "no-store", headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } });
     if (!r.ok) throw new Error(r.status === 401 ? "key" : "repo"); const j = await r.json();
-    if (!j.private) { cloudBusy = false; render(); return toast("That repo is public. Use a private one so only you can see your backups"); }
-    cloud = { repo, token }; cloudForm = false; saveCloud(); cloudBusy = false; if (hasData()) await cloudBackup(true); else { toast("Connected. Looking for your backup…"); await cloudRestore(); }
-  } catch (e) { cloudBusy = false; toast(cloudWhy(e)); render(); } };
+    if (!j.private) { cloudBusy = false; render(); return; }
+    cloud = { repo, token }; cloudForm = false; saveCloud(); cloudBusy = false; if (hasData()) await cloudBackup(true); else { await cloudRestore(); }
+  } catch (e) { cloudBusy = false; render(); } };
 let cloudPick = null; // profiles to choose from when this phone has no profile folder yet
 const cloudInfo = async f => { try { const r = await gh(`/contents/profiles/${f}/latest.json`, { raw: true }); if (!r.ok) return null; const t = await r.text(), j = JSON.parse(t), al = Object.values(j?.data?.albums ?? {});
   return { f, t, n: al.length, rated: al.filter(v => v.stars).length, saved: j.saved, name: j.data?.profile?.name || f }; } catch { return null; } };
@@ -3568,7 +3564,7 @@ const cloudRestore = async folder => { if (cloudBusy) return; cloudBusy = true; 
         pick = all[0] ?? null; } }
     if (!pick?.n) { const r = await gh("/contents/backups/latest.json", { raw: true }); if (!r.ok) throw new Error(r.status === 404 ? "none" : r.status === 401 || r.status === 403 ? "key" : "net"); cloudBusy = false; return readBackup(await r.text()); }
     cloudBusy = false; readBackup(pick.t); }
-  catch (e) { cloudBusy = false; toast(e.message === "none" ? "No cloud backup with your albums yet" : cloudWhy(e)); render(); } };
+  catch (e) { cloudBusy = false; render(); } };
 const cloudCard = () => { const when = t => new Date(t).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
   if (cloud.repo && cloud.token) return `<div class="bk cloud"><p class="bkt"><b>Cloud backup is on</b> · saves to <b>${esc(cloud.repo)}</b> every hour when something changed.</p>
     <p class="cstat${cloud.err ? " bad" : ""}">${cloudBusy ? "Backing up…" : cloud.err ? esc(cloud.err) : cloud.last ? `Last cloud backup ${esc(when(cloud.last))}` : "No cloud backup yet"}</p>
@@ -3586,7 +3582,7 @@ const restoreBackup = async () => { const j = bkPending; bkPending = null; if (!
   for (const v of Object.values(S.albums ?? {})) if (v.stars && v.later) { v.laterXp = v.later; delete v.later; }
   if (j.photo) { try { const assets = await window.claude?.use?.("assets"); if (assets) { const up = await assets.upload(await (await fetch(j.photo)).blob()); S.profile.photo = up.id; } else S.profile.local = j.photo; } catch { S.profile.local = j.photo; } }
   keep(); saveMeta(); for (const k of new Set([...old, ...Object.keys(S.albums)])) { const a = BYK.get(k); if (a) saveAlbum(a); }
-  RANKS.clear(); toast("Backup restored"); render(); };
+  RANKS.clear(); render(); };
 // ---------- XP and ranks ----------
 // Worked out from what's in your crate, so it survives backups and restores, and taking something back takes its XP back too.
 // Daily limits keep it about steady digging over time, not one big binge.
@@ -4218,7 +4214,7 @@ const followByName = async (name, a, btn) => { if (followBusy.has(name)) return;
   if (cur) { toggleFollow(cur, S.follow[cur].name, ""); return paintFollow(name); }
   followBusy.add(name); document.querySelectorAll(`[data-fname="${CSS.escape(name)}"]`).forEach(b => { if (b.classList.contains("mplus")) b.classList.add("busy"); else b.textContent = "…"; b.disabled = true; });
   try { const id = await artistIdFor(name, a); if (!id) throw 0; artKeep.add(norm(name)); toggleFollow(id, name, a?.art && !a.x ? "" : a?.art ?? ""); }
-  catch { toast("Couldn't find " + name + " on Apple Music"); }
+  catch { setTimeout(() => nudge(btn?.isConnected ? btn : document.querySelector(`[data-fname="${CSS.escape(name)}"]`)), 60); }
   finally { followBusy.delete(name); paintFollow(name); } };
 const paintFollow = name => { const on = followedName(name); document.querySelectorAll(`[data-fname="${CSS.escape(name)}"]`).forEach(b => { b.disabled = false; b.classList.remove("busy"); b.classList.toggle("on", on); if (b.classList.contains("mplus")) { b.textContent = ""; b.setAttribute("aria-label", (on ? "Following " : "Follow ") + name); } else b.textContent = on ? "Following" : "Follow"; }); };
 const newTab = () => { if (newView()) return artViewPage(newView()); const fl = follows();
@@ -4429,7 +4425,7 @@ const pplFollow = async (id, b) => { if (!AU || !id) return; if (!PPL.ok) await 
   on ? PPL.following.delete(id) : PPL.following.add(id); document.querySelectorAll(`[data-fol="${CSS.escape(id)}"]`).forEach(x => { x.classList.toggle("on", !on); x.textContent = on ? "Follow" : "Following"; x.setAttribute("aria-pressed", String(!on)); });
   if (!on) ripple?.(b, "var(--acc)"); const u = Object.values(PPL.users).find(x => x?.p?.id === id); if (u) u.followers += on ? -1 : 1;
   try { on ? await sbf(`/rest/v1/follows?follower=eq.${AU.uid}&followee=eq.${id}`, { method: "DELETE" }) : await sbf("/rest/v1/follows", { method: "POST", prefer: "return=minimal", body: { follower: AU.uid, followee: id } }); }
-  catch { on ? PPL.following.add(id) : PPL.following.delete(id); if (u) u.followers += on ? 1 : -1; toast("Couldn't update. Check your connection."); }
+  catch { on ? PPL.following.add(id) : PPL.following.delete(id); if (u) u.followers += on ? 1 : -1; document.querySelectorAll(`[data-fol="${CSS.escape(id)}"]`).forEach(x => { x.classList.toggle("on", on); x.textContent = on ? "Following" : "Follow"; x.setAttribute("aria-pressed", String(on)); }); nudge(b); }
   const l = $("ppllists"); if (l && pView === "people") l.innerHTML = pplLists(); const c = $("ufc"); if (c && u) c.textContent = u.followers; pplSave(); };
 const userLoad = async name => { const U = PPL.users[name] = { loading: true }; try {
     const p = (await sbf(`/rest/v1/profiles?username=eq.${encodeURIComponent(name)}&select=*`))?.[0]; if (!p) { PPL.users[name] = { missing: true }; return pplPaint(); }
@@ -4449,9 +4445,9 @@ const ukFetch = async cards => { const need = [...new Map(cards.filter(c => /^am
   for (let i = 0; i < ids.length; i += 50) for (const r of await itunes(`lookup?id=${ids.slice(i, i + 50).join(",")}&country=US`)) if (r.collectionId && r.wrapperType === "collection") put("am:" + r.collectionId, metaOf(r));
   return n; };
 const ukOpen = async (k, card) => { const show = a => { pushSheet(); openSheet(a, true); }, had = ukGet(k); if (had) return show(had);
-  if (!/^am:/.test(k)) return toast("That album isn't in the catalog yet"); const at = location.hash; toast("Opening…");
-  try { await ukFetch([{ k, ...card }]); } catch { return toast("Couldn't load that album. Check your connection."); }
-  const a = ukGet(k); if (location.hash !== at || !$("scrim").hidden) return; a ? show(a) : toast("Apple Music doesn't have that album anymore"); };
+  if (!/^am:/.test(k)) return nudge(); const at = location.hash, el = tapEl, calm = breathe(el);
+  try { await ukFetch([{ k, ...card }]); } catch { calm(); return nudge(el); } calm();
+  const a = ukGet(k); if (location.hash !== at || !$("scrim").hidden) return; a ? show(a) : nudge(el); };
 const rkFromXp = xp => { xp = Math.max(0, +xp || 0); let i = 0; while (TIERS[i + 1] && xp >= TIERS[i + 1][2]) i++; return { xp, t: TIERS[i], next: TIERS[i + 1] ?? null, now: {}, p: { run: 0 } }; };
 const ufLists = name => { const U = PPL.users[name]; if (!U?.fs) return ""; return `<div class="pcols">${pplCol("ufo", "Followers", U.fs, "No followers yet")}${pplCol("ufg", "Following", U.fg, "Not following anyone yet")}</div>`; };
 const userFolHtml = name => { if (!AU) return peopleHtml(); const U = PPL.users[name]; if (!U) { queueMicrotask(() => userLoad(name)); return `<p class="muted" style="margin-top:20px">Loading…</p>`; }
@@ -4529,7 +4525,7 @@ document.addEventListener("click", e => { const b = e.target.closest?.("[data-gx
   if (d.gxu) { GX.id = d.gxu; GX.amt = 0; GX.take = false; } else if (d.gxt) { GX.take = d.gxt === "1"; GX.amt = 0; } else if (d.gxn) GX.amt = gxCap(GX.amt + +d.gxn); else GX.amt = 0; tick?.(); gxPaint(); });
 /* everyone: pick up bonus XP that was added to this account */
 const bonusSet = (n, quiet) => { const was = bonusRec(); if (was?.n === n) return; try { localStorage.setItem(BONKEY, JSON.stringify({ u: AU.uid, n })); } catch {} if (!was && !n) return;
-  if (!quiet) { if (was && n > was.n) toast(`You got ${fmtXp(n - was.n)} bonus XP`); if (tabOf() === "profile" && !pView && !editing && $("scrim").hidden) { const y = scrollY; render(); scrollTo(0, y); } }
+  if (!quiet) { if (tabOf() === "profile" && !pView && !editing && $("scrim").hidden) { const y = scrollY; render(); scrollTo(0, y); } }
   clearTimeout(acT); acT = setTimeout(acPush, 3000); };
 let bonAt = 0;
 const bonusLoad = async () => { if (!AU || ONB || Date.now() - bonAt < 60e3) return; bonAt = Date.now(); const u = AU.uid; try { const r = (await sbf(`/rest/v1/profiles?id=eq.${u}&select=bonus_xp`))?.[0]; if (r && AU?.uid === u) bonusSet(r.bonus_xp || 0); } catch {} };
@@ -4569,12 +4565,12 @@ const fbOpen = () => { if (document.getElementById("fbpop")) return; tick(); con
   np.addEventListener("click", async e => { const t = e.target; if (t === np || t.closest("#fbx")) return close();
     if (t.closest("#fbsignin")) { close(); location.hash = "#profile"; setTimeout(() => { editing = true; render(); setTimeout(() => $("acbox")?.scrollIntoView({ block: "center", behavior: "smooth" }), 80); }, 80); return; }
     const k = t.closest("[data-fbk]"); if (k) { fbKind = k.dataset.fbk; const g = np.querySelector(".fbkinds"); g.style.setProperty("--i", FBK.findIndex(x => x[0] === fbKind)); g.querySelectorAll("[data-fbk]").forEach(b => b.setAttribute("aria-checked", b === k)); $("fbtext").placeholder = FBK.find(x => x[0] === fbKind)[2]; tick(); return; }
-    const sb = t.closest("#fbsend"); if (!sb || sb.disabled) return; const msg = $("fbtext").value.trim(); if (!msg) { $("fbtext").focus(); return toast("Write a few words first"); }
-    if (!AU) return toast("Sign in to send feedback");
+    const sb = t.closest("#fbsend"); if (!sb || sb.disabled) return; const msg = $("fbtext").value.trim(); if (!msg) { $("fbtext").focus(); return nudge($("fbtext")); }
+    if (!AU) return nudge(sb);
     sb.disabled = true; sb.textContent = "Sending…";
     try { await sbf("/rest/v1/feedback", { method: "POST", prefer: "return=minimal", body: { kind: fbKind, message: msg.slice(0, 2000), username: S.profile?.username ?? null, build: BUILD, app: DEMO ? "demo" : "main", device: navigator.userAgent.slice(0, 300) } });
       np.querySelector(".fbbody").innerHTML = `<div class="nempty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><b>Thanks!</b><span>Your feedback was sent.</span></div>`; setTimeout(() => { if (Math.abs(scrollY - fbY) > 1) scrollTo(0, fbY); }, 350); setTimeout(close, 1600);
-    } catch { sb.disabled = false; sb.textContent = "Send"; toast("Couldn't send. Check your connection and try again"); } });
+    } catch { sb.disabled = false; sb.textContent = "Couldn't send. Tap to try again"; nudge(sb); } });
   addEventListener("keydown", function esc(e) { if (e.key === "Escape") { close(); removeEventListener("keydown", esc); } }); };
 const FB = { list: null, at: 0 };
 const fbLoad = async () => { if (!AU || AU.uid !== FB_ADMIN || Date.now() - FB.at < 120000) return; FB.at = Date.now();
@@ -4638,7 +4634,7 @@ const notifOpen = () => { if (document.getElementById("npop")) return; notifT = 
   np.addEventListener("click", e => { const t = e.target; if (t === np || t.closest("#nx")) return notifClose();
     if (t.closest("#nclearall")) { histLog(); markSeen(); try { paintFeed(); } catch {} for (const id of notifFol()) NS.fol[id] = Date.now(); NS.clrAt = Date.now(); NS.fbClr ??= {}; NS.fbPin ??= {}; for (const f of FB.list ?? []) if (!NS.fbPin[f.id]) NS.fbClr[f.id] = 1; if (FB.list?.length) NS.fb = Math.max(NS.fb ?? 0, ...FB.list.map(f => f.id)); saveNS(); badge(); try { pbPaint(); } catch {} np.querySelector(".nbody").innerHTML = notifBody(); t.closest("#nclearall").hidden = true; tick?.(); return; }
     const tb = t.closest("[data-ntab]"); if (tb) { NTAB = tb.dataset.ntab; np.querySelectorAll("[data-ntab]").forEach(b => b.setAttribute("aria-pressed", b === tb)); const nb = np.querySelector(".nbody"); nb.innerHTML = notifBody(); nb.scrollTop = 0; np.querySelector("#nclearall").hidden = NTAB === "hist" || !notifAny(); tick?.(); return; }
-    const hk = t.closest("[data-nhk]"); if (hk) { const k = hk.dataset.nhk, a = feedItems().find(x => x.a.k === k)?.a ?? BYK.get(k); notifClose(); if (a) setTimeout(() => { pushSheet?.(); openSheet(a, true); }, 240); else toast("That album isn't in the catalog anymore"); return; }
+    const hk = t.closest("[data-nhk]"); if (hk) { const k = hk.dataset.nhk, a = feedItems().find(x => x.a.k === k)?.a ?? BYK.get(k); if (!a) return nudge(hk); notifClose(); setTimeout(() => { pushSheet?.(); openSheet(a, true); }, 240); return; }
     const fb = t.closest("[data-fol]"); if (fb) return pplFollow(fb.dataset.fol, fb);
     const u = t.closest("[data-nuser]"); if (u) { notifClose(); return openView("u/" + encodeURIComponent(u.dataset.nuser)); }
     const al = t.closest("[data-nalb]"); if (al) { const a = feedItems().find(x => x.a.i === al.dataset.nalb)?.a; notifClose(); if (a) setTimeout(() => { pushSheet?.(); openSheet(a, true); }, 240); } });
@@ -4747,8 +4743,8 @@ const SSW = 34;
 const paintSong = (el, v) => { if (el.dataset.v === String(v)) return; el.dataset.v = v; el.setAttribute("aria-valuenow", v); el.querySelectorAll(".fill").forEach((f, i) => f.style.width = Math.max(0, Math.min(1, v - i)) * SSW + "px"); };
 const albumByK = k => BYK.get(k) ?? [...X.values()].find(x => x.k === k) ?? null;
 const rateSong = (a, id, x) => { const t = (TRK.get(a.k) || []).find(y => String(y.trackId) === id); if (!t) return;
-  const cur = songOf(id)?.s; if (x === cur) { delete S.songs[id]; toast("Song rating cleared"); }
-  else { S.songs[id] = { s: x, t: t.trackName, ar: t.artistName || a.artist, ak: a.k, at: a.title, art: t.artworkUrl100 || "", n: t.trackNumber, on: today(), ts: songOf(id)?.ts ?? Date.now() }; toast(`${t.trackName} · ${x} ★`); }
+  const cur = songOf(id)?.s; if (x === cur) { delete S.songs[id]; }
+  else { S.songs[id] = { s: x, t: t.trackName, ar: t.artistName || a.artist, ak: a.k, at: a.title, art: t.artworkUrl100 || "", n: t.trackNumber, on: today(), ts: songOf(id)?.ts ?? Date.now() }; }
   keep(); tick?.(); if ($("tracks")) $("tracks").innerHTML = trackHtml(a);
   if (x !== cur && !still.matches) $("tracks")?.querySelectorAll(".trate .star").forEach((st, i) => { if (i < Math.ceil(x)) st.animate([{ transform: "scale(1)" }, { transform: "scale(1.22)", offset: .45 }, { transform: "scale(1)" }], { duration: 380, delay: i * 45, easing: "cubic-bezier(.3,1.4,.5,1)" }); }); };
 const APL = (() => { try { let raw = localStorage.getItem("thatgood-apple2"); if (raw == null) { const old = JSON.parse(localStorage.getItem("thatgood-apple") || "{}"); raw = JSON.stringify(Object.fromEntries(Object.entries(old).filter(([, v]) => v?.[1]))); localStorage.removeItem("thatgood-apple"); }
@@ -4977,12 +4973,10 @@ sheetEl.addEventListener("touchend", swEnd); sheetEl.addEventListener("touchcanc
 // Mouse and keyboard: the handle toggles the full page
 $("scrim").addEventListener("keydown", e => { if (e.target.id === "grab" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setFull(!sheetEl.classList.contains("full")); } });
 $("scrim").addEventListener("touchmove", e => { if (!e.target.closest("#sheet")) return e.preventDefault(); if (!sw && !e.target.closest(".shelf,.hs,.fams,.kpills,.relrow,.car,.ashelf,.mrow,.follows,.adseg,.nheros,.nshelf,textarea")) e.preventDefault(); }, { passive: false });
-const setMine = (a, patch) => { if ("stars" in patch) setTimeout(rkPaint, 0); if (!DEMO) setTimeout(() => cmPaint(a), 0); let x0 = null; try { if (patch.stars || patch.review) x0 = xpOf().now; } catch {} const v = { ...mine(a), ...patch }, dn0 = mine(a).stars || (mine(a).review ?? "").trim(); if (v.stars || (v.review ?? "").trim()) { if (!dn0) DNNEW.add(a.k); } else DNNEW.delete(a.k); if (patch.stars) v.rt = Date.now(); if (!v.saved && (patch.stars || patch.later || patch.logged)) v.saved = Date.now();
+const setMine = (a, patch) => { if ("stars" in patch) setTimeout(rkPaint, 0); if (!DEMO) setTimeout(() => cmPaint(a), 0); const v = { ...mine(a), ...patch }, dn0 = mine(a).stars || (mine(a).review ?? "").trim(); if (v.stars || (v.review ?? "").trim()) { if (!dn0) DNNEW.add(a.k); } else DNNEW.delete(a.k); if (patch.stars) v.rt = Date.now(); if (!v.saved && (patch.stars || patch.later || patch.logged)) v.saved = Date.now();
   // rating an album takes it off your listen list (it keeps the XP it earned there)
   if (patch.stars && v.later) { v.laterXp = v.later; v.later = null; } for (const k of Object.keys(v)) if (v[k] == null || v[k] === false || v[k] === 0) delete v[k];
-  if (Object.keys(v).length) S.albums[a.k] = v; else delete S.albums[a.k]; saveAlbum(a);
-  if (x0) { let x1 = x0; try { x1 = xpOf().now; } catch {} if ((x0.rate ?? 0) < 5 && (x1.rate ?? 0) >= 5) setTimeout(() => toast(`Daily max reached · more ratings today earn ⅓ XP (${XPV.rateMax})`), 700); else if ((x0.rev ?? 0) < 3 && (x1.rev ?? 0) >= 3) setTimeout(() => toast(`Daily max reached · more reviews today earn ⅓ XP (${XPV.reviewMax})`), 700); } };
-let toastT = 0;
+  if (Object.keys(v).length) S.albums[a.k] = v; else delete S.albums[a.k]; saveAlbum(a); };
 const LOOKB = [["white", "White", "#ffffff"], ["light", "Light gray", "#d7d9de"], ["gray", "Dark gray", "linear-gradient(135deg,#0e0f11 50%,#202125 50%)"], ["black", "Black", "#000"]];
 const LOOKA = [["blue", "Blue", "#4fb2ff"], ["orange", "Orange", "#ff8a33"], ["pink", "Pink", "#ff5fae"], ["green", "Green", "#2ef08a"]];
 const lookNow = () => ({ base: document.documentElement.dataset.base || "black", acc: document.documentElement.dataset.acc || "blue" });
@@ -5057,7 +5051,10 @@ document.addEventListener("click", e => {
     const T = $("tracks"); if (T) { T.querySelectorAll(".tflmark").forEach(m => m.replaceWith(document.createElement("span"))); T.querySelectorAll(".tfl.on").forEach(x => { if (x !== tb) { x.classList.remove("on", "burst"); x.setAttribute("aria-pressed", "false"); } }); }
     tb.classList.toggle("on", !on); tb.classList.remove("burst"); tb.setAttribute("aria-pressed", String(!on)); tb.setAttribute("aria-label", !on ? "Your current obsession. Tap to clear" : "Make this song your current obsession");
     void tb.offsetWidth; if (!on) tb.classList.add("burst"); ripple(tb, "#ff8a3d"); return; } }, true);
-const toast = s => { const t = $("toast"); t.textContent = s; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 1800); };
+/* Build 347: no text pop-ups anywhere. If something can't be done, what you tapped gives a small soft shake; while an album is being fetched its cover breathes */
+let tapEl = null; document.addEventListener("click", e => { tapEl = e.target.closest?.("button,a,label,input,[data-a]") ?? null; }, true);
+const nudge = (el = tapEl) => { if (!el?.isConnected || !el.animate) return; el.animate(still.matches ? [{ opacity: 1 }, { opacity: .5 }, { opacity: 1 }] : [0, -4, 3.5, -2, 1, 0].map(x => ({ translate: x + "px 0", easing: "ease-in-out" })), { duration: 520 }); };
+const breathe = el => { if (!el?.isConnected || !el.animate) return () => {}; const an = el.animate([{ opacity: 1 }, { opacity: .5 }], { duration: 620, iterations: Infinity, direction: "alternate", easing: "ease-in-out" }); return () => { const o = getComputedStyle(el).opacity; an.cancel(); el.animate([{ opacity: o }, { opacity: 1 }], { duration: 240, easing: "ease-out" }); }; };
 
 
 // ---------- Build 224: Why this pick ----------
@@ -5309,9 +5306,9 @@ $("view").addEventListener("click", e => {
   if (el.id === "cl-off") { if (confirm("Stop cloud backups on this phone? Backups already in your repo stay there.")) { cloud = { repo: cloud.repo }; saveCloud(); const y = scrollY; render(); scrollTo(0, y); } return; }
   if (el.id === "bk-yes") return restoreBackup();
   if (el.id === "bk-save") { (async () => { const text = await backupText(), name = `Rekko-backup-${new Date().toLocaleDateString("en-CA")}.json`, done = () => { S.lastBackup = Date.now(); keep(); saveMeta(); render(); };
-    if (!IN_CLAUDE) { try { const f = new File([text], name, { type: "application/json" }); if (navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f], title: "Rekko backup" }); toast("Backup saved"); return done(); } } catch (err) { if (err?.name === "AbortError") return; }
-      try { const u = URL.createObjectURL(new Blob([text], { type: "application/json" })), a2 = document.createElement("a"); a2.href = u; a2.download = name; document.body.append(a2); a2.click(); a2.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast("Backup downloaded"); return done(); } catch {} }
-    try { await navigator.clipboard.writeText(text); toast("Backup copied. Paste it into Notes to keep it"); done(); } catch { bkPaste = false; toast("Could not copy. Try again"); } })(); return; }
+    if (!IN_CLAUDE) { try { const f = new File([text], name, { type: "application/json" }); if (navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f], title: "Rekko backup" }); return done(); } } catch (err) { if (err?.name === "AbortError") return; }
+      try { const u = URL.createObjectURL(new Blob([text], { type: "application/json" })), a2 = document.createElement("a"); a2.href = u; a2.download = name; document.body.append(a2); a2.click(); a2.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); return done(); } catch {} }
+    try { await navigator.clipboard.writeText(text); done(); } catch { bkPaste = false; } })(); return; }
   if (el.id === "nophoto") { S.profile = { ...S.profile, photo: null, local: null }; saveMeta(); return render(); }
   if (el.dataset.follow) { const y = scrollY; toggleFollow(el.dataset.follow, el.dataset.name, ""); render(); scrollTo(0, y); return; }
   if (el.dataset.artist) return openArtist({ name: el.dataset.name, id: el.dataset.artist, from: null, more: {} });
@@ -5323,7 +5320,7 @@ $("view").addEventListener("click", e => {
   if (el.dataset.adk) { aDock = el.dataset.adk; return paintDock(); }
   if (el.dataset.agen != null) { aGen = el.dataset.agen || null; tick(); if (newView()) { artList = null; render(); } else paintDock(); return; }
   if (el.id === "adx") { aBig = !aBig; return paintDock(); }
-  if (el.id === "nclr") { markSeen(); paintFeed(); badge(); toast("New releases cleared"); return; }
+  if (el.id === "nclr") { markSeen(); paintFeed(); badge(); return; }
   if (el.id === "artback") { if (HX.i > HX.base) history.back(); else hashRep("#new"); return; }
   if (el.dataset.aname && el.dataset.ahint != null) return openArtist({ name: el.dataset.aname, id: AID[el.dataset.aname] ?? null, from: null, hint: albumAt(el.dataset.ahint), more: {} });
   if (el.dataset.aname) return openArtist({ name: el.dataset.aname, id: AID[el.dataset.aname] ?? null, from: el.dataset.a2 != null ? albumAt(el.dataset.a2) : null, more: {} });
@@ -5369,12 +5366,12 @@ $("view").addEventListener("click", e => {
   switch (el.id) {
     case "roll": return roll();
     case "back": rolls.pop(); keepRolls(); return paintDice();
-    case "fresh": rolls = []; keepRolls(); toast("Dice cleared"); return paintDice();
+    case "fresh": rolls = []; keepRolls(); return paintDice();
     case "cal": calOpen = !calOpen; homeMonth = null; return render();
     case "hmprev": case "hmnext": { const [y, mo] = homeMonth, t2 = new Date(y, mo + (el.id === "hmprev" ? -1 : 1), 1); homeMonth = [t2.getFullYear(), t2.getMonth()]; const x = scrollY; render(); scrollTo(0, x); return; }
     case "now": look = null; calOpen = false; render(); return window.scrollTo({ top: 0, behavior: "smooth" });
     case "reset": $("confirm").innerHTML = `<div class="empty" style="text-align:left;margin-top:8px">Start the day count again at Day 1? Your ratings and lists stay.<div class="confirm"><button class="btn acc" id="yes">Reset to Day 1</button><button class="btn" id="no">Cancel</button></div></div>`; return;
-    case "yes": S.start = d; S.days = {}; look = null; rolls = []; keepRolls(); saveMeta(); toast("Day count reset"); return render();
+    case "yes": S.start = d; S.days = {}; look = null; rolls = []; keepRolls(); saveMeta(); return render();
     case "no": $("confirm").innerHTML = ""; return;
   } });
 $("view").addEventListener("input", e => { if (e.target.id === "q") { q = e.target.value; showRecent(); sLim = 90; clearTimeout(sT); const term = q.trim(); sRes = null; sBusy = term.length >= 2; SX = { al: 0, ar: 0, us: 0 }; sFull = null; findUsers(term); $("results").innerHTML = results();
@@ -5397,7 +5394,7 @@ $("view").addEventListener("change", async e => { if (e.target.id === "bkfile" &
   try { const url = URL.createObjectURL(e.target.files[0]), img = $("cimg"); e.target.value = ""; img.src = url; await img.decode();
     $("cropper").hidden = false; const V = $("vp").clientWidth, min = Math.max(V / img.naturalWidth, V / img.naturalHeight);
     crop = { img, url, V, min, s: min, ox: (V - img.naturalWidth * min) / 2, oy: (V - img.naturalHeight * min) / 2, pts: new Map() }; placeCrop();
-  } catch { toast("That picture could not be used"); } });
+  } catch { nudge(); } });
 // Build 290: move and pinch measured from where the gesture started, so the photo stays under your fingers
 const cropG = () => { const p = [...crop.pts.values()].slice(0, 2), r = $("vp").getBoundingClientRect(); if (!p.length) { crop.g = null; return; }
   crop.g = { n: p.length, ox: crop.ox, oy: crop.oy, s: crop.s, m: p.length > 1 ? [(p[0][0] + p[1][0]) / 2 - r.left, (p[0][1] + p[1][1]) / 2 - r.top] : [p[0][0] - r.left, p[0][1] - r.top], d: p.length > 1 ? Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) : 0 }; };
@@ -5424,9 +5421,9 @@ $("cropper").addEventListener("click", e => { if (e.target === $("cropper")) clo
 $("csave").addEventListener("click", async () => { if (!crop) return; const c0 = crop;
   try { const c = document.createElement("canvas"); c.width = c.height = 400; c.getContext("2d").drawImage(c0.img, -c0.ox / c0.s, -c0.oy / c0.s, c0.V / c0.s, c0.V / c0.s, 0, 0, 400, 400); closeCrop();
     const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.86)), assets = await window.claude?.use?.("assets");
-    if (assets) { const up = await assets.upload(blob), old = S.profile.photo; S.profile = { ...S.profile, photo: up.id, local: null }; saveMeta(); if (old) assets.delete(old).catch(() => {}); toast("Profile picture saved"); }
-    else { const s2 = document.createElement("canvas"); s2.width = s2.height = 160; s2.getContext("2d").drawImage(c, 0, 0, 160, 160); S.profile = { ...S.profile, local: s2.toDataURL("image/jpeg", 0.8) }; keep(); toast("Saved on this device only"); }
-    render(); window.__obPhoto?.(); } catch { toast("That picture could not be saved"); } });
+    if (assets) { const up = await assets.upload(blob), old = S.profile.photo; S.profile = { ...S.profile, photo: up.id, local: null }; saveMeta(); if (old) assets.delete(old).catch(() => {}); }
+    else { const s2 = document.createElement("canvas"); s2.width = s2.height = 160; s2.getContext("2d").drawImage(c, 0, 0, 160, 160); S.profile = { ...S.profile, local: s2.toDataURL("image/jpeg", 0.8) }; keep(); }
+    render(); window.__obPhoto?.(); } catch { nudge(); } });
 // Ratings chart: hold and slide to read each bar, let go on one to list those albums
 let hold = null;
 const barAt = x => [...document.querySelectorAll("#hist .hb")].find(b => { const r = b.getBoundingClientRect(); return x >= r.left - 2.5 && x <= r.right + 2.5; });
@@ -5548,7 +5545,7 @@ const endDrag = e => { const d = drag; if (!d || e.pointerId !== d.id) return; d
   const r0 = d.el.getBoundingClientRect(), o = orderFor(d), changed = o.join("|") !== S.top.join("|"), gone = d.out ? BYK.get(S.top[d.from]) : null;
   if (changed) { S.top = o; saveMeta(); }
   renderLater = false; const y = scrollY; render(); scrollTo(0, y);
-  if (gone) { toast("Unpinned " + gone.title); return; }
+  if (gone) { return; }
   const el = t5()[d.to]; if (el) { const r1 = el.getBoundingClientRect(); el.style.transition = "none"; el.style.zIndex = 3; el.style.transformOrigin = "0 0"; el.style.transform = `translate(${r0.left - r1.left}px,${r0.top - r1.top}px) scale(${r0.width / r1.width})`;
     el.getBoundingClientRect(); el.style.transition = "transform .45s cubic-bezier(.34,1.4,.5,1)"; el.style.transform = ""; setTimeout(() => { el.style.transition = el.style.zIndex = el.style.transformOrigin = ""; }, 500); }
   $("t5hint").textContent = changed ? `Now No. ${d.to + 1}` : ""; };
@@ -5629,10 +5626,10 @@ $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return 
   if (el.id === "nope") toggleNope(a);
   if (el.id === "log") setMine(a, { logged: m.logged ? null : Date.now() });
   if (el.id === "pin") { if (S.top.includes(a.k)) { S.top = S.top.filter(k => k !== a.k); } else if (S.top.length >= 5) { swapOpen = !swapOpen; if (swapOpen && !$("sheet").classList.contains("full")) setFull(true); $("sheet").innerHTML = sheet(a); if (swapOpen) $("swapbox")?.scrollIntoView({ behavior: "smooth", block: "nearest" }); return; } else { S.top = [...S.top, a.k]; } saveMeta(); }
-  if (el.dataset.swap != null) { const i = +el.dataset.swap, out = BYK.get(S.top[i]); S.top = S.top.map((k, j) => j === i ? a.k : k); swapOpen = false; saveMeta(); toast(`${a.title} is now No. ${i + 1}` + (out ? ` · ${out.title} is out` : "")); }
+  if (el.dataset.swap != null) { const i = +el.dataset.swap, out = BYK.get(S.top[i]); S.top = S.top.map((k, j) => j === i ? a.k : k); swapOpen = false; saveMeta(); }
   if (el.dataset.mball) { const b2 = BYK.get(el.dataset.mball) ?? a; MBX.has(b2.artist) ? MBX.delete(b2.artist) : MBX.add(b2.artist); el.closest(".moreby").innerHTML = moreByHtml(b2); return; }
   if (el.id === "artist" || el.id === "artistall") { pushSheet(); artistOf = { name: a.artist, id: a.x ? a.artistId : AID[a.artist] ?? null, from: a, more: {} }; swapOpen = false; setFull(true); $("sheet").innerHTML = sheet(a); sheetEl.scrollTop = 0; showArtist(artistOf); return; }
-  if (el.id === "libout" || el.id === "libout2") { setMine(a, { saved: null }); toast("Removed from My Albums"); }
+  if (el.id === "libout" || el.id === "libout2") { setMine(a, { saved: null }); }
   if (el.id === "later") setMine(a, { later: m.later ? 0 : Date.now() });
   $("sheet").innerHTML = sheet(a); if (el.id === "later" && !m.later) popLater(); if (el.id === "later") ripple($("later"), "var(--acc)"); if (el.id === "pin") ripple($("pin"), "#cfd6df"); if (el.id === "log") ripple($("log"), "var(--acc)"); });
 // Adding to the listen list: the pill pops and throws a few sparks
@@ -5699,7 +5696,7 @@ const openZoom = (a, from) => { if (zoomEl || !a.art) return; const rr = a.round
 addEventListener("keydown", e => { if (e.key === "Escape" && zoomEl) { e.stopImmediatePropagation(); zoomEl._close(); } }, true);
 // Rating: tap or slide across the stars; the left half of a star is a half
 const rateAt = x => { const r = $("rate").getBoundingClientRect(); return Math.max(0.5, Math.min(5, Math.ceil(((x - r.left) / r.width) * 10) / 2)); };
-const setRate = v => { flushReview(); const a = open, m = mine(a); if (!a) return; if (v === m.stars) { setMine(a, { stars: null, on: null }); toast("Rating cleared"); } else { setMine(a, { stars: v, on: today(), logged: m.logged ?? Date.now() }); toast("Rated " + starsTxt(v)); } $("sheet").innerHTML = sheet(a); };
+const setRate = v => { flushReview(); const a = open, m = mine(a); if (!a) return; if (v === m.stars) { setMine(a, { stars: null, on: null }); } else { setMine(a, { stars: v, on: today(), logged: m.logged ?? Date.now() }); } $("sheet").innerHTML = sheet(a); };
 let rating = null;
 // Stars only count a clear tap or a sideways slide: a touch that moves up or down is a swipe of the page, and touches in the first moment after an album opens are ignored
 let sheetAt = 0;
@@ -5963,7 +5960,7 @@ const obStart = () => { if (!obNeed() || $("onb")) return; ONB = obLoad(); if (O
   el.addEventListener("change", async e => { if (e.target.id !== "obfile" || !e.target.files?.[0]) return;
     try { const url = URL.createObjectURL(e.target.files[0]), img = $("cimg"); e.target.value = ""; img.src = url; await img.decode();
       $("cropper").hidden = false; const V = $("vp").clientWidth, min = Math.max(V / img.naturalWidth, V / img.naturalHeight);
-      crop = { img, url, V, min, s: min, ox: (V - img.naturalWidth * min) / 2, oy: (V - img.naturalHeight * min) / 2, pts: new Map() }; placeCrop(); } catch { toast("That picture could not be used"); } });
+      crop = { img, url, V, min, s: min, ox: (V - img.naturalWidth * min) / 2, oy: (V - img.naturalHeight * min) / 2, pts: new Map() }; placeCrop(); } catch { nudge(); } });
   el.addEventListener("keydown", e => { if (e.key !== "Enter") return; const id = e.target.id; if (id === "obemail") { e.preventDefault(); el.querySelector("#obsend")?.click(); } else if (id === "obname" || id === "obuser") { e.preventDefault(); e.target.blur(); } });
   el.addEventListener("click", async e => { const b = e.target.closest("button"); if (!b) return;
     if (b.id === "obnext") return obNext();

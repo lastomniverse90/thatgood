@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 347 · Dec 22, 2026
+- Remove every text pop-up
+
 ## Build 346 · Dec 22, 2026
 - Fill moods for the last known albums
 
