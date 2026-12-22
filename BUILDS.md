@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 329 · Dec 22, 2026
+- Rekko score, display only
+
 ## Build 328 · Dec 22, 2026
 - Subtler swipe hint above Your ratings
 

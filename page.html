@@ -1106,7 +1106,7 @@ h1.wordmark .wm2 i:last-child{margin-left:-.05em}h1.wordmark span i{display:inli
 .fyupd svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
 .fam.gold{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 10%,var(--card))}
 .fam.gold[aria-pressed=true]{background:linear-gradient(135deg,#f6dc8a,var(--gold) 55%,#b98a2e);color:#1a1205;border-color:transparent;box-shadow:0 6px 18px -10px var(--gold)}
-.aoty{position:absolute;top:6px;right:6px;z-index:2;display:inline-flex;align-items:baseline;gap:3px;padding:3px 7px;border-radius:999px;background:#000000d6;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:-.01em;box-shadow:0 0 0 1px #e9c46a55}.aoty i{font-style:normal;font-size:8px;font-weight:700;letter-spacing:.08em;color:#ffffffa8}.bdgs{position:absolute;top:6px;right:6px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:3px;pointer-events:none}.bdgs .aoty{position:static}.aoty.rym{color:#7cc0ff;box-shadow:0 0 0 1px #7cc0ff55}.aoty.elite,.aoty.rym.elite{color:#ffe08a;background:linear-gradient(135deg,#2a1d02e6,#000000d0);box-shadow:0 0 0 1.25px #e8b93a,0 0 10px #f5cf6a59}.aoty.elite i{color:#f5cf6acc}
+.aoty{position:absolute;top:6px;right:6px;z-index:2;display:inline-flex;align-items:baseline;gap:3px;padding:3px 7px;border-radius:999px;background:#000000d6;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:-.01em;box-shadow:0 0 0 1px #e9c46a55}.aoty i{font-style:normal;font-size:8px;font-weight:700;letter-spacing:.08em;color:#ffffffa8}.bdgs{position:absolute;top:6px;right:6px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:3px;pointer-events:none}.bdgs .aoty{position:static}.aoty.rkcov{color:#fff;box-shadow:0 0 0 1px #ffffff40}.rtb.rkscore .rtn{color:var(--acc)}.aoty.rym{color:#7cc0ff;box-shadow:0 0 0 1px #7cc0ff55}.aoty.elite,.aoty.rym.elite{color:#ffe08a;background:linear-gradient(135deg,#2a1d02e6,#000000d0);box-shadow:0 0 0 1.25px #e8b93a,0 0 10px #f5cf6a59}.aoty.elite i{color:#f5cf6acc}
 
 .fytabs .fam,.nichetabs .fam{min-height:32px;padding:0 13px;font-size:13.5px}.fam{transition:background-color .3s var(--ease),color .3s ease,border-color .3s ease,box-shadow .3s ease}
 .fytabs{gap:6px}
@@ -2316,7 +2316,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 328;
+const BUILD = 329;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2475,10 +2475,21 @@ const cover = (a, cls = "", hi = false) => a.art ? `<div class="cv ${cls}"><img 
 const STARP = "M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8z";
 const starIcons = v => !v ? "" : `<span class="ms" role="img" aria-label="${v} star${v === 1 ? "" : "s"}">${`<svg viewBox="0 0 24 24"><path d="${STARP}"/></svg>`.repeat(Math.floor(v))}${v % 1 ? `<span class="hs"><svg class="o" viewBox="0 0 24 24"><path d="${STARP}"/></svg><span><svg viewBox="0 0 24 24"><path d="${STARP}"/></svg></span></span>` : ""}</span>`;
 const starsTxt = n => n ? "★".repeat(Math.floor(n)) + (n % 1 ? "½" : "") : "";
-const row = (a, extra = "") => `<button class="row" data-a="${a.i}">${cover(a)}<div><p class="rt">${esc(a.title)}</p><p class="ra">${esc(a.artist)} · ${esc(a.year)}</p>${extra}</div><div class="rs">${a.x ? (mine(a).stars ? starIcons(mine(a).stars) : `<small>${esc(a.kind)}</small>`) : `${esc(a.r)}<small>AOTY</small>`}</div></button>`;
+const row = (a, extra = "") => `<button class="row" data-a="${a.i}">${cover(a)}<div><p class="rt">${esc(a.title)}</p><p class="ra">${esc(a.artist)} · ${esc(a.year)}</p>${extra}</div><div class="rs">${a.x ? (mine(a).stars ? starIcons(mine(a).stars) : `<small>${esc(a.kind)}</small>`) : a.r ? `${esc(a.r)}<small>AOTY</small>` : (k => k ? `${k.v.toFixed(1)}<small>Rekko</small>` : `<small>${esc(catKind(a))}</small>`)(rkOf(a))}</div></button>`;
 // the AOTY score sits on the cover as a badge, as on For You; albums without one show none
 /* Build 186: AOTY and RYM badges together on covers, whichever the album has */
-const aotyB = a => { const ry = a.ry || (a.x ? rtOf(a)?.y : 0); if (!a.r && !ry) return ""; // Build 188: RYM sits under AOTY
+/* Build 329: the Rekko score is the average of everyone's stars, shown once 2 people have rated an album. It is only ever displayed:
+   picks, For You, sorting and taste never read it (owner's call while there are few people here) */
+const RKS = { m: {}, t: 0, u: null, busy: false }; try { Object.assign(RKS, JSON.parse(localStorage.getItem("thatgood-rks") || "{}")); } catch {}
+const rkStar = v => { v = Math.round((+v || 0) * 2) / 2; return v > 0 && v <= 5 ? v : 0; };
+const rkOf = a => { const o = (AU && RKS.u === AU.uid && RKS.m[a.k]) || [0, 0], my = rkStar(mine(a).stars), n = o[0] + (my ? 1 : 0); return n >= 2 ? { n, v: (o[1] + my) / n } : null; };
+const rkPaint = () => document.querySelectorAll("#sheet .rtrow").forEach(el => { const a = BYK.get(el.dataset.rtk); if (a) el.innerHTML = rtHtml(a); });
+const rkLoad = async () => { if (!AU || RKS.busy || document.hidden || (RKS.u === AU.uid && Date.now() - RKS.t < 36e5)) return; RKS.busy = true; const uid = AU.uid;
+  try { const m = {}; for (const p of await sbf("/rest/v1/profiles?select=id,recent&username=not.is.null&limit=300")) { if (p.id === uid || !Array.isArray(p.recent)) continue; const seen = new Set();
+      for (const x of p.recent) { const s = rkStar(x?.s); if (!s || typeof x.k !== "string") continue; const k = (BYK.get(x.k) ?? LINKID.get(x.k.replace(/^am:/, "")) ?? CRATEK.get(ntitle(x.t) + "|" + norm(x.a)))?.k ?? x.k; if (seen.has(k)) continue; seen.add(k); const o = m[k] ??= [0, 0]; o[0]++; o[1] += s; } }
+    if (AU?.uid === uid) { Object.assign(RKS, { m, t: Date.now(), u: uid }); localStorage.setItem("thatgood-rks", JSON.stringify({ m, t: RKS.t, u: uid })); rkPaint(); } } catch {} RKS.busy = false; };
+setTimeout(() => rkLoad(), 4000); document.addEventListener("visibilitychange", () => setTimeout(() => rkLoad(), 1500));
+const aotyB = a => { const ry = a.ry || (a.x ? rtOf(a)?.y : 0); if (!a.r && !ry) { const k = rkOf(a); return k ? `<span class="bdgs"><span class="aoty rkcov"><i>REKKO</i>${k.v.toFixed(1)}</span></span>` : ""; } // Build 188: RYM sits under AOTY
   return `<span class="bdgs">${a.r ? `<span class="aoty${+a.r >= 91 ? " elite" : ""}"><i>AOTY</i>${esc(a.r)}</span>` : ""}${ry ? `<span class="aoty rym${+ry >= 4.12 ? " elite" : ""}"><i>RYM</i>${(+ry).toFixed(1)}</span>` : ""}</span>`; };
 const tile = (a, why = "", ov = aotyB(a)) => `<button class="tile" data-a="${a.i}"><div class="cv">${a.art ? `<img src="${src(a)}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}${ov}${clsMark(a)}${mine(a).stars ? `<span class="badge">${starIcons(mine(a).stars)}</span>` : ""}</div><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p>${why ? `<p class="why">${esc(why)}</p>` : ""}</button>`;
 
@@ -2575,7 +2586,7 @@ const stack3 = list => { const d = look ?? today(), liked = A.filter(a => before
     return `<article class="cs ${MEDAL[i]}" aria-label="No. ${i + 1} of 3">
     <button class="csc" data-a="${a.i}" aria-label="Open ${esc(a.title)} by ${esc(a.artist)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="${i ? "lazy" : "eager"}" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}${doneMark(a)}</span><span class="s3n">${i + 1}</span></button>
     <div class="csi"><b class="cst">${esc(a.title)}</b><p class="csa">${esc(a.artist)} · ${esc(a.year)}</p>
-    <div class="csm"><span class="csx"><b>${esc(a.r)}</b><small>AOTY${a.n ? ` · ${esc(a.n)} ratings` : ""}</small></span>${m.stars ? `<span class="csx"><b class="ms">${starIcons(m.stars)}</b><small>Your rating</small></span>` : ""}</div>
+    <div class="csm">${a.r ? `<span class="csx"><b>${esc(a.r)}</b><small>AOTY${a.n ? ` · ${esc(a.n)} ratings` : ""}</small></span>` : (k => k ? `<span class="csx"><b>${k.v.toFixed(1)}</b><small>Rekko · ${k.n} ratings</small></span>` : "")(rkOf(a))}${m.stars ? `<span class="csx"><b class="ms">${starIcons(m.stars)}</b><small>Your rating</small></span>` : ""}</div>
     <div class="chips">${[a.genre, ...String(a.sound || "").split(",").map(x => x.trim())].filter((x, j, all) => x && all.findIndex(y => y.toLowerCase() === x.toLowerCase()) === j).slice(0, 4).map(x => DEMO ? `<span class="chip">${esc(x)}</span>` : `<button class="chip" data-hg="${esc(x.toLowerCase())}" aria-label="See all ${esc(x)} albums">${esc(x)}</button>`).join("")}</div>
     ${why ? `<p class="csw">${whyTxt(why, a)}</p>` : ""}<button class="csno ${S.nope?.[a.k] ? "on" : ""}" data-nope="${a.k}" aria-pressed="${!!S.nope?.[a.k]}">${TDN}<span>${S.nope?.[a.k] ? "Less like this tomorrow" : "Not for me"}</span></button></div></article>`; }).join("")}</div>
   <div class="cdots" aria-hidden="true" title="Hold and slide">${list.slice(0, 3).map((_, i) => `<i class="${MEDAL[i]} ${i ? "" : "on"}"></i>`).join("")}</div>
@@ -3672,7 +3683,7 @@ const rtOf = a => RT?.[ntitle(a.title) + "|" + norm(a.artist)] ?? null;
 const cnt = n => n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, "") + "K" : String(n);
 const rtHtml = a => { if (!RT) { rtLoad(); return ""; } const t = rtOf(a) ?? {}, ao = a.r != null && a.r !== "" ? [+a.r, String(a.n ?? "").replace(/,/g, "")] : t.a != null ? [t.a, t.an] : null;
   const box = (cls, name, big, of, sub) => `<div class="rtb ${cls}${big == null ? " none" : ""}"><span class="rtn">${name}</span><b>${big == null ? "—" : big}${big != null && of ? `<small>/${of}</small>` : ""}</b><span class="rts">${big == null ? "Not rated" : sub}</span></div>`;
-  const bx = [ao ? box("ao" + (+ao[0] >= 91 ? " perfect" : ""), "AOTY", ao[0], 100, ao[1] ? `${esc(cnt(+String(ao[1]).replace(/k$/i, "e3") || 0))} ratings` : "User score") : "", t.m != null ? box("mc" + (+t.m >= 92 ? " perfect" : ""), "Metacritic", t.m, 100, "Critic score") : "", t.y != null ? box("ym" + (+t.y >= 4.12 ? " perfect" : ""), "RYM", t.y.toFixed(2), 5, t.yn ? `${esc(cnt(t.yn))} ratings` : "Average") : "", t.f != null ? box("fa" + (t.f >= 10 ? " perfect" : ""), "Fantano", t.f, 10, t.f >= 10 ? "Perfect score" : "The Needle Drop") : ""].filter(Boolean);
+  const bx = [ao ? box("ao" + (+ao[0] >= 91 ? " perfect" : ""), "AOTY", ao[0], 100, ao[1] ? `${esc(cnt(+String(ao[1]).replace(/k$/i, "e3") || 0))} ratings` : "User score") : "", t.m != null ? box("mc" + (+t.m >= 92 ? " perfect" : ""), "Metacritic", t.m, 100, "Critic score") : "", t.y != null ? box("ym" + (+t.y >= 4.12 ? " perfect" : ""), "RYM", t.y.toFixed(2), 5, t.yn ? `${esc(cnt(t.yn))} ratings` : "Average") : "", t.f != null ? box("fa" + (t.f >= 10 ? " perfect" : ""), "Fantano", t.f, 10, t.f >= 10 ? "Perfect score" : "The Needle Drop") : "", (k => k ? box("rkscore", "Rekko", k.v.toFixed(1), 5, `${cnt(k.n)} ratings`) : "")(rkOf(a))].filter(Boolean);
   return bx.length ? `<div class="rts3 n${bx.length}">${bx.join("")}</div>` : ""; };
 /* Build 180: Spotify followers (from the artists dataset) when known, Deezer fans otherwise */
 let SPF = null, SPFL = null; const spfLoad = () => SPFL ??= fetch("data/spfans.json").then(r => r.ok ? r.json() : null).catch(() => null).then(j => { SPF = j || {}; document.querySelectorAll("#sheet .afans").forEach(el => { el.textContent = ""; paintFans(el.dataset.name || ""); }); });
@@ -4051,8 +4062,8 @@ const sbf = async (path, { method = "GET", body, auth = true, prefer, keepalive 
 const abs = u => !u ? null : /^https?:/.test(u) ? u : "https://lastomniverse90.github.io/thatgood/" + u;
 const pubProfile = () => { const P = S.profile ?? {}, card = (k, a) => ({ k, t: a?.title ?? k.split("|")[1] ?? k, a: a?.artist ?? k.split("|")[0], art: a ? abs(src(a)) : null, y: a?.year ?? null });
   const top = (S.top ?? []).map(k => card(k, BYK.get(k)));
-  const recent = Object.entries(S.albums ?? {}).filter(([, v]) => v.stars || (!DEMO && v.review && v.rp)).sort((x, y) => (y[1].rt ?? (y[1].on ?? 0) * 864e5) - (x[1].rt ?? (x[1].on ?? 0) * 864e5)).slice(0, DEMO ? 30 : 300)
-    .map(([k, v], i) => { const c = card(k, BYK.get(k)); if (i >= 30) { delete c.art; delete c.y; } return { ...c, s: v.stars ?? null, r: DEMO ? v.review ?? null : v.rp ? v.review ?? null : null, ...(!DEMO && v.rp && v.review ? { rp: 1 } : {}), d: v.rt ?? (v.on ? v.on * 864e5 : v.reviewed ?? null) }; });
+  const recent = Object.entries(S.albums ?? {}).filter(([, v]) => v.stars || (!DEMO && v.review && v.rp)).sort((x, y) => (y[1].rt ?? (y[1].on ?? 0) * 864e5) - (x[1].rt ?? (x[1].on ?? 0) * 864e5)).slice(0, 300)
+    .map(([k, v], i) => { const c = card(k, BYK.get(k)); if (i >= 30) { delete c.art; delete c.y; } return { ...c, s: v.stars ?? null, r: DEMO ? (i < 30 ? v.review ?? null : null) : v.rp ? v.review ?? null : null, ...(!DEMO && v.rp && v.review ? { rp: 1 } : {}), d: v.rt ?? (v.on ? v.on * 864e5 : v.reviewed ?? null) }; });
   let rank = null, xp = 0; try { const R = xpOf(); rank = tierName(R.t); xp = Math.round(R.earned ?? 0); } catch {}
   return { ...(P.username ? { username: P.username } : {}), name: P.name || null, bio: P.bio || null, photo: P.local && P.local.length < 15e4 ? P.local : null, top, obs: S.obs ?? null, rank, xp, recent }; };
 const snap = () => { const x = {}; for (const k of SYNCX) { const v = localStorage.getItem(k); if (v != null) x[k] = v; } return { v: 1, S, x }; };
@@ -4740,7 +4751,7 @@ sheetEl.addEventListener("touchend", swEnd); sheetEl.addEventListener("touchcanc
 // Mouse and keyboard: the handle toggles the full page
 $("scrim").addEventListener("keydown", e => { if (e.target.id === "grab" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setFull(!sheetEl.classList.contains("full")); } });
 $("scrim").addEventListener("touchmove", e => { if (!e.target.closest("#sheet")) return e.preventDefault(); if (!sw && !e.target.closest(".shelf,.hs,.fams,.kpills,.relrow,.car,.ashelf,.mrow,.follows,.adseg,.nheros,.nshelf,textarea")) e.preventDefault(); }, { passive: false });
-const setMine = (a, patch) => { if (!DEMO) setTimeout(() => cmPaint(a), 0); let x0 = null; try { if (patch.stars || patch.review) x0 = xpOf().now; } catch {} const v = { ...mine(a), ...patch }; if (patch.stars) v.rt = Date.now(); if (!v.saved && (patch.stars || patch.later || patch.logged)) v.saved = Date.now();
+const setMine = (a, patch) => { if ("stars" in patch) setTimeout(rkPaint, 0); if (!DEMO) setTimeout(() => cmPaint(a), 0); let x0 = null; try { if (patch.stars || patch.review) x0 = xpOf().now; } catch {} const v = { ...mine(a), ...patch }; if (patch.stars) v.rt = Date.now(); if (!v.saved && (patch.stars || patch.later || patch.logged)) v.saved = Date.now();
   // rating an album takes it off your listen list (it keeps the XP it earned there)
   if (patch.stars && v.later) { v.laterXp = v.later; v.later = null; } for (const k of Object.keys(v)) if (v[k] == null || v[k] === false || v[k] === 0) delete v[k];
   if (Object.keys(v).length) S.albums[a.k] = v; else delete S.albums[a.k]; saveAlbum(a);
