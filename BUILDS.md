@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 313 · Dec 22, 2026
+- Real genres everywhere, public lists, artist thumbs-down
+
 ## Build 312 · Dec 22, 2026
 - Sign-up: artists and albums sit under their real genres
 
