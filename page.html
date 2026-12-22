@@ -2308,7 +2308,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 320;
+const BUILD = 321;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2995,8 +2995,8 @@ let sBrowseY = 0;
 let q = "", sG = null, sSub = null, sAll = false, sOpen = new Set(), sLim = 90;
 // Genre page sort (Search > genre), remembered across launches
 const SG_SORTS = [["mp", "Most popular"], ["top", "Top rated"], ["pop", "Most rated"], ["new", "Newest"], ["old", "Oldest"], ["az", "A–Z"], ["art", "Artist"]];
-let sgSort = (() => { try { const v = localStorage.getItem("thatgood-sgsort"); return SG_SORTS.some(x => x[0] === v) ? v : "top"; } catch { return "top"; } })();
-// a whole genre opens on what's most popular; a subgenre opens on what's rated best. Each remembers your own pick
+let sgSort = (() => { try { const v = localStorage.getItem("thatgood-sgsort2"); return SG_SORTS.some(x => x[0] === v) ? v : "mp"; } catch { return "mp"; } })();
+// genres and subgenres both open on what's most popular. Each remembers your own pick (Build 321: subgenres start fresh on it)
 let sgSortM = (() => { try { const v = localStorage.getItem("thatgood-sgsortm"); return SG_SORTS.some(x => x[0] === v) ? v : "mp"; } catch { return "mp"; } })();
 const nNum = v => { const m = String(v ?? "").match(/([\d.]+)\s*([kKmM]?)/); return m ? +m[1] * (/k/i.test(m[2]) ? 1e3 : /m/i.test(m[2]) ? 1e6 : 1) : 0; };
 const sgDate = a => a.date ? String(a.date).slice(0, 10) : String(a.year || 0) + "-00-00";
@@ -5143,7 +5143,7 @@ $("vp").addEventListener("wheel", e => { if (!crop) return; e.preventDefault(); 
 $("zoom").addEventListener("input", e => crop && zoomTo(crop.min * +e.target.value));
 const closeCrop = () => { if (crop) URL.revokeObjectURL(crop.url); crop = null; $("cropper").hidden = true; };
 $("view").addEventListener("focusin", e => { if (e.target.id === "q") showRecent(); });
-$("view").addEventListener("change", e => { if (e.target.id === "sgsel") { const main = !homeG() && !sSub; if (main) sgSortM = e.target.value; else sgSort = e.target.value; try { localStorage.setItem(main ? "thatgood-sgsortm" : "thatgood-sgsort", e.target.value); } catch {} sLim = 90; const y = scrollY; render(); scrollTo(0, y);
+$("view").addEventListener("change", e => { if (e.target.id === "sgsel") { const main = !homeG() && !sSub; if (main) sgSortM = e.target.value; else sgSort = e.target.value; try { localStorage.setItem(main ? "thatgood-sgsortm" : "thatgood-sgsort2", e.target.value); } catch {} sLim = 90; const y = scrollY; render(); scrollTo(0, y);
     if (!still.matches) document.querySelectorAll("#view .grid > *").forEach((c, i) => i < 18 && c.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 320, delay: i * 18, easing: "cubic-bezier(.22,.9,.28,1)", fill: "backwards" })); return; }
   if (e.target.id !== "fysel") return; const v = e.target.value; fySwap(null, () => { const y = scrollY; fySort = v; render(); scrollTo(0, y); }); });
 $("view").addEventListener("focusout", e => { if (e.target.id === "q") setTimeout(showRecent, 0); });

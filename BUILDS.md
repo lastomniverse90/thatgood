@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 321 · Dec 22, 2026
+- Subgenres open on most popular
+
 ## Build 320 · Dec 22, 2026
 - Dance genre, genres in search, instant follower counts
 
