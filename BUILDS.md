@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 319 · Dec 22, 2026
+- Fuller catalog, stricter genres, most popular sort, simpler how-it-works pages
+
 ## Build 317 · Dec 22, 2026
 - Friends' profiles in their accent color, quiet red thumbs-down
 
