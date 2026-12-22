@@ -343,6 +343,14 @@ html.locked,html.locked body{overscroll-behavior:none}
 .bkt{margin:0;color:var(--soft);font-size:15px}.bkt b{color:var(--ink)}
 .bka{display:flex;gap:10px;margin-top:12px}.bka .btn{flex:1}
 .linkb{color:var(--acc);font-weight:600;font-size:13px;padding:0;text-decoration:underline;text-underline-offset:2px}
+.revl{min-width:0}.revpub{padding:6px 0;font-size:13px;font-weight:650;color:var(--acc)}
+.sheet:not(.full) .cmty{display:none}
+.cmn{margin:0;font-size:14px}
+.cmavg{display:flex;align-items:center;gap:12px;margin:0 0 12px}.cmavg>b{font-size:34px;font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.cmavg>span{display:flex;flex-direction:column;gap:3px}.cmavg .ms{font-size:15px}.cmavg small{color:var(--soft);font-size:12.5px}
+.cml{display:flex;flex-direction:column;gap:8px}
+.cmr{padding:10px 12px;border-radius:16px;border:1px solid var(--line)}
+.cmh{display:flex;align-items:center;gap:10px}.cmu{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;color:inherit}.cmu .pav{flex:none}.cmh .ustar{font-size:14px}
+.cmq{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;width:100%;margin-top:9px;text-align:left;color:var(--ink);font-size:14.5px;line-height:1.45;font-weight:450;white-space:pre-wrap;overflow-wrap:anywhere}.cmq.on{display:block}
 .revbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
 .revbar .revsaved{margin:0}.revsaved.dirty{color:#ffb36b}
 .revsave{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 16px 0 12px;border-radius:999px;font-size:14px;font-weight:700;background:var(--ink);color:var(--bg);transition:background .2s,color .2s,opacity .2s}
@@ -805,7 +813,7 @@ html{min-height:100%;overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adju
 .tal .cv{position:relative;border-radius:12px;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
 .tal b{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tal small{line-height:1}
-.tal small .ms svg{width:10px;height:10px}
+.tal small .ms{font-size:10px}
 .tck{position:absolute;inset:0;display:grid;place-items:center;background:#0008;opacity:0;transition:opacity .25s}
 .tck svg{width:30px;height:30px;padding:6px;border-radius:50%;background:var(--acc);fill:none;stroke:var(--acc-ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .tal[aria-pressed="true"] .cv{transform:scale(.94);box-shadow:0 0 0 2px var(--acc)}
@@ -950,6 +958,10 @@ h2.t5h{margin-top:16px}
 .csx b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}.csx b.ms{color:#fff;font-size:17px;line-height:24px}
 .csx small{color:#9a9a97;font-size:12px}
 .cs .chip{background:#ffffff14;color:#d6d6d3}
+button.chip{border:0;font-family:inherit;line-height:inherit;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.chip::after{content:"";position:absolute;inset:-5px -3px}
+button.chip:active{color:var(--acc)}
+.hgh{display:flex;align-items:center;justify-content:space-between;gap:12px}.hgh>span{min-width:0}
 .csw{margin:10px 0 0;color:#a7a7a4;font-size:13px;line-height:1.4;text-wrap:pretty}
 .cdots{display:flex;justify-content:center;gap:7px;margin-top:14px}
 .cdots i{width:7px;height:7px;border-radius:99px;background:#ffffff33;transition:width .3s var(--ease),background .3s}
@@ -1523,7 +1535,7 @@ html[data-base=light] .wi-bg,html[data-base=white] .wi-bg{fill:#f5f6f8}html[data
 .ncv>img,.ncv>.cv{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;border-radius:12px;box-shadow:0 0 0 1px #ffffff12}
 .ntile .t{margin:0;font-weight:700;font-size:14.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ntile .a{margin:2px 0 0;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ntile .nm{margin:2px 0 0;font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nst .ms svg{width:10px;height:10px}
+.ntile .nm{margin:2px 0 0;font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nst .ms{font-size:10px}
 .ntile:not(.unseen) .ncv>img{filter:brightness(.86) saturate(.9)}
 .ndot{position:absolute;top:8px;left:8px;width:11px;height:11px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px #000a,0 0 12px 2px color-mix(in srgb,var(--acc) 80%,transparent);animation:ndot 2.4s ease-in-out infinite;z-index:3}
 @keyframes ndot{0%,100%{transform:scale(1)}50%{transform:scale(1.28);box-shadow:0 0 0 2px #000a,0 0 18px 6px color-mix(in srgb,var(--acc) 60%,transparent)}}
@@ -2098,8 +2110,9 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 .tunebtn.on::after{animation-delay:1.5s}
 .hdlow .tunebtn.on::after{animation-delay:1.7s}
 /* Build 273: stronger ripple that rolls across the whole tuned bar */
-.tunebtn.on::before,.tunebtn.on::after{width:780px;height:780px;margin:-390px 0 0 -390px;background:radial-gradient(circle,transparent 40%,color-mix(in srgb,var(--acc) 22%,transparent) 44%,color-mix(in srgb,var(--acc) 62%,transparent) 47.5%,transparent 51%);animation:tWaveOn 3s cubic-bezier(.3,.55,.45,1) infinite}
-@keyframes tWaveOn{0%{transform:scale(.03);opacity:0}8%{opacity:1}70%{opacity:.85}100%{transform:scale(1);opacity:0}}
+.tunebtn.on::before{width:calc(200% - 50px);height:auto;aspect-ratio:1;margin:0;translate:-50% -50%;background:radial-gradient(circle closest-side,transparent 74%,color-mix(in srgb,var(--acc) 20%,transparent) 84%,color-mix(in srgb,var(--acc) 60%,transparent) 94%,transparent 100%);animation:tWaveOn 4.6s linear infinite}
+.tunebtn.on::after{content:none!important}
+@keyframes tWaveOn{0%{transform:scale(0);opacity:0}7%{opacity:1}100%{transform:scale(1.36);opacity:1}}
 /* Build 277: icon sits right above the day arrow */
 .hdlow .tunebtn .tpl{left:11px}
 .tunebtn:not(.on)::before,.tunebtn:not(.on)::after,.tunebtn.on::before,.tunebtn.on::after{left:25px}
@@ -2187,7 +2200,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 301;
+const BUILD = 302;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2201,6 +2214,18 @@ const dateOf = on => { const u = new Date(on * DAY); return new Date(u.getUTCFul
 const sayDay = (on, o = { weekday: "short", month: "short", day: "numeric" }) => dateOf(on).toLocaleDateString(undefined, o);
 
 // ---------- saved state: this device first, then your private copy in the app's database ----------
+/* Build 302: iPhone's swipe back can jump over in-app pages (friends list -> profile -> back landed on Home). Every page gets a step number;
+   if one swipe lands more than one step back, put the page that should be there on screen instead */
+const HX = { i: history.state?.ix ?? 0, h: [], rep: false }, hxPush = history.pushState.bind(history);
+history.pushState = (st, t, u) => hxPush({ ...st, ix: HX.i }, t, u);
+history.replaceState({ ...history.state, ix: HX.i }, ""); HX.h[HX.i] = location.hash;
+const hashRep = h => { if (new URL(h, location.href).hash === location.hash) return; HX.rep = true; location.replace(h); };
+const hxSync = () => { const ix = history.state?.ix;
+  if (ix == null) { if (!HX.rep) HX.i++; HX.rep = false; HX.h.length = HX.i; HX.h[HX.i] = location.hash; history.replaceState({ ...history.state, ix: HX.i }, ""); return; }
+  const want = HX.h[HX.i - 1]; if (ix < HX.i - 1 && want != null && want !== location.hash) { HX.i--; hxPush({ ix: HX.i }, "", want || location.pathname + location.search); } else HX.i = ix;
+  if (cmRet && cmRet.ix === HX.i && cmRet.hash === location.hash.slice(1)) memBack = cmRet; cmRet = null; };
+let cmRet = null;
+addEventListener("popstate", hxSync); addEventListener("hashchange", () => { if (history.state?.ix == null) hxSync(); });
 const LS = "crate-digger-app-1";
 const blank = () => ({ start: null, days: {}, seen: [], albums: {}, top: [], profile: {}, follow: {}, ext: {}, relSeen: [] });
 let S = blank(); try { S = { ...blank(), ...JSON.parse(localStorage.getItem(LS) || "{}") }; } catch {}
@@ -2414,7 +2439,7 @@ const stack3 = list => { const d = look ?? today(), liked = A.filter(a => before
     <button class="csc" data-a="${a.i}" aria-label="Open ${esc(a.title)} by ${esc(a.artist)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="${i ? "lazy" : "eager"}" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}${doneMark(a)}</span><span class="s3n">${i + 1}</span></button>
     <div class="csi"><b class="cst">${esc(a.title)}</b><p class="csa">${esc(a.artist)} · ${esc(a.year)}</p>
     <div class="csm"><span class="csx"><b>${esc(a.r)}</b><small>AOTY${a.n ? ` · ${esc(a.n)} ratings` : ""}</small></span>${m.stars ? `<span class="csx"><b class="ms">${starIcons(m.stars)}</b><small>Your rating</small></span>` : ""}</div>
-    <div class="chips">${[a.genre, ...String(a.sound || "").split(",").map(x => x.trim())].filter((x, j, all) => x && all.findIndex(y => y.toLowerCase() === x.toLowerCase()) === j).slice(0, 4).map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div>
+    <div class="chips">${[a.genre, ...String(a.sound || "").split(",").map(x => x.trim())].filter((x, j, all) => x && all.findIndex(y => y.toLowerCase() === x.toLowerCase()) === j).slice(0, 4).map(x => DEMO ? `<span class="chip">${esc(x)}</span>` : `<button class="chip" data-hg="${esc(x.toLowerCase())}" aria-label="See all ${esc(x)} albums">${esc(x)}</button>`).join("")}</div>
     ${why ? `<p class="csw">${whyTxt(why, a)}</p>` : ""}<button class="csno ${S.nope?.[a.k] ? "on" : ""}" data-nope="${a.k}" aria-pressed="${!!S.nope?.[a.k]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14V2M9 18.1 10 14H4.2a2 2 0 0 1-1.9-2.6l2.3-7A2 2 0 0 1 6.5 3H17v11l-3.9 7.8a1.6 1.6 0 0 1-3-1z"/></svg><span>${S.nope?.[a.k] ? "Less like this tomorrow" : "Not for me"}</span></button></div></article>`; }).join("")}</div>
   <div class="cdots" aria-hidden="true" title="Hold and slide">${list.slice(0, 3).map((_, i) => `<i class="${MEDAL[i]} ${i ? "" : "on"}"></i>`).join("")}</div>
 `; };
@@ -2460,7 +2485,16 @@ const homeCal = () => { const m = activity(), d = today(), now = dateOf(d), begi
   <div class="cal"><div class="wd3" aria-hidden="true">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(x => `<span>${x}</span>`).join("")}</div><div class="hg3">${cells}</div></div>
   <div class="hcalf"><div class="legend" style="margin:0">Less <span class="c"></span><span class="c l1"></span><span class="c l2"></span><span class="c l3"></span><span class="c l4"></span> More</div></div>
   <div id="confirm"></div></div>`; };
-const home = () => { const d = today(), on = look ?? d, b3 = big3On(on), long = { weekday: "long", month: "long", day: "numeric" };
+/* Build 302: a genre on a Big 3 card opens its own page (#home/g/<genre>) with every album in it; back returns to the same card */
+const homeG = () => { const [t, v, g] = location.hash.slice(1).split("/"); if (DEMO || t !== "home" || v !== "g" || !g) return null; try { return decodeURIComponent(g); } catch { return null; } };
+let hgPushed = false;
+const hgOpen = f => { memSave(); homeRet = { y: scrollY, c: $("car")?.scrollLeft ?? 0 }; hgPushed = true; sLim = 90; tick?.(); location.hash = "home/g/" + encodeURIComponent(f); };
+const hgBack = () => { if (hgPushed && history.length > 1) { hgPushed = false; history.back(); } else hashRep("#home"); };
+const homeGenre = f => { if (!NRL) nrLoad(); const own = A.filter(a => featOf(a).includes(f)), has = new Set(own.map(a => a.k)), list = [...own, ...extraOf(f).filter(a => !has.has(a.k))].sort(sgCmp[sgSort]);
+  return `<div class="hgpage"><button class="backlink" data-hgback="1" style="margin-top:4px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Home</button>
+  <h2 class="hgh"><span>${esc(titleCase(f))} <small>${list.length.toLocaleString()} album${list.length === 1 ? "" : "s"}</small></span>${list.length > 1 ? `<label class="fysel sgsel"><select id="sgsel" aria-label="Sort albums">${SG_SORTS.map(([v, l]) => `<option value="${v}"${sgSort === v ? " selected" : ""}>${l}</option>`).join("")}</select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>` : ""}</h2>
+  ${list.length ? `<div class="grid">${list.slice(0, sLim).map(a => tile(a, sgSort === "pop" && a.r ? (a.n || 0) + " ratings" : String(a.year || ""))).join("")}</div>${list.length > sLim ? `<button class="btn wide" id="smore" style="width:100%;margin-top:18px">Show more · ${(list.length - sLim).toLocaleString()} left</button>` : ""}` : `<div class="empty">No albums in this genre yet.</div>`}<footer aria-hidden="true"></footer></div>`; };
+const home = () => { const hg = homeG(); if (hg) return homeGenre(hg); const d = today(), on = look ?? d, b3 = big3On(on), long = { weekday: "long", month: "long", day: "numeric" };
   const m = activity(), dayE = m.get(on), dayList = dayE ? [...new Set([...dayE.rated, ...dayE.logged])] : [];
   const later = MYA(v => v.later), rated = MYA(v => v.stars).sort(byRated).slice(0, 30);
   const wk = ALL().filter(a => mine(a).stars && mine(a).on > d - 7).length, all = MYA(v => v.stars), avg = all.length ? (all.reduce((s, a) => s + mine(a).stars, 0) / all.length).toFixed(1) : "–";
@@ -2789,7 +2823,7 @@ const sgDate = a => a.date ? String(a.date).slice(0, 10) : String(a.year || 0) +
 // New releases (built once a day from every catalog artist plus each genre's charts) and extra albums for thin subgenres: two static files, read once
 let NRD = null, XTR = null, NRL = null;
 const nrLoad = () => NRL ??= Promise.all(["newrel.json", "extra.json"].map(f => fetch(f + "?d=" + new Date().toISOString().slice(0, 10), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)))
-  .then(([n, x]) => { NRD = n ?? { g: {} }; XTR = x ?? {}; if (tabOf() === "search" && sG && !q.trim() && $("results")) { const y = scrollY; $("results").innerHTML = results(); scrollTo(0, y); } });
+  .then(([n, x]) => { NRD = n ?? { g: {} }; XTR = x ?? {}; if (homeG()) { const y = scrollY; render(); scrollTo(0, y); } if (tabOf() === "search" && sG && !q.trim() && $("results")) { const y = scrollY; $("results").innerHTML = results(); scrollTo(0, y); } });
 const regAll = ms => (ms ?? []).map(m => { try { return register(m); } catch { return null; } }).filter(a => a?.x);
 const newRel = k => { if (!NRD) { nrLoad(); return []; } return regAll(NRD.g?.[k]); };
 const extraOf = f => { if (!XTR) { nrLoad(); return []; } return regAll(XTR[f]); };
@@ -2860,7 +2894,7 @@ function viewOf() { const [t, v, w] = location.hash.slice(1).split("/"); if (t =
 let pTab = "diary", pView = viewOf(), pPushed = false, dAll = false;
 let pScroll = null;
 const openView = v => { pSorts = PSORTS; pPushed = true; pScroll = scrollY; location.hash = "profile/" + v; };
-const leaveView = () => { if (pPushed && history.length > 1) { pPushed = false; history.back(); } else location.replace("#profile"); };
+const leaveView = () => { if (pPushed && history.length > 1) { pPushed = false; history.back(); } else hashRep("#profile"); };
 // sorting for every list on the profile
 const SORTDEF = { songs: "top", albums: "new", unrated: "new", listen: "new", artists: "az", diary: "rated", ratings: "new", reviews: "new", later: "new" };
 // Two sort memories: one for pages opened from Profile, one for the same pages opened from a Home card
@@ -3672,7 +3706,7 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) { con
 addEventListener("pointerdown", () => { resumeTouched = true; }, true);
 const resumeFix = s => { if (resumeTouched || document.hidden || resumeSnap !== s) return; const sh = $("sheet");
   if (location.hash === s.hash && sheetKey() === s.key) { if (s.sheet && Math.abs(sh.scrollTop - s.sheet.top) > 30) sh.scrollTop = s.sheet.top; if (s.sheet && s.sheet.full !== sh.classList.contains("full")) sh.classList.toggle("full", s.sheet.full); if (!s.sheet && Math.abs(scrollY - s.y) > 30) scrollTo(0, s.y); return; }
-  if (location.hash !== s.hash) location.replace(s.hash || "#home");
+  if (location.hash !== s.hash) hashRep(s.hash || "#home");
   setTimeout(() => { if (resumeTouched) return; scrollTo(0, s.y); if (s.sheet && sheetKey() !== s.key) { SHSTACK.length = 0; memOpen(s.sheet); } }, 140); };
 addEventListener("popstate", () => { if (histArmed && !$("scrim").hidden && (document.hidden || Date.now() - visAt < 1500) && !ignorePop && !(sw?.mode === "back")) { histArmed = false; armHist(); return; } if (ignorePop) { ignorePop--; if (!ignorePop && pendingArm) { pendingArm = false; history.pushState({ tgSheet: 1 }, ""); } return; } if (!histArmed || $("scrim").hidden) return; histArmed = false;
   if (sw?.mode === "back" || Date.now() - swPopAt < 1200) { if (sw) sw.nat = 1; armHist(); return; }
@@ -3710,8 +3744,8 @@ const sbf = async (path, { method = "GET", body, auth = true, prefer, keepalive 
 const abs = u => !u ? null : /^https?:/.test(u) ? u : "https://lastomniverse90.github.io/thatgood/" + u;
 const pubProfile = () => { const P = S.profile ?? {}, card = (k, a) => ({ k, t: a?.title ?? k.split("|")[1] ?? k, a: a?.artist ?? k.split("|")[0], art: a ? abs(src(a)) : null, y: a?.year ?? null });
   const top = (S.top ?? []).map(k => card(k, BYK.get(k)));
-  const recent = Object.entries(S.albums ?? {}).filter(([, v]) => v.stars).sort((x, y) => (y[1].rt ?? (y[1].on ?? 0) * 864e5) - (x[1].rt ?? (x[1].on ?? 0) * 864e5)).slice(0, 30)
-    .map(([k, v]) => ({ ...card(k, BYK.get(k)), s: v.stars, r: v.review ?? null, d: v.rt ?? (v.on ? v.on * 864e5 : null) }));
+  const recent = Object.entries(S.albums ?? {}).filter(([, v]) => v.stars || (!DEMO && v.review && v.rp)).sort((x, y) => (y[1].rt ?? (y[1].on ?? 0) * 864e5) - (x[1].rt ?? (x[1].on ?? 0) * 864e5)).slice(0, DEMO ? 30 : 300)
+    .map(([k, v], i) => { const c = card(k, BYK.get(k)); if (i >= 30) { delete c.art; delete c.y; } return { ...c, s: v.stars ?? null, r: DEMO ? v.review ?? null : v.rp ? v.review ?? null : null, ...(!DEMO && v.rp && v.review ? { rp: 1 } : {}), d: v.rt ?? (v.on ? v.on * 864e5 : v.reviewed ?? null) }; });
   let rank = null, xp = 0; try { const R = xpOf(); rank = tierName(R.t); xp = Math.round(R.xp ?? 0); } catch {}
   return { ...(P.username ? { username: P.username } : {}), name: P.name || null, bio: P.bio || null, photo: P.local && P.local.length < 15e4 ? P.local : null, top, obs: S.obs ?? null, rank, xp, recent }; };
 const snap = () => { const x = {}; for (const k of SYNCX) { const v = localStorage.getItem(k); if (v != null) x[k] = v; } return { v: 1, S, x }; };
@@ -3727,6 +3761,7 @@ const acPush = async (bg) => { if (!AU || acBusy) return; acBusy = true; clearTi
     AU.sync = Date.parse(now); auSave(); try { localStorage.removeItem(DIRTY); localStorage.setItem(SYNH, hashS(S)); } catch {} AC.err = "";
   } catch (e) { AC.err = navigator.onLine === false ? "" : "Couldn't save to your account. Trying again soon."; acT = setTimeout(acPush, 60e3); }
   finally { acBusy = false; acPaint(); } };
+setTimeout(async () => { try { if (DEMO || !AU || localStorage.getItem("thatgood-pub302") === AU.uid || localStorage.getItem(DIRTY)) return; await sbf("/rest/v1/profiles", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal", body: { id: AU.uid, recent: pubProfile().recent } }); localStorage.setItem("thatgood-pub302", AU.uid); } catch {} }, 12e3);
 const acGet = async () => (await sbf(`/rest/v1/user_state?id=eq.${AU.uid}&select=state,updated_at`))?.[0] ?? null;
 const acApply = r => { try { localStorage.setItem(LS, JSON.stringify(r.state.S)); for (const [k, v] of Object.entries(r.state.x ?? {})) localStorage.setItem(k, v); localStorage.removeItem(DIRTY); localStorage.setItem(SYNH, hashS(r.state.S)); } catch {}
   AU.sync = Date.parse(r.updated_at) || Date.now(); auSave(); location.reload(); };
@@ -3849,6 +3884,7 @@ const pplFollow = async (id, b) => { if (!AU || !id) return; if (!PPL.following)
   const l = $("ppllists"); if (l && pView === "people") l.innerHTML = pplLists(); const c = $("ufc"); if (c && u) c.textContent = u.followers; };
 const userLoad = async name => { const U = PPL.users[name] = { loading: true }; try {
     const p = (await sbf(`/rest/v1/profiles?username=eq.${encodeURIComponent(name)}&select=*`))?.[0]; if (!p) { PPL.users[name] = { missing: true }; return pplPaint(); }
+    p.recent = (Array.isArray(p.recent) ? p.recent : []).slice(0, 30).map(x => ({ ...x, s: cmStar(x.s), r: DEMO || x.rp ? x.r : null }));
     const f = await sbf(`/rest/v1/follows?or=(follower.eq.${p.id},followee.eq.${p.id})&select=follower,followee`); if (!PPL.following) await pplLoad();
     const fs = new Set(f.filter(x => x.followee === p.id).map(x => x.follower)), fg = new Set(f.filter(x => x.follower === p.id).map(x => x.followee)); PPL.users[name] = { p, fs, fg, followers: fs.size, following: fg.size }; }
   catch { PPL.users[name] = { err: true }; } pplPaint(); };
@@ -4155,6 +4191,27 @@ const frameOf = (a, html) => { const c = frameCls(a); if (!c) return html; const
   return html.slice(0, at) + svg + html.slice(at); };
 const topBadge = (html, a) => { const i = S.top.indexOf(a.k); if (i < 0) return html; const at = html.lastIndexOf("</div>");
   return html.slice(0, at) + `<span class="t5b${i ? "" : " g"}" role="img" aria-label="Number ${i + 1} in your Top 5"><i>Top 5</i><em></em><span class="t5n"><small>No.</small><b>${i + 1}</b></span></span>` + html.slice(at); };
+/* Build 302 (main only): what other people on Rekko rated an album, and the reviews they chose to share.
+   A review is public only if its writer picked that (rp); ones written while the app said "only you can see it" stay private */
+const RPUB = new Map(), CMT = new Map(), CMOPEN = new Set();
+const cmStar = v => { v = Math.round((+v || 0) * 2) / 2; return v > 0 && v <= 5 ? v : 0; };
+const revPub = a => { const m = mine(a); return !DEMO && (RPUB.get(a.k) ?? (m.review ? !!m.rp : true)); };
+const revTxt = (a, st) => st === "dirty" ? "Unsaved changes" : (st === "saved" ? "Saved · " : "") + (revPub(a) ? (st === "saved" ? "everyone on Rekko can see it" : "Everyone on Rekko can see it") : st === "saved" ? "only you can see it" : "Only you can see it");
+const revPubTxt = a => revPub(a) ? "Make private" : "Make public";
+const revPubGo = a => { const on = !revPub(a), m = mine(a); RPUB.set(a.k, on); if (m.review) setMine(a, { rp: on ? 1 : 0 }); const st = $("review") && $("review").value.trim() !== (m.review ?? "") ? "dirty" : m.review ? "saved" : "empty"; revUi(st); const b = $("revpub"); if (b) b.textContent = revPubTxt(a); tick?.(); };
+const cmLoad = async a => { const c = CMT.get(a.k); if (!AU || c?.busy || (c && Date.now() - c.t < 6e4)) return; CMT.set(a.k, { ...c, busy: true, t: Date.now() });
+  try { const r = await sbf(`/rest/v1/profiles?recent=cs.${encodeURIComponent(JSON.stringify([{ k: a.k }]))}&username=not.is.null&select=id,username,name,photo,recent&limit=200`);
+    const list = r.filter(p => p.id !== AU.uid).map(p => { const x = p.recent.find(y => y.k === a.k) ?? {}; return { p: { id: p.id, username: p.username, name: p.name, photo: p.photo }, s: cmStar(x.s), r: x.rp && typeof x.r === "string" ? x.r.trim() : "", d: +x.d || 0 }; }).filter(x => x.s || x.r);
+    const fol = i => PPL.following?.has(i) ? 1 : 0; list.sort((x, y) => !!y.r - !!x.r || fol(y.p.id) - fol(x.p.id) || y.d - x.d); CMT.set(a.k, { t: Date.now(), list }); }
+  catch { CMT.set(a.k, { t: 0, list: c?.list, err: true }); } cmPaint(a); };
+const cmPaint = a => document.querySelectorAll(`.cmty[data-cmk="${CSS.escape(a.k)}"]`).forEach(e => { e.innerHTML = cmHtml(a, true); });
+const cmRow = x => `<article class="cmr"><div class="cmh"><button class="cmu" data-cu="${esc(x.p.username)}">${pplAv(x.p)}<span class="ptx"><b>${esc(x.p.name || x.p.username)}</b><small>@${esc(x.p.username)}${x.d ? " · " + esc(new Date(x.d).toLocaleDateString([], { month: "short", day: "numeric" })) : ""}</small></span></button><span class="ustar">${starIcons(x.s)}</span></div>${x.r ? `<button class="cmq" data-cmq aria-label="Review by ${esc(x.p.name || x.p.username)}">${esc(x.r)}</button>` : ""}</article>`;
+const cmHtml = (a, painted) => { if (!AU) return ""; const c = CMT.get(a.k); if (!painted) setTimeout(() => cmLoad(a), 0);
+  const head = n => `<h2 style="margin-top:26px">On Rekko${n ? ` <small>${n} rating${n === 1 ? "" : "s"}</small>` : ""}</h2>`;
+  if (!c?.list) return head(0) + `<p class="muted cmn">${c?.err ? "Couldn't load ratings. Check your connection." : "Loading ratings…"}</p>`;
+  const my = cmStar(mine(a).stars), ss = [...c.list.map(x => x.s), my].filter(Boolean), avg = ss.length ? ss.reduce((x, y) => x + y, 0) / ss.length : 0, l = c.list, more = l.length > 3, on = more && CMOPEN.has(a.k);
+  return head(ss.length) + (avg && l.length ? `<div class="cmavg"><b>${avg.toFixed(1)}</b><span>${starIcons(Math.round(avg * 2) / 2)}<small>Average${my ? ", yours included" : ""}</small></span></div>` : "")
+    + (l.length ? `<div class="cml">${l.slice(0, 3).map(cmRow).join("")}</div>${more ? `<div class="urmore${on ? " on" : ""}"><div><div class="cml" style="margin-top:8px">${l.slice(3).map(cmRow).join("")}</div></div></div><div class="psugbtns urbtns"><button class="psugb urpm${on ? " on" : ""}" data-cmpm aria-expanded="${on}" aria-label="${on ? "Show fewer" : `Show ${l.length - 3} more`}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="v" d="M12 6v12"/><path d="M6 12h12"/></svg></button></div>` : ""}` : `<p class="muted cmn">No one else has rated this yet.</p>`); };
 const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queueMicrotask(() => loadTracks(a));
   return `<div class="grab" id="grab" role="button" tabindex="0" aria-label="${$("sheet").classList.contains("full") ? "Shrink to half page" : "Expand to full page"}"></div><button class="upcue" id="upcue" aria-label="Open the full page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><span class="swipehint">Swipe up for the full page</span><div class="sh">${topBadge(frameOf(a, cover(a, frameCls(a), true)), a)}<div class="shx"><p class="ht" style="font-size:24px">${esc(a.title)}</p><button class="artistlink" id="artist" aria-label="More by ${esc(a.artist)}"><span class="av xs" data-pic="${esc(a.artist)}"></span>${esc(a.artist)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>${sheetWhy?.k === a.k ? `<p class="shwhy shwhyi">${whyTxt(sheetWhy.t, a)}</p>` : ""}</div></div>
   <div class="stars" id="rate" role="slider" tabindex="0" aria-label="Your rating" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${m.stars ?? 0}" aria-valuetext="${m.stars ? m.stars + " stars" : "Not rated"}">${starsRow(m.stars ?? 0)}</div>
@@ -4173,7 +4230,8 @@ const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queue
   <dl class="facts">${a.x ? `<dt>Released</dt><dd>${esc(a.date ? sayDate(a.date) : a.year)}</dd><dt>Type</dt><dd>${esc(a.kind)}${a.tracks ? ` · ${a.tracks} track${a.tracks === 1 ? "" : "s"}` : ""}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd>` : `<dt>Released</dt><dd>${esc(a.year)}</dd><dt>Type</dt><dd>${esc(catKind(a))}${TRK.get(a.k)?.length ? ` · ${TRK.get(a.k).length} tracks` : ""}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd><dt>Sound</dt><dd>${esc(a.sound)}</dd>${a.words.length ? `<dt>Vibe</dt><dd>${esc(a.words.join(", "))}</dd>` : ""}<dt>Family</dt><dd>${FAM[a.fam]}</dd>`}</dl>
   <h2 class="revh" style="margin-top:26px">Your review <small>${m.review ? (m.reviewed ? esc(sayDay(dayOf(new Date(m.reviewed)), { month: "short", day: "numeric" })) : "") : "optional"}</small></h2>
   <textarea class="review" id="review" maxlength="2000" placeholder="Thoughts on ${esc(a.title)}? What stuck, what didn't, favorite tracks…">${esc(m.review ?? "")}</textarea>
-  <div class="revbar"><p class="revsaved" id="revsaved">${m.review ? "Saved · only you can see it" : "Only you can see it"}</p><button class="revsave${m.review ? " done" : ""}" id="revsave" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>${m.review ? "Saved" : "Save"}</span></button></div>
+  <div class="revbar"><div class="revl"><p class="revsaved" id="revsaved">${revTxt(a, m.review ? "saved" : "empty")}</p>${DEMO ? "" : `<button class="revpub" id="revpub">${revPubTxt(a)}</button>`}</div><button class="revsave${m.review ? " done" : ""}" id="revsave" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>${m.review ? "Saved" : "Save"}</span></button></div>
+  ${DEMO ? "" : `<div class="cmty" data-cmk="${esc(a.k)}">${cmHtml(a)}</div>`}
   <div class="more">${cidOf(a) || !a.x ? `<h2>Tracks</h2><ol class="tracks" id="tracks">${trackHtml(a)}</ol>` : ""}${(() => { const same = A.filter(b => b !== a && b.artist === a.artist).slice(0, 6), like = similarTo(a, 6);
     return `<button class="btn wide" id="artistall" style="width:100%;margin-top:22px">Full discography · ${esc(a.artist)}</button>` + `<div class="moreby" data-mbk="${esc(a.k)}">${moreByHtml(a)}</div>` + relHtml(a.artist) + (like.length ? `<h2>Sounds like this</h2><div class="grid">${like.map(b => tile(b)).join("")}</div>` : ""); })()}</div>`; };
 // More by this artist: every album, EP and mixtape from Apple Music (newest first), the catalog's own albums included
@@ -4262,10 +4320,10 @@ const setFull = (on, fromDy = 0) => { const sh = $("sheet"), was = sh.classList.
 // Reviews save as you type
 let revT = 0, revFor = null;
 const flushReview = () => { if (!revFor) return; clearTimeout(revT); const { a, text } = revFor; revFor = null; const t = text.trim(), m = mine(a);
-  if ((m.review ?? "") !== t) setMine(a, { review: t || null, reviewed: t ? Date.now() : null }); revUi(t ? "saved" : "empty"); };
+  if ((m.review ?? "") !== t) { const pub = revPub(a); setMine(a, { review: t || null, reviewed: t ? Date.now() : null, ...(DEMO ? {} : { rp: t && pub ? 1 : 0 }) }); } revUi(t ? "saved" : "empty"); };
 // The Save button lights up while there are changes; tapping it saves (closing the album or tapping away saves too, so nothing is lost)
 const revUi = st => { const el = $("revsaved"), b = $("revsave"); if (!el || !b) return;
-  el.textContent = st === "dirty" ? "Unsaved changes" : st === "saved" ? "Saved · only you can see it" : "Only you can see it"; el.classList.toggle("dirty", st === "dirty");
+  el.textContent = revTxt(open, st); el.classList.toggle("dirty", st === "dirty");
   b.disabled = st !== "dirty"; b.classList.toggle("done", st === "saved"); b.querySelector("span").textContent = st === "saved" ? "Saved" : "Save"; };
 $("scrim").addEventListener("input", e => { if (e.target.id !== "review" || !open) return; revFor = { a: open, text: e.target.value }; revUi((mine(open).review ?? "") === e.target.value.trim() ? (e.target.value.trim() ? "saved" : "empty") : "dirty"); });
 // pressed (pointerdown) before the box loses focus, so the button gets its own save and its little pop
@@ -4307,7 +4365,7 @@ sheetEl.addEventListener("touchend", swEnd); sheetEl.addEventListener("touchcanc
 // Mouse and keyboard: the handle toggles the full page
 $("scrim").addEventListener("keydown", e => { if (e.target.id === "grab" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setFull(!sheetEl.classList.contains("full")); } });
 $("scrim").addEventListener("touchmove", e => { if (!e.target.closest("#sheet")) return e.preventDefault(); if (!sw && !e.target.closest(".shelf,.hs,.fams,.kpills,.relrow,.car,.ashelf,.mrow,.follows,.adseg,.nheros,.nshelf,textarea")) e.preventDefault(); }, { passive: false });
-const setMine = (a, patch) => { let x0 = null; try { if (patch.stars || patch.review) x0 = xpOf().now; } catch {} const v = { ...mine(a), ...patch }; if (patch.stars) v.rt = Date.now(); if (!v.saved && (patch.stars || patch.later || patch.logged)) v.saved = Date.now();
+const setMine = (a, patch) => { if (!DEMO) setTimeout(() => cmPaint(a), 0); let x0 = null; try { if (patch.stars || patch.review) x0 = xpOf().now; } catch {} const v = { ...mine(a), ...patch }; if (patch.stars) v.rt = Date.now(); if (!v.saved && (patch.stars || patch.later || patch.logged)) v.saved = Date.now();
   // rating an album takes it off your listen list (it keeps the XP it earned there)
   if (patch.stars && v.later) { v.laterXp = v.later; v.later = null; } for (const k of Object.keys(v)) if (v[k] == null || v[k] === false || v[k] === 0) delete v[k];
   if (Object.keys(v).length) S.albums[a.k] = v; else delete S.albums[a.k]; saveAlbum(a);
@@ -4470,7 +4528,7 @@ const memTarget = t => { memSave(); const m = TABMEM[t]; memBack = m ?? null; pS
 const memOpen = s => { if (s.artist) openArtist(s.artist); else if (s.open) openSheet(s.open, s.full); else return; const sh = $("sheet");
   if (s.full && !sh.classList.contains("full")) { sh.style.transition = "none"; sh.classList.add("full"); sh.innerHTML = s.artist ? artistPage() : sheet(s.open); void sh.offsetHeight; sh.style.transition = ""; }
   SHSTACK.push(...s.stack); sh.scrollTop = s.top; requestAnimationFrame(() => { sh.scrollTop = s.top; }); };
-const goTab = t => { const h = memTarget(t); histArmed = false; if (!$("scrim").hidden) closeSheet(); location.replace("#" + h); };
+const goTab = t => { const h = memTarget(t); histArmed = false; if (!$("scrim").hidden) closeSheet(); hashRep("#" + h); };
 // Like the Dock: icons near your finger swell and lift, the nearest most, and spring back with a little overshoot when you let go.
 // A soft sheen follows your finger across the glass
 const TBTN = [...document.querySelectorAll(".tab")], MAG = TBTN.map(() => ({ m: 0, v: 0, t: 0 })); let magRaf = 0, magHeld = false;
@@ -4505,7 +4563,8 @@ const runRecent = t => { const qi = $("q"); if (!qi) return; addRecent(t); qi.va
 const retap = () => { const t = tabOf(), deep = t === "search" && !!sG; if (!$("scrim").hidden) closeSheet();
   if (t === "search") { q = ""; sG = null; sSub = null; sAll = false; sOpen.clear(); sLim = 90; sRes = null; sBusy = false; clearTimeout(sT); SX = { al: 0, ar: 0, us: 0 }; sFull = null; uRes = null; }
   if (t === "new") { fq = ""; fRes = null; fBusy = false; clearTimeout(fT); newKind = "all"; aGen = null; aBig = false; if (newView()) { artList = null; location.hash = "new"; return; } }
-  if (t === "activity" && actDayView() != null) { actScroll = null; location.replace("#activity"); return; }
+  if (t === "activity" && actDayView() != null) { actScroll = null; hashRep("#activity"); return; }
+  if (t === "home" && homeG()) { homeRet = null; return hgBack(); }
   if (t === "home") { const need = look != null || calOpen; look = null; calOpen = false; if (need) render(); const ic = document.querySelector(".wmrow .wmicon"), go = () => window.__land?.(ic); if (scrollY > 4) { glideTop(); setTimeout(go, 520); } else go(); return; }
   if (t === "profile" && pView) { if (!$("scrim").hidden) closeSheet(); pScroll = null; return leaveView(); }
   if (t === "for-you") return glideTop(); // stay on the genre you were in, just back to the top
@@ -4548,7 +4607,9 @@ const ghostView = () => { document.querySelectorAll(".vghost").forEach(g => g.re
   requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add("go"))); setTimeout(() => g.remove(), 480); };
 addEventListener("hashchange", () => { if (tabOf() !== shownTab) ghostView(); artKeep.clear(); artList = null; histArmed = false; if (!$("scrim").hidden) closeSheet(); pView = viewOf(); if (!pView) { pPushed = false; pSorts = PSORTS; } window.scrollTo(0, 0); render(); if (tabOf() === "profile" && !pView && pScroll != null) { window.scrollTo(0, pScroll); pScroll = null; } else if (tabOf() !== "profile") pScroll = null;
   if (memBack && memBack.tab === tabOf() && location.hash.slice(1) === memBack.hash) { const m = memBack; memBack = null; pScroll = m.pScroll; window.scrollTo(0, m.y); requestAnimationFrame(() => window.scrollTo(0, m.y)); if (m.sheet) memOpen(m.sheet); } else memBack = null;
-  if (tabOf() === "home") { if (homeRet) { const y = homeRet.y; homeRet = null; window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y)); } } const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; });
+  if (tabOf() !== "home") hgPushed = false;
+  if (homeG()) { if (!still.matches) document.querySelector(".hgpage")?.animate?.([{ opacity: 0, transform: "translateX(26px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "cubic-bezier(.22,1,.36,1)" }); }
+  else if (tabOf() === "home") { hgPushed = false; if (homeRet) { const y = homeRet.y, c = $("car"); if (c && homeRet.c) { c.style.scrollBehavior = "auto"; c.scrollLeft = homeRet.c; c.style.scrollBehavior = ""; carSync(c); } homeRet = null; window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y)); } } const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; });
 document.querySelector(".tabs").addEventListener("click", e => { if (skipTab) return; const b = e.target.closest(".tab"); if (b) { if (tabOf() === b.dataset.tab) retap(); else location.hash = memTarget(b.dataset.tab); } });
 let editing = false, noClick = false, drag = null, typeT = 0;
 $("view").addEventListener("click", e => {
@@ -4619,7 +4680,7 @@ $("view").addEventListener("click", e => {
   if (el.dataset.agen != null) { aGen = el.dataset.agen || null; tick(); if (newView()) { artList = null; render(); } else paintDock(); return; }
   if (el.id === "adx") { aBig = !aBig; return paintDock(); }
   if (el.id === "nclr") { markSeen(); paintFeed(); badge(); toast("New releases cleared"); return; }
-  if (el.id === "artback") { if (history.length > 1) history.back(); else location.replace("#new"); return; }
+  if (el.id === "artback") { if (history.length > 1) history.back(); else hashRep("#new"); return; }
   if (el.dataset.aname && el.dataset.ahint != null) return openArtist({ name: el.dataset.aname, id: AID[el.dataset.aname] ?? null, from: null, hint: albumAt(el.dataset.ahint), more: {} });
   if (el.dataset.aname) return openArtist({ name: el.dataset.aname, id: AID[el.dataset.aname] ?? null, from: el.dataset.a2 != null ? albumAt(el.dataset.a2) : null, more: {} });
   if (el.dataset.nk) { newKind = el.dataset.nk; return paintFeed(); }
@@ -4639,6 +4700,8 @@ $("view").addEventListener("click", e => {
   if (el.dataset.sgo) { const k = el.dataset.sgo, on = !sOpen.has(k), card = el.closest(".sg"); on ? sOpen.add(k) : sOpen.delete(k);
     card.classList.toggle("open", on); el.setAttribute("aria-expanded", on); el.setAttribute("aria-label", `${on ? "Hide" : "Show"} subgenres`); card.querySelectorAll(".sgsub").forEach(b => b.tabIndex = on ? 0 : -1);
     if (on) setTimeout(() => { const r = card.getBoundingClientRect(), lim = innerHeight - 110; if (r.bottom > lim) scrollBy({ top: Math.min(r.bottom - lim, r.top - 90), behavior: "smooth" }); }, 200); return; }
+  if (el.dataset.hg) return hgOpen(el.dataset.hg);
+  if (el.dataset.hgback) return hgBack();
   if (el.dataset.sgall) { const d0 = sgDepth(); sAll = true; sLim = 90; render(); scrollTo(0, 0); sgPush(d0); return; }
   if (el.dataset.sg) { const d0 = sgDepth(); if (!sG) sBrowseY = scrollY; sG = el.dataset.sg; sSub = el.dataset.sub || null; sAll = false; sLim = 90; render(); scrollTo(0, 0); sgPush(d0); return; }
   if (el.dataset.sgback) { if (history.state?.sgnav && history.state.sgnav === sgDepth()) { history.back(); return; } const G0 = sgList().find(g => g.k === sG); if (sSub || (sAll && G0?.subs.length)) { sSub = null; sAll = false; sLim = 90; render(); scrollTo(0, 0); } else { sG = null; sSub = null; sAll = false; sLim = 90; render(); scrollTo(0, sBrowseY); } return; }
@@ -4654,7 +4717,7 @@ $("view").addEventListener("click", e => {
   if (el.id === "mprev" || el.id === "mnext") { const [y, mo] = actMonth, t = new Date(y, mo + (el.id === "mprev" ? -1 : 1), 1); actMonth = [t.getFullYear(), t.getMonth()]; actDay = null; return render(); }
   if (el.dataset.day != null && !el.classList.contains("daycard")) { const x = scrollY, on = +el.dataset.day; actDay = actDay === on ? null : on; render(); scrollTo(0, x); if (actDay != null) $("dayx")?.scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
   if (el.classList.contains("daycard") && el.dataset.day != null) { actScroll = scrollY; location.hash = "activity/day/" + el.dataset.day; return; }
-  if (el.id === "actback") { if (history.length > 1) history.back(); else location.replace("#activity"); return; }
+  if (el.id === "actback") { if (history.length > 1) history.back(); else hashRep("#activity"); return; }
   if (el.dataset.day != null) { const x = scrollY, hs = $("hs")?.scrollLeft; actDay = +el.dataset.day; render(); if ($("hs") && hs != null) $("hs").scrollLeft = hs; if (el.classList.contains("daycard")) document.querySelector(".dayhead")?.scrollIntoView({ behavior: "smooth", block: "start" }); else scrollTo(0, x); return; }
   const d = today();
   switch (el.id) {
@@ -4897,6 +4960,11 @@ $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return 
   if (e.target.id === "grab" || e.target.closest("#upcue") || e.target.classList.contains("swipehint")) return setFull(!sheetEl.classList.contains("full"));
   const tl = e.target.closest(".tile[data-a], .srow[data-a], .edb[data-a]"); if (tl) { flushReview(); pushSheet(); openSheet(albumAt(tl.dataset.a), true); sheetEl.scrollTo({ top: 0, behavior: "smooth" }); return; }
   const el = e.target.closest("button"); if (!el) return;
+  if (el.id === "revpub") return revPubGo(open);
+  if (el.dataset.cu) { const u = el.dataset.cu; flushReview(); if (location.hash === "#profile/u/" + encodeURIComponent(u)) return dismissSheet(); memSave(); cmRet = { ...TABMEM[tabOf()], hash: location.hash.slice(1), ix: HX.i }; pSorts = PSORTS; pPushed = true; pScroll = scrollY;
+    if (!history.state?.tgSheet) { location.hash = "profile/u/" + encodeURIComponent(u); return; } HX.i++; return hashRep("#profile/u/" + encodeURIComponent(u)); }
+  if (el.dataset.cmq != null) { el.classList.toggle("on"); return; }
+  if (el.dataset.cmpm != null) { const on = !CMOPEN.has(open.k); on ? CMOPEN.add(open.k) : CMOPEN.delete(open.k); el.closest(".cmty").querySelector(".urmore").classList.toggle("on", on); el.classList.toggle("on", on); el.setAttribute("aria-expanded", on); el.setAttribute("aria-label", on ? "Show fewer" : "Show more"); tick?.(); return; }
   if (el.id === "afollow" && artistOf?.id) { const d2 = DISC.get(String(artistOf.id)), nw = d2?.items.find(x => x.kind === "Album") ?? d2?.items[0]; toggleFollow(artistOf.id, d2?.name || artistOf.name, nw?.r.artworkUrl100); const on = !!S.follow?.[artistOf.id]; el.classList.toggle("on", on); el.classList.toggle("pri", !on); el.textContent = on ? "Following" : "Follow"; return; }
   if (el.id === "offretry" && artistOf) { const k = String(artistOf.id || norm(artistOf.name)); delete OFF[k]; paintArtist(artistOf); return loadOff(artistOf); }
   if (el.id === "aretry" && artistOf) { artistOf.err = false; paintArtist(artistOf); return showArtist(artistOf); }
@@ -5012,7 +5080,7 @@ const saveResume = () => { try { const sh = $("sheet"), k = sheetKey(); localSto
 document.addEventListener("visibilitychange", () => { if (document.hidden) saveResume(); }); addEventListener("pagehide", saveResume);
 let RESUME = null; try { RESUME = JSON.parse(localStorage.getItem(RESK) || "null"); localStorage.removeItem(RESK); } catch {}
 /* Build 237: a quick trip out of the app (under 2 minutes) picks up where you were; a real close-and-reopen starts on Home */
-if (RESUME && Date.now() - RESUME.t < 2 * 60e3) { if (RESUME.hash && RESUME.hash !== location.hash) history.replaceState(history.state, "", RESUME.hash); } else RESUME = null;
+if (RESUME && Date.now() - RESUME.t < 2 * 60e3) { if (RESUME.hash && RESUME.hash !== location.hash) { history.replaceState(history.state, "", RESUME.hash); HX.h[HX.i] = RESUME.hash; } } else RESUME = null;
 /* Build 259 (demo): first-run setup. Six steps that can't be skipped: welcome, profile + verified account, listening app + look, genres, artists + albums, the essentials */
 const OBKEY = "thatgood-onb";
 let ONB = null;

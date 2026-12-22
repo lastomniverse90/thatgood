@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 302 · Dec 22, 2026
+- Main: genre pages from the Big 3, ratings and public reviews on albums. Both: Tuned ripple, half stars, swipe back
+
 ## Build 301 · Dec 22, 2026
 - Friend's recent ratings collapse to 3 with +/-
 
