@@ -1175,6 +1175,27 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .sgsw.press>button{color:var(--soft)}.sgsw.press>button.over{color:var(--acc)}
 #sgroot .sgt{animation:none}
 @media (prefers-reduced-motion:reduce){.sgsw{transition:none}}
+/* Build 342: every row of choices is one glass capsule, with a lens that glides to the pick. Swipe scrolls it; hold, then slide, moves the lens */
+:is(.kpills,.fams,.gpills,.nsort):not(:has(.nichenone)){position:relative;margin-left:0;margin-right:0;border:0;border-radius:999px;outline:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:linear-gradient(170deg,light-dark(#ffffff80,#ffffff1c),transparent 42%,transparent 70%,light-dark(#ffffff33,#ffffff0d)),light-dark(#ffffff38,#ffffff0d)!important;box-shadow:inset 0 0 0 1px light-dark(#0000001a,#ffffff1f),inset 1.5px 1.5px 1px -1px light-dark(#fff,#ffffff8c),inset -1.5px -1.5px 1px -1px light-dark(#ffffffb3,#ffffff40),inset 0 0 22px -6px light-dark(#ffffffcc,#ffffff26),0 10px 26px -14px #00000099;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+:is(.kpills,.fams):not(:has(.nichenone)){padding:4px;gap:0;overscroll-behavior-x:contain}
+.gpills.gpills{padding:0}.gpills .gpin{gap:0;padding:4px;min-width:100%;box-sizing:border-box}
+.nsort{padding:3px}
+:is(.kpills,.fams,.gpills,.nsort).press{transform:scale(1.015)}
+:is(.kpills,.fams,.gpin,.nsort)>button{position:relative;z-index:1;flex:1 0 auto;justify-content:center;text-align:center;border:0;outline:none;box-shadow:none!important;background:none!important;color:var(--soft);transition:color .25s;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+:is(.kpills,.fams,.gpin,.nsort)>button:active{transform:none}
+:is(.kpills,.fams,.gpin,.nsort)>button[aria-pressed=true]{color:var(--acc)}
+.press :is(.kpill,.fam,.gpill,[data-nsort],[data-ntab]){color:var(--soft)!important}.press :is(.kpill,.fam,.gpill,[data-nsort],[data-ntab]).over{color:var(--acc)!important}
+:is(.kpills,.fams,.gpin)>button small,.gpin>button span{color:inherit;opacity:.72}
+.kpills>button small{outline:none!important;background:light-dark(#0000000f,#ffffff17)!important}
+.kpills.sorts .kpill{min-height:34px}.kpills.sorts .kpill[aria-pressed=true]{color:var(--acc)}
+.fams .fam.niche:not([aria-pressed=true]){color:var(--soft)}.fams .fam.niche>svg:first-child{color:var(--acc)}
+.glens{transition:opacity .25s;position:absolute;z-index:0;top:4px;bottom:4px;left:0;border-radius:999px;pointer-events:none;will-change:transform,width;background:light-dark(#ffffffd9,#ffffff1a);box-shadow:inset 0 0 0 1px light-dark(#0000001f,#ffffff2e),inset 1px 1px 1px -.5px light-dark(#fff,#ffffffa6),inset 0 0 14px -4px light-dark(#ffffff,#ffffff4d),0 4px 14px -6px #00000080}
+.nsort>.glens{top:3px;bottom:3px}
+label.search{border:0;border-radius:999px;outline:none;padding:0 18px;background:linear-gradient(170deg,light-dark(#ffffff80,#ffffff1c),transparent 42%,transparent 70%,light-dark(#ffffff33,#ffffff0d)),light-dark(#ffffff38,#ffffff0d)!important;box-shadow:inset 0 0 0 1px light-dark(#0000001a,#ffffff1f),inset 1.5px 1.5px 1px -1px light-dark(#fff,#ffffff8c),inset -1.5px -1.5px 1px -1px light-dark(#ffffffb3,#ffffff40),inset 0 0 22px -6px light-dark(#ffffffcc,#ffffff26),0 10px 26px -14px #00000099;transition:box-shadow .3s}
+label.search:focus-within{box-shadow:inset 0 0 0 1px light-dark(#0000001a,#ffffff1f),inset 1.5px 1.5px 1px -1px light-dark(#fff,#ffffff8c),inset -1.5px -1.5px 1px -1px light-dark(#ffffffb3,#ffffff40),inset 0 0 22px -6px light-dark(#ffffffcc,#ffffff26),0 0 0 1.5px color-mix(in srgb,var(--acc) 55%,transparent),0 10px 26px -14px #00000099}
+html.sgfloat label.search{background:color-mix(in srgb,var(--card) 78%,transparent)!important}
+.fysel{outline:none;background:linear-gradient(170deg,light-dark(#ffffff80,#ffffff1c),transparent 42%,transparent 70%,light-dark(#ffffff33,#ffffff0d)),light-dark(#ffffff38,#ffffff0d)!important;box-shadow:inset 0 0 0 1px light-dark(#0000001a,#ffffff1f),inset 1.5px 1.5px 1px -1px light-dark(#fff,#ffffff8c),inset -1.5px -1.5px 1px -1px light-dark(#ffffffb3,#ffffff40),inset 0 0 22px -6px light-dark(#ffffffcc,#ffffff26)}
+@media (prefers-reduced-motion:reduce){:is(.kpills,.fams,.gpills,.nsort){transition:none!important}}
 /* Build 326: genre cards are black, with the genre's color bleeding in from the left edge under a soft metal sheen; the photo keeps its own colors */
 .sgtile{background:#060607}
 .sgph::after{opacity:.2}
@@ -2349,7 +2370,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 341;
+const BUILD = 342;
 const RAW = __DATA__;
 /* Build 332, main only while it is being tried out (LAB): stars read against your own average, and the quick question */
 const LAB = !/\/demo\//.test(location.pathname);
@@ -3898,7 +3919,41 @@ const warmPics = () => { try { const names = [...suggestedArtists().slice(0, 20)
   let more = false; for (const n of names) if (!picFresh(n) && !PTRY.has(n)) { PICQ.add(n); more = true; } else if (picOf(n)) { const im = new Image(); im.src = picUrl(picOf(n), true); }
   if (more) pumpPics(); } catch {} };
 // Runs as a microtask right after any render, before the screen paints
-let picQ = false; new MutationObserver(() => { if (picQ) return; picQ = true; queueMicrotask(() => { picQ = false; fillPics(); }); }).observe(document.body, { childList: true, subtree: true });
+let picQ = false; new MutationObserver(() => { if (picQ) return; picQ = true; queueMicrotask(() => { picQ = false; fillPics(); glRows(); }); }).observe(document.body, { childList: true, subtree: true });
+// Build 342: the glass rows. A row is rebuilt on most taps, so the lens and the scroll place live here by name and carry on in the new one
+const GLR = ".kpills,.fams,.gpills,.nsort", GL = new Map(); let GH = null, glRaf = 0, glLast = 0;
+const glBtns = r => [...r.querySelectorAll("button[aria-pressed]")], glId = b => b ? JSON.stringify({ ...b.dataset }) : "", glOn = r => r.querySelector('button[aria-pressed="true"]');
+const glName = r => { const b = r.querySelector("button[aria-pressed]"); return b ? r.className + "|" + Object.keys(b.dataset)[0] + "|" + (b.dataset.sort ?? b.dataset.gpk ?? "").split(":")[0] : ""; };
+const glPut = g => { const e = Math.min(.1, Math.abs(g.v) * .00006), i = g.i; i.style.width = g.w.toFixed(2) + "px"; i.style.transform = `translate3d(${g.x.toFixed(2)}px,0,0) scale(${(1 + g.s * .04 + e).toFixed(4)},${(1 + g.s * .13 - e * .7).toFixed(4)})`; };
+// Labels cut off by an end of the capsule fade out there instead of being sliced
+const glFade = g => { const s = g.r.scrollLeft, W = g.W, m = g.M; for (const t of g.L || []) { const a = t.l - s, z = a + t.w, lf = Math.min(24, s), rt = Math.min(24, m - s); let k = ""; if (z > 0 && a < W && (lf > .5 && a < lf + 5 || rt > .5 && z > W - rt - 5)) { const q = v => (v - a).toFixed(1) + "px"; k = `linear-gradient(90deg,${lf > .5 ? `transparent ${q(5)},#000 ${q(5 + lf)}` : "#000 0"},${rt > .5 ? `#000 ${q(W - 5 - rt)},transparent ${q(W - 5)}` : "#000 100%"})`; } if (t.k !== k) { t.k = k; t.b.style.webkitMaskImage = t.b.style.maskImage = k; } } };
+const glSnap = g => { g.x = g.tx; g.w = g.tw; g.v = g.wv = g.s = g.sv = 0; glPut(g); };
+const glGo = () => { if (!glRaf) { glLast = 0; glRaf = requestAnimationFrame(glStep); } };
+// Aim the lens at the row's pick; bring the pick into view if it's cut off
+const glAim = (g, snap) => { const b = glOn(g.r), id = glId(b); g.L = glBtns(g.r).map(x => ({ b: x, l: x.offsetLeft, w: x.offsetWidth, k: x.style.maskImage })); g.W = g.r.clientWidth; g.M = g.r.scrollWidth - g.W; glFade(g); if (!b || !b.offsetWidth) { g.i.style.opacity = "0"; g.id = ""; return; } const fresh = !g.id; g.i.style.opacity = ""; g.tx = b.offsetLeft; g.tw = b.offsetWidth; g.st = 0;
+  const same = g.id === id; g.id = id; if (snap || fresh || still.matches || same && !g.busy) glSnap(g); else { g.busy = true; glPut(g); glGo(); }
+  const r = g.r, m = r.scrollWidth - r.clientWidth; if (m > 1 && !same) { const l = b.offsetLeft - r.scrollLeft, over = l < 28 || l + b.offsetWidth > r.clientWidth - 28; if (over) r.scrollTo({ left: Math.max(0, Math.min(m, b.offsetLeft - (r.clientWidth - b.offsetWidth) / 2)), behavior: fresh || snap || still.matches ? "auto" : "smooth" }); } };
+const glRows = () => { const seen = new Set(); let gone = false;
+  for (const r of document.querySelectorAll(GLR)) { if (r._gl) { seen.add(r._gl.name); continue; } const name = glName(r); if (!name || seen.has(name)) continue; seen.add(name);
+    let g = GL.get(name); const old = g?.r; if (!g) GL.set(name, g = { name, x: 0, w: 0, v: 0, wv: 0, s: 0, sv: 0, st: 0, sl: 0, id: "", busy: false }); if (GH?.g === g) glDrop();
+    g.r = r; r._gl = g; g.i = document.createElement("i"); g.i.className = "glens"; g.i.setAttribute("aria-hidden", "true"); r.prepend(g.i); if (old && g.sl) r.scrollLeft = g.sl; glAim(g);
+    r.addEventListener("scroll", () => { if (g.r === r) { g.sl = r.scrollLeft; glFade(g); } }, { passive: true }); r.addEventListener("touchstart", glDown, { passive: true }); r.addEventListener("touchmove", glMove, { passive: false }); r.addEventListener("touchend", glUp); r.addEventListener("touchcancel", glUp); }
+  for (const [n, g] of GL) if (!seen.has(n) && !g.r.isConnected) GL.delete(n); };
+const glStep = now => { glRaf = 0; const dt0 = Math.min(34, glLast ? now - glLast : 16); glLast = now; let more = false; if (GH?.on) glHold(dt0);
+  for (const g of GL.values()) { if (!g.busy || !g.r.isConnected) continue; const held = GH?.on && GH.g === g, k = held ? 700 : 400, c = held ? 50 : 32; for (let dt = dt0; dt > 0; dt -= 4) { const h = Math.min(4, dt) / 1000; g.v += ((g.tx - g.x) * k - g.v * c) * h; g.x += g.v * h; g.wv += ((g.tw - g.w) * k * .8 - g.wv * 32) * h; g.w += g.wv * h; g.sv += ((g.st - g.s) * 320 - g.sv * 26) * h; g.s += g.sv * h; }
+    if (!held && Math.abs(g.tx - g.x) < .15 && Math.abs(g.tw - g.w) < .15 && Math.abs(g.v) < 3 && Math.abs(g.wv) < 3 && Math.abs(g.s) < .003) { glSnap(g); g.busy = false; continue; } glPut(g); more = true; }
+  if (more || GH?.on) glRaf = requestAnimationFrame(glStep); };
+// Held: the lens rides under the finger, the row creeps along when you reach an end
+const glHold = dt => { const { g, x } = GH, r = g.r, b = r.getBoundingClientRect(), m = r.scrollWidth - r.clientWidth, px = x - b.left; if (m > 1) { const d = px < 46 ? px - 46 : px > b.width - 46 ? px - b.width + 46 : 0; if (d) r.scrollLeft = Math.max(0, Math.min(m, r.scrollLeft + Math.max(-1, Math.min(1, d / 46)) * dt * .5)); }
+  const L = GH.L, cx = px + r.scrollLeft; let o = L[0]; for (const t of L) if (cx >= t.l) o = t; const z = L[L.length - 1]; g.tw = o.w; g.tx = Math.max(L[0].l, Math.min(z.l + z.w - o.w, cx - o.w / 2)); g.st = 1; g.busy = true;
+  if (GH.over !== o.b) { if (GH.over) tick(); GH.over?.classList.remove("over"); o.b.classList.add("over"); GH.over = o.b; } };
+const glGrab = () => { if (!GH || GH.on) return; GH.on = true; GH.L = GH.g.L; GH.g.r.classList.add("press"); tick(); glGo(); };
+const glDown = e => { const g = e.currentTarget._gl; if (GH) glDrop(); if (!g || e.touches.length > 1) return; const t = e.touches[0]; GH = { g, on: false, x: t.clientX, x0: t.clientX, y0: t.clientY, over: null, moved: false, tm: setTimeout(glGrab, 230) }; };
+const glMove = e => { if (!GH) return; const t = e.touches[0], dx = t.clientX - GH.x0, dy = t.clientY - GH.y0; GH.x = t.clientX; if (Math.hypot(dx, dy) > 8) { GH.moved = true; if (!GH.on) { const r = GH.g.r; if (e.cancelable && r.scrollWidth <= r.clientWidth + 1 && Math.abs(dx) > Math.abs(dy)) glGrab(); else return glDrop(); } } if (GH?.on) { if (e.cancelable) e.preventDefault(); e.stopPropagation(); } };
+const glDrop = () => { if (!GH) return; const { g, on, over, tm } = GH; clearTimeout(tm); GH = null; if (!on) return; over?.classList.remove("over"); g.r.classList.remove("press"); if (g.r.isConnected) { g.busy = true; const id = g.id; g.id = "-"; glAim(g); if (!g.id) g.id = id; } };
+const glUp = e => { if (!GH) return; const { on, over, moved } = GH; if (!on) return glDrop(); if (e.type === "touchend" && e.cancelable) e.preventDefault(); const go = e.type === "touchend" && over && (!moved || over.getAttribute("aria-pressed") !== "true"); const g = GH.g; if (go && moved) { clearTimeout(GH.tm); GH = null; over.classList.remove("over"); g.r.classList.remove("press"); g.tx = over.offsetLeft; g.tw = over.offsetWidth; g.st = 0; g.busy = true; glGo(); over.click(); if (g.r.isConnected) glAim(g); } else { glDrop(); if (go) over.click(); } };
+new MutationObserver(L => { const G = new Set(); for (const m of L) { const g = m.target.closest?.(GLR)?._gl; if (g) G.add(g); } for (const g of G) if (g.r.isConnected && !(GH?.on && GH.g === g)) glAim(g); }).observe(document.body, { attributes: true, attributeFilter: ["aria-pressed"], subtree: true });
+const glFit = () => { for (const g of GL.values()) if (g.r.isConnected && !g.busy) glAim(g, true); }; addEventListener("resize", glFit); document.fonts?.ready.then(glFit);
 // A photo that fails to load falls back to the cover underneath for now, and is looked up again next time
 document.addEventListener("error", e => { const im = e.target; if (im?.classList?.contains("dz")) { const n = im.closest("[data-pic]")?.dataset.pic; const c = n && PIC[norm(n)]; if (c?.[0]) { PBAD.add(c[0]); c[1] = 0; keepPics(); } im.remove(); } }, true);
 
