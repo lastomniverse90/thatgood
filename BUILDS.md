@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 337 · Dec 22, 2026
+- Dice covers open their albums
+
 ## Build 336 · Dec 22, 2026
 - Compact dice that folds away smoothly
 

@@ -1407,7 +1407,7 @@ html.psmode .tabs{opacity:0;visibility:hidden}
 /* Listen list dice (theme colour, like the list) */
 #lrhd{position:relative}.lrin{padding-top:8px}.lrfold{flex:none;width:36px;height:42px;margin:0 -8px 0 -4px;display:grid;place-items:center;color:var(--soft)}.lrfold svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .44s cubic-bezier(.32,.72,0,1)}.lrfold.up svg{transform:rotate(180deg)}#lrsub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lrw{position:relative;height:112px;margin:0 -14px;overflow:hidden;cursor:pointer;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 70%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 70%,transparent 100%)}
-.lri{position:absolute;left:50%;top:4px;width:104px;height:104px;margin-left:-52px;border-radius:12px;overflow:hidden;background:var(--line);will-change:transform,opacity;box-shadow:0 8px 18px -10px #000c}.lri img{display:block;width:100%;height:100%;object-fit:cover}.lri span{display:grid;place-items:center;height:100%;padding:8px;text-align:center;font-size:13px;font-weight:700}
+.lri{position:absolute;left:50%;top:4px;width:104px;height:104px;margin-left:-52px;border-radius:12px;overflow:hidden;background:var(--line);will-change:transform,opacity;box-shadow:0 8px 18px -10px #000c}.lri{cursor:pointer;-webkit-tap-highlight-color:transparent}.lri img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s cubic-bezier(.32,.72,0,1),filter .35s ease}.lri:active img{transform:scale(1.05);filter:brightness(.8)}.lri span{display:grid;place-items:center;height:100%;padding:8px;text-align:center;font-size:13px;font-weight:700}
 .lri.hit{animation:lrHit .6s var(--ease)}@keyframes lrHit{40%{transform:scale(1.07)}}
 .lrcap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;height:44px;padding:2px 8px 0;text-align:center}.lrcap>*{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lrcap b{font-size:16px;line-height:1.25;color:var(--ink)}.lrcap small{font-size:13px;color:var(--soft)}
 .lrcap.land>*{animation:lrCap .45s var(--ease) backwards}.lrcap.land small{animation-delay:.07s}@keyframes lrCap{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){.lri.hit,.lrcap.land>*{animation:none}}
@@ -2335,7 +2335,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 336;
+const BUILD = 337;
 const RAW = __DATA__;
 /* Build 332, main only while it is being tried out (LAB): stars read against your own average, and the quick question */
 const LAB = !/\/demo\//.test(location.pathname);
@@ -3215,14 +3215,14 @@ const sortBar = (key, top = false, artists = false) => { if (HUBSORT[key]) { con
 // Recent picks sit out until the rest of the list has had a turn
 const LRMAX = 2, LRSTEP = 102; let lSpin = false;
 const lrDay = () => S.lr?.d === today() ? S.lr : { d: today(), n: 0, k: null, past: S.lr?.past ?? [], s: [] };
-const lrItem = (a, mid) => `<div class="lri${mid ? " on" : ""}"${mid ? "" : ' aria-hidden="true"'}>${a.art ? `<img src="${esc(src(a))}" alt="${mid ? `Cover of ${esc(a.title)}` : ""}" decoding="async">` : `<span>${esc(a.title)}</span>`}</div>`;
+const lrItem = (a, mid) => `<div class="lri${mid ? " on" : ""}" data-lro="${esc(a.k)}"${mid ? "" : ' aria-hidden="true"'}>${a.art ? `<img src="${esc(src(a))}" alt="${mid ? `Cover of ${esc(a.title)}` : ""}" decoding="async">` : `<span>${esc(a.title)}</span>`}</div>`;
 const lrPut = (el, d) => { const f = Math.min(1, Math.abs(d)); el.style.transform = `translate3d(${(d * LRSTEP).toFixed(2)}px,0,0) scale(${(1 - .2 * f).toFixed(4)})`; el.style.opacity = (1 - .45 * f).toFixed(3); el.style.zIndex = f < .5 ? 2 : 1; };
 const lrCapIn = a => `<b>${esc(a.title)}</b><small>${esc([a.artist, a.year].filter(Boolean).join(" · "))}</small>`;
 const lrPick = () => { const r = lrDay(); return r.k && mine(BYK.get(r.k) ?? {}).later ? BYK.get(r.k) : null; };
 const lrHead = () => { const r = lrDay(), a = lrPick(), left = LRMAX - r.n, n = MYA(v => v.later).length, shut = a && r.shut;
   return `<div><b>Roll the dice</b><span id="lrsub">${shut ? `Tonight: ${esc(a.title)}` : left < 1 ? "New rolls tomorrow" : left < LRMAX ? "1 roll left today" : "Can't decide? You get 2 rolls a day"}</span></div>${left > 0 ? `<button class="btn lrbtn" id="lrbtn" ${n < 1 ? "disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>${r.n ? "Again" : "Roll"}</button>` : ""}${a ? `<button class="lrfold${shut ? "" : " up"}" data-lrfold aria-expanded="${!shut}" aria-label="${shut ? "Show tonight's pick" : "Fold away"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>` : ""}`; };
 const lrBody = a => { const side = (lrDay().s ?? []).map(k => BYK.get(k)), row = [side[0], side[1], a, side[2], side[3]];
-  return `<div class="lrin"><div class="lrw" data-a="${a.i}">${row.map((x, i) => x ? lrItem(x, i === 2).replace('class="lri', `style="transform:translate3d(${(i - 2) * LRSTEP}px,0,0) scale(${i === 2 ? 1 : .8});opacity:${i === 2 ? 1 : .55};z-index:${i === 2 ? 2 : 1}" class="lri`) : "").join("")}</div><button class="lrcap" data-a="${a.i}">${lrCapIn(a)}</button></div>`; };
+  return `<div class="lrin"><div class="lrw">${row.map((x, i) => x ? lrItem(x, i === 2).replace('class="lri', `style="transform:translate3d(${(i - 2) * LRSTEP}px,0,0) scale(${i === 2 ? 1 : .8});opacity:${i === 2 ? 1 : .55};z-index:${i === 2 ? 2 : 1}" class="lri`) : "").join("")}</div><button class="lrcap" data-a="${a.i}">${lrCapIn(a)}</button></div>`; };
 const lrollCard = () => { const a = lrPick(); return `<div class="lroll" id="lroll"><div class="dch" id="lrhd">${lrHead()}</div><div class="lrbox" id="lrbox">${a && !lrDay().shut ? lrBody(a) : ""}</div></div>`; };
 // opens and folds from wherever it is right now, so tapping mid-way never jumps
 const LREASE = "cubic-bezier(.42,0,.2,1)";
@@ -3238,7 +3238,7 @@ const lrHeadTo = () => { const hd = $("lrhd"); if (!hd) return; const hr = hd.ge
 const lrFold = () => { const a = lrPick(), box = $("lrbox"); if (!a || !box || lSpin) return; const shut = !lrDay().shut; S.lr = { ...lrDay(), shut }; saveMeta(); tick?.();
   const f = document.querySelector("#lrhd .lrfold"), sub = $("lrsub"); if (f) { f.classList.toggle("up", !shut); f.setAttribute("aria-expanded", !shut); f.setAttribute("aria-label", shut ? "Show tonight's pick" : "Fold away"); } if (sub) { const t = document.createElement("div"); t.innerHTML = lrHead(); lrSub(t.querySelector("#lrsub").textContent); }
   const h = box.getBoundingClientRect().height, fresh = !box.firstElementChild; if (shut) return lrSize(box, h, 0, false, () => { box.innerHTML = ""; }); if (fresh) box.innerHTML = lrBody(a); lrSize(box, h, box.firstElementChild.offsetHeight, fresh); };
-document.addEventListener("click", e => { if (e.target.closest?.("[data-lrfold]")) lrFold(); });
+document.addEventListener("click", e => { if (e.target.closest?.("[data-lrfold]")) return lrFold(); const c = e.target.closest?.(".lri[data-lro]"), a = c && !lSpin ? BYK.get(c.dataset.lro) : null; if (a) openSheet(a); });
 const lroll = async () => { const list = MYA(v => v.later), r = lrDay(); if (!list.length || lSpin || r.n >= LRMAX) return; lSpin = true;
   const past = (r.past ?? []).slice(-Math.min(40, list.length - 1)).filter(k => list.length > 1), pool = list.filter(a => !past.includes(a.k)), pick = (pool.length ? pool : list)[Math.floor(Math.random() * (pool.length || list.length))];
   // the wheel: up to 14 different covers in a shuffled loop, never the same one twice in a row, with the pick near the end
@@ -3247,7 +3247,7 @@ const lroll = async () => { const list = MYA(v => v.later), r = lrDay(); if (!li
   const old = lrPick(); S.lr = { d: today(), n: r.n + 1, k: pick.k, s: side.map(a => a.k), past: [...(r.past ?? []), pick.k].slice(-40) }; saveMeta(); tick?.();
   const box = $("lrbox"); if (!box) { lSpin = false; return; }
   // lands in place: the covers that just stopped are the ones that stay
-  const stop = () => { lSpin = false; lrHeadTo(); const w = box.querySelector(".lrw"), cap = box.querySelector(".lrcap"); if (!w || !cap) return; w.dataset.a = pick.i; w.querySelectorAll(".lri").forEach(e => { if (e._v === 0) e.remove(); }); const on = w.children[Math.min(2, w.children.length - 1)]; on?.classList.add("on", "hit"); on?.removeAttribute("aria-hidden"); cap.dataset.a = pick.i; cap.innerHTML = lrCapIn(pick); cap.classList.add("land"); tick?.(); };
+  const stop = () => { lSpin = false; lrHeadTo(); const w = box.querySelector(".lrw"), cap = box.querySelector(".lrcap"); if (!w || !cap) return; w.querySelectorAll(".lri").forEach(e => { if (e._v === 0) e.remove(); }); const on = w.children[Math.min(2, w.children.length - 1)]; on?.classList.add("on", "hit"); on?.removeAttribute("aria-hidden"); cap.dataset.a = pick.i; cap.innerHTML = lrCapIn(pick); cap.classList.add("land"); tick?.(); };
   if (still.matches || list.length < 2) { lSpin = false; const h = box.getBoundingClientRect().height; lrHeadTo(); box.innerHTML = lrBody(pick); lrSize(box, h, box.firstElementChild.offsetHeight, true); box.querySelector(".lrcap").classList.add("land"); return; }
   const h0 = box.getBoundingClientRect().height, was = h0 > 1 && !box._an ? [...box.querySelectorAll(".lri")] : [], keep = old && was.length === 5; if (old) { wheel[P0] = old; const o = (r.s ?? []).map(k => BYK.get(k)); [0, 1, 3, 4].forEach((i, j) => { if (o[j]) wheel[i] = o[j]; }); for (let i = 5; i < 7 && some.length > 2; i++) if (wheel[i] === wheel[i - 1]) wheel[i] = some.find(a => a !== wheel[i - 1] && a !== wheel[i + 1]) ?? wheel[i]; }
   const btn = $("lrbtn"); if (btn) { btn.disabled = true; btn.classList.add("spinning"); } const fo = document.querySelector("#lrhd .lrfold"); if (fo) { fo.disabled = true; fo.classList.add("up"); } lrSub("Rolling…");
