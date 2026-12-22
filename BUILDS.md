@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 343 · Dec 22, 2026
+- Moods for 3,047 more albums
+
 ## Build 342 · Dec 22, 2026
 - Glass rows and search bars
 
