@@ -1492,6 +1492,12 @@ html.psmode .tabs{opacity:0;visibility:hidden}
 .dn{background:#000000b3!important;animation:dnIn .4s ease}
 .dn svg{width:34%!important;max-width:58px;min-width:30px;padding:0!important;background:none!important;box-shadow:none!important;border-radius:50%;filter:drop-shadow(0 6px 14px #000c)}
 .dn circle{fill:#0e0f11e6;stroke:#6fdc9a;stroke-opacity:.75;stroke-width:2}.dn path{fill:none;stroke:#7fe3a6;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+/* Build 332: the weekly quick question on Home */
+.qkc{margin:18px 0 0;padding:16px 16px 10px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,#ffffff0d,#ffffff05);animation:qkIn .4s var(--ease)}
+.qkk{margin:0 0 4px;font-size:12.5px;font-weight:600;color:var(--dim)}.qkq{margin:0;font-size:18px;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}.qks{margin:4px 0 0;font-size:14.5px;line-height:1.4;color:var(--soft)}
+.qko{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.qko button{min-height:50px;padding:0 10px;border-radius:14px;font-size:15.5px;font-weight:700;color:var(--ink);background:#ffffff12;box-shadow:inset 0 0 0 1px var(--line);transition:transform .2s var(--ease),background .2s}.qko button:active{transform:scale(.97);background:#ffffff24}
+.qkf{display:flex;justify-content:space-between;margin-top:4px}.qkx{min-height:44px;padding:0;font-size:14px;font-weight:600;color:var(--dim)}@keyframes qkIn{from{opacity:0;transform:translateY(6px)}}@media(prefers-reduced-motion:reduce){.qkc{animation:none}}
+:is(html[data-base=light],html[data-base=white]) .qkc{background:#fff}:is(html[data-base=light],html[data-base=white]) .qko button{background:#0000000a}
 /* Build 331: a Big 3 album you've rated is shaded green, with a small white check in the corner */
 .csc .dn{background:linear-gradient(180deg,#0a4a27c4,#083d20cc 55%,#04230fe6)!important;place-items:end;padding:13px;animation:dnShade .5s ease}
 .csc .dn svg{width:24px!important;min-width:0;filter:drop-shadow(0 1px 4px #000a)}.csc .dn circle{display:none}.csc .dn path{stroke:#fff;stroke-width:4;transform:translate(24px,24.5px) scale(1.9) translate(-24px,-24.5px);transform-origin:0 0}
@@ -2322,11 +2328,15 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 331;
+const BUILD = 332;
 const RAW = __DATA__;
+/* Build 332, main only while it is being tried out (LAB): estimated moods, stars read against your own average, and the quick question */
+const LAB = !/\/demo\//.test(location.pathname);
+// moods for albums that came without any, worked out from their styles and the artist's other albums. They count half and are never shown as fact
+const MOODV = ["aggressive", "alienation", "angry", "anthemic", "anxious", "apocalyptic", "atmospheric", "autumn", "bittersweet", "calm", "chaotic", "cold", "dark", "dense", "depressive", "dissonant", "energetic", "epic", "ethereal", "existential", "futuristic", "happy", "heavy", "hedonistic", "hypnotic", "introspective", "lonely", "longing", "lush", "manic", "mechanical", "meditative", "melancholic", "mellow", "melodic", "minimalistic", "misanthropic", "mysterious", "nature", "nihilistic", "nocturnal", "noisy", "ominous", "optimistic", "party", "passionate", "pastoral", "peaceful", "pessimistic", "playful", "psychedelic", "quirky", "raw", "rebellious", "repetitive", "rhythmic", "romantic", "sad", "satirical", "sensual", "sentimental", "soft", "sombre", "soothing", "space", "spiritual", "summer", "surreal", "suspenseful", "triumphant", "uplifting", "warm", "winter"], MOODC = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!#$%()*+-.:;=?@[]^_", moodE = e => LAB && e ? [...e].map(c => MOODV[MOODC.indexOf(c)]).filter(Boolean) : [];
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
-const A = RAW.map(([title, artist, year, r, n, genre, sound, fam, link, tags, art, fans, sp, q, ds, ry, kd, hm, pp], i) => ({ i, hm: hm ?? "", pp: pp || 0, kd: kd || "", un: !q && !r, title, artist, year, r, n, genre, sound, fam: Math.min(fam, 19), link: link || null, art, fans: fans || 0, sp: !!sp, q: q || (+r || 60), ds: !!ds, ry: ry || 0, g: String(genre).toLowerCase(), words: String(tags).split(",").map(s => s.trim().toLowerCase()).filter(Boolean), k: artist + "|" + title }));
+const A = RAW.map(([title, artist, year, r, n, genre, sound, fam, link, tags, art, fans, sp, q, ds, ry, kd, hm, pp, we], i) => ({ i, we: moodE(we), hm: hm ?? "", pp: pp || 0, kd: kd || "", un: !q && !r, title, artist, year, r, n, genre, sound, fam: Math.min(fam, 19), link: link || null, art, fans: fans || 0, sp: !!sp, q: q || (+r || 60), ds: !!ds, ry: ry || 0, g: String(genre).toLowerCase(), words: String(tags).split(",").map(s => s.trim().toLowerCase()).filter(Boolean), k: artist + "|" + title }));
 const BYK = new Map(A.map(a => [a.k, a]));
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -2437,13 +2447,17 @@ const RVS = { "-1": -1.5, 1: 1, 2: 2.2 }, RVM = { "-1": .4, 1: 1.3, 2: 1.7 }, RV
 const qMul = d => { const r = S.rv?.["q:"]; return r && r.d < d ? RVQ[r.v] : 1; };
 // Build 230: what a rating says about your taste. 3 stars is a small plus; only below 3 counts against
 const starW = s => s >= 3 ? .15 + (s - 3) * .925 : -(3 - s) * 1.1;
+// from 20 ratings on, a star is read against your own average (3.5 is the middle): a tough rater's 3 counts like an easy rater's 4.
+// The shift is at most one star, and 3 stars or more never counts against an album
+const RELN = 20, starRel = (s, mean, n) => { if (!LAB || n < RELN) return s; const v = s + Math.max(-1, Math.min(1, 3.5 - mean)); return Math.min(5, Math.max(s >= 3 ? 3 : .5, v)); };
+const moodW = a => a.words?.length ? [a.words, 1 / Math.sqrt(a.words.length)] : a.we?.length ? [a.we, .5 / Math.sqrt(a.we.length)] : [[], 1];
 const recW = age => age <= 21 ? 3 - 1.2 * Math.max(0, age - 1) / 20 : 1;
 const tasteOf = before => { const t = { g: {}, b: {}, w: {}, fam: {}, ar: {}, dec: {}, n: 0, recent: 0, soft: 0, mass: 0, rated: new Set() }, sig = [];
   /* Build 260: after a taste reset, only what you do from then on counts (ratings, reviews and your albums all stay) */
   const tf = S.tasteFrom ?? 0, tfd = tf ? dayOf(new Date(tf)) : -Infinity, fresh = v => !tf || (v.rt ? v.rt >= tf : v.on > tfd), freshTs = ts => !tf || (ts !== true && ts >= tf);
   const nope = S.nope ?? {}, rs = Object.entries(S.albums).filter(([k, v]) => BYK.has(k) && v.stars && v.on < before && !nope[k] && fresh(v)), mean = rs.length >= 3 ? rs.reduce((x, [, v]) => x + v.stars, 0) / rs.length : 3;
   for (const [k, v] of Object.entries(S.albums)) if (v.stars && nope[k]) t.rated.add(k);
-  for (const [k, v] of rs) { t.n++; t.rated.add(k); const age = before - v.on; if (age <= 21) t.recent++; sig.push([BYK.get(k), starW(v.stars) * recW(age) * (v.classic ? .15 : 1), age, "rated"]); }
+  for (const [k, v] of rs) { t.n++; t.rated.add(k); const age = before - v.on; if (age <= 21) t.recent++; sig.push([BYK.get(k), starW(starRel(v.stars, mean, rs.length)) * recW(age) * (v.classic ? .15 : 1), age, "rated"]); }
   for (const [k, v] of Object.entries(S.albums)) { const a = BYK.get(k); if (!a || nope[k] || (v.stars && v.on < before)) continue;
     let w = 0; /* Build 230: My Albums is automatic, so being in it adds nothing */ if (v.later && (v.later === true || dayTs(v.later) < before) && freshTs(v.later)) w += .1; if (v.logged && dayTs(v.logged) < before && freshTs(v.logged)) w += .3; if (w) { t.soft++; const ts = Math.max(v.later === true ? 0 : v.later ?? 0, v.logged ?? 0); sig.push([a, w * (ts ? recW(before - dayTs(ts)) : 1), ts ? before - dayTs(ts) : 999, v.later ? "later" : v.logged ? "logged" : "saved"]); } }
   for (const [k, n] of Object.entries(S.nope ?? {})) { const day = dayTs(n.at); if (day >= before || !freshTs(n.at)) continue;
@@ -2454,7 +2468,7 @@ const tasteOf = before => { const t = { g: {}, b: {}, w: {}, fam: {}, ar: {}, de
     for (const n of sd.ar ?? []) { const v = obArts().get(norm(n)); if (v?.best) sig.push([v.best, .5 * sfade, 99, "seedart"]); } }
   for (const x of sig) { const r = S.rv?.["s:" + x[0].k]; if (r && r.d < before) x[1] *= RVM[r.v]; }
   for (const [a, w] of sig) { const gs = featOf(a), k = 1 / Math.sqrt(gs.length || 1), tw = tagW(a); t.mass += Math.abs(w); broadsOf(a).forEach((b, i) => t.b[b] = (t.b[b] ?? 0) + w * (i ? .5 : 1));
-    gs.forEach((g, i) => t.g[g] = (t.g[g] ?? 0) + w * k * (i ? 1 : 1.6) * tw[g]); const ws = a.words ?? [], kw = 1 / Math.sqrt(ws.length || 1); for (const x of ws) t.w[x] = (t.w[x] ?? 0) + w * kw; t.fam[a.fam] = (t.fam[a.fam] ?? 0) + w; t.ar[a.artist] = (t.ar[a.artist] ?? 0) + w; const d = decOf(a); t.dec[d] = (t.dec[d] ?? 0) + w; }
+    gs.forEach((g, i) => t.g[g] = (t.g[g] ?? 0) + w * k * (i ? 1 : 1.6) * tw[g]); const [ws, kw] = moodW(a); for (const x of ws) t.w[x] = (t.w[x] ?? 0) + w * kw; t.fam[a.fam] = (t.fam[a.fam] ?? 0) + w; t.ar[a.artist] = (t.ar[a.artist] ?? 0) + w; const d = decOf(a); t.dec[d] = (t.dec[d] ?? 0) + w; }
   if (sd) for (const [list, sgn] of [[sd.like ?? [], 1], [sd.hate ?? [], -1]]) for (const f of list) { const fs = obFeats(f), w = (f.startsWith("f:") ? .8 : .45) * sfade;
     for (const x of fs) t.g[x] = (t.g[x] ?? 0) + sgn * w; t.mass += .35 * sfade; }
   // your own nudges from the taste tracker: a few small steps either way, or removed outright
@@ -2467,7 +2481,7 @@ const tasteOf = before => { const t = { g: {}, b: {}, w: {}, fam: {}, ar: {}, de
 // how well an album fits your taste (0 = no signal either way)
 const weightOf = (t, a) => { if (!t.mass) return 0; const gs = featOf(a), k = 1 / Math.sqrt(gs.length || 1);
   const tw = tagW(a), g = gs.reduce((x, f, i) => x + (t.g[f] ?? 0) * k * (i ? 1 : 1.6) * tw[f], 0), bs = broadsOf(a), mg = bs.reduce((x, b, i) => x + (t.b?.[b] ?? 0) * (i ? .5 : 1), 0) / (bs.length > 1 ? 1.5 : 1);
-  const ws = a.words ?? [], kw = 1 / Math.sqrt(ws.length || 1), mood = ws.reduce((x, f) => x + (t.w[f] ?? 0) * kw, 0);
+  const [ws, kw] = moodW(a), mood = ws.reduce((x, f) => x + (t.w[f] ?? 0) * kw, 0);
   return (g + .4 * mg + .35 * mood + .55 * (t.fam[a.fam] ?? 0) + .8 * (t.ar[a.artist] ?? 0) + .2 * (t.dec[decOf(a)] ?? 0)) / t.mass; };
 const dice = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const draw3 = (pool, ws, rnd, N = 5) => { pool = pool.slice(); ws = ws.slice(); const out = [];
@@ -2529,12 +2543,30 @@ const TDN = `<svg class="tdn" viewBox="0 0 56 56" aria-hidden="true"><path class
 const arNoL = d => Object.entries(S.noar ?? {}).filter(([, x]) => !(S.tasteFrom && x.at < S.tasteFrom) && (d == null || dayTs(x.at) < d)).map(([n]) => n);
 const arNo = n => arNoL().includes(norm(n));
 const arSink = (list, d) => { const no = new Set(arNoL(d)); if (!no.size) return list; const lo = [], hi = list.filter(a => !no.has(a._an ??= norm(a.artist)) || (lo.push(a), false)); return hi.concat(lo); };
+// one quick question a week on Home. The answer leans the picks that way for 7 days, from the next day; your taste still leads
+const QKS = [
+  { id: "energy", q: "What are you in the mood for this week?", o: ["More mellow", "More upbeat"], w: [["mellow", "calm", "soothing", "peaceful", "soft", "meditative", "warm", "lush"], ["energetic", "uplifting", "party", "happy", "playful", "summer", "anthemic", "rhythmic"]] },
+  { id: "era", q: "What era sounds good this week?", o: ["Throwbacks", "Newer stuff"], f: a => !a.year ? 0 : +a.year <= 2005 ? -1 : +a.year >= 2020 ? 1 : 0 },
+  { id: "tone", q: "How should this week sound?", o: ["Darker", "Brighter"], w: [["dark", "melancholic", "sombre", "nocturnal", "cold", "ominous", "lonely"], ["uplifting", "happy", "warm", "playful", "optimistic", "summer", "romantic"]] },
+  { id: "who", q: "Who should we lean on this week?", o: ["Artists I know", "Someone new"], f: (a, t) => (t.ar[a.artist] ?? 0) > 0 ? -1 : t.ar[a.artist] ? 0 : 1 },
+  { id: "edge", q: "Rough or smooth this week?", o: ["Raw and loud", "Smooth"], w: [["raw", "noisy", "aggressive", "heavy", "rebellious", "angry"], ["lush", "warm", "mellow", "romantic", "sensual", "soothing", "melodic"]] }];
+const qkOn = d => { const a = LAB && S.ask; return a && a.v && d > a.d && d <= a.d + 7 && QKS.some(q => q.id === a.id) ? a : null; };
+// from -1 to 1: how far an album leans to the side you chose
+const qkFit = (an, a, t) => { const q = QKS.find(x => x.id === an.id); if (q.f) return q.f(a, t) * an.v; const [ws] = moodW(a); if (!ws.length) return 0;
+  const n = side => ws.reduce((x, w) => x + (q.w[side].includes(w) ? 1 : 0), 0), v = (n(1) - n(0)) * an.v; return Math.max(-1, Math.min(1, v / 2)) * (a.words?.length ? 1 : .7); };
+const qkWhy = (a, d) => { const an = qkOn(d); return an && qkFit(an, a, tasteOf(d)) >= .35 ? `You asked for “${QKS.find(q => q.id === an.id).o[an.v < 0 ? 0 : 1].toLowerCase()}” this week.` : ""; };
+const qkCard = () => { if (!LAB) return ""; const d = today(), an = S.ask; if (an && d < an.d + 7) { if (an.d !== d || an.v == null) return ""; const q = QKS.find(x => x.id === an.id); return `<div class="qkc done" id="qkc" role="status"><p class="qkq">${an.v ? `Got it: ${esc(q.o[an.v < 0 ? 0 : 1].toLowerCase())}` : "Got it: keeping it mixed"}</p><p class="qks">${an.v ? `Your picks lean that way from tomorrow through ${esc(sayDay(d + 7, { weekday: "long" }))}.` : "Your picks carry on as they are."}</p><button class="qkx" data-qk="undo">Change</button></div>`; }
+  if (Object.values(S.albums).filter(v => v.stars).length < 5) return ""; const q = QKS[((an?.i ?? -1) + 1) % QKS.length];
+  return `<div class="qkc" id="qkc" role="group" aria-label="Quick question"><p class="qkk">Quick question</p><p class="qkq">${esc(q.q)}</p><div class="qko"><button data-qk="-1">${esc(q.o[0])}</button><button data-qk="1">${esc(q.o[1])}</button></div><div class="qkf"><button class="qkx" data-qk="0">Keep it mixed</button><button class="qkx" data-qk="skip">Not now</button></div></div>`; };
+document.addEventListener("click", e => { const b = e.target.closest?.("[data-qk]"); if (!b) return; const v = b.dataset.qk, d = today(), prev = S.ask, i = ((prev?.i ?? -1) + 1) % QKS.length;
+  if (v === "undo") { S.ask = { i: (prev.i + QKS.length - 1) % QKS.length, d: d - 99, v: null }; } else S.ask = { id: QKS[i].id, i, d, v: v === "skip" ? null : +v, at: Date.now() };
+  RANKS.clear(); saveMeta(); tick?.(); const c = document.getElementById("qkc"); if (c) c.outerHTML = qkCard(); });
 const pickable = a => !a.un || (a.kd !== "S" && a.pp >= 3);
 const rankOn = (d, gk = null) => { const key = d + "|" + gk + "|" + Object.keys(S.albums).length + "|" + Object.keys(S.nope ?? {}).length; if (RANKS.has(key)) return RANKS.get(key); if (RANKS.size > 30) RANKS.clear();
   const t = tasteOf(d),  ok = a => { const v = before(mine(a), d); return a.art && pickable(a) && !v.stars && !v.logged && !mine(a).classic && !S.nope?.[a.k] && !S.seed?.al?.includes(a.k) && (!gk || (gk.startsWith("n:") ? featOf(a).includes(gk.slice(2)) : broadsOf(a).includes(gk))); };
   let list;
   if (t.mass) { // your taste decides; AOTY score only breaks near-ties
-    list = A.filter(ok).map(a => ({ a, w: weightOf(t, a) + .04 * qMul(d) * ((a.un ? 74 : a.q) - 80) / 10 })).sort((x, y) => y.w - x.w).map(x => x.a);
+    list = A.filter(ok).map(a => ({ a, w: weightOf(t, a) + .04 * qMul(d) * ((a.un ? 74 : a.q) - 80) / 10 })).sort((x, y) => y.w - x.w); const qa = qkOn(d); if (qa && list.length) { const span = list[0].w - list[Math.min(199, list.length - 1)].w; list = list.map(x => ({ a: x.a, w: x.w + .6 * span * qkFit(qa, x.a, t) })).sort((x, y) => y.w - x.w); } list = list.map(x => x.a);
     // keep it varied: at most 2 per artist and 8 per primary genre near the top
     const per = {}, gen = {}, top = [], rest = []; for (const a of list) { if (top.length < 60 && ((per[a.artist] ?? 0) >= 2 || (gen[a.genre] ?? 0) >= 8)) { rest.push(a); continue; } per[a.artist] = (per[a.artist] ?? 0) + 1; gen[a.genre] = (gen[a.genre] ?? 0) + 1; top.push(a); }
     list = top.concat(rest);
@@ -2588,7 +2620,7 @@ const roll = () => { const d = today(), top = new Set(rankOn(d).slice(0, 50).map
 const MEDAL = ["gold", "silver", "bronze"];
 // The three side by side, overlapping like a fanned hand: No. 1 in front and center
 const stack3 = list => { const d = look ?? today(), liked = A.filter(a => before(mine(a), d).stars >= 4 && !S.nope?.[a.k]);
-  return `<div class="car" id="car" aria-roledescription="carousel" aria-label="Your Big 3">${list.slice(0, 3).map((a, i) => { const m = mine(a), why = tuneWhy(a, d) || explainOf(a, d);
+  return `<div class="car" id="car" aria-roledescription="carousel" aria-label="Your Big 3">${list.slice(0, 3).map((a, i) => { const m = mine(a), why = tuneWhy(a, d) || qkWhy(a, d) || explainOf(a, d);
     return `<article class="cs ${MEDAL[i]}" aria-label="No. ${i + 1} of 3">
     <button class="csc" data-a="${a.i}" aria-label="Open ${esc(a.title)} by ${esc(a.artist)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="${i ? "lazy" : "eager"}" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}${doneMark(a)}</span><span class="s3n">${i + 1}</span></button>
     <div class="csi"><b class="cst">${esc(a.title)}</b><p class="csa">${esc(a.artist)} · ${esc(a.year)}</p>
@@ -2671,6 +2703,7 @@ const home = () => { const hg = homeG(); if (hg) return homeGenre(hg); const d =
   ${look == null ? `<a class="seeall" href="#for-you">See all 50 recommended <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>` : `<button class="btn pri wide" id="now" style="width:100%;margin-top:16px">Back to today</button>`}
   </section>
   ${look != null ? `<h2>What you rated that day <small>${dayList.length || ""}</small></h2>${dayList.length ? dayList.map(a => row(a, mine(a).stars ? `<span class="mine">${starIcons(mine(a).stars)}</span>` : `<p class="ra" style="font-size:14px;color:var(--dim)">Logged</p>`)).join("") : `<div class="empty">Nothing rated or logged on this day.</div>`}` : `
+  ${qkCard()}
   <div class="hstats"><div><b>${wk}</b><span>Rated this week</span></div><div><b>${avg}</b><span>Avg stars</span></div><div><b>${streak}</b><span>Day streak</span></div></div>
   <div class="hduo">${hCard("fresh", "New releases", fresh.map(x => x.a), follows().length ? (fresh.length ? `From ${follows().length} artist${follows().length === 1 ? "" : "s"} you follow` : "Nothing new yet") : "Follow artists to fill this", follows().length ? "No new releases from artists you follow yet." : "Follow artists and their new releases land here.", "#new")}
   ${hCard("rated", "Recently rated", rated, rated.length ? "Your latest ratings" : "Nothing rated yet", "Open any album and tap the stars.", null, "#profile/rated")}</div>
@@ -5698,7 +5731,7 @@ const obFinish = async () => { const btn = $("obnext"); if (btn) { btn.disabled 
   el.classList.add("out"); setTimeout(() => { el.remove(); document.documentElement.classList.remove("onbon"); window.__land?.(); }, 420); };
 /* Build 260: Reset taste profile (in settings): two taps. Keeps your profile, friends, followed artists, albums, ratings and XP;
    clears Top 5, obsession and everything steering your picks, then asks for genres, artists and albums again */
-const tasteReset = () => { S.tasteFrom = Date.now(); S.top = []; S.obs = null; S.tadj = {}; S.rv = {}; S.tune = null; S.seed = null;
+const tasteReset = () => { S.tasteFrom = Date.now(); S.top = []; S.obs = null; S.tadj = {}; S.rv = {}; S.tune = null; S.ask = null; S.seed = null;
   S.onb = { ...(S.onb ?? {}), reset: Date.now() }; if (S.days) delete S.days[today()]; S.fyFreeze = null; RANKS.clear(); saveMeta();
   try { localStorage.setItem(OBKEY, JSON.stringify({ step: 3, mus: true })); } catch {} editing = false; location.hash = "#home"; render(); obStart(); };
 // Build 286: returning users sign in from the welcome screen: email, code, then their account comes back as it was

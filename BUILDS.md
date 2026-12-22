@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 332 · Dec 22, 2026
+- Main only: moods, ratings against your average, quick question
+
 ## Build 331 · Dec 22, 2026
 - Rated Big 3 covers are shaded green
 
