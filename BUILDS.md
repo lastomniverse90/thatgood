@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 335 · Dec 22, 2026
+- Green shade eases in once you can see it; dice says 2 rolls a day
+
 ## Build 334 · Dec 22, 2026
 - Dice wheel, two rolls a day; green shade on For You; estimated moods removed
 

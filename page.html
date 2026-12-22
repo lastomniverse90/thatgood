@@ -1504,11 +1504,12 @@ html.psmode .tabs{opacity:0;visibility:hidden}
 .qkcl{position:absolute;top:4px;right:4px;width:44px;height:44px;display:grid;place-items:center;color:var(--dim)}.qkcl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.qkcl:active{transform:scale(.9)}.qkc:not(.done) .qkq{padding-right:34px}.qkf{display:flex;justify-content:center;margin-top:4px}.qkx{min-height:44px;padding:0;font-size:14px;font-weight:600;color:var(--dim)}@keyframes qkIn{from{opacity:0;transform:translateY(6px)}}@media(prefers-reduced-motion:reduce){.qkc{animation:none}}
 :is(html[data-base=light],html[data-base=white]) .qkc{background:#fff}:is(html[data-base=light],html[data-base=white]) .qko button{background:#0000000a}
 /* Build 331: a Big 3 album you've rated is shaded green, with a small white check in the corner */
-.dn{background:linear-gradient(180deg,#0b5a2ea0,#094a26a6 55%,#052c14c7)!important;place-items:end!important;padding:13px!important;animation:dnShade .5s ease}
+.dn{background:linear-gradient(180deg,#0b5a2ea0,#094a26a6 55%,#052c14c7)!important;place-items:end!important;padding:13px!important;animation:none;opacity:1;transition:opacity 1.1s cubic-bezier(.35,0,.2,1)}
+.dn path{stroke-dasharray:28;stroke-dashoffset:0;transition:stroke-dashoffset .5s cubic-bezier(.4,0,.2,1) .75s}.dn.wait{opacity:0;transition:none}.dn.wait path{stroke-dashoffset:28;transition:none}:is(.csc,.t3 .cv,.tile .cv) img{transition:filter 1.1s cubic-bezier(.35,0,.2,1)}
 .dn svg{width:24px!important;min-width:0!important;filter:drop-shadow(0 1px 4px #000a)}.dn circle{display:none}.dn path{stroke:#fff;stroke-width:4;transform:translate(24px,24.5px) scale(1.9) translate(-24px,-24.5px);transform-origin:0 0}
 .csc .s3n{z-index:4}
-@keyframes dnShade{from{opacity:0}}@media(prefers-reduced-motion:reduce){.dn{animation:none}}
-.t3 .dn{padding:8px!important}.t3 .dn svg{width:17px!important}.t3n{z-index:4}.tile .dn{padding:9px!important}.tile .dn svg{width:19px!important}.tile:not(.big):has(.dn) .badge{z-index:4;right:auto;left:7px}.tile:not(.big):has(.dn) .gtag{display:none}.tile .rk{z-index:4}.tile.big :is(.badge,.cap),.tile.big>.cap{z-index:4}.tile.big:has(.badge) .dn{padding:11px 11px 42px!important}:is(.csc,.t3 .cv,.tile .cv):has(.dn) img{filter:saturate(.4)}
+@media(prefers-reduced-motion:reduce){.dn,.dn path,:is(.csc,.t3 .cv,.tile .cv) img{transition:none}}
+.t3 .dn{padding:8px!important}.t3 .dn svg{width:17px!important}.t3n{z-index:4}.tile .dn{padding:9px!important}.tile .dn svg{width:19px!important}.tile:not(.big):has(.dn) .badge{z-index:4;right:auto;left:7px}.tile:not(.big):has(.dn) .gtag{display:none}.tile .rk{z-index:4}.tile.big :is(.badge,.cap),.tile.big>.cap{z-index:4}.tile.big:has(.badge) .dn{padding:11px 11px 42px!important}:is(.csc,.t3 .cv,.tile .cv):has(.dn:not(.wait)) img{filter:saturate(.4)}
 @keyframes dnIn{from{opacity:0}}
 
 /* Top 5 badge on the album page */
@@ -2333,7 +2334,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 334;
+const BUILD = 335;
 const RAW = __DATA__;
 /* Build 332, main only while it is being tried out (LAB): stars read against your own average, and the quick question */
 const LAB = !/\/demo\//.test(location.pathname);
@@ -3023,7 +3024,11 @@ const nichesOf = () => { const t = tasteOf(today() + 1); if (!t.mass) return [];
   const c = {}; for (const a of A) if (a.art) for (const f of featOf(a)) c[f] = (c[f] ?? 0) + 1;
   return Object.entries(t.g).filter(([f, w]) => w > 0 && (c[f] ?? 0) >= 6 && !BROAD.some(([, l]) => l.toLowerCase() === f) && !/^(electronic|pop|rock|jazz|metal|folk|soul|funk|hip hop|r&b|experimental|ambient|dance)$/.test(f)).sort((x, y) => y[1] - x[1]).slice(0, 10).map(([f]) => f); };
 // Today's picks you've rated or reviewed get a green check: done
-const doneMark = a => { const m = mine(a); return m.stars || (m.review ?? "").trim() ? `<span class="dn" role="img" aria-label="Done: ${m.stars ? "rated" : "reviewed"}"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5"/><path d="m15 24.8 6.2 6.2L33.5 18"/></svg></span>` : ""; };
+// Build 335: a freshly rated cover waits unshaded until you can see it, then the green eases in and the check draws itself
+const DNNEW = new Set(); let dnIO = null;
+const dnGo = () => { dnIO?.disconnect(); if (!DNNEW.size || !$("scrim").hidden) return; const els = $("view").querySelectorAll(".dn.wait"); if (!els.length) return;
+  dnIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; dnIO.unobserve(e.target); setTimeout(() => { if (!e.target.isConnected) return; DNNEW.delete(e.target.dataset.dk); e.target.classList.remove("wait"); }, 260); }), { threshold: .4 }); els.forEach(x => dnIO.observe(x)); };
+const doneMark = a => { const m = mine(a); return m.stars || (m.review ?? "").trim() ? `<span class="dn${DNNEW.has(a.k) ? " wait" : ""}" data-dk="${esc(a.k)}" role="img" aria-label="Done: ${m.stars ? "rated" : "reviewed"}"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5"/><path d="m15 24.8 6.2 6.2L33.5 18"/></svg></span>` : ""; };
 // The album's main genre on its cover, with a dot in that genre family's color
 const GSHORT = { electronic: "Electronic", pop: "Pop", hiphop: "Rap", rnb: "R&B", funk: "Funk", rock: "Rock", metal: "Metal", jazz: "Jazz", folk: "Folk", experimental: "Experimental", dance: "Dance", ambient: "Ambient", classical: "Classical" };
 // a main genre with no clear home here (blues, bossa nova, reggae) keeps its own name
@@ -3214,7 +3219,7 @@ const lrPut = (el, d) => { const f = Math.min(1, Math.abs(d)); el.style.transfor
 const lrCap = (a, land) => `<button class="lrcap${land ? " land" : ""}" data-a="${a.i}"><b>${esc(a.title)}</b><small>${esc(a.artist)}</small><em>${esc([a.year, a.genre].filter(Boolean).join(" · "))}</em></button>`;
 const lrollCard = () => { const list = MYA(v => v.later), r = lrDay(), a = r.k && mine(BYK.get(r.k) ?? {}).later ? BYK.get(r.k) : null, left = LRMAX - r.n, side = (r.s ?? []).map(k => BYK.get(k)).filter(Boolean);
   const row = a ? [side[0] ?? null, side[1] ?? null, a, side[2] ?? null, side[3] ?? null] : [];
-  return `<div class="lroll" id="lroll"><div class="dch"><div><b>Roll the dice</b><span id="lrsub">${left < 1 ? (a ? "Tonight's listen. New rolls tomorrow" : "New rolls tomorrow") : a ? "Tonight's listen. 1 roll left today" : left < LRMAX ? "1 roll left today" : `Can't decide? Let the dice pick from your ${list.length}`}</span></div>
+  return `<div class="lroll" id="lroll"><div class="dch"><div><b>Roll the dice</b><span id="lrsub">${left < 1 ? (a ? "Tonight's listen. New rolls tomorrow" : "New rolls tomorrow") : a ? "Tonight's listen. 1 roll left today" : left < LRMAX ? "1 roll left today" : `Can't decide? You get 2 rolls a day`}</span></div>
   ${left > 0 ? `<button class="btn lrbtn" id="lrbtn" ${list.length < 1 ? "disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>${r.n ? "Again" : "Roll"}</button>` : ""}</div>
   <div class="lrbox" id="lrbox">${a ? `<div class="lrw" data-a="${a.i}">${row.map((x, i) => x ? lrItem(x, i === 2).replace('class="lri', `style="transform:translate3d(${(i - 2) * LRSTEP}px,0,0) scale(${i === 2 ? 1 : .8});opacity:${i === 2 ? 1 : .55};z-index:${i === 2 ? 2 : 1}" class="lri`) : "").join("")}</div>${lrCap(a)}` : ""}</div></div>`; };
 const lroll = async () => { const list = MYA(v => v.later), r = lrDay(); if (!list.length || lSpin || r.n >= LRMAX) return; lSpin = true;
@@ -4821,7 +4826,7 @@ sheetEl.addEventListener("touchend", swEnd); sheetEl.addEventListener("touchcanc
 // Mouse and keyboard: the handle toggles the full page
 $("scrim").addEventListener("keydown", e => { if (e.target.id === "grab" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setFull(!sheetEl.classList.contains("full")); } });
 $("scrim").addEventListener("touchmove", e => { if (!e.target.closest("#sheet")) return e.preventDefault(); if (!sw && !e.target.closest(".shelf,.hs,.fams,.kpills,.relrow,.car,.ashelf,.mrow,.follows,.adseg,.nheros,.nshelf,textarea")) e.preventDefault(); }, { passive: false });
-const setMine = (a, patch) => { if ("stars" in patch) setTimeout(rkPaint, 0); if (!DEMO) setTimeout(() => cmPaint(a), 0); let x0 = null; try { if (patch.stars || patch.review) x0 = xpOf().now; } catch {} const v = { ...mine(a), ...patch }; if (patch.stars) v.rt = Date.now(); if (!v.saved && (patch.stars || patch.later || patch.logged)) v.saved = Date.now();
+const setMine = (a, patch) => { if ("stars" in patch) setTimeout(rkPaint, 0); if (!DEMO) setTimeout(() => cmPaint(a), 0); let x0 = null; try { if (patch.stars || patch.review) x0 = xpOf().now; } catch {} const v = { ...mine(a), ...patch }, dn0 = mine(a).stars || (mine(a).review ?? "").trim(); if (v.stars || (v.review ?? "").trim()) { if (!dn0) DNNEW.add(a.k); } else DNNEW.delete(a.k); if (patch.stars) v.rt = Date.now(); if (!v.saved && (patch.stars || patch.later || patch.logged)) v.saved = Date.now();
   // rating an album takes it off your listen list (it keeps the XP it earned there)
   if (patch.stars && v.later) { v.laterXp = v.later; v.later = null; } for (const k of Object.keys(v)) if (v[k] == null || v[k] === false || v[k] === 0) delete v[k];
   if (Object.keys(v).length) S.albums[a.k] = v; else delete S.albums[a.k]; saveAlbum(a);
@@ -5078,7 +5083,7 @@ const viewAcc = () => { const v = $("view"), m = tabOf() === "profile" && /^(u|u
 const render = () => { if (drag?.moved) { renderLater = true; return; } const t = tabOf(); const cx = t === shownTab ? $("car")?.scrollLeft ?? 0 : 0, hx = t === shownTab ? $("hs")?.scrollLeft : null; const vw = $("view"), di = TAB_ORDER.indexOf(t) - TAB_ORDER.indexOf(shownTab);
   vw.classList.remove("enter", "sl", "sr"); if (t === "new" && shownTab !== "new") { aDock = "suggested"; aBig = false; } if (t !== shownTab) { void vw.offsetWidth; vw.classList.add("enter", shownTab && di ? (di > 0 ? "sr" : "sl") : "up"); } shownTab = t; $("view").innerHTML = TABS[t](); viewAcc(); const car = $("car"); if (car) { car.scrollLeft = cx; carSync(car); }
   document.querySelectorAll(".tab").forEach(b => b.dataset.tab === t ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")); if (!tdrag) moveLens();
-  const hs = $("hs"); if (hs) hs.scrollLeft = hx ?? hs.scrollWidth; armArtMore();
+  const hs = $("hs"); if (hs) hs.scrollLeft = hx ?? hs.scrollWidth; armArtMore(); dnGo();
   if (t === "new") { if (!Object.keys(REL).length || Object.values(REL).some(v => v.t < feedSlot())) refreshFeed(); } badge();
   const img = document.querySelector("#hero img"); if (img) { const tint = () => { try { const c = document.createElement("canvas"); c.width = c.height = 8; const x = c.getContext("2d"); x.drawImage(img, 0, 0, 8, 8);
       const p = x.getImageData(0, 0, 8, 8).data; let r = 0, g = 0, b = 0; for (let i = 0; i < p.length; i += 4) { r += p[i]; g += p[i + 1]; b += p[i + 2]; }
