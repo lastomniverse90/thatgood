@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 317 · Dec 22, 2026
+- Friends' profiles in their accent color, quiet red thumbs-down
+
 ## Build 316 · Dec 22, 2026
 - iOS-style white thumbs-down, slide icon on ratings, less subtext
 
