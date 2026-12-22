@@ -1162,13 +1162,19 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .sgph img.dz{filter:saturate(1.12) contrast(1.08) brightness(.95)!important}
 .sgph img.dz.in,.sgph img.dz[src]{opacity:.9}
 /* Build 339: genre or mood */
-.sgsw{box-shadow:inset 0 0 0 1px var(--line);position:relative;display:flex;margin:14px 0 14px;padding:4px;border-radius:14px;background:var(--tint);touch-action:manipulation}
-.sgsw>i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:10px;background:light-dark(#fff,#ffffff1f);box-shadow:inset 0 1px 0 var(--glass-hi),0 2px 8px #00000033;transition:transform .42s cubic-bezier(.3,1.25,.4,1);will-change:transform}
+/* Build 340: the same glass as the tab bar: a lens you can tap across, or hold and slide */
+.sgsw{position:relative;display:flex;margin:14px 0 16px;padding:5px;border-radius:999px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:light-dark(#ffffff38,#ffffff0d);backdrop-filter:blur(8px) saturate(220%) brightness(1.08);-webkit-backdrop-filter:blur(8px) saturate(220%) brightness(1.08);box-shadow:inset 0 0 0 1px light-dark(#ffffff99,#ffffff1f),inset 1.5px 1.5px 1px -1px light-dark(#fff,#ffffff8c),inset -1.5px -1.5px 1px -1px light-dark(#ffffffb3,#ffffff40),inset 0 0 22px -6px light-dark(#ffffffcc,#ffffff26),0 10px 30px -10px #00000099;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.sgsw.press{transform:scale(1.02)}
+.sgsw::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(170deg,light-dark(#ffffff80,#ffffff1f),transparent 40%,transparent 70%,light-dark(#ffffff33,#ffffff0d))}
+.sgsw::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(110px 60px at var(--fx,50%) 0%,light-dark(#ffffffb3,#ffffff38),transparent 72%);opacity:0;transition:opacity .35s}
+.sgsw.press::before{opacity:1}
+.sgsw>i{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;pointer-events:none;will-change:transform;background:light-dark(#ffffff8c,#ffffff1a);box-shadow:inset 0 0 0 1px light-dark(#ffffffcc,#ffffff2e),inset 1px 1px 1px -.5px light-dark(#fff,#ffffffa6),inset 0 0 14px -4px light-dark(#ffffff,#ffffff4d),0 4px 14px -6px #00000080}
 .sgsw[data-on="1"]>i{transform:translate3d(100%,0,0)}
-.sgsw>button{position:relative;flex:1;min-height:40px;font-size:15px;font-weight:650;color:var(--soft);transition:color .25s;-webkit-tap-highlight-color:transparent}
-.sgsw>button[aria-pressed=true]{color:var(--ink)}
+.sgsw>button{position:relative;z-index:1;flex:1;min-height:42px;border-radius:999px;font-size:15px;font-weight:650;color:var(--soft);transition:color .25s;-webkit-tap-highlight-color:transparent;touch-action:pan-y}
+.sgsw>button[aria-pressed=true]{color:var(--acc)}
+.sgsw.press>button{color:var(--soft)}.sgsw.press>button.over{color:var(--acc)}
 #sgroot .sgt{animation:none}
-@media (prefers-reduced-motion:reduce){.sgsw>i{transition:none}}
+@media (prefers-reduced-motion:reduce){.sgsw{transition:none}}
 /* Build 326: genre cards are black, with the genre's color bleeding in from the left edge under a soft metal sheen; the photo keeps its own colors */
 .sgtile{background:#060607}
 .sgph::after{opacity:.2}
@@ -2343,7 +2349,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 339;
+const BUILD = 340;
 const RAW = __DATA__;
 /* Build 332, main only while it is being tried out (LAB): stars read against your own average, and the quick question */
 const LAB = !/\/demo\//.test(location.pathname);
@@ -3192,14 +3198,32 @@ const sgPans = [null, null], sgPan = md => { const c = sgPans[+md]; if (c?.d ===
 const sgDecode = el => Promise.all([...el.querySelectorAll("img.dz")].slice(0, 10).map(i => i.decode().catch(() => {})));
 // the switch: its pill glides over while the tiles fade across; a tap mid-way simply turns round
 let sgSwA = null;
+// Build 340: the lens runs on one spring for place and one for size, stepped each frame. Press, drag, let go or change your mind: it carries on from where it is
+const SL = { x: 0, v: 0, s: 0, sv: 0, t: 0, st: 0, raf: 0, last: 0, w: null }; let SGD = null;
+const sgLens = (to, held) => { const w = document.querySelector(".sgsw"), i = w?.querySelector("i"); if (!i) return; if (SL.w !== w) { cancelAnimationFrame(SL.raf); Object.assign(SL, { w, raf: 0, x: +w.dataset.on, v: 0, s: 0, sv: 0 }); }
+  SL.t = to; SL.st = held ? 1 : 0; if (still.matches) { SL.x = to; SL.s = SL.v = SL.sv = 0; i.style.transform = held ? `translate3d(${to * 100}%,0,0)` : ""; return; } if (!SL.raf) { i.style.transform = `translate3d(${SL.x * 100}%,0,0)`; SL.last = 0; SL.raf = requestAnimationFrame(sgLensStep); } };
+const sgLensStep = now => { SL.raf = 0; const i = SL.w?.querySelector("i"); if (!i?.isConnected) return; let dt = Math.min(34, SL.last ? now - SL.last : 16); SL.last = now; const k = SL.st ? 700 : 240, c = SL.st ? 50 : 23;
+  for (; dt > 0; dt -= 4) { const h = Math.min(4, dt) / 1000; SL.v += ((SL.t - SL.x) * k - SL.v * c) * h; SL.x += SL.v * h; SL.sv += ((SL.st - SL.s) * 320 - SL.sv * 26) * h; SL.s += SL.sv * h; }
+  if (!SL.st && Math.abs(SL.t - SL.x) < .001 && Math.abs(SL.v) < .01 && Math.abs(SL.s) < .002 && Math.abs(SL.sv) < .02) { SL.x = SL.t; SL.v = SL.s = SL.sv = 0; i.style.transform = ""; return; }
+  const e = Math.min(.12, Math.abs(SL.v) * .016); i.style.transform = `translate3d(${(SL.x * 100).toFixed(2)}%,0,0) scale(${(1 + SL.s * .06 + e).toFixed(4)},${(1 + SL.s * .16 - e * .7).toFixed(4)})`; SL.raf = requestAnimationFrame(sgLensStep); };
+const sgDragTo = x => { const { r, w } = SGD, hw = (r.width - 10) / 2, p = Math.max(0, Math.min(1, (x - r.left - 5 - hw / 2) / hw)), side = x > r.left + r.width / 2; w.style.setProperty("--fx", (x - r.left) + "px"); sgLens(p, true);
+  if (side === SGD.over) return; const first = SGD.over == null; SGD.over = side; w.querySelectorAll("button").forEach(b => b.classList.toggle("over", (b.dataset.sgm === "1") === side)); if (first) return; tick(); clearTimeout(SGD.tm);
+  SGD.tm = setTimeout(() => { if (SGD?.moved && SGD.over === side && side !== sMood) sgSwitch(side); }, 160); };
+$("view").addEventListener("pointerdown", e => { const w = e.target.closest(".sgsw"); if (!w || SGD || e.button > 0) return; document.activeElement?.matches?.("input,textarea") && document.activeElement.blur(); SGD = { w, id: e.pointerId, x0: e.clientX, r: w.getBoundingClientRect(), over: null, moved: false, tm: 0 }; w.classList.add("press"); sgDragTo(e.clientX); try { w.setPointerCapture(e.pointerId); } catch {} });
+$("view").addEventListener("pointermove", e => { if (!SGD || e.pointerId !== SGD.id) return; if (Math.abs(e.clientX - SGD.x0) > 6) SGD.moved = true; sgDragTo(e.clientX); });
+const sgDrop = e => { if (!SGD || e.pointerId !== SGD.id) return; const { w, over, tm } = SGD; clearTimeout(tm); SGD = null; w.classList.remove("press"); w.querySelectorAll(".over").forEach(b => b.classList.remove("over")); if (!w.isConnected) return; if (e.type === "pointerup" && over !== sMood) sgSwitch(over); else sgLens(+sMood); };
+$("view").addEventListener("pointerup", sgDrop); $("view").addEventListener("pointercancel", sgDrop);
 // both lists are worked out while Search sits idle, so the first tap on By mood is instant
 let sgWarm = 0; const warmMood = () => { if (sgWarm++) return; const idle = window.requestIdleCallback ?? (f => setTimeout(f, 300)); idle(() => { moodList(); idle(() => { try { const m = mdPicks(); for (const n of Object.values(m)) if (!picFresh(n) && !PTRY.has(n)) PICQ.add(n); else if (picOf(n)) { const im = new Image(); im.src = picUrl(picOf(n), false); } pumpPics(); setTimeout(() => sgDecode(sgPan(!sMood).el), 2500); } catch {} }); }); };
-const sgSwitch = to => { if (to === sMood) return; sMood = to; const w = document.querySelector(".sgsw"), root = $("sgroot"); if (!w || !root) return render(); w.dataset.on = to ? 1 : 0; for (const b of w.querySelectorAll("button")) b.setAttribute("aria-pressed", String((b.dataset.sgm === "1") === to));
-  const still = matchMedia("(prefers-reduced-motion:reduce)").matches, dir = to ? 1 : -1, o0 = +getComputedStyle(root).opacity; sgSwA?.cancel(); const cur = root.firstElementChild, same = cur?.dataset.side === (to ? "1" : "0"), pan = same ? { el: cur } : sgPan(to), swap = () => { if (same) return; if (cur) sgPans[+cur.dataset.side] = { d: today(), el: cur }; root.replaceChildren(pan.el); };
-  if (still) return swap();
-  const out = sgSwA = root.animate([{ opacity: o0, transform: "none" }, { opacity: 0, transform: `translate3d(${-14 * dir}px,0,0)` }], { duration: 130, easing: "ease-in", fill: "forwards" });
-  const ready = Promise.race([sgDecode(pan.el), new Promise(r => setTimeout(r, 260))]);
-  out.onfinish = async () => { await ready; if (sgSwA !== out) return; swap(); requestAnimationFrame(() => { if (sgSwA !== out) return; const inn = sgSwA = root.animate([{ opacity: 0, transform: `translate3d(${18 * dir}px,0,0)` }, { opacity: 1, transform: "none" }], { duration: 340, easing: "cubic-bezier(.2,.8,.2,1)" }); out.cancel(); inn.onfinish = () => { if (sgSwA === inn) sgSwA = null; }; }); }; };
+const sgSwitch = to => { if (to === sMood) return; sMood = to; const w = document.querySelector(".sgsw"), root = $("sgroot"); if (!w || !root) return render(); if (!SGD) sgLens(+to); w.dataset.on = to ? 1 : 0; for (const b of w.querySelectorAll("button")) b.setAttribute("aria-pressed", String((b.dataset.sgm === "1") === to));
+  const root0 = root, dir = to ? 1 : -1, cur = root.firstElementChild, same = cur?.dataset.side === (to ? "1" : "0"), pan = same ? { el: cur } : sgPan(to), swap = () => { if (same) return; if (cur) sgPans[+cur.dataset.side] = { d: today(), el: cur }; root0.replaceChildren(pan.el); };
+  if (still.matches) return swap();
+  // the old tiles stay put until the new photos are ready, then they cross over; a change of mind picks up from what's on screen
+  const tok = sgSwA = {}, rise = (o, x) => { const a = root.animate([{ opacity: o, transform: `translate3d(${x}px,0,0)` }, { opacity: 1, transform: "none" }], { duration: 340, easing: "cubic-bezier(.2,.8,.2,1)" }); a.onfinish = () => { if (sgSwA === tok) sgSwA = null; }; }, stopAll = keep => root.getAnimations().forEach(a => a !== keep && a.cancel());
+  if (same) { const o = +getComputedStyle(root).opacity; stopAll(); if (o < .99) rise(o, 0); return; }
+  Promise.race([sgDecode(pan.el), new Promise(r => setTimeout(r, 260))]).then(() => { if (sgSwA !== tok) return; const o = +getComputedStyle(root).opacity; stopAll();
+    const out = root.animate([{ opacity: o, transform: "none" }, { opacity: 0, transform: `translate3d(${-14 * dir}px,0,0)` }], { duration: 120, easing: "ease-in", fill: "forwards" });
+    out.onfinish = () => { if (sgSwA !== tok) return; swap(); requestAnimationFrame(() => { if (sgSwA !== tok) return; rise(0, 18 * dir); out.cancel(); }); }; }); };
 const results = () => { const s = q.trim().toLowerCase().replace(/[\u2018\u2019]/g, "'");
   const md = sG ? isMd(sG) : sMood, gl = md ? moodList() : sgList(), G = gl.find(g => g.k === sG), tintAt = i => md ? gl[i].c : sgTint(i), subAt = (i, j) => md ? `color-mix(in srgb,${gl[i].c} ${Math.max(34, 100 - j * 9)}%,${gl[(i + j + 1) % gl.length].c})` : subTint(i, j), allL = md ? "All moods" : "All genres";
   if (G && !md && !NRL) nrLoad();

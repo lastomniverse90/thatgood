@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 340 · Dec 22, 2026
+- Search: glass genre and mood switch you can hold and slide
+
 ## Build 339 · Dec 22, 2026
 - Search: browse by mood, Back returns to your place
 
