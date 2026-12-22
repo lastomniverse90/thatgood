@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 336 · Dec 22, 2026
+- Compact dice that folds away smoothly
+
 ## Build 335 · Dec 22, 2026
 - Green shade eases in once you can see it; dice says 2 rolls a day
 
