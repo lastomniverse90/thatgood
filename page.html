@@ -293,8 +293,9 @@ html.sgfloat .sghead{margin-top:4px}
 .hb i{display:block;width:100%;background:var(--acc);border-radius:5px 5px 0 0;min-height:3px;opacity:.35;transition:opacity .1s}
 .hist:not(.live) .hb i{opacity:1}.hb.hi i{opacity:1;box-shadow:0 0 0 2px var(--ink)}.hist.live .hb.hi em,.hb.hi em{color:var(--ink);font-weight:800}
 .hread{margin:-4px 0 10px;color:var(--soft);font-size:15px;min-height:26px}.slic{display:block;width:46px;height:24px;fill:none;stroke:var(--soft);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-@media (prefers-reduced-motion:no-preference){.slic>g{animation:slic 2.2s cubic-bezier(.45,0,.55,1) .5s 3}}
-@keyframes slic{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:no-preference){.slic.go>g{animation:slic 8s ease-in-out .35s infinite}}
+/* one small nudge as it scrolls into view, then a long rest before the next */
+@keyframes slic{0%,13%,100%{transform:none}4%{transform:translateX(-2px)}9%{transform:translateX(2px)}}
 .hread b{color:var(--acc);font-size:18px;text-shadow:0 0 18px color-mix(in srgb,var(--acc) 55%,transparent)}
 .hb em{font-style:normal;font-size:13px;color:var(--dim)}
 .hl{display:flex;justify-content:space-between;color:var(--acc);font-size:14px;margin-top:6px}
@@ -2315,7 +2316,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 327;
+const BUILD = 328;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2606,7 +2607,9 @@ let sgGq = 0; const sgGlint = () => { if (sgGq) return; sgGq = requestAnimationF
     const gi = Math.max(.2, Math.min(.85, .9 - Math.abs(yn) * 1.4));
     t.style.setProperty("--gx", gx.toFixed(3)); t.style.setProperty("--gi", gi.toFixed(3)); } }); };
 document.addEventListener("scroll", sgGlint, { capture: true, passive: true }); addEventListener("resize", sgGlint);
-new MutationObserver(() => { sgFloat(); if (document.querySelector(".sgtile:not([style*='--gx'])")) sgGlint(); }).observe(document.getElementById("view") || document.body, { childList: true, subtree: true });
+const slIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("go", e.isIntersecting)), { rootMargin: "0px 0px -110px 0px", threshold: 1 }) : null; let slOn = null;
+const slWatch = () => { const s = document.querySelector("#hread .slic"); if (s === slOn || !slIO) return; slIO.disconnect(); slOn = s; if (s) slIO.observe(s); };
+new MutationObserver(() => { sgFloat(); slWatch(); if (document.querySelector(".sgtile:not([style*='--gx'])")) sgGlint(); }).observe(document.getElementById("view") || document.body, { childList: true, subtree: true });
 const homeCal = () => { const m = activity(), d = today(), now = dateOf(d), begin = Math.min(d, S.start, ...m.keys()), b0 = dateOf(begin), sel = look ?? d;
   if (!homeMonth) { const s0 = dateOf(sel); homeMonth = [s0.getFullYear(), s0.getMonth()]; }
   const [Y, M] = homeMonth, firstOn = dayOf(new Date(Y, M, 1)), lastOn = dayOf(new Date(Y, M + 1, 0)), lead = (dateOf(firstOn).getDay() + 6) % 7, weeks = Math.ceil((lead + lastOn - firstOn + 1) / 7);

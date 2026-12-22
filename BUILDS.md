@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 328 · Dec 22, 2026
+- Subtler swipe hint above Your ratings
+
 ## Build 327 · Dec 22, 2026
 - Small twinkle button for Give XP
 
