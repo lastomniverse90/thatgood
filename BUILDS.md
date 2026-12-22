@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 316 · Dec 22, 2026
+- iOS-style white thumbs-down, slide icon on ratings, less subtext
+
 ## Build 315 · Dec 22, 2026
 - New thumbs-down hand icon
 
