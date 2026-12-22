@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 348 · Dec 22, 2026
+- Glass rows fixed and magnify like the Dock, For You on genre and mood pages
+
 ## Build 347 · Dec 22, 2026
 - Remove every text pop-up
 
