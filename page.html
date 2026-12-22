@@ -2335,7 +2335,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 337;
+const BUILD = 338;
 const RAW = __DATA__;
 /* Build 332, main only while it is being tried out (LAB): stars read against your own average, and the quick question */
 const LAB = !/\/demo\//.test(location.pathname);
@@ -2483,10 +2483,17 @@ const tasteOf = before => { const t = { g: {}, b: {}, w: {}, fam: {}, ar: {}, de
   const rv = S.rv; if (rv) { const mx = o => Math.max(.001, ...Object.values(o).map(Math.abs)), M = { g: [t.g, mx(t.g)], a: [t.ar, mx(t.ar)], w: [t.w, mx(t.w)], d: [t.dec, mx(t.dec)], f: [t.fam, mx(t.fam)] };
     for (const [k, r] of Object.entries(rv)) { const m = M[k[0]]; if (!m || !(r.d < before)) continue; const n = k.slice(2); m[0][n] = (m[0][n] ?? 0) + RVS[r.v] * .15 * m[1]; } }
   t.sig = sig; return t; };
+// Build 338: most albums have no mood words. Such an album counts as average for its genre on mood, so having no
+// words neither helps nor hurts it. This is not a guess at its moods: nothing is stored, shown or learned from it.
+const moodOf = (t, a) => { const [ws, kw] = moodW(a); return ws.reduce((x, f) => x + (t.w[f] ?? 0) * kw, 0); };
+const moodAvg = t => { if (t.mavg) return t.mavg; const by = new Map(), all = [0, 0], put = (k, m) => { const o = by.get(k) ?? [0, 0]; o[0] += m; o[1]++; by.set(k, o); };
+  for (const a of A) if (a.words?.length) { const m = moodOf(t, a); all[0] += m; all[1]++; put("g:" + a.genre, m); const b = broadsOf(a)[0]; if (b) put("b:" + b, m); }
+  const mean = o => o && o[1] >= 8 ? o[0] / o[1] : null, any = all[1] ? all[0] / all[1] : 0;
+  return t.mavg = a => mean(by.get("g:" + a.genre)) ?? mean(by.get("b:" + broadsOf(a)[0])) ?? any; };
 // how well an album fits your taste (0 = no signal either way)
 const weightOf = (t, a) => { if (!t.mass) return 0; const gs = featOf(a), k = 1 / Math.sqrt(gs.length || 1);
   const tw = tagW(a), g = gs.reduce((x, f, i) => x + (t.g[f] ?? 0) * k * (i ? 1 : 1.6) * tw[f], 0), bs = broadsOf(a), mg = bs.reduce((x, b, i) => x + (t.b?.[b] ?? 0) * (i ? .5 : 1), 0) / (bs.length > 1 ? 1.5 : 1);
-  const [ws, kw] = moodW(a), mood = ws.reduce((x, f) => x + (t.w[f] ?? 0) * kw, 0);
+  const mood = a.words?.length ? moodOf(t, a) : moodAvg(t)(a);
   return (g + .4 * mg + .35 * mood + .55 * (t.fam[a.fam] ?? 0) + .8 * (t.ar[a.artist] ?? 0) + .2 * (t.dec[decOf(a)] ?? 0)) / t.mass; };
 const dice = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const draw3 = (pool, ws, rnd, N = 5) => { pool = pool.slice(); ws = ws.slice(); const out = [];
