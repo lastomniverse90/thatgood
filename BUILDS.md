@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 304 · Dec 22, 2026
+- Give XP: type any amount
+
 ## Build 303 · Dec 22, 2026
 - Friends' Apple Music albums open; taps work after swiping a small Top 5; owner can give bonus XP
 
