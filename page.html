@@ -1160,7 +1160,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .sgph{-webkit-mask:linear-gradient(90deg,transparent 4%,#0008 34%,#000 66%);mask:linear-gradient(90deg,transparent 4%,#0008 34%,#000 66%)}
 .sgph img.dz{filter:saturate(1.12) contrast(1.08) brightness(.95)!important}
 .sgph img.dz.in,.sgph img.dz[src]{opacity:.9}
-.sgtile::after{background:linear-gradient(180deg,transparent 40%,#000000c4 100%),linear-gradient(90deg,#0c0c0ecc,transparent 55%)}
+.sgtile::after{background:linear-gradient(180deg,transparent 45%,#000000a8 100%),linear-gradient(90deg,color-mix(in srgb,var(--c1) 46%,#08080a) 0,color-mix(in srgb,color-mix(in srgb,var(--c1) 40%,#0a0a0c) 78%,transparent) 26%,transparent 66%)}
 .sgtl b{background:linear-gradient(180deg,#fff 30%,#c9ced5);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 .sgtl small{display:inline-flex;align-items:center;gap:6px;color:#d4d8de}
 .sgtl small:last-child::before{display:none}
@@ -1994,7 +1994,7 @@ html[data-led=acc] #onb .wzsim p b{color:var(--acc)}
 .pfc:active{opacity:.6}
 /* Build 260: search sections */
 .gqs{display:grid;gap:7px;margin:12px 0 4px}
-.gqr{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:8px;width:100%;height:50px;padding:0 13px 0 14px;border:0;border-radius:13px;background:linear-gradient(90deg,#0f1012 32%,color-mix(in srgb,var(--c1) 58%,#0f1012) 120%);color:#fff;font:inherit;text-align:left;transition:transform .25s var(--ease)}
+.gqr{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:8px;width:100%;height:50px;padding:0 13px 0 14px;border:0;border-radius:13px;background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 46%,#0a0a0c),color-mix(in srgb,var(--c1) 24%,#0d0e10) 38%,#0f1012 82%);color:#fff;font:inherit;text-align:left;transition:transform .25s var(--ease)}
 .gqr:active{transform:scale(.985)}
 .gqr .sgtl{position:static;flex:1;min-width:0;align-items:flex-start}
 .gqr .sgtl b{font-size:15.5px;max-width:100%;white-space:nowrap;--bw:30px;--bh:2.5px;padding-bottom:7px}
@@ -2308,7 +2308,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 322;
+const BUILD = 323;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3043,15 +3043,17 @@ let SGPICK = null;
 const sgMain = (v, k) => { const re = SGL.find(x => x[0] === k)?.[2]; if (!re) return false; if (isBroad(k)) { const o = homeAr(v); return o.top >= .55 && o.h[k] === o.top; } const gs = v.albums.map(a => String(a.genre).toLowerCase());
   return gs.every(x => re.test(x)) && (k === "rock" || k === "metal" || !gs.some(x => /rock|metal|punk|grunge/.test(x))) && (k !== "electronic" || !gs.some(x => /garage rock|pop\b/.test(x))); };
 const sgPicks = () => { const d = today(); if (SGPICK?.d === d) return SGPICK.m; const m = {}, used = new Set();
-  for (const [gi, g] of sgList().entries()) { const pool = artists().filter(v => v.fans > 0 && !used.has(norm(v.name)) && sgMain(v, g.k)).sort((x, y) => y.fans - x.fans).slice(0, 12);
-    if (!pool.length) continue; const v = pool[(d * 7 + gi * 3) % pool.length]; used.add(norm(v.name)); m[g.k] = v.name; }
+  for (const [gi, g] of sgList().entries()) { const pool = artists().filter(v => v.fans > 0 && !used.has(norm(v.name)) && sgMain(v, g.k)).sort((x, y) => y.fans - x.fans).slice(0, 14);
+    if (!pool.length) continue; const v = pool[(d + gi * 3) % pool.length]; used.add(norm(v.name)); m[g.k] = v.name; }
   SGPICK = { d, m }; return m; };
 // Subgenre tiles: shades around the genre's color, each with an artist that lives in that subgenre (changes daily)
 const SUBPICK = new Map();
-const subPicks = G => { const d = today(), key = d + "|" + G.k; if (SUBPICK.has(key)) return SUBPICK.get(key); const m = {}, used = new Set();
-  for (const [j, [f]] of G.subs.slice(0, 12).entries()) { const pool = artists().filter(v => v.fans > 0 && !used.has(norm(v.name)) && featOf(v.best).includes(f) && v.albums.filter(a => featOf(a).includes(f)).length >= Math.max(1, v.albums.length * .6)).sort((x, y) => y.fans - x.fans).slice(0, 10);
-    if (!pool.length) continue; const v = pool[(d * 5 + j * 3) % pool.length]; used.add(norm(v.name)); m[f] = v.name; }
-  SUBPICK.set(key, m); return m; };
+/* Build 323: every subgenre photo changes each day too; where few artists live in a sound, anyone with an album in it can stand in */
+const subPicks = G => { const d = today(), key = d + "|" + G.k; if (SUBPICK.has(key)) return SUBPICK.get(key); const all = artists().filter(v => v.fans > 0), P = G.subs.slice(0, 12).map(([f]) => { const has = all.map(v => [v, v.albums.filter(a => featOf(a).includes(f)).length]).filter(x => x[1]);
+    const core = has.filter(([v, n]) => featOf(v.best).includes(f) && n >= Math.max(1, v.albums.length * .6)).map(x => x[0]).sort((x, y) => y.fans - x.fans).slice(0, 16);
+    if (core.length < 4) core.push(...has.filter(([v]) => !core.includes(v)).sort((x, y) => y[1] / y[0].albums.length - x[1] / x[0].albums.length || y[0].fans - x[0].fans).slice(0, 5 - core.length).map(x => x[0])); return [f, core]; });
+  const day = (dd, last) => { const m = {}, used = new Set(); for (const [j, [f, pool]] of P.entries()) { const n = pool.length; if (!n) continue; let v = null; for (let i = 0; i < n && !v; i++) { const c = pool[(dd + j * 3 + i) % n]; if (!used.has(norm(c.name)) && (n < 2 || c.name !== last?.[f])) v = c; } v ??= pool.find(c => c.name !== last?.[f]) ?? pool[0]; used.add(norm(v.name)); m[f] = v.name; } return m; };
+  let m = null; for (let dd = d - (Math.max(0, d - 20800) % 365); dd <= d; dd++) m = day(dd, m ?? day(dd - 1)); SUBPICK.set(key, m); return m; };
 const subTint = (gi, j) => `color-mix(in srgb,${sgTint(gi)} 62%,${sgTint(gi + j + 1)})`;
 const sgColor = t => { const x = t * (SGSTOP.length - 1), i = Math.min(SGSTOP.length - 2, Math.floor(x)), f = x - i, h = c => [1, 3, 5].map(j => parseInt(c.slice(j, j + 2), 16)), a = h(SGSTOP[i]), b = h(SGSTOP[i + 1]);
   return "#" + a.map((v, j) => Math.round(v + (b[j] - v) * f).toString(16).padStart(2, "0")).join(""); };
