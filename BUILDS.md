@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 307 · Dec 22, 2026
+- Flag on the photo ring over 1 billion XP
+
 ## Build 306 · Dec 22, 2026
 - Blue and white photo ring and XP bar over 1 billion XP
 
