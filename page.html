@@ -1160,11 +1160,12 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .sgph{-webkit-mask:linear-gradient(90deg,transparent 4%,#0008 34%,#000 66%);mask:linear-gradient(90deg,transparent 4%,#0008 34%,#000 66%)}
 .sgph img.dz{filter:saturate(1.12) contrast(1.08) brightness(.95)!important}
 .sgph img.dz.in,.sgph img.dz[src]{opacity:.9}
-/* Build 325: genre cards are brushed steel with a trace of the genre's color, and the photo keeps its own colors */
-.sgtile{background:linear-gradient(112deg,color-mix(in srgb,var(--c1) 20%,#454a52),color-mix(in srgb,var(--c1) 17%,#17191d) 30%,color-mix(in srgb,var(--c1) 15%,#30343a) 48%,#101114 78%)}
-.sgph::after{opacity:.3}
-.sgph::before{opacity:.12}
-.sgtile::after{background:linear-gradient(180deg,transparent 45%,#000000a6 100%),linear-gradient(112deg,transparent 6%,#ffffff1f 15%,#ffffff08 21%,transparent 30%),linear-gradient(90deg,color-mix(in srgb,color-mix(in srgb,var(--c1) 17%,#15171b) 72%,transparent) 0,color-mix(in srgb,color-mix(in srgb,var(--c1) 14%,#121417) 42%,transparent) 22%,transparent 50%)}
+/* Build 326: genre cards are black, with the genre's color bleeding in from the left edge under a soft metal sheen; the photo keeps its own colors */
+.sgtile{background:#060607}
+.sgph::after{opacity:.2}
+.sgph::before{opacity:.08}
+.sgph{-webkit-mask:linear-gradient(90deg,transparent 14%,#0007 42%,#000 72%);mask:linear-gradient(90deg,transparent 14%,#0007 42%,#000 72%)}
+.sgtile::after{background:linear-gradient(180deg,transparent 45%,#000000a6 100%),linear-gradient(112deg,transparent 2%,#ffffff17 8%,transparent 17%),linear-gradient(90deg,color-mix(in srgb,var(--c1) 50%,transparent) 0,color-mix(in srgb,var(--c1) 20%,transparent) 13%,color-mix(in srgb,var(--c1) 5%,transparent) 25%,transparent 36%)}
 .sgtile::before{box-shadow:inset 0 1px 0 #ffffff38,inset 0 0 0 1px #ffffff14}
 .sgtl b{background:linear-gradient(180deg,#fff 30%,#c9ced5);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 .sgtl small{display:inline-flex;align-items:center;gap:6px;color:#d4d8de}
@@ -1999,7 +2000,7 @@ html[data-led=acc] #onb .wzsim p b{color:var(--acc)}
 .pfc:active{opacity:.6}
 /* Build 260: search sections */
 .gqs{display:grid;gap:7px;margin:12px 0 4px}
-.gqr{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:8px;width:100%;height:50px;padding:0 13px 0 14px;border:0;border-radius:13px;background:linear-gradient(112deg,transparent 5%,#ffffff1c 12%,#ffffff06 18%,transparent 25%),linear-gradient(100deg,color-mix(in srgb,var(--c1) 22%,#31353b),color-mix(in srgb,var(--c1) 13%,#16181b) 36%,#24272b 62%,#111215);box-shadow:inset 0 1px 0 #ffffff2e,inset 0 0 0 1px #ffffff12;color:#fff;font:inherit;text-align:left;transition:transform .25s var(--ease)}
+.gqr{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:8px;width:100%;height:50px;padding:0 13px 0 14px;border:0;border-radius:13px;background:linear-gradient(112deg,transparent 2%,#ffffff17 7%,transparent 14%),linear-gradient(90deg,color-mix(in srgb,var(--c1) 50%,transparent) 0,color-mix(in srgb,var(--c1) 20%,transparent) 12%,color-mix(in srgb,var(--c1) 5%,transparent) 24%,transparent 34%),#060607;box-shadow:inset 0 1px 0 #ffffff2e,inset 0 0 0 1px #ffffff12;color:#fff;font:inherit;text-align:left;transition:transform .25s var(--ease)}
 .gqr:active{transform:scale(.985)}
 .gqr .sgtl{position:static;flex:1;min-width:0;align-items:flex-start}
 .gqr .sgtl b{font-size:15.5px;max-width:100%;white-space:nowrap;--bw:30px;--bh:2.5px;padding-bottom:7px}
@@ -2313,7 +2314,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 325;
+const BUILD = 326;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];

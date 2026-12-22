@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 326 · Dec 22, 2026
+- Black genre cards with a left color bleed
+
 ## Build 325 · Dec 22, 2026
 - Brushed metal genre cards
 
