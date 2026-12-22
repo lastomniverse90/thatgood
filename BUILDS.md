@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 310 · Dec 22, 2026
+- For You: No. 4 and 5 are always two half-width covers
+
 ## Build 309 · Dec 22, 2026
 - Years on release dates, custom lists in both builds under My Albums
 
