@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 309 · Dec 22, 2026
+- Years on release dates, custom lists in both builds under My Albums
+
 ## Build 308 · Dec 22, 2026
 - Custom album lists on main; hidden in the demo
 
