@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 312 · Dec 22, 2026
+- Sign-up: artists and albums sit under their real genres
+
 ## Build 311 · Dec 22, 2026
 - Tune tomorrow can use one of your custom lists
 
