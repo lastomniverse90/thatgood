@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 339 · Dec 22, 2026
+- Search: browse by mood, Back returns to your place
+
 ## Build 338 · Dec 22, 2026
 - Real moods for 2,327 more albums; albums without moods count as average for their genre
 

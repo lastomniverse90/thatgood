@@ -1161,6 +1161,14 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .sgph{-webkit-mask:linear-gradient(90deg,transparent 4%,#0008 34%,#000 66%);mask:linear-gradient(90deg,transparent 4%,#0008 34%,#000 66%)}
 .sgph img.dz{filter:saturate(1.12) contrast(1.08) brightness(.95)!important}
 .sgph img.dz.in,.sgph img.dz[src]{opacity:.9}
+/* Build 339: genre or mood */
+.sgsw{box-shadow:inset 0 0 0 1px var(--line);position:relative;display:flex;margin:14px 0 14px;padding:4px;border-radius:14px;background:var(--tint);touch-action:manipulation}
+.sgsw>i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:10px;background:light-dark(#fff,#ffffff1f);box-shadow:inset 0 1px 0 var(--glass-hi),0 2px 8px #00000033;transition:transform .42s cubic-bezier(.3,1.25,.4,1);will-change:transform}
+.sgsw[data-on="1"]>i{transform:translate3d(100%,0,0)}
+.sgsw>button{position:relative;flex:1;min-height:40px;font-size:15px;font-weight:650;color:var(--soft);transition:color .25s;-webkit-tap-highlight-color:transparent}
+.sgsw>button[aria-pressed=true]{color:var(--ink)}
+#sgroot .sgt{animation:none}
+@media (prefers-reduced-motion:reduce){.sgsw>i{transition:none}}
 /* Build 326: genre cards are black, with the genre's color bleeding in from the left edge under a soft metal sheen; the photo keeps its own colors */
 .sgtile{background:#060607}
 .sgph::after{opacity:.2}
@@ -2335,7 +2343,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 338;
+const BUILD = 339;
 const RAW = __DATA__;
 /* Build 332, main only while it is being tried out (LAB): stars read against your own average, and the quick question */
 const LAB = !/\/demo\//.test(location.pathname);
@@ -3085,7 +3093,7 @@ const forYou = () => { if (fyGenre === "top") fyGenre = "all"; const d = today()
 
 // ---------- Search ----------
 let sBrowseY = 0;
-let q = "", sG = null, sSub = null, sAll = false, sOpen = new Set(), sLim = 90;
+let q = "", sG = null, sSub = null, sAll = false, sOpen = new Set(), sLim = 90, sMood = false; /* Build 339: Search browses by genre or by mood */
 // Genre page sort (Search > genre), remembered across launches
 const SG_SORTS = [["mp", "Most popular"], ["top", "Top rated"], ["pop", "Most rated"], ["new", "Newest"], ["old", "Oldest"], ["az", "A–Z"], ["art", "Artist"]];
 let sgSort = (() => { try { const v = localStorage.getItem("thatgood-sgsort2"); return SG_SORTS.some(x => x[0] === v) ? v : "mp"; } catch { return "mp"; } })();
@@ -3110,7 +3118,7 @@ const sgK = t => String(t).replace(/^[^\p{L}\p{N}]+/u, "") || String(t);
 const SG_EXTRA = [["ambient", "Ambient & Chill", /ambient|downtempo|chillout|chillwave|new age|^lo-?fi$|lo-fi (beats|hip.?hop|house)/], ["classical", "Classical & Score", /classical|soundtrack|score|chamber music|minimalism|^opera|operatic|orchestral/], ["latin", "Latin & World", /latin|reggaeton|bossa|samba|afrobeat|afro|reggae|\bdub\b|cumbia|mpb|tropic|world/]];
 const SGL = [...BROAD, ...SG_EXTRA];
 const inSG = (a, k) => { const g = SGL.find(x => x[0] === k); if (!g) return false; if (isBroad(k)) return broadsOf(a).includes(k); const f = homeAl(a).f; let x = 0; for (const t in f) if (g[2].test(t)) x += f[t]; return x >= .3; };
-const sgDepth = () => { if (!sG) return 0; const G0 = sgList().find(g => g.k === sG); return (sSub || sAll) && G0?.subs.length ? 2 : 1; };
+const sgDepth = () => { if (!sG) return 0; const G0 = sgFind(sG); return (sSub || sAll) && G0?.subs.length ? 2 : 1; };
 const sgPush = d0 => { const d1 = sgDepth(); if (d1 > d0) history.pushState({ sgnav: d1, sgk: sG }, ""); else if (d1 && d1 === d0) history.replaceState({ ...history.state, sgnav: d1, sgk: sG }, ""); };
 addEventListener("popstate", () => { if (ignorePop || !$("scrim").hidden || !/^#search/.test(location.hash) || !sG) return; const d = history.state?.sgnav ?? 0, cur = sgDepth(); if (d >= cur) return;
   if (d === 0) { sG = null; sSub = null; sAll = false; sLim = 90; if (sQback) { q = sQback; sQback = null; } render(); scrollTo(0, sBrowseY); } else { sSub = null; sAll = false; sLim = 90; render(); scrollTo(0, 0); } });
@@ -3128,6 +3136,29 @@ const sgList = () => SGC ??= SGL.map(([k, l, re]) => { const as = A.filter(a => 
     if (k === "pop") { const j = subs.findIndex(x => x[0] === "electropop"); if (j >= 0 && j < 6 && subs.length > 6) subs.splice(6, 0, subs.splice(j, 1)[0]); } // sign-up and tuning show it under Electronic
     return { k, l, n: as.length, subs, every }; })
   .filter(g => g.n >= 3).sort((x, y) => y.n - x.n);
+// Build 339: browse by mood. Real mood words only, grouped into a few feelings; each group has the same shape as a genre
+// (its smaller moods stand where the subgenres do). Keys start with "m:". Albums with no mood words are simply not here.
+const MOODG = [["happy", "Happy", "#f0b429", "happy uplifting playful optimistic triumphant"], ["chill", "Chill", "#2fae9a", "mellow calm soothing soft peaceful meditative lethargic"],
+  ["sad", "Sad", "#4f7fe6", "melancholic sombre lonely sad breakup depressive pessimistic funereal"], ["hype", "Hype", "#e8502f", "energetic anthemic party manic hedonistic boastful"],
+  ["romantic", "Romantic", "#e2588d", "love romantic sensual longing sexual"], ["dark", "Dark", "#7a4fd0", "dark nocturnal ominous mysterious suspenseful apocalyptic infernal disturbing"],
+  ["dreamy", "Dreamy", "#8f7cf0", "atmospheric ethereal lush hypnotic space"], ["angry", "Angry", "#d63a3a", "aggressive angry heavy rebellious misanthropic hateful"],
+  ["summery", "Summery", "#f08a24", "warm summer tropical spring"], ["deep", "Reflective", "#3f9ad0", "introspective poetic existential philosophical spiritual conscious"],
+  ["wistful", "Bittersweet", "#c78a4a", "bittersweet sentimental autumn"], ["trippy", "Trippy", "#c44ccf", "psychedelic surreal abstract cryptic"],
+  ["epic", "Epic", "#d0a03a", "epic fantasy triumphant orchestral"], ["raw", "Raw", "#a05a3c", "raw noisy lo-fi chaotic dissonant"],
+  ["cold", "Cold", "#7fb4d6", "cold futuristic mechanical winter"], ["funny", "Funny & Quirky", "#6fae3a", "quirky humorous sarcastic satirical deadpan"], ["tense", "Anxious", "#9aa04a", "anxious alienation nihilistic apathetic"]];
+let MDC = null;
+const moodList = () => MDC ??= MOODG.map(([k, l, c, ws]) => { const W = ws.split(" "), set = new Set(W), n = {}; let all = 0; for (const a of A) { let hit = 0; for (const w of a.words) if (set.has(w)) { hit = 1; n[w] = (n[w] ?? 0) + 1; } all += hit; }
+    const subs = W.map(w => [w, n[w] ?? 0]).filter(x => x[1] >= 8).sort((x, y) => y[1] - x[1]); return { k: "m:" + k, l, c, n: all, subs, every: subs, set }; }).filter(g => g.n >= 8).sort((x, y) => y.n - x.n);
+const isMd = k => String(k ?? "").startsWith("m:");
+const sgOf = k => isMd(k) ? moodList() : sgList(), sgFind = k => sgOf(k).find(g => g.k === k);
+const inMd = (a, G, w) => w ? a.words.includes(w) : a.words.some(x => G.set.has(x));
+// One well-known artist per mood tile, new each day: most of their albums with mood words must carry that mood
+const MDPICK = new Map();
+const mdPicks = G => { const d = today(), key = d + "|" + (G?.k ?? ""); if (MDPICK.has(key)) return MDPICK.get(key); const T = G ? G.subs.slice(0, 12).map(([w]) => [w, a => a.words.includes(w)]) : moodList().map(g => [g.k, a => inMd(a, g)]), all = artists().filter(v => v.fans > 0).map(v => [v, v.albums.filter(a => a.words.length)]).filter(x => x[1].length);
+  const P = T.map(([f, ok]) => { const has = all.map(([v, w]) => [v, w.filter(ok).length / w.length, w.length]).filter(x => x[1] > 0), fit = x => x[1] >= .6 && x[2] >= 2, core = has.filter(fit).sort((x, y) => y[0].fans - x[0].fans).slice(0, G ? 16 : 24).map(x => x[0]);
+    if (core.length < 5) core.push(...has.filter(x => !core.includes(x[0])).sort((x, y) => y[1] - x[1] || y[0].fans - x[0].fans).slice(0, 5 - core.length).map(x => x[0])); return [f, core]; });
+  const day = (dd, last) => { const m = {}, used = new Set(); for (const [j, [f, pool]] of P.entries()) { const n = pool.length; if (!n) continue; let v = null; for (let i = 0; i < n && !v; i++) { const c = pool[(dd + j * 3 + i) % n]; if (!used.has(norm(c.name)) && (n < 2 || c.name !== last?.[f])) v = c; } v ??= pool.find(c => c.name !== last?.[f]) ?? pool[0]; used.add(norm(v.name)); m[f] = v.name; } return m; };
+  let m = null; for (let dd = d - (Math.max(0, d - 20800) % 365); dd <= d; dd++) m = day(dd, m ?? day(dd - 1)); MDPICK.set(key, m); return m; };
 const SGSTOP = ["#2f8fe0", "#2f6fe6", "#4058e6", "#5b48dc", "#7a40cc", "#963cb6", "#b13c8e", "#c94a64", "#d65f38", "#d97a22"];
 // Genre tiles: a vivid color per genre, and a well-known artist from it whose photo changes each day
 const SGTINT = ["#e0414f", "#e0a81e", "#4f7fe6", "#e2588d", "#8a5ee6", "#e07a22", "#2fae86", "#c44ccf", "#2d9ad8", "#d94f2f", "#6d8f2a", "#b8475f", "#3f6fbf", "#d6409f"];
@@ -3156,19 +3187,32 @@ const hay = a => a._h ??= [a.title, a.artist, a.genre, a.sound].join(" ").toLowe
 const search = () => `<h1>Search</h1><label class="search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
   <input id="q" type="search" placeholder="Albums, artists, genres" value="${esc(q)}" autocomplete="off" aria-label="Search albums" enterkeyhint="search"></label><div class="recwrap"><div id="recent" class="recent" hidden></div></div>
   <div id="results">${results()}</div>`;
+const sgRoot = md => { const gl = md ? moodList() : sgList(), pk = md ? mdPicks() : sgPicks(); return `<div class="sgt" data-side="${md ? 1 : 0}">${gl.map((g, i) => `<button class="sgtile" data-sg="${g.k}" style="--c1:${md ? g.c : sgTint(i)}" aria-label="${esc(g.l)}, ${g.n.toLocaleString()} albums">${pk[g.k] ? `<span class="sgph" data-pic="${esc(pk[g.k])}" aria-hidden="true"></span>` : ""}<span class="sgtl"><b>${esc(g.l)}</b><small>${g.n.toLocaleString()} albums</small></span></button>`).join("")}</div>`; };
+const sgPans = [null, null], sgPan = md => { const c = sgPans[+md]; if (c?.d === today() && c.el && !c.el.isConnected) return c; const t = document.createElement("div"); t.innerHTML = sgRoot(md); const el = t.firstElementChild; for (const h of el.querySelectorAll("[data-pic]")) { const u = picOf(h.dataset.pic); if (u && !PBAD.has(u)) { h.insertAdjacentHTML("beforeend", picImg(u, true, false)); h.lastElementChild.decoding = "async"; } } return sgPans[+md] = { d: today(), el }; };
+const sgDecode = el => Promise.all([...el.querySelectorAll("img.dz")].slice(0, 10).map(i => i.decode().catch(() => {})));
+// the switch: its pill glides over while the tiles fade across; a tap mid-way simply turns round
+let sgSwA = null;
+// both lists are worked out while Search sits idle, so the first tap on By mood is instant
+let sgWarm = 0; const warmMood = () => { if (sgWarm++) return; const idle = window.requestIdleCallback ?? (f => setTimeout(f, 300)); idle(() => { moodList(); idle(() => { try { const m = mdPicks(); for (const n of Object.values(m)) if (!picFresh(n) && !PTRY.has(n)) PICQ.add(n); else if (picOf(n)) { const im = new Image(); im.src = picUrl(picOf(n), false); } pumpPics(); setTimeout(() => sgDecode(sgPan(!sMood).el), 2500); } catch {} }); }); };
+const sgSwitch = to => { if (to === sMood) return; sMood = to; const w = document.querySelector(".sgsw"), root = $("sgroot"); if (!w || !root) return render(); w.dataset.on = to ? 1 : 0; for (const b of w.querySelectorAll("button")) b.setAttribute("aria-pressed", String((b.dataset.sgm === "1") === to));
+  const still = matchMedia("(prefers-reduced-motion:reduce)").matches, dir = to ? 1 : -1, o0 = +getComputedStyle(root).opacity; sgSwA?.cancel(); const cur = root.firstElementChild, same = cur?.dataset.side === (to ? "1" : "0"), pan = same ? { el: cur } : sgPan(to), swap = () => { if (same) return; if (cur) sgPans[+cur.dataset.side] = { d: today(), el: cur }; root.replaceChildren(pan.el); };
+  if (still) return swap();
+  const out = sgSwA = root.animate([{ opacity: o0, transform: "none" }, { opacity: 0, transform: `translate3d(${-14 * dir}px,0,0)` }], { duration: 130, easing: "ease-in", fill: "forwards" });
+  const ready = Promise.race([sgDecode(pan.el), new Promise(r => setTimeout(r, 260))]);
+  out.onfinish = async () => { await ready; if (sgSwA !== out) return; swap(); requestAnimationFrame(() => { if (sgSwA !== out) return; const inn = sgSwA = root.animate([{ opacity: 0, transform: `translate3d(${18 * dir}px,0,0)` }, { opacity: 1, transform: "none" }], { duration: 340, easing: "cubic-bezier(.2,.8,.2,1)" }); out.cancel(); inn.onfinish = () => { if (sgSwA === inn) sgSwA = null; }; }); }; };
 const results = () => { const s = q.trim().toLowerCase().replace(/[\u2018\u2019]/g, "'");
-  const gl = sgList(), G = gl.find(g => g.k === sG);
-  if (G && !NRL) nrLoad();
-  if (!s && !G) { const pk = sgPicks(); return `<h2>Browse by genre</h2><div class="sgt">${gl.map((g, i) => `<button class="sgtile" data-sg="${g.k}" style="--c1:${sgTint(i)}" aria-label="${esc(g.l)}, ${g.n.toLocaleString()} albums">${pk[g.k] ? `<span class="sgph" data-pic="${esc(pk[g.k])}" aria-hidden="true"></span>` : ""}<span class="sgtl"><b>${esc(g.l)}</b><small>${g.n.toLocaleString()} albums</small></span></button>`).join("")}</div>`; }
-  if (G && !sSub && !sAll && !s && G.subs.length) { const gi = gl.indexOf(G), hp = sgPicks()[G.k], pk = subPicks(G);
-    return `<div class="sghead sgpage" style="--c1:${sgTint(gi)}"><button class="sgback" data-sgback="1" aria-label="Back to all genres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${sQback ? "Results" : "All genres"}</button></div>
-    <button class="sgtile sgbig" data-sgall="1" style="--c1:${sgTint(gi)}" aria-label="Show all ${G.n.toLocaleString()} ${esc(G.l)} albums">${hp ? `<span class="sgph" data-pic="${esc(hp)}" aria-hidden="true"></span>` : ""}<span class="sgtl"><small class="sgk">Genre</small><b>${esc(G.l)}</b><small>${G.n.toLocaleString()} albums</small></span><span class="sgall">Show all<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button>
-    <p class="sgsubh">Subgenres</p><div class="sgt sgt2">${G.subs.slice(0, 12).map(([f, n], j) => `<button class="sgtile sm" data-sg="${G.k}" data-sub="${esc(f)}" style="--c1:${subTint(gi, j)}" aria-label="${esc(titleCase(f))}, ${n} albums">${pk[f] ? `<span class="sgph" data-pic="${esc(pk[f])}" aria-hidden="true"></span>` : ""}<span class="sgtl"><b>${esc(titleCase(f))}</b><small>${n + (XTR?.[f] ? extraOf(f).length : 0)} albums</small></span></button>`).join("")}</div>`; }
+  const md = sG ? isMd(sG) : sMood, gl = md ? moodList() : sgList(), G = gl.find(g => g.k === sG), tintAt = i => md ? gl[i].c : sgTint(i), subAt = (i, j) => md ? `color-mix(in srgb,${gl[i].c} ${Math.max(34, 100 - j * 9)}%,${gl[(i + j + 1) % gl.length].c})` : subTint(i, j), allL = md ? "All moods" : "All genres";
+  if (G && !md && !NRL) nrLoad();
+  if (!s && !G) { if (!md) warmMood(); } if (!s && !G) return `<div class="sgsw" role="group" aria-label="Browse by" data-on="${md ? 1 : 0}"><i aria-hidden="true"></i><button data-sgm="0" aria-pressed="${!md}">By genre</button><button data-sgm="1" aria-pressed="${md}">By mood</button></div><div id="sgroot">${sgRoot(md)}</div>`;
+  if (G && !sSub && !sAll && !s && G.subs.length) { const gi = gl.indexOf(G), hp = (md ? mdPicks() : sgPicks())[G.k], pk = md ? mdPicks(G) : subPicks(G);
+    return `<div class="sghead sgpage" style="--c1:${tintAt(gi)}"><button class="sgback" data-sgback="1" aria-label="Back to ${allL.toLowerCase()}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${sQback ? "Results" : allL}</button></div>
+    <button class="sgtile sgbig" data-sgall="1" style="--c1:${tintAt(gi)}" aria-label="Show all ${G.n.toLocaleString()} ${esc(G.l)} albums">${hp ? `<span class="sgph" data-pic="${esc(hp)}" aria-hidden="true"></span>` : ""}<span class="sgtl"><small class="sgk">${md ? "Mood" : "Genre"}</small><b>${esc(G.l)}</b><small>${G.n.toLocaleString()} albums</small></span><span class="sgall">Show all<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button>
+    <p class="sgsubh">${md ? "Moods" : "Subgenres"}</p><div class="sgt sgt2">${G.subs.slice(0, 12).map(([f, n], j) => `<button class="sgtile sm" data-sg="${G.k}" data-sub="${esc(f)}" style="--c1:${subAt(gi, j)}" aria-label="${esc(titleCase(f))}, ${n} albums">${pk[f] ? `<span class="sgph" data-pic="${esc(pk[f])}" aria-hidden="true"></span>` : ""}<span class="sgtl"><b>${esc(titleCase(f))}</b><small>${n + (!md && XTR?.[f] ? extraOf(f).length : 0)} albums</small></span></button>`).join("")}</div>`; }
   if (s && !G) return srchHtml(s);
-  const by = sSub ? sgSort : sgSortM, seen = new Set(), fresh = (!G || s ? [] : sSub ? extraOf(sSub) : [...(by === "new" ? newRel(G.k) : [])]).filter(a => !seen.has(a.i) && seen.add(a.i));
-  const list = [...fresh, ...A.filter(a => (!G || sSub || inSG(a, G.k)) && (!sSub || (featOf(a).includes(sSub) && (!isBroad(G.k) || broadsOf(a).includes(G.k)))) && (!s || hay(a).includes(s)))]; if (G) list.splice(0, list.length, ...sgOrder(list.slice(), by)); else list.sort((a, b) => b.r - a.r);
+  const by = sSub ? sgSort : sgSortM, seen = new Set(), fresh = (!G || s || md ? [] : sSub ? extraOf(sSub) : [...(by === "new" ? newRel(G.k) : [])]).filter(a => !seen.has(a.i) && seen.add(a.i));
+  const list = [...fresh, ...A.filter(a => md && G ? inMd(a, G, sSub) && (!s || hay(a).includes(s)) : (!G || sSub || inSG(a, G.k)) && (!sSub || (featOf(a).includes(sSub) && (!isBroad(G.k) || broadsOf(a).includes(G.k)))) && (!s || hay(a).includes(s)))]; if (G) list.splice(0, list.length, ...sgOrder(list.slice(), by)); else list.sort((a, b) => b.r - a.r);
   const genres = G && !sSub ? G.subs.slice(0, 8).map(x => titleCase(x[0])) : [];
-  return `${G ? `<div class="sghead sgpage" style="--c1:${sgTint(gl.indexOf(G))}"><button class="sgback" data-sgback="1" aria-label="Back to all genres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${sSub || (sAll && G.subs.length) ? esc(G.l) : sQback ? "Results" : "All genres"}</button></div>` : ""}<h2>${G ? esc(sSub ? titleCase(sSub) : sAll ? "All " + G.l : G.l) : q.trim().length >= 2 ? "In your crate" : "Results"}${G ? "" : ` <small>${list.length} albums</small>`}${G && list.length > 1 ? `<label class="fysel sgsel"><select id="sgsel" aria-label="Sort albums">${SG_SORTS.map(([v, l]) => `<option value="${v}"${by === v ? " selected" : ""}>${l}</option>`).join("")}</select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>` : ""}</h2>
+  return `${G ? `<div class="sghead sgpage" style="--c1:${tintAt(gl.indexOf(G))}"><button class="sgback" data-sgback="1" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${sSub || (sAll && G.subs.length) ? esc(G.l) : sQback ? "Results" : allL}</button></div>` : ""}<h2>${G ? esc(sSub ? titleCase(sSub) : sAll ? "All " + G.l : G.l) : q.trim().length >= 2 ? "In your crate" : "Results"}${G ? "" : ` <small>${list.length} albums</small>`}${G && list.length > 1 ? `<label class="fysel sgsel"><select id="sgsel" aria-label="Sort albums">${SG_SORTS.map(([v, l]) => `<option value="${v}"${by === v ? " selected" : ""}>${l}</option>`).join("")}</select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>` : ""}</h2>
   ${list.length ? `<div class="grid">${list.slice(0, sLim).map(a => tile(a, G && by === "pop" && a.r ? (a.n || 0) + " ratings" : String(a.year || ""))).join("")}</div>${list.length > sLim ? `<button class="btn wide" id="smore" style="width:100%;margin-top:18px">Show more · ${list.length - sLim} left</button>` : ""}` : `<div class="empty">Nothing in the crate matches “${esc(q)}”.</div>`}<div id="sart">${!G ? sartHtml() : ""}</div>`; };
 
 // ---------- Profile ----------
@@ -5223,10 +5267,11 @@ $("view").addEventListener("click", e => {
     if (on) setTimeout(() => { const r = card.getBoundingClientRect(), lim = innerHeight - 110; if (r.bottom > lim) scrollBy({ top: Math.min(r.bottom - lim, r.top - 90), behavior: "smooth" }); }, 200); return; }
   if (el.dataset.hg) return hgOpen(el.dataset.hg);
   if (el.dataset.hgback) return hgBack();
+  if (el.dataset.sgm) { sgSwitch(el.dataset.sgm === "1"); return; }
   if (el.dataset.sgall) { const d0 = sgDepth(); sAll = true; sLim = 90; render(); scrollTo(0, 0); sgPush(d0); return; }
   if (el.dataset.gq) { addRecent(q.trim()); sBrowseY = scrollY; sQback = q; q = ""; sG = el.dataset.gq; sSub = null; sAll = false; sLim = 90; sgPush(0); if (el.dataset.gqs) { sSub = el.dataset.gqs; sgPush(1); } render(); scrollTo(0, 0); return; }
-  if (el.dataset.sg) { if (!sG) sQback = null; const d0 = sgDepth(); if (!sG) sBrowseY = scrollY; sG = el.dataset.sg; sSub = el.dataset.sub || null; sAll = false; sLim = 90; render(); scrollTo(0, 0); sgPush(d0); return; }
-  if (el.dataset.sgback) { if (history.state?.sgnav && history.state.sgnav === sgDepth()) { history.back(); return; } const G0 = sgList().find(g => g.k === sG); if (sSub || (sAll && G0?.subs.length)) { sSub = null; sAll = false; sLim = 90; render(); scrollTo(0, 0); } else { sG = null; sSub = null; sAll = false; sLim = 90; if (sQback) { q = sQback; sQback = null; } render(); scrollTo(0, sBrowseY); } return; }
+  if (el.dataset.sg) { if (!sG) sQback = null; const d0 = sgDepth(); if (!sG) sBrowseY = scrollY; sG = el.dataset.sg; sSub = el.dataset.sub || null; sAll = false; sLim = 90; sgPush(d0); render(); scrollTo(0, 0); return; }
+  if (el.dataset.sgback) { if (history.state?.sgnav && history.state.sgnav === sgDepth()) { history.back(); return; } const G0 = sgFind(sG); if (sSub || (sAll && G0?.subs.length)) { sSub = null; sAll = false; sLim = 90; render(); scrollTo(0, 0); } else { sG = null; sSub = null; sAll = false; sLim = 90; if (sQback) { q = sQback; sQback = null; } render(); scrollTo(0, sBrowseY); } return; }
   if (el.dataset.dsrk != null) { const r = el.closest(".dsum")?.querySelector(".dsrkx"); if (r) { const on = !r.classList.contains("on"); r.classList.toggle("on", on); el.setAttribute("aria-expanded", String(on)); } return; }
   if (el.dataset.dsx != null) { const r = el.closest(".dsum")?.querySelector(".dsrest"); if (r) { const on = !r.classList.contains("on"); r.classList.toggle("on", on); el.setAttribute("aria-expanded", String(on)); } return; }
   if (el.dataset.sxmore) { SX[el.dataset.sxmore] = 1; const y = scrollY; $("results").innerHTML = results(); scrollTo(0, y); return; }
