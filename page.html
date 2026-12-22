@@ -2308,7 +2308,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 321;
+const BUILD = 322;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2324,13 +2324,17 @@ const sayDay = (on, o = { weekday: "short", month: "short", day: "numeric" }) =>
 // ---------- saved state: this device first, then your private copy in the app's database ----------
 /* Build 302: iPhone's swipe back can jump over in-app pages (friends list -> profile -> back landed on Home). Every page gets a step number;
    if one swipe lands more than one step back, put the page that should be there on screen instead */
-const HX = { i: history.state?.ix ?? 0, h: [], rep: false }, hxPush = history.pushState.bind(history);
-history.pushState = (st, t, u) => hxPush({ ...st, ix: HX.i }, t, u);
-history.replaceState({ ...history.state, ix: HX.i }, ""); HX.h[HX.i] = location.hash;
+/* Build 322: every tab has its own back trail. Tapping a tab lays that tab's own pages down behind it (HX.base is where they start), and a swipe back never goes below that,
+   so it steps through the tab you're in and stops at its first page. Pages opened by a link (a person in Search, a card on Home) still go back to where you tapped them */
+const HX = { i: history.state?.ix ?? 0, base: history.state?.bs ?? 0, h: [], rep: false, tap: false }, hxPush = history.pushState.bind(history);
+history.pushState = (st, t, u) => hxPush({ ...st, ix: HX.i, bs: HX.base }, t, u);
+history.replaceState({ ...history.state, ix: HX.i, bs: HX.base }, ""); HX.h[HX.i] = location.hash;
 const hashRep = h => { if (new URL(h, location.href).hash === location.hash) return; HX.rep = true; location.replace(h); };
 const hxSync = () => { const ix = history.state?.ix;
-  if (ix == null) { if (!HX.rep) HX.i++; HX.rep = false; HX.h.length = HX.i; HX.h[HX.i] = location.hash; history.replaceState({ ...history.state, ix: HX.i }, ""); return; }
-  const want = HX.h[HX.i - 1]; if (ix < HX.i - 1 && want != null && want !== location.hash) { HX.i--; hxPush({ ix: HX.i }, "", want || location.pathname + location.search); } else HX.i = ix;
+  if (ix == null) { if (!HX.rep) HX.i++; HX.rep = false; HX.h.length = HX.i; HX.h[HX.i] = location.hash; history.replaceState({ ...history.state, ix: HX.i, bs: HX.base }, ""); return; }
+  const to = Math.max(HX.i - 1, HX.base), under = ix < HX.base, want = HX.h[to] ?? (under ? HX.h[HX.i] : null);
+  if (ix < HX.i && ix !== to && want != null && (under || want !== location.hash)) { HX.i = to; hxPush({ ix: to, bs: HX.base }, "", want || location.pathname + location.search); } else { if (under) HX.base = history.state.bs ?? 0; HX.i = ix; }
+  if (history.state?.g) hxPush({ ix: HX.i, bs: HX.base }, "", location.hash || location.pathname + location.search); // first page of a tab: stay on it
   if (cmRet && cmRet.ix === HX.i && cmRet.hash === location.hash.slice(1)) memBack = cmRet; cmRet = null; };
 let cmRet = null;
 addEventListener("popstate", hxSync); addEventListener("hashchange", () => { if (history.state?.ix == null) hxSync(); });
@@ -2614,7 +2618,7 @@ const homeCal = () => { const m = activity(), d = today(), now = dateOf(d), begi
 const homeG = () => { const [t, v, g] = location.hash.slice(1).split("/"); if (DEMO || t !== "home" || v !== "g" || !g) return null; try { return decodeURIComponent(g); } catch { return null; } };
 let hgPushed = false;
 const hgOpen = f => { memSave(); homeRet = { y: scrollY, c: $("car")?.scrollLeft ?? 0 }; hgPushed = true; sLim = 90; tick?.(); location.hash = "home/g/" + encodeURIComponent(f); };
-const hgBack = () => { if (hgPushed && history.length > 1) { hgPushed = false; history.back(); } else hashRep("#home"); };
+const hgBack = () => { if ((hgPushed || hxUnder()) && history.length > 1) { hgPushed = false; history.back(); } else hashRep("#home"); };
 const homeGenre = f => { if (!NRL) nrLoad(); const own = A.filter(a => featOf(a).includes(f)), has = new Set(own.map(a => a.k)), list = [...own, ...extraOf(f).filter(a => !has.has(a.k))]; sgOrder(list, sgSort);
   return `<div class="hgpage"><button class="backlink" data-hgback="1" style="margin-top:4px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Home</button>
   <h2 class="hgh"><span>${esc(titleCase(f))} <small>${list.length.toLocaleString()} album${list.length === 1 ? "" : "s"}</small></span>${list.length > 1 ? `<label class="fysel sgsel"><select id="sgsel" aria-label="Sort albums">${SG_SORTS.map(([v, l]) => `<option value="${v}"${sgSort === v ? " selected" : ""}>${l}</option>`).join("")}</select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>` : ""}</h2>
@@ -3078,7 +3082,7 @@ function viewOf() { const [t, v, w] = location.hash.slice(1).split("/"); if (t =
 let pTab = "diary", pView = viewOf(), pPushed = false, dAll = false;
 let pScroll = null;
 const openView = v => { pSorts = PSORTS; pPushed = true; pScroll = scrollY; location.hash = "profile/" + v; };
-const leaveView = () => { const inList = /^(l|ul|uf):/.test(pView ?? ""); if (pPushed && history.length > 1) { pPushed = !!inList; history.back(); } else hashRep(pView?.startsWith("l:") ? "#profile/lists" : pView?.startsWith("ul:") ? "#profile/u/" + encodeURIComponent(pView.slice(3).split("/")[0]) : "#profile"); };
+const leaveView = () => { const inList = /^(l|ul|uf):/.test(pView ?? ""); if ((pPushed || hxUnder()) && history.length > 1) { pPushed = !!inList; history.back(); } else hashRep(pView?.startsWith("l:") ? "#profile/lists" : pView?.startsWith("ul:") ? "#profile/u/" + encodeURIComponent(pView.slice(3).split("/")[0]) : "#profile"); };
 // sorting for every list on the profile
 const SORTDEF = { clist: "new", songs: "top", albums: "new", unrated: "new", listen: "new", artists: "az", diary: "rated", ratings: "new", reviews: "new", later: "new" };
 // Two sort memories: one for pages opened from Profile, one for the same pages opened from a Home card
@@ -4878,13 +4882,21 @@ const dragStep = () => { moveRaf = 0; if (!tdrag) return; const e = { clientX: m
 let navT = 0;
 // Each tab remembers where you left it: its page (like My Albums), the scroll spot, and any album or artist that was open
 const TABMEM = {}; let memBack = null;
+const hashTab = h => { const t = String(h).slice(1).split("/")[0]; return TABS[t] ? t : "home"; };
+const hxUnder = () => HX.i > HX.base && HX.h[HX.i - 1] != null && hashTab(HX.h[HX.i - 1]) === tabOf(); // is the page behind this one in the same tab?
+const hxUp = h => { if (hxUnder() && (HX.h[HX.i - 1] || "#home") === h) history.back(); else hashRep(h); };
+const tabTrail = t => { const s = []; for (let j = HX.i; j >= HX.base && j >= 0; j--) { const h = HX.h[j]; if (h == null || hashTab(h) !== t) break; if (s[0] !== (h || "#home")) s.unshift(h || "#home"); } if (s[0] !== "#" + t) s.unshift("#" + t); return s; };
+const tabGo = (t, n = 0) => { if (ignorePop && n < 12) return void setTimeout(() => tabGo(t, n + 1), 25); if (t === tabOf()) return; memTarget(t); const st = TABMEM[t]?.st ?? ["#" + t];
+  HX.i++; HX.base = HX.i; HX.h.length = HX.i; HX.rep = false; hxPush({ ix: HX.i, bs: HX.base, g: 1 }, "", st[0]);
+  st.forEach((h, j) => { if (j) HX.i++; HX.h[HX.i] = h; hxPush({ ix: HX.i, bs: HX.base }, "", h); });
+  HX.tap = true; try { dispatchEvent(new HashChangeEvent("hashchange")); } finally { HX.tap = false; } };
 const memSave = () => { const t = tabOf(), shown = !$("scrim").hidden && !$("sheet").dataset.closing && (open || artistOf);
-  TABMEM[t] = { tab: t, hash: location.hash.slice(1) || t, y: scrollY, pScroll, sheet: shown ? { open, artist: artistOf, full: $("sheet").classList.contains("full"), top: $("sheet").scrollTop, stack: SHSTACK.slice() } : null }; };
+  TABMEM[t] = { tab: t, st: tabTrail(t), hash: location.hash.slice(1) || t, y: scrollY, pScroll, sheet: shown ? { open, artist: artistOf, full: $("sheet").classList.contains("full"), top: $("sheet").scrollTop, stack: SHSTACK.slice() } : null }; };
 const memTarget = t => { memSave(); const m = TABMEM[t]; memBack = m ?? null; pScroll = null; return m?.hash ?? t; };
 const memOpen = s => { if (s.artist) openArtist(s.artist); else if (s.open) openSheet(s.open, s.full); else return; const sh = $("sheet");
   if (s.full && !sh.classList.contains("full")) { sh.style.transition = "none"; sh.classList.add("full"); sh.innerHTML = s.artist ? artistPage() : sheet(s.open); void sh.offsetHeight; sh.style.transition = ""; }
   SHSTACK.push(...s.stack); sh.scrollTop = s.top; requestAnimationFrame(() => { sh.scrollTop = s.top; }); };
-const goTab = t => { const h = memTarget(t); histArmed = false; if (!$("scrim").hidden) closeSheet(); hashRep("#" + h); };
+const goTab = t => tabGo(t);
 // Like the Dock: icons near your finger swell and lift, the nearest most, and spring back with a little overshoot when you let go.
 // A soft sheen follows your finger across the glass
 const TBTN = [...document.querySelectorAll(".tab")], MAG = TBTN.map(() => ({ m: 0, v: 0, t: 0 })); let magRaf = 0, magHeld = false;
@@ -4903,7 +4915,7 @@ const bounceTab = b => { const i = b.querySelector("svg"); if (!i?.animate || st
 const dropLens = e => { if (!tdrag || e.pointerId !== tdrag.id) return; clearTimeout(navT); cancelAnimationFrame(moveRaf); moveRaf = 0; const moved = tdrag.moved; tdrag = null; bar.classList.remove("press"); magnify(null); document.querySelectorAll(".tab.over").forEach(t => t.classList.remove("over"));
   const b = e.type === "pointerup" ? tabAt(e.clientX) : null;
   if (b) { skipTab = true; setTimeout(() => skipTab = false, 400); if (!moved) bounceTab(b);
-    if (b.dataset.tab !== tabOf()) { const h = memTarget(b.dataset.tab); location.hash = h; return; }
+    if (b.dataset.tab !== tabOf()) { tabGo(b.dataset.tab); return; }
     if (!moved) retap(); }
   TRECT = BRECT = null; moveLens("release"); };
 bar.addEventListener("touchend", () => tick(), { passive: true }); bar.addEventListener("pointerup", dropLens); bar.addEventListener("pointercancel", dropLens);
@@ -4918,8 +4930,8 @@ const showRecent = () => { const r = $("recent"), qi = $("q"); if (!r || !qi) re
 const runRecent = t => { const qi = $("q"); if (!qi) return; addRecent(t); qi.value = t; qi.dispatchEvent(new Event("input", { bubbles: true })); showRecent(); };
 const retap = () => { const t = tabOf(), deep = t === "search" && !!sG; if (!$("scrim").hidden) closeSheet();
   if (t === "search") { q = ""; sG = null; sSub = null; sAll = false; sOpen.clear(); sLim = 90; sRes = null; sBusy = false; clearTimeout(sT); SX = { al: 0, ar: 0, us: 0 }; sFull = null; uRes = null; }
-  if (t === "new") { fq = ""; fRes = null; fBusy = false; clearTimeout(fT); newKind = "all"; aGen = null; aBig = false; if (newView()) { artList = null; location.hash = "new"; return; } }
-  if (t === "activity" && actDayView() != null) { actScroll = null; hashRep("#activity"); return; }
+  if (t === "new") { fq = ""; fRes = null; fBusy = false; clearTimeout(fT); newKind = "all"; aGen = null; aBig = false; if (newView()) { artList = null; hxUp("#new"); return; } }
+  if (t === "activity" && actDayView() != null) { actScroll = null; hxUp("#activity"); return; }
   if (t === "home" && homeG()) { homeRet = null; return hgBack(); }
   if (t === "home") { const need = look != null || calOpen; look = null; calOpen = false; if (need) render(); const ic = document.querySelector(".wmrow .wmicon"), go = () => window.__land?.(ic); if (scrollY > 4) { glideTop(); setTimeout(go, 520); } else go(); return; }
   if (t === "profile" && pView) { if (!$("scrim").hidden) closeSheet(); pScroll = null; return leaveView(); }
@@ -4980,11 +4992,12 @@ const ghostView = () => { document.querySelectorAll(".vghost").forEach(g => g.re
   if (r.top < 0) g.scrollTop = -r.top; g.style.setProperty("--gx", (di > 0 ? -14 : di < 0 ? 14 : 0) + "px"); document.body.appendChild(g); if (r.top < 0) g.scrollTop = -r.top;
   requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add("go"))); setTimeout(() => g.remove(), 480); };
 addEventListener("hashchange", () => { if (tabOf() !== shownTab) ghostView(); artKeep.clear(); artList = null; histArmed = false; if (!$("scrim").hidden) closeSheet(); pView = viewOf(); if (!pView) { pPushed = false; pSorts = PSORTS; } window.scrollTo(0, 0); render(); if (tabOf() === "profile" && !pView && pScroll != null) { window.scrollTo(0, pScroll); pScroll = null; } else if (tabOf() !== "profile") pScroll = null;
+  if (HX.tap && tabOf() === "search") for (let j = 1, d = sgDepth(); j <= d; j++) history.pushState({ sgnav: j, sgk: sG }, "");
   if (memBack && memBack.tab === tabOf() && location.hash.slice(1) === memBack.hash) { const m = memBack; memBack = null; pScroll = m.pScroll; window.scrollTo(0, m.y); requestAnimationFrame(() => window.scrollTo(0, m.y)); if (m.sheet) memOpen(m.sheet); } else memBack = null;
   if (tabOf() !== "home") hgPushed = false;
   if (homeG()) { if (!still.matches) document.querySelector(".hgpage")?.animate?.([{ opacity: 0, transform: "translateX(26px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "cubic-bezier(.22,1,.36,1)" }); }
   else if (tabOf() === "home") { hgPushed = false; if (homeRet) { const y = homeRet.y, c = $("car"); if (c && homeRet.c) { c.style.scrollBehavior = "auto"; c.scrollLeft = homeRet.c; c.style.scrollBehavior = ""; carSync(c); } homeRet = null; window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y)); } } const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; });
-document.querySelector(".tabs").addEventListener("click", e => { if (skipTab) return; const b = e.target.closest(".tab"); if (b) { if (tabOf() === b.dataset.tab) retap(); else location.hash = memTarget(b.dataset.tab); } });
+document.querySelector(".tabs").addEventListener("click", e => { if (skipTab) return; const b = e.target.closest(".tab"); if (b) { if (tabOf() === b.dataset.tab) retap(); else tabGo(b.dataset.tab); } });
 let editing = false, noClick = false, drag = null, typeT = 0;
 $("view").addEventListener("click", e => {
   const rb = e.target.closest("[data-rq],[data-rqx],[data-rqc]");
@@ -5055,7 +5068,7 @@ $("view").addEventListener("click", e => {
   if (el.dataset.agen != null) { aGen = el.dataset.agen || null; tick(); if (newView()) { artList = null; render(); } else paintDock(); return; }
   if (el.id === "adx") { aBig = !aBig; return paintDock(); }
   if (el.id === "nclr") { markSeen(); paintFeed(); badge(); toast("New releases cleared"); return; }
-  if (el.id === "artback") { if (history.length > 1) history.back(); else hashRep("#new"); return; }
+  if (el.id === "artback") { if (HX.i > HX.base) history.back(); else hashRep("#new"); return; }
   if (el.dataset.aname && el.dataset.ahint != null) return openArtist({ name: el.dataset.aname, id: AID[el.dataset.aname] ?? null, from: null, hint: albumAt(el.dataset.ahint), more: {} });
   if (el.dataset.aname) return openArtist({ name: el.dataset.aname, id: AID[el.dataset.aname] ?? null, from: el.dataset.a2 != null ? albumAt(el.dataset.a2) : null, more: {} });
   if (el.dataset.nk) { newKind = el.dataset.nk; return paintFeed(); }
@@ -5093,7 +5106,7 @@ $("view").addEventListener("click", e => {
   if (el.id === "mprev" || el.id === "mnext") { const [y, mo] = actMonth, t = new Date(y, mo + (el.id === "mprev" ? -1 : 1), 1); actMonth = [t.getFullYear(), t.getMonth()]; actDay = null; return render(); }
   if (el.dataset.day != null && !el.classList.contains("daycard")) { const x = scrollY, on = +el.dataset.day; actDay = actDay === on ? null : on; render(); scrollTo(0, x); if (actDay != null) $("dayx")?.scrollIntoView({ behavior: "smooth", block: "nearest" }); return; }
   if (el.classList.contains("daycard") && el.dataset.day != null) { actScroll = scrollY; location.hash = "activity/day/" + el.dataset.day; return; }
-  if (el.id === "actback") { if (history.length > 1) history.back(); else hashRep("#activity"); return; }
+  if (el.id === "actback") { if (HX.i > HX.base) history.back(); else hashRep("#activity"); return; }
   if (el.dataset.day != null) { const x = scrollY, hs = $("hs")?.scrollLeft; actDay = +el.dataset.day; render(); if ($("hs") && hs != null) $("hs").scrollLeft = hs; if (el.classList.contains("daycard")) document.querySelector(".dayhead")?.scrollIntoView({ behavior: "smooth", block: "start" }); else scrollTo(0, x); return; }
   const d = today();
   switch (el.id) {

@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 322 · Dec 22, 2026
+- Each tab keeps its own back trail
+
 ## Build 321 · Dec 22, 2026
 - Subgenres open on most popular
 
