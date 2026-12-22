@@ -26,14 +26,15 @@ BROAD = [("electronic", r"electro|house|techno|trance|\bbass\b|club|edm|electron
   ("experimental", r"experimental|noise|avant-garde|drone|industrial|musique concr|sound collage"),
   ("ambient", r"ambient|downtempo|chillout|chillwave|new age|lo-fi"),
   ("classical", r"classical|soundtrack|score|chamber music|minimalism|opera|orchestral"),
+  ("dance", r"(?<!witch )\bhouse\b|techno|trance|\bedm\b|^dance|, dance\b|uk garage|drum and bass|dubstep|eurodance|amapiano|jungle|hardstyle|nu-disco"),
   ("latin", r"latin|reggaeton|bossa|samba|afrobeat|afro|reggae|\bdub\b|cumbia|mpb|tropic|world")]
-DZG = {"hiphop": [116], "pop": [132], "rock": [85, 152], "electronic": [106, 113], "rnb": [165, 169], "jazz": [129], "folk": [466, 84],
+DZG = {"hiphop": [116], "pop": [132], "rock": [85, 152], "electronic": [106, 113], "dance": [113, 106], "rnb": [165, 169], "jazz": [129], "folk": [466, 84],
        "metal": [464], "latin": [197, 122], "classical": [98], "funk": [169]}
 
 
 # Apple's own genre for the album has to fit the page it lands on (catches namesakes and stray chart picks)
 GOK = {"hiphop": r"hip-hop|hip hop|rap|trap|drill|dirty south", "pop": r"pop|dance|singer", "rock": r"rock|alternative|punk|indie|metal|grunge",
-       "electronic": r"electronic|dance|house|techno|ambient|electronica|drum|dubstep", "rnb": r"r&b|soul", "funk": r"r&b|soul|funk|disco|dance",
+       "electronic": r"electronic|dance|house|techno|ambient|electronica|drum|dubstep", "rnb": r"r&b|soul", "funk": r"r&b|soul|funk|disco|dance", "dance": r"dance|house|techno|trance|dubstep|garage|drum|electronic",
        "metal": r"metal|rock|hardcore", "jazz": r"jazz", "folk": r"folk|country|singer|americana|bluegrass", "ambient": r"ambient|electronic|new age|classical",
        "classical": r"classical|soundtrack|score|opera", "latin": r"latin|urbano|reggae|world|brazil|mexican|mexicana|salsa|tropical|afro|cumbia",
        "experimental": r"electronic|alternative|experimental|avant|rock|hip-hop|rap|ambient|noise|industrial|jazz"}
