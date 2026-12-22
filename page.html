@@ -2228,6 +2228,13 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 .wzlg{display:flex;align-items:center;gap:5px}.wzlg i{display:block}.wzlg .p{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#b79bff;border:1px solid currentColor;background:color-mix(in srgb,currentColor 14%,transparent)}.wzlg .p svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}.wzlg em{width:8px;height:2px;border-radius:2px;background:#b79bff66}.wzlg .s{display:grid;gap:3px}.wzlg .s i{width:30px;height:9px;border-radius:3px;background:#b79bff40}.wzlg .s i:first-child{background:#b79bff}
 @media(max-height:700px){[data-step="6"] .wzinfo.ls{gap:7px}[data-step="6"] .wzinfo.ls .wzt{padding-top:7px;padding-bottom:7px}[data-step="6"] .wzinfo.ls .wzt small{font-size:11.5px;line-height:1.25}[data-step="6"] .wzinfo.ls .wzt.half small{font-size:11px;letter-spacing:-.01em}[data-step="6"] .wzinfo.ls .wzq i{width:28px;height:28px}[data-step="6"] .wzinfo.ls .wzti{width:30px;height:30px}}
 .cll,.clr,.clnew,.cled,.clgo,.clbk{-webkit-tap-highlight-color:transparent}.clr:active,.cll:active{opacity:.7}
+/* Build 311: a custom list in Tune tomorrow */
+.tls{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px}.tls::-webkit-scrollbar{display:none}
+.tl{position:relative;flex:none;display:flex;align-items:center;gap:11px;width:min(232px,64vw);padding:9px 38px 9px 9px;border:0;border-radius:18px;background:none;color:var(--ink);font:inherit;box-shadow:inset 0 0 0 1px var(--line);transition:background .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+.tl .clx b{font-size:15px}.tl .clx small{font-size:12.5px;line-height:1.35}.tl:only-child{width:100%}
+.tl[aria-pressed="true"]{background:color-mix(in srgb,var(--acc) 14%,transparent);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.tl .tck{position:absolute;inset:auto;right:10px;top:50%;width:22px;height:22px;margin-top:-11px;display:grid;place-items:center;border-radius:50%;background:var(--acc);color:var(--acc-ink);opacity:0;transform:scale(.5);transition:opacity .2s,transform .3s cubic-bezier(.3,1.4,.5,1)}.tl .tck svg{width:13px;height:13px;padding:0;background:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.tl[aria-pressed="true"] .tck{opacity:1;transform:none}
+.tl.sum{width:auto;padding-right:12px}
 </style>
 </head>
 <body>
@@ -2272,7 +2279,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 310;
+const BUILD = 311;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2439,16 +2446,23 @@ const tile = (a, why = "", ov = aotyB(a)) => `<button class="tile" data-a="${a.i
 // It nudges the ranking (your taste still leads): close matches climb, skipped sounds sink out of sight
 const tuneHit = (a, f) => f.startsWith("b:") ? broadOf(a).includes(f.slice(2)) : featOf(a).includes(f.slice(2));
 const tuneSim = (a, b) => featOf(a).reduce((x, f) => x + featW(b, f) * featW(a, f), 0) + (b.fam === a.fam && a.fam >= 0 ? .3 : 0) + (b.artist === a.artist ? .4 : 0);
-const tuneScore = (a, tn) => { let x = 0; for (const f of tn.more ?? []) if (tuneHit(a, f)) x += .45; for (const f of tn.less ?? []) if (tuneHit(a, f)) x -= 1.5;
+// Build 311: one of your lists can steer the day too. The whole list becomes one sound profile (0 to 1 per album), so a long list weighs the same as a short one,
+// and albums already on the list get no lift: it finds more like them instead of handing them back
+let TLM = { k: "", v: null };
+const tuneList = tn => { const l = tn?.list ? clGet(tn.list) : null, al = clAlbums(l); if (!al.length) return null; const key = l.id + "|" + l.up + "|" + al.length; if (TLM.k === key) return TLM.v;
+  const f = {}, fam = {}, art = {}, n = al.length, inn = new Set(al); for (const b of al) { for (const x of featOf(b)) f[x] = (f[x] ?? 0) + featW(b, x) / n; if (b.fam >= 0) fam[b.fam] = (fam[b.fam] ?? 0) + 1 / n; art[b.artist] = (art[b.artist] ?? 0) + 1 / n; }
+  const raw = a => featOf(a).reduce((x, g) => x + (f[g] ?? 0) * featW(a, g), 0) + .3 * (fam[a.fam] ?? 0) + .4 * (art[a.artist] ?? 0); let mx = 0; for (const a of A) if (!inn.has(a)) mx = Math.max(mx, raw(a));
+  TLM = { k: key, v: { n: l.n, fit: a => mx && !inn.has(a) ? Math.min(1, raw(a) / mx) : 0 } }; return TLM.v; };
+const tuneScore = (a, tn) => { let x = 0; const tl = tuneList(tn); if (tl) x += 1.1 * tl.fit(a); for (const f of tn.more ?? []) if (tuneHit(a, f)) x += .45; for (const f of tn.less ?? []) if (tuneHit(a, f)) x -= 1.5;
   for (const k of tn.albums ?? []) { const b = BYK.get(k); if (b && b !== a) x += Math.min(.6, tuneSim(a, b) * .5); } return x; };
 const tuned = (list, tn) => { const out = list.map((a, i) => [a, 1 / (1 + i / 60) + tuneScore(a, tn)]).sort((x, y) => y[1] - x[1]).map(x => x[0]), skip = a => (tn.less ?? []).some(f => tuneHit(a, f));
   // the top spots go round what you asked for: the best match for your albums, then for each sound, one artist each
-  const asks = [...((tn.albums ?? []).length ? [a => tn.albums.some(k => { const b = BYK.get(k); return b && b !== a && tuneSim(a, b) > .5; })] : []), ...(tn.more ?? []).map(f => a => tuneHit(a, f))], head = [];
+  const asks = [...((tn.albums ?? []).length ? [a => tn.albums.some(k => { const b = BYK.get(k); return b && b !== a && tuneSim(a, b) > .5; })] : []), ...(tn.more ?? []).map(f => a => tuneHit(a, f)), ...(tuneList(tn) ? [a => tuneList(tn).fit(a) > .55] : [])], head = [];
   for (let r = 0; r < 2 && head.length < 3; r++) for (const ok of asks) { if (head.length >= 3) break; const a = out.find(x => !head.includes(x) && !skip(x) && ok(x) && !head.some(h => h.artist === x.artist)); if (a) head.push(a); }
   return head.concat(out.filter(a => !head.includes(a))); };
 const tuneLabel = f => f.startsWith("b:") ? (BROAD.find(b => b[0] === f.slice(2))?.[1] ?? f.slice(2)) : titleCase(f.slice(2));
 const tuneWhy = (a, d) => { const tn = S.tune; if (tn?.d !== d) return ""; const m = (tn.more ?? []).find(f => tuneHit(a, f)); if (m) return `You asked for more ${tuneLabel(m)} today.`;
-  let best = null, bs = .5; for (const k of tn.albums ?? []) { const b = BYK.get(k); if (!b || b === a) continue; const v = tuneSim(a, b); if (v > bs) { bs = v; best = b; } } return best ? `You asked for more like ${best.title} today.` : ""; };
+  let best = null, bs = .5; for (const k of tn.albums ?? []) { const b = BYK.get(k); if (!b || b === a) continue; const v = tuneSim(a, b); if (v > bs) { bs = v; best = b; } } if (best) return `You asked for more like ${best.title} today.`; const tl = tuneList(tn); return tl && tl.fit(a) > .5 ? `You asked for more like your list “${tl.n}” today.` : ""; };
 const RANKS = new Map();
 const rankOn = (d, gk = null) => { const key = d + "|" + gk + "|" + Object.keys(S.albums).length + "|" + Object.keys(S.nope ?? {}).length; if (RANKS.has(key)) return RANKS.get(key); if (RANKS.size > 30) RANKS.clear();
   const t = tasteOf(d), ok = a => { const v = before(mine(a), d); return a.art && !v.stars && !v.logged && !mine(a).classic && !S.nope?.[a.k] && !S.seed?.al?.includes(a.k) && (!gk || (gk.startsWith("n:") ? featOf(a).includes(gk.slice(2)) : broadOf(a).includes(gk))); };
@@ -2649,7 +2663,7 @@ const toggleSnd = btn => { const box = $("sndbars"); if (!box) return; sndOpen =
 // ---------- Tune tomorrow: a few quick screens ----------
 let TN = null;
 const TSTEPS = 5;
-const tuneOpen = () => { const tn = S.tune?.d === today() + 1 ? S.tune : null; TN = { open: new Set(), step: tn ? 4 : 0, albums: new Set(tn?.albums ?? []), more: new Set(tn?.more ?? []), less: new Set(tn?.less ?? []), had: !!tn };
+const tuneOpen = () => { const tn = S.tune?.d === today() + 1 ? S.tune : null; TN = { open: new Set(), step: tn ? 4 : 0, albums: new Set(tn?.albums ?? []), more: new Set(tn?.more ?? []), less: new Set(tn?.less ?? []), list: clAlbums(clGet(tn?.list)).length ? tn.list : null, had: !!tn };
   let el = $("tunex"); if (!el) { el = document.createElement("div"); el.id = "tunex"; el.className = "tunex"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Tune tomorrow"); document.body.appendChild(el);
     el.addEventListener("click", tuneClick); el.addEventListener("touchmove", e => { if (!e.target.closest(".tbody")) e.preventDefault(); }, { passive: false }); }
   el.hidden = false; document.documentElement.classList.add("locked"); el.innerHTML = tuneHtml(); el.classList.remove("out"); void el.offsetWidth; el.classList.add("in"); tick(); };
@@ -2664,17 +2678,21 @@ const tuneGenres = (set, cls) => `<div class="tchips">${GENRES.map(([k, l]) => {
     return `<span class="tgc${open ? " open" : ""}">${tchip("b:" + k, set, cls)}${subs.length ? `<button class="tgx" data-tgo="${k}" aria-expanded="${open}" aria-label="${open ? "Hide" : "Show"} ${esc(l)} subgenres"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tgv" d="M12 6v12"/><path d="M6 12h12"/></svg></button>` : ""}</span>${open ? `<div class="tsubs" data-tsk="${k}"><div class="tchips">${subs.map(f => tchip(f, set, cls + " sub")).join("")}</div></div>` : ""}`; }).join("")}</div>`;
 const tuneChips = (set, cls) => { const rf = recentFeats().map(f => "f:" + f);
   return `${rf.length ? `<p class="tsec">Your sounds right now</p><div class="tchips">${rf.map(f => tchip(f, set, cls)).join("")}</div>` : ""}<p class="tsec">Genres</p><div class="tgen">${tuneGenres(set, cls)}</div>`; };
-const tuneHtml = () => { const st = TN.step, n = TN.albums.size + TN.more.size + TN.less.size, tom = sayDay(today() + 1, { weekday: "long" });
+const tuneN = () => TN.albums.size + TN.more.size + TN.less.size + (TN.list ? 1 : 0), tuneNext = () => { const n = TN.albums.size + (TN.list ? 1 : 0); return n ? `Next · ${n} picked` : "Skip"; };
+const tuneLists = () => clAll().filter(l => clAlbums(l).length).sort((a, b) => b.up - a.up);
+const tuneLs = L => `<p class="tsec">One of your lists</p><div class="tls">${L.map(l => `<button class="tl" data-tl="${esc(l.id)}" aria-pressed="${TN.list === l.id}">${clMos(l)}<span class="clx"><b>${esc(l.n)}</b><small>${clN(clAlbums(l).length)}</small></span><span class="tck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>`).join("")}</div>`;
+const tuneHtml = () => { const st = TN.step, n = tuneN(), L = tuneLists(), tom = sayDay(today() + 1, { weekday: "long" });
   const head = `<div class="thead"><button class="tib" data-tact="${st ? "back" : "close"}" aria-label="${st ? "Back" : "Close"}"><svg viewBox="0 0 24 24" aria-hidden="true">${st ? '<path d="M15 5l-7 7 7 7"/>' : '<path d="M18 6 6 18M6 6l12 12"/>'}</svg></button><div class="tdots">${Array.from({ length: TSTEPS }, (_, i) => `<i class="${i === st ? "on" : i < st ? "past" : ""}"></i>`).join("")}</div><button class="tib" data-tact="close" aria-label="Close"${st ? "" : ' style="visibility:hidden"'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`;
   let body = "", foot = "";
-  if (st === 0) { body = `<div class="tintro"><span class="tbig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><h2>Tune ${esc(tom)}</h2><p>Shape tomorrow's Big 3 and your Top 50. Pick albums you want more like, sounds to lean into, and anything you'd rather skip.</p><small>Just for one day. Your taste still leads.</small></div>`;
+  if (st === 0) { body = `<div class="tintro"><span class="tbig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><h2>Tune ${esc(tom)}</h2><p>Shape tomorrow's Big 3 and your Top 50. Pick albums${L.length ? " or a list" : ""} you want more like, sounds to lean into, and anything you'd rather skip.</p><small>Just for one day. Your taste still leads.</small></div>`;
     foot = `<button class="btn pri wide" data-tact="next">Start</button>`; }
-  if (st === 1) { const rl = tuneRecent(); body = `<h2 class="tt">More like these</h2><p class="tsub">Pick up to 5 recent ratings to steer ${esc(tom)}.</p>${rl.length ? `<div class="tgrid">${rl.map(a => `<button class="tal" data-ta="${a.k.replace(/"/g, "&quot;")}" aria-pressed="${TN.albums.has(a.k)}" aria-label="${esc(a.title)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}<span class="tck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span><b>${esc(a.title)}</b><small>${starIcons(mine(a).stars)}</small></button>`).join("")}</div>` : `<p class="tnone">Rate a few albums and they'll show up here.</p>`}`;
-    foot = `<button class="btn pri wide" data-tact="next">${TN.albums.size ? `Next · ${TN.albums.size} picked` : "Skip"}</button>`; }
+  if (st === 1) { const rl = tuneRecent(); body = `<h2 class="tt">More like these</h2><p class="tsub">${L.length ? `Pick a list, up to 5 recent ratings, or both to steer ${esc(tom)}.` : `Pick up to 5 recent ratings to steer ${esc(tom)}.`}</p>${L.length ? tuneLs(L) + `<p class="tsec">Recent ratings</p>` : ""}${rl.length ? `<div class="tgrid">${rl.map(a => `<button class="tal" data-ta="${a.k.replace(/"/g, "&quot;")}" aria-pressed="${TN.albums.has(a.k)}" aria-label="${esc(a.title)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}<span class="tck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span><b>${esc(a.title)}</b><small>${starIcons(mine(a).stars)}</small></button>`).join("")}</div>` : `<p class="tnone">Rate a few albums and they'll show up here.</p>`}`;
+    foot = `<button class="btn pri wide" data-tact="next">${tuneNext()}</button>`; }
   if (st === 2) { body = `<h2 class="tt">Lean into</h2><p class="tsub">Sounds you want more of ${esc(tom)}.</p>${tuneChips(TN.more, "more")}`; foot = `<button class="btn pri wide" data-tact="next">${TN.more.size ? `Next · ${TN.more.size} picked` : "Skip"}</button>`; }
   if (st === 3) { body = `<h2 class="tt">Less of</h2><p class="tsub">Anything you'd rather not see ${esc(tom)}.</p>${tuneChips(TN.less, "less")}`; foot = `<button class="btn pri wide" data-tact="next">${TN.less.size ? `Next · ${TN.less.size} picked` : "Skip"}</button>`; }
   if (st === 4) { const al = [...TN.albums].map(k => BYK.get(k)).filter(Boolean);
     body = `<h2 class="tt">${n ? `${esc(tom)}, tuned` : "Nothing picked yet"}</h2><p class="tsub">${n ? "Tomorrow's Big 3 and Top 50 lean this way. It resets the day after." : "Go back and pick something, or leave tomorrow to your taste."}</p>
+    ${TN.list && clGet(TN.list) ? `<p class="tsec">More like your list</p><div class="tl sum">${clMos(clGet(TN.list))}<span class="clx"><b>${esc(clGet(TN.list).n)}</b><small>${clN(clAlbums(clGet(TN.list)).length)}</small></span></div>` : ""}
     ${al.length ? `<p class="tsec">More like</p><div class="tsum">${al.map(a => `<span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="${esc(a.title)}">` : ""}</span>`).join("")}</div>` : ""}
     ${TN.more.size ? `<p class="tsec">Lean into</p><div class="tchips">${[...TN.more].map(f => `<span class="tchip more" aria-pressed="true">${esc(tuneLabel(f))}</span>`).join("")}</div>` : ""}
     ${TN.less.size ? `<p class="tsec">Less of</p><div class="tchips">${[...TN.less].map(f => `<span class="tchip less" aria-pressed="true">${esc(tuneLabel(f))}</span>`).join("")}</div>` : ""}`;
@@ -2684,7 +2702,8 @@ const tuneGo = (to, dir) => { const el = $("tunex"), b0 = el.querySelector(".tbo
   const swap = () => { el.innerHTML = tuneHtml(); const b1 = el.querySelector(".tbody"); if (!still.matches) b1.animate([{ opacity: 0, transform: `translateX(${dir * 28}px)` }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.22,.9,.28,1)" }); };
   if (still.matches || !b0?.animate) return swap(); b0.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-dir * 22}px)` }], { duration: 160, easing: "ease-in", fill: "forwards" }).finished.then(swap, swap); };
 const tuneClick = e => { const el = e.target.closest("button"); if (!el) return; const ft = $("tunex").querySelector(".tfoot .btn.pri");
-  if (el.dataset.ta) { const k = el.dataset.ta, on = TN.albums.has(k); if (!on && TN.albums.size >= 5) return toast("Up to 5 albums"); on ? TN.albums.delete(k) : TN.albums.add(k); el.setAttribute("aria-pressed", String(!on)); tick(); if (ft) ft.textContent = TN.albums.size ? `Next · ${TN.albums.size} picked` : "Skip"; return; }
+  if (el.dataset.ta) { const k = el.dataset.ta, on = TN.albums.has(k); if (!on && TN.albums.size >= 5) return toast("Up to 5 albums"); on ? TN.albums.delete(k) : TN.albums.add(k); el.setAttribute("aria-pressed", String(!on)); tick(); if (ft) ft.textContent = tuneNext(); return; }
+  if (el.dataset.tl) { const id = el.dataset.tl, on = TN.list === id; TN.list = on ? null : id; for (const b of $("tunex").querySelectorAll(".tl")) b.setAttribute("aria-pressed", String(b.dataset.tl === TN.list)); tick(); if (ft) ft.textContent = tuneNext(); return; }
   if (el.dataset.tf) { const f = el.dataset.tf, set = TN.step === 2 ? TN.more : TN.less, other = TN.step === 2 ? TN.less : TN.more, on = set.has(f); on ? set.delete(f) : (set.add(f), other.delete(f)); tick(); if (ft) ft.textContent = set.size ? `Next · ${set.size} picked` : "Skip";
     const box = $("tunex").querySelectorAll(`[data-tf="${CSS.escape(f)}"]`); box.forEach(b => b.setAttribute("aria-pressed", String(!on)));
     return; }
@@ -2700,10 +2719,10 @@ const tuneClick = e => { const el = e.target.closest("button"); if (!el) return;
   if (act === "close") return tuneClose();
   if (act === "back") return tuneGo(Math.max(0, TN.step - 1), -1);
   if (act === "next") return tuneGo(Math.min(TSTEPS - 1, TN.step + 1), 1);
-  if (act === "clear") { TN.albums.clear(); TN.more.clear(); TN.less.clear(); if (S.tune?.d === today() + 1) { delete S.tune; RANKS.clear(); saveMeta(); } TN.had = false;
+  if (act === "clear") { TN.albums.clear(); TN.more.clear(); TN.less.clear(); TN.list = null; if (S.tune?.d === today() + 1) { delete S.tune; RANKS.clear(); saveMeta(); } TN.had = false;
     const tb = $("tunebtn"); if (tb) { tb.classList.remove("on"); tb.setAttribute("aria-label", "Tune tomorrow's picks"); const tl = tb.querySelector("b"); if (tl) tl.textContent = "Tune tomorrow"; const ic = tb.querySelector(".tpl svg"); if (ic) ic.innerHTML = '<path d="M12 5v14M5 12h14"/>'; }
     return tuneGo(1, -1); }
-  if (act === "save") { const n = TN.albums.size + TN.more.size + TN.less.size; if (n) { S.tune = { d: today() + 1, albums: [...TN.albums], more: [...TN.more], less: [...TN.less], at: Date.now() }; RANKS.clear(); saveMeta(); toast(`${sayDay(today() + 1, { weekday: "long" })}'s picks are tuned`); } tuneClose(); if (tabOf() === "home") { const y = scrollY; render(); quietView(); scrollTo(0, y); if (n && !still.matches) { const tb = document.getElementById("tunebtn"); if (tb?.classList.contains("on")) { tb.classList.add("thunk"); navigator.vibrate?.(12); setTimeout(() => tb.classList.remove("thunk"), 600); } } } } };
+  if (act === "save") { const n = tuneN(); if (!n && S.tune?.d === today() + 1) { delete S.tune; RANKS.clear(); saveMeta(); } if (n) { S.tune = { d: today() + 1, albums: [...TN.albums], more: [...TN.more], less: [...TN.less], ...(TN.list ? { list: TN.list } : {}), at: Date.now() }; RANKS.clear(); saveMeta(); toast(`${sayDay(today() + 1, { weekday: "long" })}'s picks are tuned`); } tuneClose(); if (tabOf() === "home") { const y = scrollY; render(); quietView(); scrollTo(0, y); if (n && !still.matches) { const tb = document.getElementById("tunebtn"); if (tb?.classList.contains("on")) { tb.classList.add("thunk"); navigator.vibrate?.(12); setTimeout(() => tb.classList.remove("thunk"), 600); } } } } };
 addEventListener("keydown", e => { if (e.key === "Escape" && TN && !$("tunex")?.hidden) tuneClose(); });
 
 // ---------- Your taste: all-time stats, with a gentle way to influence it ----------
@@ -3115,7 +3134,7 @@ document.addEventListener("click", e => { const b = e.target.closest?.("[data-cl
     if (l) { l.n = n; l.d = ds; l.up = t; clSaved(); return clClose(); }
     l = { id: t.toString(36) + Math.random().toString(36).slice(2, 5), n, d: ds, at: t, up: t, it: CS.k ? [{ k: CS.k, t }] : [] }; clAll().push(l); clSaved(); if (!CS.k) { clClose(); return go("profile/l/" + l.id); }
     document.activeElement?.blur?.(); CS.mode = "pick"; CS.back = null; CS.id = null; CS.msg = `Added to ${n}`; return clPaint(); }
-  if (act === "del") { if (!b.classList.contains("arm")) { b.classList.add("arm"); b.textContent = "Are you absolutely sure?"; tick?.(); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("arm"); b.textContent = "Delete list"; }, 5000); return; } clearTimeout(b._t); const id = CS.id; S.lists = clAll().filter(l => l.id !== id); saveMeta(); clClose(); if (pView === "l:" + id) leaveView(); else clSaved(); } }, true);
+  if (act === "del") { if (!b.classList.contains("arm")) { b.classList.add("arm"); b.textContent = "Are you absolutely sure?"; tick?.(); clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("arm"); b.textContent = "Delete list"; }, 5000); return; } clearTimeout(b._t); const id = CS.id; S.lists = clAll().filter(l => l.id !== id); if (S.tune?.list === id && S.tune.d > today()) { delete S.tune.list; if (!S.tune.albums?.length && !S.tune.more?.length && !S.tune.less?.length) delete S.tune; } saveMeta(); clClose(); if (pView === "l:" + id) leaveView(); else clSaved(); } }, true);
 const libPage = () => { const back = `<button class="backlink" id="pback" style="margin-top:4px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Profile</button>`;
   if (pView === "lists") return back + clListsHtml();
   if (pView?.startsWith("l:")) return back.replace("</svg>Profile", "</svg>Lists") + clPageHtml(pView.slice(2));

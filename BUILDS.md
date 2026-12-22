@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 311 · Dec 22, 2026
+- Tune tomorrow can use one of your custom lists
+
 ## Build 310 · Dec 22, 2026
 - For You: No. 4 and 5 are always two half-width covers
 
