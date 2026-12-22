@@ -1493,13 +1493,13 @@ html.psmode .tabs{opacity:0;visibility:hidden}
 .dn svg{width:34%!important;max-width:58px;min-width:30px;padding:0!important;background:none!important;box-shadow:none!important;border-radius:50%;filter:drop-shadow(0 6px 14px #000c)}
 .dn circle{fill:#0e0f11e6;stroke:#6fdc9a;stroke-opacity:.75;stroke-width:2}.dn path{fill:none;stroke:#7fe3a6;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
 /* Build 332: the weekly quick question on Home */
-.qkc{margin:18px 0 0;padding:16px 16px 10px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,#ffffff0d,#ffffff05);animation:qkIn .4s var(--ease)}
+.qkw{display:flow-root}.qkc{position:relative;box-sizing:border-box;margin:18px 0 0;padding:16px 16px 10px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,#ffffff0d,#ffffff05);animation:qkIn .4s var(--ease)}
 .qkk{margin:0 0 4px;font-size:12.5px;font-weight:600;color:var(--dim)}.qkq{margin:0;font-size:18px;font-weight:700;line-height:1.25;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}.qks{margin:4px 0 0;font-size:14.5px;line-height:1.4;color:var(--soft)}
 .qko{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.qko button{min-height:50px;padding:0 10px;border-radius:14px;font-size:15.5px;font-weight:700;color:var(--ink);background:#ffffff12;box-shadow:inset 0 0 0 1px var(--line);transition:transform .2s var(--ease),background .2s}.qko button:active{transform:scale(.97);background:#ffffff24}
-.qkf{display:flex;justify-content:space-between;margin-top:4px}.qkx{min-height:44px;padding:0;font-size:14px;font-weight:600;color:var(--dim)}@keyframes qkIn{from{opacity:0;transform:translateY(6px)}}@media(prefers-reduced-motion:reduce){.qkc{animation:none}}
+.qkcl{position:absolute;top:4px;right:4px;width:44px;height:44px;display:grid;place-items:center;color:var(--dim)}.qkcl svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}.qkcl:active{transform:scale(.9)}.qkc:not(.done) .qkq{padding-right:34px}.qkf{display:flex;justify-content:center;margin-top:4px}.qkx{min-height:44px;padding:0;font-size:14px;font-weight:600;color:var(--dim)}@keyframes qkIn{from{opacity:0;transform:translateY(6px)}}@media(prefers-reduced-motion:reduce){.qkc{animation:none}}
 :is(html[data-base=light],html[data-base=white]) .qkc{background:#fff}:is(html[data-base=light],html[data-base=white]) .qko button{background:#0000000a}
 /* Build 331: a Big 3 album you've rated is shaded green, with a small white check in the corner */
-.csc .dn{background:linear-gradient(180deg,#0a4a27c4,#083d20cc 55%,#04230fe6)!important;place-items:end;padding:13px;animation:dnShade .5s ease}
+.csc .dn{background:linear-gradient(180deg,#0b5a2ea0,#094a26a6 55%,#052c14c7)!important;place-items:end;padding:13px;animation:dnShade .5s ease}
 .csc .dn svg{width:24px!important;min-width:0;filter:drop-shadow(0 1px 4px #000a)}.csc .dn circle{display:none}.csc .dn path{stroke:#fff;stroke-width:4;transform:translate(24px,24.5px) scale(1.9) translate(-24px,-24.5px);transform-origin:0 0}
 .csc .s3n{z-index:4}
 @keyframes dnShade{from{opacity:0}}@media(prefers-reduced-motion:reduce){.csc .dn{animation:none}}
@@ -2328,7 +2328,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 332;
+const BUILD = 333;
 const RAW = __DATA__;
 /* Build 332, main only while it is being tried out (LAB): estimated moods, stars read against your own average, and the quick question */
 const LAB = !/\/demo\//.test(location.pathname);
@@ -2555,12 +2555,25 @@ const qkOn = d => { const a = LAB && S.ask; return a && a.v && d > a.d && d <= a
 const qkFit = (an, a, t) => { const q = QKS.find(x => x.id === an.id); if (q.f) return q.f(a, t) * an.v; const [ws] = moodW(a); if (!ws.length) return 0;
   const n = side => ws.reduce((x, w) => x + (q.w[side].includes(w) ? 1 : 0), 0), v = (n(1) - n(0)) * an.v; return Math.max(-1, Math.min(1, v / 2)) * (a.words?.length ? 1 : .7); };
 const qkWhy = (a, d) => { const an = qkOn(d); return an && qkFit(an, a, tasteOf(d)) >= .35 ? `You asked for “${QKS.find(q => q.id === an.id).o[an.v < 0 ? 0 : 1].toLowerCase()}” this week.` : ""; };
-const qkCard = () => { if (!LAB) return ""; const d = today(), an = S.ask; if (an && d < an.d + 7) { if (an.d !== d || an.v == null) return ""; const q = QKS.find(x => x.id === an.id); return `<div class="qkc done" id="qkc" role="status"><p class="qkq">${an.v ? `Got it: ${esc(q.o[an.v < 0 ? 0 : 1].toLowerCase())}` : "Got it: keeping it mixed"}</p><p class="qks">${an.v ? `Your picks lean that way from tomorrow through ${esc(sayDay(d + 7, { weekday: "long" }))}.` : "Your picks carry on as they are."}</p><button class="qkx" data-qk="undo">Change</button></div>`; }
+const QKM = 2600; let qkT = 0;
+const qkCard = () => { if (!LAB) return ""; const d = today(), an = S.ask; if (an && d < an.d + 7) { if (an.d !== d || an.v == null || !(Date.now() - an.at < QKM)) return ""; const q = QKS.find(x => x.id === an.id); return `<div class="qkw" id="qkw"><div class="qkc done" id="qkc" role="status"><p class="qkq">${an.v ? `Got it: ${esc(q.o[an.v < 0 ? 0 : 1].toLowerCase())}` : "Got it: keeping it mixed"}</p><p class="qks">${an.v ? `Your picks lean that way from tomorrow through ${esc(sayDay(d + 7, { weekday: "long" }))}.` : "Your picks carry on as they are."}</p><button class="qkx" data-qk="undo">Change</button></div></div>`; }
   if (Object.values(S.albums).filter(v => v.stars).length < 5) return ""; const q = QKS[((an?.i ?? -1) + 1) % QKS.length];
-  return `<div class="qkc" id="qkc" role="group" aria-label="Quick question"><p class="qkk">Quick question</p><p class="qkq">${esc(q.q)}</p><div class="qko"><button data-qk="-1">${esc(q.o[0])}</button><button data-qk="1">${esc(q.o[1])}</button></div><div class="qkf"><button class="qkx" data-qk="0">Keep it mixed</button><button class="qkx" data-qk="skip">Not now</button></div></div>`; };
+  return `<div class="qkw" id="qkw"><div class="qkc" id="qkc" role="group" aria-label="Quick question"><button class="qkcl" data-qk="skip" aria-label="Close question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><p class="qkk">Quick question</p><p class="qkq">${esc(q.q)}</p><div class="qko"><button data-qk="-1">${esc(q.o[0])}</button><button data-qk="1">${esc(q.o[1])}</button></div><div class="qkf"><button class="qkx" data-qk="0">Keep it mixed</button></div></div></div>`; };
 document.addEventListener("click", e => { const b = e.target.closest?.("[data-qk]"); if (!b) return; const v = b.dataset.qk, d = today(), prev = S.ask, i = ((prev?.i ?? -1) + 1) % QKS.length;
   if (v === "undo") { S.ask = { i: (prev.i + QKS.length - 1) % QKS.length, d: d - 99, v: null }; } else S.ask = { id: QKS[i].id, i, d, v: v === "skip" ? null : +v, at: Date.now() };
-  RANKS.clear(); saveMeta(); tick?.(); const c = document.getElementById("qkc"); if (c) c.outerHTML = qkCard(); });
+  RANKS.clear(); saveMeta(); tick?.(); clearTimeout(qkT); if (v === "skip") return qkShut(); qkSwap(); if (v !== "undo") qkT = setTimeout(qkShut, QKM); });
+// the card squishes flat and everything under it slides up with it
+const qkShut = () => { const w = document.getElementById("qkw"); if (!w || w._shut) return; w._shut = true; const r = w.getBoundingClientRect(), h = r.height;
+  if (r.bottom <= 0) { const y = scrollY; w.remove(); if (scrollY === y) scrollTo(0, y - h); return; } // scrolled past it: nothing on screen should move
+  if (!w.animate || matchMedia("(prefers-reduced-motion:reduce)").matches) { w.remove(); return; }
+  const c = w.firstElementChild, m = parseFloat(getComputedStyle(c).marginTop) || 0, o = { duration: 460, easing: "cubic-bezier(.45,0,.15,1)", fill: "forwards" }; w.style.pointerEvents = "none"; w.style.overflow = "hidden"; c.style.transformOrigin = "50% 0";
+  for (const x of c.children) x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, easing: "ease-out", fill: "forwards" });
+  c.animate([{ transform: "scaleY(1)", marginTop: m + "px" }, { transform: "scaleY(0)", marginTop: "0px" }], o); c.animate([{ opacity: 1 }, { opacity: 1, offset: .55 }, { opacity: 0 }], o);
+  w.animate([{ height: h + "px" }, { height: "0px" }], o).finished.catch(() => {}).then(() => w.remove()); };
+// question to answer and back: the card eases to its new height instead of jumping
+const qkSwap = () => { const w = document.getElementById("qkw"); if (!w) return; const h = w.getBoundingClientRect().height; w.outerHTML = qkCard(); const n = document.getElementById("qkw"); if (!n?.animate || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const c = n.firstElementChild, H = n.getBoundingClientRect().height, m = parseFloat(getComputedStyle(c).marginTop) || 0, o = { duration: 320, easing: "cubic-bezier(.3,0,.1,1)" }; c.style.animation = "none"; n.animate([{ height: h + "px" }, { height: H + "px" }], o); c.animate([{ height: h - m + "px", overflow: "hidden" }, { height: H - m + "px", overflow: "hidden" }], o);
+  for (const x of c.children) x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 80, fill: "backwards" }); };
 const pickable = a => !a.un || (a.kd !== "S" && a.pp >= 3);
 const rankOn = (d, gk = null) => { const key = d + "|" + gk + "|" + Object.keys(S.albums).length + "|" + Object.keys(S.nope ?? {}).length; if (RANKS.has(key)) return RANKS.get(key); if (RANKS.size > 30) RANKS.clear();
   const t = tasteOf(d),  ok = a => { const v = before(mine(a), d); return a.art && pickable(a) && !v.stars && !v.logged && !mine(a).classic && !S.nope?.[a.k] && !S.seed?.al?.includes(a.k) && (!gk || (gk.startsWith("n:") ? featOf(a).includes(gk.slice(2)) : broadsOf(a).includes(gk))); };

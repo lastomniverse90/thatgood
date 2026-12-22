@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 333 · Dec 22, 2026
+- Lighter green on rated Big 3; main: question closes itself, stricter moods
+
 ## Build 332 · Dec 22, 2026
 - Main only: moods, ratings against your average, quick question
 
