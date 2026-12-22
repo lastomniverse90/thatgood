@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 324 · Dec 22, 2026
+- Electronic gets its own subgenres, lighter genre color
+
 ## Build 323 · Dec 22, 2026
 - Genre photos change daily, stronger genre color
 

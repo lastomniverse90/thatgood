@@ -1160,7 +1160,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .sgph{-webkit-mask:linear-gradient(90deg,transparent 4%,#0008 34%,#000 66%);mask:linear-gradient(90deg,transparent 4%,#0008 34%,#000 66%)}
 .sgph img.dz{filter:saturate(1.12) contrast(1.08) brightness(.95)!important}
 .sgph img.dz.in,.sgph img.dz[src]{opacity:.9}
-.sgtile::after{background:linear-gradient(180deg,transparent 45%,#000000a8 100%),linear-gradient(90deg,color-mix(in srgb,var(--c1) 46%,#08080a) 0,color-mix(in srgb,color-mix(in srgb,var(--c1) 40%,#0a0a0c) 78%,transparent) 26%,transparent 66%)}
+.sgtile::after{background:linear-gradient(180deg,transparent 45%,#000000a8 100%),linear-gradient(90deg,color-mix(in srgb,color-mix(in srgb,var(--c1) 38%,#08080a) 84%,transparent) 0,color-mix(in srgb,color-mix(in srgb,var(--c1) 32%,#0a0a0c) 46%,transparent) 20%,transparent 48%)}
 .sgtl b{background:linear-gradient(180deg,#fff 30%,#c9ced5);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 .sgtl small{display:inline-flex;align-items:center;gap:6px;color:#d4d8de}
 .sgtl small:last-child::before{display:none}
@@ -2308,7 +2308,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="toast" id="toast" hidden></div>
 <script>
 {
-const BUILD = 323;
+const BUILD = 324;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3025,6 +3025,9 @@ const sgDepth = () => { if (!sG) return 0; const G0 = sgList().find(g => g.k ===
 const sgPush = d0 => { const d1 = sgDepth(); if (d1 > d0) history.pushState({ sgnav: d1, sgk: sG }, ""); else if (d1 && d1 === d0) history.replaceState({ ...history.state, sgnav: d1, sgk: sG }, ""); };
 addEventListener("popstate", () => { if (ignorePop || !$("scrim").hidden || !/^#search/.test(location.hash) || !sG) return; const d = history.state?.sgnav ?? 0, cur = sgDepth(); if (d >= cur) return;
   if (d === 0) { sG = null; sSub = null; sAll = false; sLim = 90; if (sQback) { q = sQback; sQback = null; } render(); scrollTo(0, sBrowseY); } else { sSub = null; sAll = false; sLim = 90; render(); scrollTo(0, 0); } });
+// Build 324: Dance has the club styles (house, techno, dubstep...), so Electronic leads with its own side instead of repeating them
+const SG_LEAD = { electronic: ["electropop", "indietronica", "trip hop", "downtempo", "idm", "ambient", "synthwave", "chillwave", "electroclash", "hyperpop", "glitch", "alternative dance"] };
+const clubby = f => (DANCEW.find(([re]) => re.test(f))?.[1] ?? 0) >= .6;
 const SG_PIN = { hiphop: ["memphis rap"] }; // subgenres that always get a tile
 let SGC = null; // genres sorted by size, each with its subgenres
 const sgList = () => SGC ??= SGL.map(([k, l, re]) => { const as = A.filter(a => inSG(a, k)), c = {};
@@ -3032,6 +3035,8 @@ const sgList = () => SGC ??= SGL.map(([k, l, re]) => { const as = A.filter(a => 
     for (const a of as) for (const f of featOf(a)) if (own(f)) c[f] = (c[f] ?? 0) + 1;
     const every = Object.entries(c).filter(([f, n]) => n >= 4 && f !== l.toLowerCase() && !/^(music|electronic|pop|rock|jazz|metal|folk|soul|funk|hip.?hop|rap|r&b|dance)$/.test(f)).sort((x, y) => y[1] - x[1]), subs = Object.entries(c).filter(([f, n]) => n >= 4 && f !== l.toLowerCase()).sort((x, y) => y[1] - x[1]).slice(0, 28);
     for (const f of SG_PIN[k] ?? []) { const j = subs.findIndex(x => x[0] === f); if (j > 5) subs.splice(5, 0, subs.splice(j, 1)[0]); else if (j < 0 && c[f]) subs.splice(5, 0, [f, c[f]]); }
+    if (SG_LEAD[k]) { const n = f => as.reduce((t, a) => t + featOf(a).includes(f), 0), lead = SG_LEAD[k].map(f => [f, n(f)]).filter(x => x[1] >= 4), has = new Set(lead.map(x => x[0])); subs.splice(0, subs.length, ...lead, ...subs.filter(([f]) => !has.has(f) && !clubby(f))); }
+    if (k === "pop") { const j = subs.findIndex(x => x[0] === "electropop"); if (j >= 0 && j < 6 && subs.length > 6) subs.splice(6, 0, subs.splice(j, 1)[0]); } // sign-up and tuning show it under Electronic
     return { k, l, n: as.length, subs, every }; })
   .filter(g => g.n >= 3).sort((x, y) => y.n - x.n);
 const SGSTOP = ["#2f8fe0", "#2f6fe6", "#4058e6", "#5b48dc", "#7a40cc", "#963cb6", "#b13c8e", "#c94a64", "#d65f38", "#d97a22"];
@@ -5518,7 +5523,7 @@ const obGenreScore = a => { const bs = homeKeys(homeAl(a)), fs = featOf(a), lb =
   for (const k of bs) if (lb.has(k)) s += .2; if (bs.length && bs.every(k => ONB.hate.has("b:" + k))) s -= 3; return s; };
 // artists to choose from: for a genre tab, the most-followed artists in it; "For you" mixes every genre you liked
 const obArtTab = tab => (ONB._ar ??= {})[tab] ??= (() => { const f = tab.startsWith("f:") ? tab.slice(2) : null, out = [];
-  for (const v of topArtists()) { if (!v.best?.art) continue; const o = homeAr(v), x = f ? o.f[f] ?? 0 : homeIn(o, tab) ? o.h[tab] / (tab === "experimental" ? 1 : Math.max(.6, o.top)) : 0; if (f ? x >= .12 : x > 0) out.push([v, Math.log10(v.fans) * (tab === "experimental" ? .85 : 1) + (f ? Math.min(1, x * 2) : x) * 2.2]); }
+  for (const v of topArtists()) { if (!v.best?.art) continue; const o = homeAr(v), x = f ? o.f[f] ?? 0 : homeIn(o, tab) ? o.h[tab] / (tab === "experimental" ? 1 : Math.max(.6, o.top)) : 0; if (f ? x >= .12 : x > 0) out.push([v, Math.log10(v.fans) * (tab === "experimental" ? .85 : 1) + (f ? Math.min(1, x * 2) : x) * 2.2 - (tab === "electronic" && (homeIn(o, "dance") || /^(major lazer|alan walker|hans zimmer)$/i.test(v.name)) ? 2.5 : 0)]); }
   return out.sort((x, y) => y[1] - x[1]).map(x => x[0]); })();
 const obArtistList = () => { const tab = ONB.tab; if (tab !== "all") return obArtTab(tab);
   const hate = [...ONB.hate].map(f => f.slice(2)), ls = [...ONB.like].map(f => obArtTab(f.startsWith("b:") ? f.slice(2) : f)), seen = new Set(), out = [];
