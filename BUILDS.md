@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 305 · Dec 22, 2026
+- Tab bar can't drift; lighter cover badges; first-days note on Home; no 1M limit on Give XP
+
 ## Build 304 · Dec 22, 2026
 - Give XP: type any amount
 
