@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 379 · Dec 23, 2026
+- Setup glides between pages and fades straight into home
+
 ## Build 378 · Dec 23, 2026
 - 42,000 albums, checked years and styles; smoother everywhere
 

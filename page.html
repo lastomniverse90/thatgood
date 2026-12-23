@@ -1928,7 +1928,7 @@ html.onbon{scrollbar-width:none}
 html.onbon::-webkit-scrollbar,html.onbon body::-webkit-scrollbar{display:none}
 html.onbon .tabs{display:none!important}
 /* Build 291: while setup is up, nothing of the app behind it is drawn, so iPhone's keyboard shifts can never reveal it */
-html.onbon body>*:not(#onb):not(#splash):not(#cropper):not(script){visibility:hidden!important}
+html.onbon body>*:not(#onb):not(.obgh):not(#splash):not(#cropper):not(script){visibility:hidden!important}
 html.onbon,html.onbon body{background:var(--bg)!important}
 html.onbon #cropper{z-index:9500}
 #onb{position:fixed;inset:0;z-index:9000;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);transition:opacity .4s,transform .4s cubic-bezier(.32,.72,0,1)}
@@ -2405,7 +2405,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 .tl .tck{position:absolute;inset:auto;right:10px;top:50%;width:22px;height:22px;margin-top:-11px;display:grid;place-items:center;border-radius:50%;background:var(--acc);color:var(--acc-ink);opacity:0;transform:scale(.5);transition:opacity .2s,transform .3s cubic-bezier(.3,1.4,.5,1)}.tl .tck svg{width:13px;height:13px;padding:0;background:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.tl[aria-pressed="true"] .tck{opacity:1;transform:none}
 .tl.sum{width:auto;padding-right:12px}
 /* Build 319: how Rekko works */
-#onb .wzs:has(.hw){display:block;padding:16px 22px 14px}
+#onb .wzs:has(.hw),.obgh[data-step] .wzs:has(.hw){display:block;padding:16px 22px 14px}
 .hw{display:flex;flex-direction:column;gap:14px;min-height:100%}
 .hw .wzk,.hw .wzh,.hw .wzp{margin-bottom:0}.hw .wzk{margin-top:0}.hw .wzh{margin-top:-6px;font-size:28px!important}.hw .wzp{margin-top:-6px}
 .hwl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden}
@@ -2468,7 +2468,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 378;
+const BUILD = 379;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -5099,8 +5099,8 @@ const swapGlide = draw => { const sh = $("sheet"), o = $("swapbox"), y0 = sh.scr
   if (n) n.animate([{ opacity: 0, clipPath: "inset(0 0 100% 0 round 18px)" }, { opacity: 1, clipPath: "inset(0 0 0 0 round 18px)" }], E);
   else { const p = first.offsetParent ?? sh, pb = p.getBoundingClientRect(); gh.removeAttribute("id"); gh.querySelectorAll("[id],[data-swap]").forEach(e => { e.removeAttribute("id"); e.removeAttribute("data-swap"); }); gh.setAttribute("aria-hidden", "true"); gh.style.cssText = `animation:none;position:absolute;margin:0;pointer-events:none;z-index:0;left:${bt.left - pb.left - p.clientLeft}px;top:${bt.top - pb.top - p.clientTop + (p === sh ? sh.scrollTop : 0)}px;width:${bt.width}px;box-sizing:border-box`; first.before(gh); const g = gh.animate([{ opacity: 1, clipPath: "inset(0 0 0 0 round 18px)" }, { opacity: 0, clipPath: "inset(0 0 100% 0 round 18px)" }], { ...E, duration: 300, fill: "forwards" }); g.onfinish = g.oncancel = () => gh.remove(); } };
 /* a still copy of something in setup that fades away over what replaces it */
-const obGhost = (el, dx = 0) => { const h = $("onb"), sc = h?.querySelector(".wzs"); if (!el || !sc || still.matches) return () => {}; h.querySelectorAll(".obgh").forEach(e => e.remove()); const r = el.getBoundingClientRect(), b = sc.getBoundingClientRect(), t = Math.max(r.top, b.top), w = document.createElement("div"), c = el.cloneNode(false), y = sc.scrollTop; w.className = "obgh"; w.setAttribute("aria-hidden", "true"); w.inert = true; w.style.cssText = `position:fixed;overflow:hidden;pointer-events:none;z-index:1;left:${r.left}px;top:${t}px;width:${r.width}px;height:${Math.max(0, Math.min(r.bottom, b.bottom) - t)}px`; c.append(...el.childNodes); c.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); c.removeAttribute("id"); c.getAnimations?.().forEach(x => x.cancel()); if (el !== sc) c.style.marginTop = r.top - t + "px"; w.append(c);
-  return () => { h.append(w); if (el === sc) { c.style.height = r.height + "px"; c.scrollTop = y; } const a = w.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: dx ? `translateX(${dx}px)` : "none" }], { duration: 150, easing: "ease-out", fill: "forwards" }); a.onfinish = a.oncancel = () => w.remove(); }; };
+const obGhost = (el, dx = 0) => { const h = $("onb"), sc = h?.querySelector(".wzs"); if (!el || !sc || still.matches) return () => {}; document.querySelectorAll(".obgh").forEach(e => e.remove()); const r = el.getBoundingClientRect(), b = sc.getBoundingClientRect(), t = Math.max(r.top, b.top), w = document.createElement("div"), c = el.cloneNode(false), y = sc.scrollTop; w.className = "obgh"; w.dataset.step = h.dataset.step; w.setAttribute("aria-hidden", "true"); w.inert = true; w.style.cssText = `position:fixed;overflow:hidden;pointer-events:none;z-index:9001;color:var(--ink);left:${r.left}px;top:${t}px;width:${r.width}px;height:${Math.max(0, Math.min(r.bottom, b.bottom) - t)}px`; c.append(...el.childNodes); c.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); c.removeAttribute("id"); c.getAnimations?.().forEach(x => x.cancel()); if (el !== sc) c.style.marginTop = r.top - t + "px"; w.append(c);
+  return () => { document.body.append(w); if (el === sc) { c.style.height = r.height + "px"; c.scrollTop = y; } const a = w.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: dx ? `translateX(${dx}px)` : "none" }], { duration: 150, easing: "ease-out", fill: "forwards" }); a.onfinish = a.oncancel = () => w.remove(); }; };
 const obSwap = (el, draw) => { const g = obGhost(el); draw(); g(); if (el && !still.matches) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 80, fill: "backwards", easing: "ease-out" }); };
 const openArtist = v => { const rise = riseFrom(); if ($("scrim").hidden) { SHSTACK.length = 0; armHist(); } flushReview(); open = null; artistOf = v; swapOpen = false; const sh = $("sheet"); sh.classList.add("full"); sh.innerHTML = artistPage(); $("scrim").hidden = false; lockPage(); sh.scrollTop = 0; sh.style.transform = ""; sheetRise(rise); showArtist(v); };
 // ---------- Off streaming: mixtapes and projects that aren't on Apple Music, from MusicBrainz; covers from the Cover Art Archive
@@ -6453,6 +6453,7 @@ const obNext = async () => { if (obBlock()) return; const st = ONB.step;
     try { await sbf("/rest/v1/profiles", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal", body: { id: AU.uid, ...pubProfile(), username: ONB.un, updated_at: new Date().toISOString() } }); S.profile = { ...S.profile, username: ONB.un }; keep(); }
     catch (e) { ONB.unSt = "bad"; ONB.unNote = e.status === 409 ? "@" + ONB.un + " is taken." : "Couldn't save: " + e.message; obPaint(); return; } }
   if (st === obLast()) return obFinish(); obGo(1); };
+const obLeave = el => { el.inert = true; document.documentElement.classList.remove("onbon"); requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add("out"); setTimeout(() => { el.remove(); window.__land?.(); }, 420); })); };
 const obFinish = async () => { const btn = $("obnext"); if (btn) { btn.disabled = true; btn.textContent = "Setting up…"; }
   const names = [...ONB.ar], need = names.filter(n => !ONB.ids[n]);
   await Promise.race([Promise.allSettled(need.map(n => artistIdFor(n, obArts().get(norm(n))?.best).then(id => { if (id) ONB.ids[n] = id; }))), new Promise(r => setTimeout(r, 6000))]);
@@ -6461,7 +6462,7 @@ const obFinish = async () => { const btn = $("obnext"); if (btn) { btn.disabled 
   S.seed = { like: [...ONB.like], hate: [...ONB.hate], ar: names, al: [...ONB.al], at: Date.now() }; S.onb = { done: S.onb?.done ?? Date.now(), ...(ONB.reset ? { resetAt: Date.now() } : {}) };
   delete S.days?.[today()]; S.fyFreeze = null; RANKS.clear(); saveMeta(); try { localStorage.removeItem(OBKEY); } catch {}
   const el = $("onb"); ONB = null; location.hash = "#home"; render(); if (ids.length) refreshFeed(true, ids).catch?.(() => {});
-  el.classList.add("out"); setTimeout(() => { el.remove(); document.documentElement.classList.remove("onbon"); window.__land?.(); }, 420); };
+  obLeave(el); };
 /* Build 260: Reset taste profile (in settings): two taps. Keeps your profile, friends, followed artists, albums, ratings and XP;
    clears Top 5, obsession and everything steering your picks, then asks for genres, artists and albums again */
 const tasteReset = () => { S.tasteFrom = Date.now(); S.top = []; S.obs = null; S.tadj = {}; S.rv = {}; S.tune = null; S.ask = null; S.seed = null;
@@ -6481,7 +6482,7 @@ const obSignIn = async () => { const el = $("onb"); if (!el || ONB.busy) return;
   const r = await acGet().catch(() => null);
   if (r?.state?.S) { r.state.S.onb = { ...(r.state.S.onb ?? {}), done: r.state.S.onb?.done ?? Date.now() }; delete r.state.S.onb.reset; return acApply(r); }
   S = { ...blank(), onb: { done: Date.now() } }; keep(); acPush?.(); ONB = null; location.hash = "#home"; render();
-  el.classList.add("out"); setTimeout(() => { el.remove(); document.documentElement.classList.remove("onbon"); window.__land?.(); }, 420); };
+  obLeave(el); };
 { const pin = () => { if (document.documentElement.classList.contains("onbon") && scrollY && !document.activeElement?.matches?.("input,textarea")) scrollTo(0, 0); };
   addEventListener("scroll", pin, { passive: true });
   document.addEventListener("touchmove", e => { if (!document.documentElement.classList.contains("onbon") || e.touches.length !== 1) return; const sc = e.target.closest?.("#onb .wzs"); if (sc && sc.scrollHeight > sc.clientHeight + 1) return; if (e.target.closest?.("#onb input, #onb textarea, #cropper")) return; for (let n = e.target; n && n.id !== "onb"; n = n.parentElement) if (n.scrollWidth > n.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return; e.preventDefault(); }, { passive: false }); }
