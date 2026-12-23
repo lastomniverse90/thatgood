@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 350 · Dec 23, 2026
+- Accents blend live, solid profile name, main only
+
 ## Build 349 · Dec 23, 2026
 - Rank and theme accents behind the Accent arrow, main only
 
