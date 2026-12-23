@@ -49,7 +49,8 @@ html.lkfade,html.lkfade *{transition:background-color .45s ease,color .45s ease,
 :is(html[data-base=light],html[data-base=white]) .listen{background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 30%,var(--card)),var(--card) 75%)}
 #sart>h2{margin-top:30px}
 .vghost{position:fixed;margin:0;pointer-events:none;z-index:1;opacity:1;transform:none;filter:none;transition:opacity .34s ease,transform .42s cubic-bezier(.3,.6,.3,1),filter .34s ease;will-change:opacity,transform}
-.vghost.go{opacity:0;transform:translateX(var(--gx,0)) scale(.985)}.vghost *{animation:none!important;transition:none!important}.vghost{filter:none!important;transition:opacity .3s ease,transform .38s cubic-bezier(.3,.6,.3,1)!important}
+.vghost.go{opacity:0;transform:translateX(var(--gx,0)) scale(.985)}.vghost *{animation:none!important;transition:none!important}.rghost{position:absolute;margin:0;pointer-events:none;overflow:hidden;display:flow-root;z-index:0}.rghost *{animation:none!important;transition:none!important}
+.vghost{filter:none!important;transition:opacity .3s ease,transform .38s cubic-bezier(.3,.6,.3,1)!important}
 .hgo{flex:none;display:inline-flex;align-items:center;gap:1px;width:auto!important;height:auto!important;margin-left:auto;padding:4px 0 4px 6px;border-radius:0;background:none!important;box-shadow:none!important;color:var(--acc);font-size:13px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;transition:transform .35s var(--ease),opacity .2s}
 .hgo svg{width:14px;height:14px;margin-right:-3px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .hcard.tap:active .hgo{transform:translateX(3px);opacity:.7}
@@ -158,7 +159,7 @@ a{color:inherit}
 img{max-width:100%;display:block}
 #view{max-width:760px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
 h1{font-size:34px;line-height:1.05;letter-spacing:-.035em;margin:8px 0 2px;font-weight:800;background:linear-gradient(100deg,var(--ink) 30%,var(--acc) 130%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:2px}
-#view.enter>*{animation:rise .5s var(--ease) both}#view.enter.sr>*{animation:slr .56s cubic-bezier(.2,.75,.25,1) both}#view.enter.sl>*{animation:sll .56s cubic-bezier(.2,.75,.25,1) both}@keyframes slr{from{opacity:0;transform:translateX(22px) scale(.992);filter:blur(5px)}60%{filter:blur(0)}}@keyframes sll{from{opacity:0;transform:translateX(-22px) scale(.992);filter:blur(5px)}60%{filter:blur(0)}}#view.enter>*:nth-child(2){animation-delay:.03s}#view.enter>*:nth-child(3){animation-delay:.06s}#view.enter>*:nth-child(n+4){animation-delay:.09s}
+#view.enter>*{animation:rise .5s var(--ease) both}#view.enter.sr>*{animation:slr .56s cubic-bezier(.2,.75,.25,1) both}#view.enter.sl>*{animation:sll .56s cubic-bezier(.2,.75,.25,1) both}@keyframes slr{from{opacity:0;transform:translateX(26px)}}@keyframes sll{from{opacity:0;transform:translateX(-26px)}}#view.enter>*:nth-child(2){animation-delay:.03s}#view.enter>*:nth-child(3){animation-delay:.06s}#view.enter>*:nth-child(n+4){animation-delay:.09s}
 h1.wordmark{font-size:36px;letter-spacing:-.045em;font-weight:900}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 .tile,.btn,.chip,.ib{transition:transform .3s var(--ease),background .2s}.tile:active,.btn:active,.chip:active{transform:scale(.96)}
@@ -2434,7 +2435,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 360;
+const BUILD = 361;
 const RAW = __DATA__;
 /* Build 332, main only while it is being tried out (LAB): stars read against your own average, and the quick question */
 const LAB = !/\/demo\//.test(location.pathname);
@@ -2457,6 +2458,8 @@ const sayDay = (on, o = { weekday: "short", month: "short", day: "numeric" }) =>
 const HX = { i: history.state?.ix ?? 0, base: history.state?.bs ?? 0, h: [], rep: false, tap: false }, hxPush = history.pushState.bind(history);
 history.pushState = (st, t, u) => hxPush({ ...st, ix: HX.i, bs: HX.base }, t, u);
 history.replaceState({ ...history.state, ix: HX.i, bs: HX.base }, ""); HX.h[HX.i] = location.hash;
+let hxSelf = 0, natAt = 0; const hxBack0 = history.back.bind(history); history.back = () => { hxSelf = Date.now(); hxBack0(); };
+addEventListener("popstate", () => { if (history.state?.ix != null && Date.now() - hxSelf > 900) natAt = Date.now(); });
 const hashRep = h => { if (new URL(h, location.href).hash === location.hash) return; HX.rep = true; location.replace(h); };
 const hxSync = () => { const ix = history.state?.ix;
   if (ix == null) { if (!HX.rep) HX.i++; HX.rep = false; HX.h.length = HX.i; HX.h[HX.i] = location.hash; history.replaceState({ ...history.state, ix: HX.i, bs: HX.base }, ""); return; }
@@ -2797,6 +2800,8 @@ const homeCal = () => { const m = activity(), d = today(), now = dateOf(d), begi
   <div class="cal"><div class="wd3" aria-hidden="true">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(x => `<span>${x}</span>`).join("")}</div><div class="hg3">${cells}</div></div>
   <div class="hcalf"><div class="legend" style="margin:0">Less <span class="c"></span><span class="c l1"></span><span class="c l2"></span><span class="c l3"></span><span class="c l4"></span> More</div></div>
   <div id="confirm"></div></div>`; };
+const foldEl = (c, on, done) => { if (!c) return done?.(); const full = c.offsetHeight, g = getComputedStyle(c), z = ["marginTop", "marginBottom", "paddingTop", "paddingBottom"].map(k => [k, parseFloat(g[k])]), kf = f => ({ height: full * f + "px", opacity: f, ...Object.fromEntries(z.map(([k, v]) => [k, v * f + "px"])) }); c.style.overflow = "hidden"; c.style.animation = "none"; if (!on) c.style.pointerEvents = "none";
+  c.animate([kf(on ? 0 : 1), kf(on ? 1 : 0)], { duration: on ? 460 : 360, easing: "cubic-bezier(.4,.1,.2,1)", fill: on ? "none" : "forwards" }).finished.then(() => { if (on) c.style.overflow = ""; done?.(); }, () => done?.()); };
 /* Build 359: the calendar folds open and shut in place, so the Big 3 and Tune tomorrow above it are never redrawn. A second tap carries on from wherever it is */
 const calFold = () => { const btn = $("cal"), row = btn?.closest(".hdrow"); if (!row) return render(); let c = $("hcal"); const h0 = c ? c.getBoundingClientRect().height : 0, on = calOpen; btn.classList.toggle("on", on); btn.setAttribute("aria-expanded", on);
   if (!c) { if (!on) return; const t = document.createElement("div"); t.innerHTML = homeCal(); c = t.firstElementChild; row.after(c); } c.style.animation = "none"; calFold.a?.cancel(); if (still.matches) { if (!on) c.remove(); return; }
@@ -3265,7 +3270,7 @@ const inSG = (a, k) => { const g = SGL.find(x => x[0] === k); if (!g) return fal
 const sgDepth = () => { if (!sG) return 0; const G0 = sgFind(sG); return (sSub || sAll) && G0?.subs.length ? 2 : 1; };
 const sgPush = d0 => { const d1 = sgDepth(); if (d1 > d0) history.pushState({ sgnav: d1, sgk: sG }, ""); else if (d1 && d1 === d0) history.replaceState({ ...history.state, sgnav: d1, sgk: sG }, ""); };
 addEventListener("popstate", () => { if (ignorePop || !$("scrim").hidden || !/^#search/.test(location.hash) || !sG) return; const d = history.state?.sgnav ?? 0, cur = sgDepth(); if (d >= cur) return;
-  if (d === 0) { sG = null; sSub = null; sAll = false; sLim = 90; if (sQback) { q = sQback; sQback = null; } render(); scrollTo(0, sBrowseY); } else { sSub = null; sAll = false; sLim = 90; render(); scrollTo(0, 0); } });
+  mvIn(-1, () => { if (d === 0) { sG = null; sSub = null; sAll = false; sLim = 90; if (sQback) { q = sQback; sQback = null; } render(); scrollTo(0, sBrowseY); } else { sSub = null; sAll = false; sLim = 90; render(); scrollTo(0, 0); } }); });
 // Build 324: Dance has the club styles (house, techno, dubstep...), so Electronic leads with its own side instead of repeating them
 const SG_LEAD = { electronic: ["electropop", "indietronica", "trip hop", "downtempo", "idm", "ambient", "synthwave", "chillwave", "electroclash", "hyperpop", "glitch", "alternative dance"] };
 const clubby = f => (DANCEW.find(([re]) => re.test(f))?.[1] ?? 0) >= .6;
@@ -4070,7 +4075,11 @@ const glPress = (r, on) => { r.classList.toggle("press", on); if (glShell(r) !==
 // A page redraw leaves any row that still has the same choices exactly where it is: a finger on it, its glide and its scroll all carry on
 const glSig = r => glCls(r) + "|" + glBtns(r).map(glId).join("");
 const glSync = (o, n) => { const B = glBtns(n); glBtns(o).forEach((b, i) => { const m = B[i]; if (b.innerHTML !== m.innerHTML) b.innerHTML = m.innerHTML; for (const a of m.attributes) { if (a.name === "style") continue; const v = a.name === "class" && b.classList.contains("over") ? a.value + " over" : a.value; if (b.getAttribute(a.name) !== v) b.setAttribute(a.name, v); } }); };
-const viewPut = (v, html) => { const olds = [...v.children].map(c => c.classList.contains("glw") ? [c, c.firstElementChild] : c.matches(GLR) ? [c, c] : null).filter(x => x?.[1]?._gl); if (!olds.length) { v.innerHTML = html; return; }
+/* Build 361: when a page is redrawn, every cover that was already loaded is carried over as is, so nothing blinks */
+const picsOf = v => { const m = new Map(); for (const i of v.getElementsByTagName("img")) if (i.complete && i.naturalWidth) { const k = i.outerHTML, l = m.get(k); l ? l.push(i) : m.set(k, [i]); } return m; };
+const picsIn = (v, m, copy) => { if (m?.size) for (const i of [...v.getElementsByTagName("img")]) { const l = m.get(i.outerHTML); let o; while (l?.length && (o = l.shift()).isConnected) o = null; if (!o || o === i) continue; if (copy && o.parentNode) o.replaceWith(o.cloneNode()); i.replaceWith(o); } };
+const viewPut = (v, html) => { const m = picsOf(v); viewPut0(v, html); picsIn(v, m, !!RTAP); slideOn(); };
+const viewPut0 = (v, html) => { const olds = [...v.children].map(c => c.classList.contains("glw") ? [c, c.firstElementChild] : c.matches(GLR) ? [c, c] : null).filter(x => x?.[1]?._gl); if (!olds.length) { v.innerHTML = html; return; }
   const t = document.createElement("template"); t.innerHTML = html; const keep = new Map(); let j = 0; for (const n of t.content.children) { if (!n.matches(GLR)) continue; const sg = glSig(n), k = olds.findIndex((o, i) => i >= j && glSig(o[1]) === sg); if (k >= 0) { keep.set(n, olds[k]); j = k + 1; } }
   if (!keep.size) { v.innerHTML = html; return; } const K = new Set([...keep.values()].map(o => o[0])); for (const c of [...v.childNodes]) if (!K.has(c)) c.remove();
   const at = [...keep.values()].map(o => o[0]); for (const n of [...t.content.childNodes]) { if (keep.has(n)) { glSync(keep.get(n)[1], n); at.shift(); } else v.insertBefore(n, at[0] ?? null); } for (const o of keep.values()) glAim(o[1]._gl, false, true); };
@@ -4408,7 +4417,12 @@ document.addEventListener("touchstart", e => { if (!$("scrim").hidden && e.touch
 // Snapshot exactly what's on screen: anything hidden right now stays hidden in the copy shown behind the next page
 const SNAPP = ["margin-top", "margin-bottom", "margin-left", "margin-right", "padding-top", "padding-bottom", "padding-left", "padding-right", "font-size", "font-weight", "letter-spacing", "line-height", "text-align", "white-space", "text-overflow", "overflow", "color", "background", "border", "border-radius", "box-shadow", "gap", "min-height"];
 const snapSheet = sh => { const c = sh.cloneNode(true), o = sh.querySelectorAll("*"), k = c.querySelectorAll("*"); for (let i = 0; i < o.length; i++) { const cs = getComputedStyle(o[i]); if (cs.display === "none") k[i].style.display = "none"; else if (o[i].id) for (const pr of SNAPP) k[i].style.setProperty(pr, cs.getPropertyValue(pr)); } return c.innerHTML; };
-const pushSheet = () => { underOff(); const sh = $("sheet"), full = sh.classList.contains("full"); SHSTACK.push({ open, artist: artistOf, top: sh.scrollTop, full, h: full ? 0 : sh.getBoundingClientRect().height, html: snapSheet(sh) }); };
+let pushFin = null;
+const pushIn = () => { pushFin?.(); const sh = sheetEl, v = SHSTACK[SHSTACK.length - 1]; if (still.matches || !v || !sh.animate) return; const m = v.pics; v.pics = null;
+  if (!v.full) { for (const c of [...sh.children]) if (c.id !== "grab") c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: "ease-out" }); return; }
+  const u = underOn(), W = innerWidth, T = { duration: 440, easing: "cubic-bezier(.22,.8,.25,1)", fill: "both" }; picsIn(u, m); u.scrollTop = v.top; u.classList.add("fade"); void u.offsetWidth; u.style.setProperty("--dim", ".28"); sh.style.boxShadow = "-12px 0 30px -10px #000";
+  const A = [sh.animate([{ transform: `translateX(${W}px)` }, { transform: "translateX(0)" }], T), u.animate([{ transform: "translateX(0)" }, { transform: "translateX(-26%)" }], T)], fin = pushFin = () => { if (pushFin !== fin) return; pushFin = null; A.forEach(a => a.cancel()); sh.style.boxShadow = ""; if (UNDER === u && sh.classList.contains("full")) underOff(); }; A[0].finished.then(fin, () => {}); };
+const pushSheet = () => { pushFin?.(); underOff(); const sh = $("sheet"), full = sh.classList.contains("full"); SHSTACK.push({ open, artist: artistOf, top: sh.scrollTop, full, h: full ? 0 : sh.getBoundingClientRect().height, html: snapSheet(sh), pics: picsOf(sh) }); };
 // The page underneath: while you swipe the top page away, the previous one is already there behind it, exactly as you left it
 let UNDER = null;
 const underOn = () => { if (UNDER || !SHSTACK.length) return UNDER; const v = SHSTACK[SHSTACK.length - 1], u = document.createElement("div"); u.className = "sheet under" + (v.full ? " full" : ""); u.setAttribute("aria-hidden", "true");
@@ -4597,7 +4611,7 @@ const ukFetch = async cards => { const need = [...new Map(cards.filter(c => /^am
   const ids = need.map(c => c.k.slice(3)).filter(x => /^\d+$/.test(x));
   for (let i = 0; i < ids.length; i += 50) for (const r of await itunes(`lookup?id=${ids.slice(i, i + 50).join(",")}&country=US`)) if (r.collectionId && r.wrapperType === "collection") put("am:" + r.collectionId, metaOf(r));
   return n; };
-const ukOpen = async (k, card) => { const show = a => { pushSheet(); openSheet(a, true); }, had = ukGet(k); if (had) return show(had);
+const ukOpen = async (k, card) => { const show = a => { pushSheet(); openSheet(a, true); pushIn(); }, had = ukGet(k); if (had) return show(had);
   if (!/^am:/.test(k)) return nudge(); const at = location.hash, el = tapEl, calm = breathe(el);
   try { await ukFetch([{ k, ...card }]); } catch { calm(); return nudge(el); } calm();
   const a = ukGet(k); if (location.hash !== at || !$("scrim").hidden) return; a ? show(a) : nudge(el); };
@@ -4842,14 +4856,15 @@ const spotFetch = a => { const m = spotMap(), c = m[a.k]; if (SPQ.has(a.k) || !/
 const albLink = a => { if (MAPP() !== "spotify" || a.off) return a.link || "https://music.apple.com/us/search?term=" + encodeURIComponent(a.artist + " " + a.title);
   const c = spotMap()[a.k]; if (c?.u) return c.u; return spotQ(a.artist + " " + a.title); };
 const appName = () => MAPP() === "spotify" ? "Spotify" : "Apple Music";
+let artPid = 0;
 const artistPage = () => { const v = artistOf, d = v.id ? DISC.get(String(v.id)) : null, name = d?.name || v.name, crate = A.filter(b => b.artist === v.name || norm(b.artist) === norm(name)).sort((x, y) => y.year - x.year);
   const on = v.id && S.follow?.[v.id], items = d?.items ?? [], newest = items.find(x => x.kind === "Album") ?? items[0], rated = [...new Set([...crate, ...items.map(x => x.a)])].filter(b => mine(b).stars);
   const avg = rated.length ? (rated.reduce((x, b) => x + mine(b).stars, 0) / rated.length).toFixed(1) : null, count = k => items.filter(x => x.kind === k).length;
   return `<div class="grab" id="grab" role="button" tabindex="0" aria-label="${$("sheet").classList.contains("full") ? "Shrink to half page" : "Expand to full page"}"></div>
   ${v.from ? `<button class="backlink" id="backalb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>${esc(v.from.title)}</button>` : ""}
-  <div class="ahead"><span class="av big" data-pic="${esc(name)}">${newest ? `<img src="${esc(src(newest.a))}" alt="">` : crate[0]?.art ? `<img src="${esc(src(crate[0]))}" alt="">` : esc(name.charAt(0))}</span>
+  <div class="ahead" data-pid="${v.pid ??= ++artPid}"><span class="av big" data-pic="${esc(name)}">${newest ? `<img src="${esc(src(newest.a))}" alt="">` : crate[0]?.art ? `<img src="${esc(src(crate[0]))}" alt="">` : esc(name.charAt(0))}</span>
   <div><p class="rank">Artist</p><div class="anrow"><p class="ht" style="font-size:28px">${esc(name)}</p>${avg ? `<span class="aavg"><b>${avg}</b>${starIcons(Math.round(avg * 2) / 2)}<small>Your average</small></span>` : ""}</div><p class="afans" data-n="${esc(norm(name))}" data-name="${esc(name)}">${(spfLoad(), fansOf(name)) ? fansLine(name) : (FASKED.has(name) || (FASKED.add(name), PICQ.add(name), queueMicrotask(pumpPics)), "")}</p></div></div>
-  <div class="chips" style="margin-top:12px">${d ? KINDS.slice(0, 3).map(([k, l]) => count(k) ? `<span class="chip">${count(k)} ${count(k) === 1 ? l.slice(0, -1) : l}</span>` : "").join("") : ""}</div>
+  <div class="chips achips" style="margin-top:12px">${d ? KINDS.slice(0, 3).map(([k, l]) => count(k) ? `<span class="chip">${count(k)} ${count(k) === 1 ? l.slice(0, -1) : l}</span>` : "").join("") : ""}</div>
   <div class="sacts aacts" style="margin-top:16px"><button class="btn ${on ? "on" : "pri"}" id="afollow" aria-label="${on ? "Following" : "Follow"}" ${v.id ? "" : "disabled"}><span>Follow</span><span>Following</span></button>
   <a class="btn" href="${esc(MAPP() === "spotify" ? spotQ(name) : v.id ? "https://music.apple.com/us/artist/" + v.id : "https://music.apple.com/us/search?term=" + encodeURIComponent(name))}" target="_blank" rel="noopener">${appName()}</a>
   <button class="btn anope${arNo(name) ? " on" : ""}" id="anope" data-n="${esc(name)}" aria-pressed="${arNo(name)}" aria-label="Recommend less of ${esc(name)}">${TDN}</button></div>
@@ -4874,12 +4889,21 @@ const discList = () => { const v = artistOf, d = v.id ? DISC.get(String(v.id)) :
     : !d ? `<h2>Discography</h2><div class="empty">Loading from Apple Music…</div>`
     : KINDS.map(([k, l]) => { const g = items.filter(x => x.kind === k); if (!g.length) return ""; const lim = k === "Album" ? 24 : 9, all = v.more?.[k];
       return `<h2>${l} <small>${g.length}</small></h2><div class="grid">${(all ? g : g.slice(0, lim)).map(discTile).join("")}</div>${g.length > lim ? `<button class="btn wide more" data-more="${k}" style="width:100%;margin-top:14px">${all ? "Show fewer" : `Show all ${g.length}`}</button>` : ""}`; }).join("") || fallback || `<div class="empty" style="margin-top:22px">Apple Music has no releases listed for ${esc(name)}.</div>`}`; };
-const paintArtist = v => { if (artistOf !== v || $("scrim").hidden) return; const y = sheetEl.scrollTop; $("sheet").innerHTML = artistPage(); sheetEl.scrollTop = y; };
+const segSync = (sg, ns) => { for (const k of ATABS) { const a = sg.querySelector(`[data-atab=${k}]`), b = ns.querySelector(`[data-atab=${k}]`), ax = a?.querySelector("small"), bx = b?.querySelector("small"); if ((ax?.textContent ?? "") !== (bx?.textContent ?? "")) { if (ax && bx) ax.textContent = bx.textContent; else if (bx) a.append(" ", bx); else ax.remove(); } } };
+const paintArtist = v => { if (artistOf !== v || $("scrim").hidden) return; const sh = sheetEl, y = sh.scrollTop, hd = sh.querySelector(".ahead"), old = sh.querySelector(".atabp:not(.gone)"); if (!v.pid || hd?.dataset.pid !== String(v.pid) || !old) { sh.innerHTML = artistPage(); sh.scrollTop = y; return; }
+  const t = document.createElement("div"); t.innerHTML = artistPage(); const q = (r, x) => r.querySelector(x), nw = q(t, ".atabp"), pics = picsOf(sh); if (!nw) { sh.innerHTML = t.innerHTML; sh.scrollTop = y; return; }
+  const nh = q(t, ".ahead"), av = q(hd, ".av"), nav = q(nh, ".av"), af = q(hd, ".afans"), naf = q(nh, ".afans"); if (av && nav && (q(av, "img.dz") || !q(nav, "img"))) nav.replaceWith(av); if (af && naf && af.textContent && !naf.textContent) naf.replaceWith(af); hd.replaceWith(nh);
+  const ch = q(sh, ".achips"), nc = q(t, ".achips"); if (ch && nc && ch.innerHTML !== nc.innerHTML) { ch.replaceWith(nc); if (!still.matches) nc.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: "ease-out" }); }
+  const fb = q(sh, "#afollow"), nf = q(t, "#afollow"); if (fb && nf) { fb.disabled = nf.disabled; fb.classList.toggle("on", nf.classList.contains("on")); fb.classList.toggle("pri", nf.classList.contains("pri")); fb.setAttribute("aria-label", nf.getAttribute("aria-label")); } const al = q(sh, ".aacts a.btn"), nl = q(t, ".aacts a.btn"); if (al && nl) al.href = nl.href;
+  segSync(q(sh, ".aseg"), q(t, ".aseg")); const have = new Map([...old.querySelectorAll(".tile[data-a]")].map(x => [x.dataset.a, x])), fresh = [];
+  for (const n of [...nw.querySelectorAll(".tile[data-a]")]) { const o = have.get(n.dataset.a); if (!o) fresh.push(n); else { have.delete(n.dataset.a); if (o.outerHTML === n.outerHTML) n.replaceWith(o); } } nw.style.animation = "none"; picsIn(nw, pics); old.replaceWith(nw); picsIn(nh, pics); sh.scrollTop = y;
+  const rl = q(sh, ".relwrap"), nr = q(t, ".relwrap"); if (!rl && nr) { nw.after(nr); if (!still.matches) nr.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: "ease-out" }); }
+  if (!still.matches) { let i = 0; for (const n of fresh) { const r = n.getBoundingClientRect(); if (r.top > innerHeight) break; n.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: Math.min(i++, 12) * 22, easing: "cubic-bezier(.22,.9,.28,1)", fill: "backwards" }); } } };
 /* Build 359: switching tabs on an artist page leaves the page alone and swaps the list only. The spot you're at is held, and a tap mid-way carries on from there */
 const ATABS = ["all", "off", "mine"]; let atabTok = 0;
 const atabSwap = v => { if (artistOf !== v || $("scrim").hidden) return; const sh = sheetEl, old = sh.querySelector(".atabp:not(.gone)"), sg = sh.querySelector(".aseg"); if (!old || !sg) return paintArtist(v);
   const tok = ++atabTok; requestAnimationFrame(() => { if (tok !== atabTok || artistOf !== v || !old.isConnected) return; const t = document.createElement("div"); t.innerHTML = artistPage(); const nw = t.querySelector(".atabp"), ns = t.querySelector(".aseg"), y = sh.scrollTop, dir = v.dir ?? 0; if (!nw) return paintArtist(v);
-    for (const k of ATABS) { const a = sg.querySelector(`[data-atab=${k}]`), b = ns.querySelector(`[data-atab=${k}]`), ax = a?.querySelector("small"), bx = b?.querySelector("small"); if ((ax?.textContent ?? "") !== (bx?.textContent ?? "")) { if (ax && bx) ax.textContent = bx.textContent; else if (bx) a.append(" ", bx); else ax.remove(); } }
+    segSync(sg, ns); picsIn(nw, picsOf(sh), true);
     sh.querySelectorAll(".atabp.gone").forEach(x => x.remove()); nw.style.animation = "none"; if (still.matches) { old.replaceWith(nw); sh.scrollTop = y; return; }
     const g = getComputedStyle(old), o0 = +g.opacity, x0 = g.transform === "none" ? 0 : new DOMMatrix(g.transform).m41, top = old.offsetTop, left = old.offsetLeft, w = old.offsetWidth, h = Math.min(old.offsetHeight, y + sh.clientHeight - top + 40); old.getAnimations().forEach(a => a.cancel());
     old.classList.add("gone"); Object.assign(old.style, { position: "absolute", top: top + "px", left: left + "px", width: w + "px", height: Math.max(0, h) + "px", overflow: "hidden", pointerEvents: "none", margin: "0", animation: "none", minHeight: "0" }); old.before(nw);
@@ -5082,7 +5106,7 @@ const dismissSheet = (fromY = 0) => { const sh = $("sheet"), sc = $("scrim"); if
   go.finished.catch(() => {}).then(() => { if (tok !== closeTok) return; if (SHSTACK.length) { delete sh.dataset.closing; sh.getAnimations().forEach(a => a.cancel()); sh.style.transform = ""; return popSheet(0); } closeSheet(); sh.getAnimations().forEach(a => a.cancel()); sc.getAnimations().forEach(a => a.cancel()); sh.style.transition = ""; sh.style.transform = ""; delete sh.dataset.closing; }); };
 // Back one step: the previous page rises back into place where you left it
 const popSheet = h => { const v = SHSTACK.pop(), sh = $("sheet"); if (!v) return closeSheet(); flushReview(); swapOpen = false; open = v.open; artistOf = v.artist;
-  sh.style.transition = "none"; sh.classList.toggle("full", v.full); sh.innerHTML = artistOf ? artistPage() : sheet(open); sh.scrollTop = v.top;
+  sh.style.transition = "none"; sh.classList.toggle("full", v.full); const pm = UNDER ? picsOf(UNDER) : null; sh.innerHTML = artistOf ? artistPage() : sheet(open); picsIn(sh, pm); sh.scrollTop = v.top;
   if (artistOf && !DISC.get(String(artistOf.id))) showArtist(artistOf);
   underOff(); if (!v.full && SHSTACK.length) underPeek(); if (h && sh.animate && !still.matches) { sh.style.transform = ""; sh.animate([{ transform: `translateY(${h}px)` }, { transform: "translateY(0)" }], { duration: 480, easing: "cubic-bezier(.32,.72,0,1)" }).finished.catch(() => {}).then(() => { sh.style.transition = ""; }); }
   else { sh.style.transform = ""; sh.style.transition = ""; } };
@@ -5158,6 +5182,7 @@ const backEnd = g => { sw = null; sheetEl.classList.remove("dragging"); const dx
     go.finished.catch(() => {}).then(() => { done(); if (SHSTACK.length) { sheetEl.style.transform = ""; popSheet(0); } else { sheetEl.style.transform = ""; closeSheet(); } }); }
   else { const back = { duration: 300, easing: "cubic-bezier(.3,1.2,.5,1)" }; sheetEl.animate([{ transform: `translateX(${dx}px)` }, { transform: "translateX(0)" }], back); sheetEl.style.transform = "";
     if (u) u.animate([{ transform: `translateX(${-26 * (1 - f)}%)` }, { transform: "translateX(-26%)" }], back).finished.catch(() => {}).then(underOff); else sc.style.opacity = ""; setTimeout(done, 300); } };
+$("scrim").addEventListener("touchstart", () => pushFin?.(), { passive: true, capture: true });
 sheetEl.addEventListener("touchend", swEnd); sheetEl.addEventListener("touchcancel", swEnd);
 // Mouse and keyboard: the handle toggles the full page
 $("scrim").addEventListener("keydown", e => { if (e.target.id === "grab" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setFull(!sheetEl.classList.contains("full")); } });
@@ -5432,20 +5457,47 @@ const render = () => { if (drag?.moved) { renderLater = true; return; } const t 
   const img = document.querySelector("#hero img"); if (img) { const tint = () => { try { const c = document.createElement("canvas"); c.width = c.height = 8; const x = c.getContext("2d"); x.drawImage(img, 0, 0, 8, 8);
       const p = x.getImageData(0, 0, 8, 8).data; let r = 0, g = 0, b = 0; for (let i = 0; i < p.length; i += 4) { r += p[i]; g += p[i + 1]; b += p[i + 2]; }
       $("hero").style.setProperty("--hero", `rgb(${r / 64 | 0},${g / 64 | 0},${b / 64 | 0})`); } catch {} }; img.complete ? tint() : img.addEventListener("load", tint, { once: true }); } };
+/* Build 361: moving to a page inside a tab and switching a row of tabs feel the same everywhere: what you leave drifts off and fades while what you open glides in the same way */
+const MVE = "cubic-bezier(.22,.9,.28,1)";
+const glideEl = (n, dir, ms = 460, delay = 0) => { if (n.classList.contains("glw") || n.matches(GLR)) return n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" }); const flat = !!n.querySelector(GLR); return n.animate([{ opacity: 0, transform: flat ? "none" : dir ? `translateX(${dir * 38}px)` : "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: ms, delay, easing: MVE, fill: "backwards" }); };
+let SLV = null; // if a page redraws while it is still gliding in (its content just arrived), the glide carries on from where it was
+const slideOn = () => { const t = SLV ? performance.now() - SLV.t : 1e9; if (t > 440) return; for (const n of [...$("view").children]) { if (n.getAnimations().length) continue; const r = n.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) glideEl(n, SLV.dir).currentTime = t; } };
+const slideView = dir => { if (still.matches) return; const H = innerHeight; SLV = { dir, t: performance.now() }; for (const n of [...$("view").children]) { const r = n.getBoundingClientRect(); if (r.top < H && r.bottom > 0) glideEl(n, dir); } };
+const mvIn = (dir, fn) => { if (still.matches || Date.now() - natAt < 600) return fn(); ghostView(dir); fn(); slideView(dir); };
+let RTAP = null;
+const rtBelow = row => { let n = row.closest(".glw") ?? row, p = n.parentElement; while (p && p.id !== "view" && !n.nextElementSibling) { n = p; p = p.parentElement; } const out = []; for (n = n.nextElementSibling; n; n = n.nextElementSibling) { if (n.classList.contains("rghost")) continue; const r = n.getBoundingClientRect(); if (r.height && r.top < innerHeight && r.bottom > 0) out.push({ n, r, cut: n.children.length > 12 ? [...n.children].filter(x => x.getBoundingClientRect().top >= innerHeight) : [] }); } return out; };
+const rtRows = () => [...$("view").querySelectorAll(GLR)].filter(r => !r.closest(".rghost"));
+document.addEventListener("click", e => { const b = e.target.closest?.("button"), row = b?.closest(GLR); if (!row || still.matches || !row.closest("#view")) return; RTAP?.mo.disconnect();
+  const bs = [...row.querySelectorAll("button")], was = bs.findIndex(x => x.getAttribute("aria-pressed") === "true"), dir = was < 0 ? 0 : Math.sign(bs.indexOf(b) - was), rt = RTAP = { row, ri: rtRows().indexOf(row), dir, old: rtBelow(row), y: scrollY };
+  rt.mo = new MutationObserver(l => { const hit = l.map(m => m.target).filter(t => t.nodeType === 1 && !t.closest(GLR) && !t.classList.contains("glw")); if (hit.length) rtRun(rt, hit); }); rt.mo.observe($("view"), { childList: true, subtree: true }); setTimeout(() => { rt.mo.disconnect(); if (RTAP === rt) RTAP = null; }, 500); }, true);
+// switching to a shorter tab far down the page keeps your spot; the spare room goes away by itself once you scroll up
+let rtFree = null;
+const rtHold = y => { const v = $("view"), e = document.scrollingElement; rtFree?.(); const h = v.offsetHeight, max = e.scrollHeight - innerHeight; if (max >= y - 1) { if (Math.abs(scrollY - y) > 1) scrollTo(0, y); return; } v.style.minHeight = h + y - max + "px"; scrollTo(0, y);
+  const free = () => { removeEventListener("scroll", on); removeEventListener("hashchange", free); if (rtFree === free) rtFree = null; v.style.minHeight = ""; }, on = () => { if (scrollY <= max) free(); }; rtFree = free; addEventListener("scroll", on, { passive: true }); addEventListener("hashchange", free); };
+const rtRun = (rt, hit) => { rt.mo.disconnect(); if (RTAP === rt) RTAP = null; const row = rt.row.isConnected ? rt.row : rtRows()[rt.ri]; if (!row) return; document.querySelectorAll(".rghost").forEach(g => g.remove()); rtHold(rt.y);
+  const now = rtBelow(row), was = new Set(rt.old.map(o => o.n)), busy = n => [n, ...n.children].some(x => x.getAnimations().some(a => a.playState !== "finished" && a.effect?.getComputedTiming().iterations !== Infinity)), fresh = now.map(x => x.n).filter(n => (!was.has(n) || hit.some(h => n.contains(h))) && !busy(n)); if (!fresh.length) return;
+  const gone = rt.old.filter(o => !o.n.isConnected && !o.n.classList.contains("glw") && !o.n.matches(GLR)); if (gone.length) { const g = document.createElement("div"), r0 = gone[0].r; g.className = "rghost"; g.setAttribute("aria-hidden", "true"); gone.forEach(o => o.cut.forEach(x => x.remove())); g.append(...gone.map(o => o.n)); g.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); g.firstElementChild.removeAttribute("id"); g.firstElementChild.style.marginTop = "0";
+    Object.assign(g.style, { left: "0", top: "0", width: r0.width + "px", height: Math.max(0, innerHeight - r0.top) + "px" }); fresh[0].parentElement.append(g); const r = g.getBoundingClientRect(); g.style.left = r0.left - r.left + "px"; g.style.top = r0.top - r.top + "px";
+    const a = g.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-rt.dir * 30}px)` }], { duration: 200, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" }); a.finished.then(() => g.remove(), () => g.remove()); }
+  fresh.forEach(n => glideEl(n, rt.dir, 460, gone.length ? 50 : 0)); };
 // Tab change: keep a fading copy of the page you're leaving, so tabs crossfade instead of cutting
-const ghostView = () => { document.querySelectorAll(".vghost").forEach(g => g.remove()); if (matchMedia("(prefers-reduced-motion: reduce)").matches || !shownTab) return;
-  const vw = $("view"), r = vw.getBoundingClientRect(), cs = getComputedStyle(vw), di = TAB_ORDER.indexOf(tabOf()) - TAB_ORDER.indexOf(shownTab), g = vw.cloneNode(true);
+// only what's on screen is copied: things below are left out, things above become blanks of the same height
+let visPin = null;
+const visCopy = (n, deep = 0) => { const c = n.cloneNode(false); for (const k of n.childNodes) { if (k.nodeType !== 1) { c.append(k.cloneNode()); continue; } const r = k.getBoundingClientRect(); if (r.top >= innerHeight && r.height) continue; if (r.bottom <= 0 && r.height) { const e = k.cloneNode(false); e.style.height = r.height + "px"; e.style.boxSizing = "border-box"; c.append(e); continue; } const big = deep < 2 && k.children.length > 12 && !k.closest("svg"), e = big ? visCopy(k, deep + 1) : k.cloneNode(true); if (!big && !visPin && r.height) visPin = [e, r.top]; c.append(e); } return c; };
+const ghostView = dir => { document.querySelectorAll(".vghost").forEach(g => g.remove()); if (matchMedia("(prefers-reduced-motion: reduce)").matches || !shownTab) return;
+  const vw = $("view"), r = vw.getBoundingClientRect(), cs = getComputedStyle(vw), di = dir ?? TAB_ORDER.indexOf(tabOf()) - TAB_ORDER.indexOf(shownTab), g = (visPin = null, visCopy(vw));
   g.removeAttribute("id"); g.removeAttribute("aria-live"); g.className = "vghost"; g.setAttribute("aria-hidden", "true"); { const c = getComputedStyle(document.documentElement); if (!g.dataset.acc) g.style.setProperty("--acc", c.getPropertyValue("--acc")); } g.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
   const h = Math.min(r.height, innerHeight - Math.max(0, r.top));
-  Object.assign(g.style, { left: r.left + "px", top: Math.max(r.top, 0) + "px", width: r.width + "px", height: h + "px", overflow: "hidden", padding: cs.padding, boxSizing: cs.boxSizing });
-  if (r.top < 0) g.scrollTop = -r.top; g.style.setProperty("--gx", (di > 0 ? -14 : di < 0 ? 14 : 0) + "px"); document.body.appendChild(g); if (r.top < 0) g.scrollTop = -r.top;
+  Object.assign(g.style, { left: r.left + "px", top: Math.max(r.top, 0) + "px", width: r.width + "px", height: h + "px", overflow: "hidden", padding: cs.padding, paddingBottom: "50vh", boxSizing: cs.boxSizing });
+  if (r.top < 0) g.scrollTop = -r.top; g.style.setProperty("--gx", (di > 0 ? -26 : di < 0 ? 26 : 0) + "px"); document.body.appendChild(g); if (r.top < 0) { g.scrollTop = -r.top; if (visPin) g.scrollTop += visPin[0].getBoundingClientRect().top - visPin[1]; } visPin = null;
   requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add("go"))); setTimeout(() => g.remove(), 480); };
-addEventListener("hashchange", () => { if (tabOf() !== shownTab) ghostView(); artKeep.clear(); artList = null; histArmed = false; if (!$("scrim").hidden) closeSheet(); pView = viewOf(); if (!pView) { pPushed = false; pSorts = PSORTS; } window.scrollTo(0, 0); render(); if (tabOf() === "profile" && !pView && pScroll != null) { window.scrollTo(0, pScroll); pScroll = null; } else if (tabOf() !== "profile") pScroll = null;
+let hashWas = location.hash, ixWas = HX.i;
+addEventListener("hashchange", () => { const n1 = location.hash.split("/").length, n0 = hashWas.split("/").length, mv = tabOf() === shownTab && location.hash !== hashWas && !HX.tap && !still.matches && $("scrim").hidden && Date.now() - natAt > 600 ? (n1 !== n0 ? Math.sign(n1 - n0) : HX.i < ixWas ? -1 : 1) : 0; hashWas = location.hash; ixWas = HX.i; if (mv) requestAnimationFrame(() => slideView(mv));
+  if (tabOf() !== shownTab) ghostView(); else if (mv) ghostView(mv); artKeep.clear(); artList = null; histArmed = false; if (!$("scrim").hidden) closeSheet(); pView = viewOf(); if (!pView) { pPushed = false; pSorts = PSORTS; } window.scrollTo(0, 0); render(); if (tabOf() === "profile" && !pView && pScroll != null) { window.scrollTo(0, pScroll); pScroll = null; } else if (tabOf() !== "profile") pScroll = null;
   if (HX.tap && tabOf() === "search") for (let j = 1, d = sgDepth(); j <= d; j++) history.pushState({ sgnav: j, sgk: sG }, "");
   if (memBack && memBack.tab === tabOf() && location.hash.slice(1) === memBack.hash) { const m = memBack; memBack = null; pScroll = m.pScroll; window.scrollTo(0, m.y); requestAnimationFrame(() => window.scrollTo(0, m.y)); if (m.sheet) memOpen(m.sheet); } else memBack = null;
   if (tabOf() !== "home") hgPushed = false;
-  if (homeG()) { if (!still.matches) document.querySelector(".hgpage")?.animate?.([{ opacity: 0, transform: "translateX(26px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "cubic-bezier(.22,1,.36,1)" }); }
-  else if (tabOf() === "home") { hgPushed = false; if (homeRet) { const y = homeRet.y, c = $("car"); if (c && homeRet.c) { c.style.scrollBehavior = "auto"; c.scrollLeft = homeRet.c; c.style.scrollBehavior = ""; carSync(c); } homeRet = null; window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y)); } } const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; });
+  if (tabOf() === "home" && !homeG()) { hgPushed = false; if (homeRet) { const y = homeRet.y, c = $("car"); if (c && homeRet.c) { c.style.scrollBehavior = "auto"; c.scrollLeft = homeRet.c; c.style.scrollBehavior = ""; carSync(c); } homeRet = null; window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y)); } } const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; });
 document.querySelector(".tabs").addEventListener("click", e => { if (skipTab) return; const b = e.target.closest(".tab"); if (b) { if (tabOf() === b.dataset.tab) retap(); else tabGo(b.dataset.tab); } });
 let editing = false, noClick = false, drag = null, typeT = 0;
 $("view").addEventListener("click", e => {
@@ -5463,7 +5515,7 @@ $("view").addEventListener("click", e => {
   if (el.dataset.hexp) return toggleHExp(el.dataset.hexp);
   if (el.id === "sndx") return toggleSnd(el);
   if (el.id === "xphelp" || el.dataset.xp != null) return xpHelp();
-  if (el.id === "editp") { editing = !editing; AC.lim = undefined; return render(); }
+  if (el.id === "editp") { AC.lim = undefined; editing = !editing; const y = scrollY, go = () => { render(); quietView(); scrollTo(0, y); }; if (still.matches) return render(); if (editing) { go(); return foldEl(document.querySelector("#view .edit"), true); } const ed = document.querySelector("#view .edit"); return ed ? foldEl(ed, false, go) : go(); }
   if (el.dataset.mapp) { S.music = el.dataset.mapp; saveMeta(); return render(); }
   if (/^ac(send|verify|back|now|out|use|keep|del)$/.test(el.id)) return acClick(el.id);
   if (el.id === "acuname") return unSave();
@@ -5541,10 +5593,10 @@ $("view").addEventListener("click", e => {
   if (el.dataset.hg) return hgOpen(el.dataset.hg);
   if (el.dataset.hgback) return hgBack();
   if (el.dataset.sgm) { sgSwitch(el.dataset.sgm === "1"); return; }
-  if (el.dataset.sgall) { const d0 = sgDepth(); sAll = true; sLim = 90; render(); scrollTo(0, 0); sgPush(d0); return; }
-  if (el.dataset.gq) { addRecent(q.trim()); sBrowseY = scrollY; sQback = q; q = ""; sG = el.dataset.gq; sSub = null; sAll = false; sLim = 90; sgPush(0); if (el.dataset.gqs) { sSub = el.dataset.gqs; sgPush(1); } render(); scrollTo(0, 0); return; }
-  if (el.dataset.sg) { if (!sG) sQback = null; const d0 = sgDepth(); if (!sG) sBrowseY = scrollY; sG = el.dataset.sg; sSub = el.dataset.sub || null; sAll = false; sLim = 90; sgPush(d0); render(); scrollTo(0, 0); return; }
-  if (el.dataset.sgback) { if (history.state?.sgnav && history.state.sgnav === sgDepth()) { history.back(); return; } const G0 = sgFind(sG); if (sSub || (sAll && G0?.subs.length)) { sSub = null; sAll = false; sLim = 90; render(); scrollTo(0, 0); } else { sG = null; sSub = null; sAll = false; sLim = 90; if (sQback) { q = sQback; sQback = null; } render(); scrollTo(0, sBrowseY); } return; }
+  if (el.dataset.sgall) { const d0 = sgDepth(); mvIn(1, () => { sAll = true; sLim = 90; render(); scrollTo(0, 0); }); sgPush(d0); return; }
+  if (el.dataset.gq) { addRecent(q.trim()); sBrowseY = scrollY; sQback = q; q = ""; sG = el.dataset.gq; sSub = null; sAll = false; sLim = 90; sgPush(0); if (el.dataset.gqs) { sSub = el.dataset.gqs; sgPush(1); } mvIn(1, () => { render(); scrollTo(0, 0); }); return; }
+  if (el.dataset.sg) { if (!sG) sQback = null; const d0 = sgDepth(); if (!sG) sBrowseY = scrollY; sG = el.dataset.sg; sSub = el.dataset.sub || null; sAll = false; sLim = 90; sgPush(d0); mvIn(1, () => { render(); scrollTo(0, 0); }); return; }
+  if (el.dataset.sgback) { if (history.state?.sgnav && history.state.sgnav === sgDepth()) { history.back(); return; } const G0 = sgFind(sG); mvIn(-1, () => { if (sSub || (sAll && G0?.subs.length)) { sSub = null; sAll = false; sLim = 90; render(); scrollTo(0, 0); } else { sG = null; sSub = null; sAll = false; sLim = 90; if (sQback) { q = sQback; sQback = null; } render(); scrollTo(0, sBrowseY); } }); return; }
   if (el.dataset.dsrk != null) { const r = el.closest(".dsum")?.querySelector(".dsrkx"); if (r) { const on = !r.classList.contains("on"); r.classList.toggle("on", on); el.setAttribute("aria-expanded", String(on)); } return; }
   if (el.dataset.dsx != null) { const r = el.closest(".dsum")?.querySelector(".dsrest"); if (r) { const on = !r.classList.contains("on"); r.classList.toggle("on", on); el.setAttribute("aria-expanded", String(on)); } return; }
   if (el.dataset.sxmore) { SX[el.dataset.sxmore] = 1; const y = scrollY; $("results").innerHTML = results(); scrollTo(0, y); return; }
@@ -5797,7 +5849,7 @@ $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return 
   const trk = e.target.closest(".tracks li.trk"); if (trk && open) { TOPEN = TOPEN === trk.dataset.tid ? null : trk.dataset.tid; if ($("tracks")) $("tracks").innerHTML = trackHtml(open); return; }
   const apz = e.target.closest(".ahead .av"), api = apz?.querySelector("img.dz"); if (api && artistOf) return openZoom({ art: 1, round: 1, title: artistOf.name || apz.dataset.pic || "", artist: "Artist photo", _src: api.currentSrc || api.src, _hi: api.src.replace(/\/\d+x\d+-/, "/1000x1000-") }, apz);
   if (e.target.id === "grab" || e.target.closest("#upcue") || e.target.classList.contains("swipehint")) return setFull(!sheetEl.classList.contains("full"));
-  const tl = e.target.closest(".tile[data-a], .srow[data-a], .edb[data-a]"); if (tl) { flushReview(); pushSheet(); openSheet(albumAt(tl.dataset.a), true); sheetEl.scrollTo({ top: 0, behavior: "smooth" }); return; }
+  const tl = e.target.closest(".tile[data-a], .srow[data-a], .edb[data-a]"); if (tl) { flushReview(); pushSheet(); openSheet(albumAt(tl.dataset.a), true); pushIn(); return; }
   const el = e.target.closest("button"); if (!el) return;
   if (el.id === "revpub") return revPubGo(open);
   if (el.dataset.stag) { const f = el.dataset.stag, h = "home/g/" + encodeURIComponent(f); flushReview(); if (homeG() === f) return dismissSheet(); memSave(); cmRet = { ...TABMEM[tabOf()], hash: location.hash.slice(1), ix: HX.i }; if (tabOf() === "home" && !homeG()) homeRet = { y: scrollY, c: $("car")?.scrollLeft ?? 0 }; hgPushed = true; sLim = 90; tick?.();
@@ -5814,17 +5866,17 @@ $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return 
   if (el.id === "offretry" && artistOf) { const k = String(artistOf.id || norm(artistOf.name)); delete OFF[k]; paintArtist(artistOf); return loadOff(artistOf); }
   if (el.id === "aretry" && artistOf) { artistOf.err = false; paintArtist(artistOf); return showArtist(artistOf); }
   if (el.dataset.relt != null) { const w = el.closest(".relwrap"), k = el.dataset.relt, on = !w.classList.contains("on"); w.classList.toggle("on", on); el.setAttribute("aria-expanded", String(on)); on ? RELOPEN.add(k) : RELOPEN.delete(k); return; }
-  if (el.dataset.rel) { pushSheet(); const nm = el.dataset.rel; artistOf = { name: nm, id: AID[nm] ?? null, from: null, more: {} }; swapOpen = false; setFull(true); $("sheet").innerHTML = artistPage(); sheetEl.scrollTop = 0; showArtist(artistOf); return; }
+  if (el.dataset.rel) { pushSheet(); const nm = el.dataset.rel; artistOf = { name: nm, id: AID[nm] ?? null, from: null, more: {} }; swapOpen = false; setFull(true); $("sheet").innerHTML = artistPage(); sheetEl.scrollTop = 0; pushIn(); showArtist(artistOf); return; }
   if (el.dataset.atab && artistOf) { if ((artistOf.tab ?? "all") === el.dataset.atab) return; artistOf.dir = Math.sign(ATABS.indexOf(el.dataset.atab) - ATABS.indexOf(artistOf.tab ?? "all")); artistOf.tab = el.dataset.atab; const sg = sheetEl.querySelector(".aseg"); sg?.querySelectorAll("[data-atab]").forEach(b => { b.setAttribute("aria-selected", String(b === el)); b.setAttribute("aria-pressed", String(b === el)); }); if (artistOf.tab === "off") loadOff(artistOf); atabSwap(artistOf); return; }
   if (el.dataset.more && artistOf) { artistOf.more = { ...artistOf.more, [el.dataset.more]: !artistOf.more?.[el.dataset.more] }; return paintArtist(artistOf); }
-  if (el.id === "backalb" && artistOf?.from) { const b = artistOf.from; artistOf = null; open = b; $("sheet").innerHTML = sheet(b); sheetEl.scrollTop = 0; return; }
+  if (el.id === "backalb" && artistOf?.from) { const b = artistOf.from; if (histArmed && SHSTACK[SHSTACK.length - 1]?.open?.k === b.k) return history.back(); artistOf = null; open = b; $("sheet").innerHTML = sheet(b); sheetEl.scrollTop = 0; return; }
   if (!open) return; flushReview(); const a = open, m = mine(a), d = today();
   if (el.id === "nope") toggleNope(a);
   if (el.id === "log") setMine(a, { logged: m.logged ? null : Date.now() });
   if (el.id === "pin") { if (S.top.includes(a.k)) { S.top = S.top.filter(k => k !== a.k); } else if (S.top.length >= 5) { swapOpen = !swapOpen; if (swapOpen && !$("sheet").classList.contains("full")) setFull(true); $("sheet").innerHTML = sheet(a); if (swapOpen) $("swapbox")?.scrollIntoView({ behavior: "smooth", block: "nearest" }); return; } else { S.top = [...S.top, a.k]; } saveMeta(); }
   if (el.dataset.swap != null) { const i = +el.dataset.swap, out = BYK.get(S.top[i]); S.top = S.top.map((k, j) => j === i ? a.k : k); swapOpen = false; saveMeta(); }
   if (el.dataset.mball) { const b2 = BYK.get(el.dataset.mball) ?? a; MBX.has(b2.artist) ? MBX.delete(b2.artist) : MBX.add(b2.artist); el.closest(".moreby").innerHTML = moreByHtml(b2); return; }
-  if (el.id === "artist" || el.id === "artistall") { pushSheet(); artistOf = { name: a.artist, id: a.x ? a.artistId : AID[a.artist] ?? null, from: a, more: {} }; swapOpen = false; setFull(true); $("sheet").innerHTML = sheet(a); sheetEl.scrollTop = 0; showArtist(artistOf); return; }
+  if (el.id === "artist" || el.id === "artistall") { pushSheet(); artistOf = { name: a.artist, id: a.x ? a.artistId : AID[a.artist] ?? null, from: a, more: {} }; swapOpen = false; setFull(true); $("sheet").innerHTML = artistPage(); sheetEl.scrollTop = 0; pushIn(); showArtist(artistOf); return; }
   if (el.id === "libout" || el.id === "libout2") { setMine(a, { saved: null }); }
   if (el.id === "later") setMine(a, { later: m.later ? 0 : Date.now() });
   $("sheet").innerHTML = sheet(a); if (el.id === "later" && !m.later) popLater(); if (el.id === "later") ripple($("later"), "var(--acc)"); if (el.id === "pin") ripple($("pin"), "#cfd6df"); if (el.id === "log") ripple($("log"), "var(--acc)"); });
