@@ -1,7 +1,7 @@
 # small template swaps. Each asserts it finds exactly one match, so a future build that moves things fails loudly instead of half-applying
 R('const starsRow = v => [1, 2, 3, 4, 5].map(','const starsRow = v => `<span class="lb">${Array.from({ length: 10 }, (_, i) => `<i${i < v * 2 ? \' class="on"\' : ""}></i>`).join("")}</span>`, starsRow0 = v => [1, 2, 3, 4, 5].map(')
-R(' + (DEMO ? "" : " · tap the wheel to clear")','')
-R('${DEMO ? "" : wheelHtml(a.k, m.stars ?? 0)}\n','\n')
+R(' + " · tap the wheel to clear"','')
+R('${wheelHtml(a.k, m.stars ?? 0)}\n','\n')
 R('${starsRow(m.stars ?? 0)}</div>\n','${starsRow(m.stars ?? 0)}</div><div class="whw" aria-hidden="true"><div class="whl" id="whl" style="--f:${window.WHF ?? 0}"></div></div>\n')
 R('"#rate, .rwh, .trate, .tracks li.trk.open"','"#rate, .whl, .trate, .tracks li.trk.open"')
 R('return rk3Html(r, favFor(L), nicFor(L), p); };','window.GZR = r; return gzRow(p, favFor(L), nicFor(L)); };')
@@ -45,7 +45,7 @@ HINT='''<p class="rdo" id="ratehint">${dkHint(m.stars)}</p>
   '''
 R('  <div class="stars" id="rate" role="slider"','  '+HINT+'<div class="stars" id="rate" role="slider"')
 R('const styleTags = a =>','const dkHint = v => `<span>Rating</span><span>${v ? `<em>${(+v).toFixed(1)}</em>` : "–.–"}<u>/</u>5.0</span>`;\nconst styleTags = a =>')
-R('$("ratehint").innerHTML = (DEMO ? starIcons(v) + " · " : "") + v + (v === 1 ? " star" : " stars");','$("ratehint").innerHTML = dkHint(v);')
+R('$("ratehint").innerHTML = v + (v === 1 ? " star" : " stars");','$("ratehint").innerHTML = dkHint(v);')
 R('<p class="ht" style="font-size:24px">${esc(a.title)}</p>','<p class="ht" style="font-size:24px">${esc(a.title)}</p><div class="dks">${dkSc(a)}</div><i class="gv"></i>')
 R('<span class="av xs" data-pic="${esc(a.artist)}"></span>${esc(a.artist)}<svg','<span class="av xs" data-pic="${esc(a.artist)}"></span>${esc(a.artist)}<u>/</u>${esc(a.year)}<svg')
 # profile: engraved header line

@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 408 · Dec 23, 2026
+- Rating wheel and profile stats on the demo
+
 ## Build 407 · Dec 23, 2026
 - Demo 2 redesign: lens dial, framed cards, gauges and rack
 
