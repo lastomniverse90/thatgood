@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 352 · Dec 23, 2026
+- Glass follow button on artist pages, text visible again
+
 ## Build 351 · Dec 23, 2026
 - Glass bars snap from tab to tab and magnify
 

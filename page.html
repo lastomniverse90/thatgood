@@ -215,7 +215,11 @@ h2 small{font-size:14px;color:var(--dim);font-weight:500;margin-left:auto}
 .btn.pri{background:var(--ink);color:var(--bg);flex:1}
 .btn.acc{background:var(--acc);color:var(--acc-ink)}
 .btn.on{background:var(--acc);color:var(--acc-ink)}
-#afollow.on{background:#050506;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc),0 0 18px -6px color-mix(in srgb,var(--acc) 66%,transparent)}
+/* Build 352: the artist follow button is glass. White outline and words before; the same glass with a thicker accent outline after. The doubled id outranks the accent gradient that used to cover the words */
+#afollow#afollow{display:grid;color:var(--ink);background:linear-gradient(170deg,light-dark(#ffffffb3,#ffffff2b),transparent 44%,transparent 70%,light-dark(#ffffff66,#ffffff12)),light-dark(#ffffff59,#ffffff0d);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 78%,transparent),inset 0 1.5px 3px light-dark(#ffffffcc,#ffffff45),inset 0 0 16px -4px light-dark(#ffffff,#ffffff33),0 6px 20px -10px transparent;transition:color .4s ease,box-shadow .4s ease}
+#afollow#afollow.on{color:var(--acc);box-shadow:inset 0 0 0 2.75px var(--acc),inset 0 4px 5px -1px light-dark(#ffffffcc,#ffffff45),inset 0 0 16px -4px color-mix(in srgb,var(--acc) 62%,transparent),0 6px 20px -10px color-mix(in srgb,var(--acc) 70%,transparent)}
+#afollow>span{grid-area:1/1;transition:opacity .32s ease,transform .4s cubic-bezier(.25,.8,.3,1)}#afollow>span+span,#afollow.on>span:first-child{opacity:0;transform:scale(.92)}#afollow.on>span+span{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){#afollow#afollow,#afollow>span{transition:none}}
 .btn[hidden]{display:none}.btn[disabled]{opacity:.4;pointer-events:none}
 .mode{font-size:13px;font-weight:700;color:var(--acc);margin:16px 0 0}
 /* shelves and grids */
@@ -2406,7 +2410,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="acts"><button class="btn" id="ccancel">Cancel</button><button class="btn pri" id="csave">Save photo</button></div></div></div>
 <script>
 {
-const BUILD = 351;
+const BUILD = 352;
 const RAW = __DATA__;
 /* Build 332, main only while it is being tried out (LAB): stars read against your own average, and the quick question */
 const LAB = !/\/demo\//.test(location.pathname);
@@ -4724,7 +4728,7 @@ const artistPage = () => { const v = artistOf, d = v.id ? DISC.get(String(v.id))
   <div class="ahead"><span class="av big" data-pic="${esc(name)}">${newest ? `<img src="${esc(src(newest.a))}" alt="">` : crate[0]?.art ? `<img src="${esc(src(crate[0]))}" alt="">` : esc(name.charAt(0))}</span>
   <div><p class="rank">Artist</p><div class="anrow"><p class="ht" style="font-size:28px">${esc(name)}</p>${avg ? `<span class="aavg"><b>${avg}</b>${starIcons(Math.round(avg * 2) / 2)}<small>Your average</small></span>` : ""}</div><p class="afans" data-n="${esc(norm(name))}" data-name="${esc(name)}">${(spfLoad(), fansOf(name)) ? fansLine(name) : (FASKED.has(name) || (FASKED.add(name), PICQ.add(name), queueMicrotask(pumpPics)), "")}</p></div></div>
   <div class="chips" style="margin-top:12px">${d ? KINDS.slice(0, 3).map(([k, l]) => count(k) ? `<span class="chip">${count(k)} ${count(k) === 1 ? l.slice(0, -1) : l}</span>` : "").join("") : ""}</div>
-  <div class="sacts aacts" style="margin-top:16px"><button class="btn ${on ? "on" : "pri"}" id="afollow" ${v.id ? "" : "disabled"}>${on ? "Following" : "Follow"}</button>
+  <div class="sacts aacts" style="margin-top:16px"><button class="btn ${on ? "on" : "pri"}" id="afollow" aria-label="${on ? "Following" : "Follow"}" ${v.id ? "" : "disabled"}><span>Follow</span><span>Following</span></button>
   <a class="btn" href="${esc(MAPP() === "spotify" ? spotQ(name) : v.id ? "https://music.apple.com/us/artist/" + v.id : "https://music.apple.com/us/search?term=" + encodeURIComponent(name))}" target="_blank" rel="noopener">${appName()}</a>
   <button class="btn anope${arNo(name) ? " on" : ""}" id="anope" data-n="${esc(name)}" aria-pressed="${arNo(name)}" aria-label="Recommend less of ${esc(name)}">${TDN}</button></div>
 
@@ -5668,7 +5672,7 @@ $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return 
     if (!still.matches) { const sv = el.querySelector("svg"); sv.getAnimations().filter(x => x.id === "thumb").forEach(x => x.cancel());
       sv.animate(was ? [{ transform: "none" }, { transform: "scale(.9)", offset: .4 }, { transform: "none" }] : [{ transform: "none" }, { transform: "translateY(3px) rotate(-11deg) scale(1.1)", offset: .38 }, { transform: "translateY(-.6px) rotate(2deg)", offset: .74 }, { transform: "none" }], { id: "thumb", duration: was ? 260 : 520, easing: "cubic-bezier(.33,0,.2,1)" }); }
     el.classList.toggle("on", !was); el.setAttribute("aria-pressed", String(!was)); return; }
-  if (el.id === "afollow" && artistOf?.id) { const d2 = DISC.get(String(artistOf.id)), nw = d2?.items.find(x => x.kind === "Album") ?? d2?.items[0]; toggleFollow(artistOf.id, d2?.name || artistOf.name, nw?.r.artworkUrl100); const on = !!S.follow?.[artistOf.id]; el.classList.toggle("on", on); el.classList.toggle("pri", !on); el.textContent = on ? "Following" : "Follow"; return; }
+  if (el.id === "afollow" && artistOf?.id) { const d2 = DISC.get(String(artistOf.id)), nw = d2?.items.find(x => x.kind === "Album") ?? d2?.items[0]; toggleFollow(artistOf.id, d2?.name || artistOf.name, nw?.r.artworkUrl100); const on = !!S.follow?.[artistOf.id]; el.classList.toggle("on", on); el.classList.toggle("pri", !on); el.setAttribute("aria-label", on ? "Following" : "Follow"); return; }
   if (el.id === "offretry" && artistOf) { const k = String(artistOf.id || norm(artistOf.name)); delete OFF[k]; paintArtist(artistOf); return loadOff(artistOf); }
   if (el.id === "aretry" && artistOf) { artistOf.err = false; paintArtist(artistOf); return showArtist(artistOf); }
   if (el.dataset.relt != null) { const w = el.closest(".relwrap"), k = el.dataset.relt, on = !w.classList.contains("on"); w.classList.toggle("on", on); el.setAttribute("aria-expanded", String(on)); on ? RELOPEN.add(k) : RELOPEN.delete(k); return; }
