@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 382 · Dec 23, 2026
+- Profile bio lines up with the name
+
 ## Build 381 · Dec 23, 2026
 - New swipe back that follows your finger; list switch and Add albums tabs
 
