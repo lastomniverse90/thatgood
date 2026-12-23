@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 396 · Dec 23, 2026
+- Opening follows your theme, vivid Ultra
+
 ## Build 395 · Dec 23, 2026
 - Outside your usual only on Best match
 
