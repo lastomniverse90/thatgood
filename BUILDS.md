@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 398 · Dec 23, 2026
+- Mood buttons, albums in common, niche score
+
 ## Build 396 · Dec 23, 2026
 - Opening follows your theme, vivid Ultra
 
