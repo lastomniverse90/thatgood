@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 368 · Dec 23, 2026
+- New profile header; classics keep today's picks in place
+
 ## Build 367 · Dec 23, 2026
 - Faster tabs, HD profile pictures
 
