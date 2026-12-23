@@ -338,6 +338,7 @@ html.sgfloat .sghead{margin-top:4px}
 .dd small{display:block;font-size:13px;font-weight:600;color:var(--dim)}
 .drow{grid-template-columns:44px 56px minmax(0,1fr) auto}
 /* tab bar */
+.tveil{position:fixed;inset:0;z-index:4;background:var(--bg);opacity:0;pointer-events:none;will-change:opacity}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;padding:0 max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));pointer-events:none}
 .tabs::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(100% + 30px);background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 85%,transparent));pointer-events:none}
 .tabs>div{position:relative;display:flex;width:100%;max-width:440px;padding:5px;border-radius:999px;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;background:light-dark(#ffffff38,#ffffff0d);backdrop-filter:blur(8px) saturate(220%) brightness(1.08);-webkit-backdrop-filter:blur(8px) saturate(220%) brightness(1.08);box-shadow:inset 0 0 0 1px light-dark(#ffffff99,#ffffff1f),inset 1.5px 1.5px 1px -1px light-dark(#fff,#ffffff8c),inset -1.5px -1.5px 1px -1px light-dark(#ffffffb3,#ffffff40),inset 0 0 22px -6px light-dark(#ffffffcc,#ffffff26),0 10px 30px -10px #00000099;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
@@ -354,7 +355,8 @@ html.sgfloat .sghead{margin-top:4px}
 .scrim[hidden]{display:none}
 html.locked,html.locked body{overscroll-behavior:none}
 .scrim{transition:background .3s}
-.sheet{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transition:max-height .5s var(--ease),border-radius .5s var(--ease),transform .5s var(--ease),padding .5s var(--ease)}
+.sheet{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transition:border-radius .4s var(--ease),transform .5s var(--ease),background-color .3s ease}
+.sheet:not(.full){overflow:hidden;touch-action:none}
 .sheet[data-capk]:not(.full){max-height:var(--shcap)!important}
 .sheet.full{max-height:100%;height:100%;max-width:760px;border-radius:0;padding-top:max(10px,env(safe-area-inset-top));background:var(--bg)}
 .sheet.under{position:fixed;left:0;right:0;bottom:0;margin:0 auto;animation:none;pointer-events:none;overflow:hidden;transition:none}
@@ -699,7 +701,10 @@ html{min-height:100%;overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adju
 .addlib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .addlib:active{transform:scale(.88)}.addlib.on{background:var(--acc);color:var(--acc-deep);box-shadow:none}
 /* sheet morph, My Artists spacing */
-.sheet.morph{overflow-x:hidden;overflow-y:auto;scrollbar-width:none;transition:transform .5s var(--ease)}
+.sheet.morph{overflow:hidden;scrollbar-width:none;transition:background-color .3s ease;border-radius:24px 24px 0 0;position:relative;will-change:transform}
+.sheet:has(>.mgone){position:relative}
+.sheet.morph .sh>.cv,.sheet.morph .sh>:has(>.cv){z-index:2;position:relative}
+.sheet .mgone{position:absolute!important;margin:0!important;pointer-events:none;z-index:1;box-sizing:border-box}
 .sheet.morph::-webkit-scrollbar{display:none}
 .libstack,.libav{width:100px}
 .libav{display:flex;align-items:center;height:72px;padding-left:2px}
@@ -2496,7 +2501,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 393;
+const BUILD = 394;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2538,7 +2543,7 @@ if (!S.ratedOffList) { for (const v of Object.values(S.albums ?? {})) if (v.star
 if (!S.autoLib) { for (const v of Object.values(S.albums ?? {})) if (!v.saved && (v.stars || v.later || v.logged)) v.saved = v.logged || v.later || (v.on ? v.on * 864e5 : Date.now()); S.autoLib = 1; try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} }
 if (!Number.isInteger(S.start)) S.start = today();
 let preTok = 0;
-const keep = () => { preTok++; if (window.__wiped) return; try { const lk = new Set((S.lists ?? []).flatMap(l => l.it.map(i => i.k))); S.ext = Object.fromEntries([...X.values(), ...A.filter(a => a.m)].filter(a => S.albums[a.k] || S.top.includes(a.k) || lk.has(a.k)).map(a => [a.k, a.m])); localStorage.setItem(LS, JSON.stringify(S)); } catch {} window.__acMark?.(); try { unlSoon(); } catch {} };
+const keep = () => { preTok++; keepWarm(); if (window.__wiped) return; try { const lk = new Set((S.lists ?? []).flatMap(l => l.it.map(i => i.k))); S.ext = Object.fromEntries([...X.values(), ...A.filter(a => a.m)].filter(a => S.albums[a.k] || S.top.includes(a.k) || lk.has(a.k)).map(a => [a.k, a.m])); localStorage.setItem(LS, JSON.stringify(S)); } catch {} window.__acMark?.(); try { unlSoon(); } catch {} };
 // ---------- albums from Apple's catalog: discographies and new releases live beside the crate ----------
 const NORMC = new Map(); const norm = s => { s = String(s ?? ""); let v = NORMC.get(s); if (v === undefined) { v = s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim(); if (NORMC.size > 60000) NORMC.clear(); NORMC.set(s, v); } return v; };
 const cleanName = s => String(s ?? "").replace(/\s-\s*(single|ep)$/i, "").trim();
@@ -4354,17 +4359,30 @@ const fySave = () => { clearTimeout(fySv); fySv = setTimeout(() => calm(saveMeta
 const fySeen = a => { const T = S.fyT, d = today(); if (!a || T?.d !== d) return; if (!T.s) { T.s = 1; fySave(); } if (S.fyD?.d === d && !S.fyD.s && S.fyD.l.some(x => x[0] === a.k)) { S.fyD.s = 1; fySave(); } if (!T.l.includes(a.k)) return; const v = (S.fyV ??= {})[a.k] ??= { n: 0, d: 0 }; if (v.d !== d) { v.d = d; v.n++; fySave(); } };
 const fyOpen = a => { if (a && S.fyT?.l?.includes(a.k)) { const v = (S.fyV ??= {})[a.k] ??= { n: 0, d: today() }; if (!v.o) { v.o = 1; fySave(); } } };
 const fyWatch = v => { if (!fyIO || tabOf() !== "for-you") return; fyIO.disconnect(); for (const el of v.querySelectorAll(".top3 [data-a],.bento [data-a],.oushelf [data-a]")) fyIO.observe(el); };
+/* Build 394: a tab you've opened keeps its page alive while you're elsewhere, and the others are built ahead while nothing is touched.
+   Tapping a tab then only puts a finished page on screen. If anything it shows has changed, the page is made fresh as before */
+let SHOWN = null, kwT = 0; const KEEP = {}, KTABS = ["home", "for-you", "search", "activity", "profile"];
+const keepKey = () => [today(), preTok, AU?.uid ?? "", lookNow().base, lookNow().acc].join("|"), keepRoot = t => { const h = location.hash.slice(1); return h === t || !h && t === "home"; };
+const keepStash = (vw, t) => { const S0 = SHOWN; SHOWN = null; if (!S0 || S0.t !== t || !S0.root) { delete KEEP[t]; return; } const el = document.createElement("div"), x = []; for (const e of SWH) if (e.scrollLeft > 0 && vw.contains(e)) x.push([e, e.scrollLeft]); el.append(...vw.childNodes); KEEP[t] = { el, html: S0.html, key: S0.key, at: S0.at, x, was: true }; };
+const keepShow = (vw, t) => { const K = KEEP[t], root = keepRoot(t), hit = K && root && K.key === keepKey(), html = hit ? K.html : TABS[t](); if (shownTab !== t && shownTab) keepStash(vw, shownTab); delete KEEP[t];
+  if (K && root && html === K.html) { let n = 0; for (const i of K.el.getElementsByTagName("img")) { if (n++ > 30) break; i.decoding = "sync"; } vw.replaceChildren(...K.el.childNodes); for (const [e, l] of K.x) e.scrollLeft = l; if (!K.was) inkMe(vw); else for (const e of vw.querySelectorAll(".rkmax,.dayx")) e.style.animation = "none"; fyWatch(vw); } else viewPut(vw, html, K ? picsOf(K.el) : null);
+  SHOWN = { t, html, root, key: keepKey(), at: Date.now() }; if (hit) { const me = SHOWN, t0 = performance.now(); setTimeout(() => calm(() => { if (SHOWN !== me || lastTouch > t0 + 500 || document.hidden || !$("scrim").hidden || document.activeElement?.matches?.(TXT)) return; const h = TABS[t](); if (h !== me.html) { const y = scrollY; render(); scrollTo(0, y); } }), 650); } };
+const keepStep = () => { if (document.hidden || preIt || drag || !$("scrim").hidden || document.documentElement.classList.contains("onbon")) return keepWarm(1500); const now = Date.now();
+  for (const t of KTABS) { const K = KEEP[t]; if (t === shownTab || (TABMEM[t]?.hash ?? t) !== t) continue; if (K && K.key === keepKey() && now - K.at < 9e4) continue; const pv = pView; let html; pView = null; try { html = TABS[t](); } catch { continue; } finally { pView = pv; }
+    if (K && K.html === html) { K.key = keepKey(); K.at = now; } else { const el = document.createElement("div"); el.innerHTML = html; if (K) picsIn(el, picsOf(K.el)); let n = 0; for (const h of el.querySelectorAll("[data-pic]")) { const u = picOf(h.dataset.pic); if (!u || PBAD.has(u) || n++ > 40) continue; new Image().src = tileSz(h) ? picSz(u, tileSz(h)) : picUrl(u, true); } KEEP[t] = { el, html, key: keepKey(), at: now, x: [], was: false }; }
+    return keepWarm(90); } };
+const keepWarm = (ms = 900) => { clearTimeout(kwT); kwT = setTimeout(() => calm(keepStep), ms); };
 const viewPut = (v, html, pics) => { const m = pics ?? picsOf(v); viewPut0(v, html); inkMe(v); picsIn(v, m, !!RTAP); slideOn(); fyWatch(v); };
 const viewPut0 = (v, html) => { const olds = [...v.children].map(c => c.classList.contains("glw") ? [c, c.firstElementChild] : c.matches(GLR) ? [c, c] : null).filter(x => x?.[1]?._gl); if (!olds.length) { v.innerHTML = html; return; }
   const t = document.createElement("template"); t.innerHTML = html; const keep = new Map(); let j = 0; for (const n of t.content.children) { if (!n.matches(GLR)) continue; const sg = glSig(n), k = olds.findIndex((o, i) => i >= j && glSig(o[1]) === sg); if (k >= 0) { keep.set(n, olds[k]); j = k + 1; } }
   if (!keep.size) { v.innerHTML = html; return; } const K = new Set([...keep.values()].map(o => o[0])); for (const c of [...v.childNodes]) if (!K.has(c)) c.remove();
   const at = [...keep.values()].map(o => o[0]); for (const n of [...t.content.childNodes]) { if (keep.has(n)) { glSync(keep.get(n)[1], n); at.shift(); } else v.insertBefore(n, at[0] ?? null); } for (const o of keep.values()) glAim(o[1]._gl, false, true); };
 const glRows = () => { const seen = new Set();
-  for (const r of document.querySelectorAll(GLR)) { if (r._gl) { seen.add(r._gl.name); continue; } if (r.closest(".vghost,.under")) continue; const name = glName(r); if (!name || seen.has(name)) continue; seen.add(name);
+  for (const r of document.querySelectorAll(GLR)) { if (r._gl) { const g = r._gl; seen.add(g.name); if (GL.get(g.name) !== g || g.off) { GL.set(g.name, g); g.off = false; if (g.sl) r.scrollLeft = g.sl; glAim(g, true); } continue; } if (r.closest(".vghost,.under")) continue; const name = glName(r); if (!name || seen.has(name)) continue; seen.add(name);
     let g = GL.get(name); const old = g?.r; if (!g) GL.set(name, g = { name, x: 0, w: 0, v: 0, wv: 0, f: 0, fv: 0, ft: 0, s: 0, sv: 0, st: 0, sl: 0, id: "", busy: false, want: null }); if (GH?.g === g) glDrop(); g.fl = g.fr = null;
     glWrap(r); g.r = r; r._gl = g; r.querySelectorAll(":scope>.glens").forEach(x => x.remove()); for (const b of glBtns(r)) b.style.transform = ""; r._fx = r.classList.contains("sgsw"); g.i = document.createElement("i"); g.i.className = "glens"; g.i.setAttribute("aria-hidden", "true"); r.prepend(g.i); if (old && g.sl) r.scrollLeft = g.sl; glAim(g); if (old && g.want != null) r.scrollTo({ left: g.want, behavior: "smooth" });
     r.addEventListener("scroll", () => { if (g.r !== r) return; g.sl = r.scrollLeft; if (g.want != null && Math.abs(g.sl - g.want) < 2) g.want = null; glFade(g); }, { passive: true }); r.addEventListener("touchstart", glDown, { passive: true }); r.addEventListener("touchmove", glMove, { passive: false }); r.addEventListener("touchend", glUp); r.addEventListener("touchcancel", glUp); }
-  for (const [n, g] of GL) if (!seen.has(n) && !g.r.isConnected) GL.delete(n); };
+  for (const [n, g] of GL) if (!seen.has(n) && !g.r.isConnected) { g.off = true; g.busy = false; GL.delete(n); } };
 const glStep = now => { glRaf = 0; const dt0 = Math.min(34, glLast ? now - glLast : 16); glLast = now; let more = false; if (GH?.on) glHold(dt0);
   for (const g of GL.values()) { if (!g.busy || !g.r.isConnected) continue; const held = GH?.on && GH.g === g, k = held ? 900 : 400, c = held ? 46 : 32, fk = held ? 900 : 400, fc = held ? 46 : 36; for (let dt = dt0; dt > 0; dt -= 4) { const h = Math.min(4, dt) / 1000; g.v += ((g.tx - g.x) * k - g.v * c) * h; g.x += g.v * h; g.wv += ((g.tw - g.w) * k * .8 - g.wv * 32) * h; g.w += g.wv * h; g.fv += ((g.ft - g.f) * fk - g.fv * fc) * h; g.f += g.fv * h; g.sv += ((g.st - g.s) * 260 - g.sv * 25) * h; g.s += g.sv * h; }
     if (!held && Math.abs(g.tx - g.x) < .15 && Math.abs(g.tw - g.w) < .15 && Math.abs(g.v) < 3 && Math.abs(g.wv) < 3 && Math.abs(g.s) < .003 && Math.abs(g.sv) < .05) { glSnap(g); g.busy = false; continue; } glPut(g); more = true; }
@@ -4705,7 +4723,7 @@ const pushIn = () => { pushFin?.(); const sh = sheetEl, v = SHSTACK[SHSTACK.leng
   if (!v.full) { for (const c of [...sh.children]) if (c.id !== "grab") c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: "ease-out" }); return; }
   const u = underOn(), W = innerWidth, T = { duration: 440, easing: "cubic-bezier(.22,.8,.25,1)", fill: "both" }; picsIn(u, m); u.scrollTop = v.top; u.classList.add("fade"); void u.offsetWidth; u.style.setProperty("--ud", ".28"); sh.style.boxShadow = "-12px 0 30px -10px #000";
   const A = [sh.animate([{ transform: `translateX(${W}px)` }, { transform: "translateX(0)" }], T), u.animate([{ transform: "translateX(0)" }, { transform: "translateX(-26%)" }], T)], fin = pushFin = () => { if (pushFin !== fin) return; pushFin = null; A.forEach(a => a.cancel()); sh.style.boxShadow = ""; if (UNDER === u && sh.classList.contains("full")) underOff(); }; A[0].finished.then(fin, () => {}); };
-const pushSheet = () => { riseStop(); pushFin?.(); underOff(); const sh = $("sheet"), full = sh.classList.contains("full"); SHSTACK.push({ open, artist: artistOf, top: sh.scrollTop, full, h: full ? 0 : sh.getBoundingClientRect().height, html: snapSheet(sh), pics: picsOf(sh) }); };
+const pushSheet = () => { mphEnd(); riseStop(); pushFin?.(); underOff(); const sh = $("sheet"), full = sh.classList.contains("full"); SHSTACK.push({ open, artist: artistOf, top: sh.scrollTop, full, h: full ? 0 : sh.getBoundingClientRect().height, html: snapSheet(sh), pics: picsOf(sh) }); };
 // The page underneath: while you swipe the top page away, the previous one is already there behind it, exactly as you left it
 let UNDER = null;
 const underOn = () => { if (UNDER || !SHSTACK.length) return UNDER; const v = SHSTACK[SHSTACK.length - 1], u = document.createElement("div"); u.className = "sheet under" + (v.full ? " full" : ""); u.setAttribute("aria-hidden", "true");
@@ -5392,7 +5410,7 @@ let RISE = null, riseSoft = false; const shY = () => new DOMMatrix(getComputedSt
 const riseStop = keepDim => { const r = RISE; if (!r) return null; const y = r.a ? shY() : 0, f = +getComputedStyle(r.d).opacity, c = /([\d.]+)\)$/.exec(r.c)?.[1] ?? 1; r.a?.cancel(); r.a = null; if (!keepDim) { RISE = null; r.da.cancel(); r.sa.cancel(); r.d.remove(); } return { y, dim: `rgba(0,0,0,${(c * f).toFixed(3)})` }; };
 // where a card that is still closing is right now, so the next one can start from there
 const riseFrom = () => { const sh = $("sheet"), sc = $("scrim"); if (sc.hidden) return {}; if (!sh.dataset.closing) return null; const y = shY(), k = +(/([\d.]+)\)$/.exec(getComputedStyle(sc).backgroundColor)?.[1] ?? 0); closeTok++; delete sh.dataset.closing; for (const x of [...sh.getAnimations(), ...sc.getAnimations()]) x.cancel(); sh.style.transition = sh.style.transform = ""; return { y, k }; };
-const sheetRise = f => { if (!f) return; riseStop(); const sh = $("sheet"), sc = $("scrim"); if (still.matches || !sh.animate) return;
+const sheetRise = f => { mphEnd(); if (!f) return; riseStop(); const sh = $("sheet"), sc = $("scrim"); if (still.matches || !sh.animate) return;
   if (riseSoft) { if (!natNow()) sc.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" }); return; }
   const h = sh.getBoundingClientRect().height + 12, c = getComputedStyle(sc).backgroundColor, full = +(/([\d.]+)\)$/.exec(c)?.[1] ?? 1), d = document.createElement("div"); d.className = "scdim"; d.style.background = c; sc.prepend(d);
   const a = sh.animate([{ transform: `translateY(${Math.min(f.y ?? h, h)}px)` }, { transform: "translateY(0px)" }], { duration: 560, easing: "cubic-bezier(.32,.72,0,1)" }), da = d.animate([{ opacity: Math.min(1, (f.k ?? 0) / full) }, { opacity: 1 }], { duration: 460, easing: "ease-out", fill: "both" }), sa = sc.animate([{ backgroundColor: "rgba(0,0,0,0)" }, { backgroundColor: "rgba(0,0,0,0)" }], { duration: 1e3, fill: "both" }), me = RISE = { a, da, sa, d, c };
@@ -5403,7 +5421,7 @@ const openSheet = (a, full) => { const rise = riseFrom(); try { fyOpen(a); seenO
 // Swipe-down, tapping outside and Escape glide the sheet off the bottom while the dim fades, then close
 let closeTok = 0;
 const dismissSheet = (fromY = 0) => { const sh = $("sheet"), sc = $("scrim"); if (sc.hidden || sh.dataset.closing) return; if (still.matches || !sh.animate) return SHSTACK.length ? popSheet(0) : closeSheet();
-  sh.dataset.closing = "1"; const tok = ++closeTok, rz = riseStop(); sh.getAnimations().forEach(a => a.cancel()); const h = sh.getBoundingClientRect().height + 40, from = Math.max(0, fromY || rz?.y || 0);
+  { const g = mphGrab(); if (g != null && !fromY) fromY = Math.max(0, g); } sh.dataset.closing = "1"; const tok = ++closeTok, rz = riseStop(); sh.getAnimations().forEach(a => a.cancel()); const h = sh.getBoundingClientRect().height + 40, from = Math.max(0, fromY || rz?.y || 0);
   const T = from > 0 ? { duration: Math.round(Math.max(380, Math.min(560, (h - from) * .8))), easing: "cubic-bezier(.22,.61,.36,1)", fill: "forwards" } : { duration: 460, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" };
   sh.style.transition = "none"; sh.style.transform = `translateY(${from}px)`;
   const go = sh.animate([{ transform: `translateY(${from}px)` }, { transform: `translateY(${h}px)` }], T);
@@ -5416,7 +5434,7 @@ const popSheet = h => { const v = SHSTACK.pop(), sh = $("sheet"); if (!v) return
   if (artistOf && !DISC.get(String(artistOf.id))) showArtist(artistOf);
   underOff(); if (!v.full && SHSTACK.length) underPeek(); if (h && sh.animate && !still.matches) { sh.style.transform = ""; sh.animate([{ transform: `translateY(${h}px)` }, { transform: "translateY(0)" }], { duration: 480, easing: "cubic-bezier(.32,.72,0,1)" }).finished.catch(() => {}).then(() => { sh.style.transition = ""; }); }
   else { sh.style.transform = ""; sh.style.transition = ""; } };
-const closeSheet = () => { riseStop(); disarmHist(); underOff(); SHSTACK.length = 0; flushReview(); artKeep.clear(); open = null; artistOf = null; swapOpen = false; $("scrim").hidden = true; $("sheet").classList.remove("full"); $("sheet").style.transform = ""; render(); quietView(); unlockPage(); };
+const closeSheet = () => { mphEnd(); riseStop(); disarmHist(); underOff(); SHSTACK.length = 0; flushReview(); artKeep.clear(); open = null; artistOf = null; swapOpen = false; $("scrim").hidden = true; $("sheet").classList.remove("full"); $("sheet").style.transform = ""; render(); quietView(); unlockPage(); };
 // Closing an album redraws the page underneath in place: skip the little entrance effects so nothing seems to reload
 // For you tabs and sorts: the pill lights up at once, the list fades down, the new one rises in and its covers fade in as they arrive
 const FYB = ".fyttl,.fytal,.top3,.bento,#view>.grid,#view>.empty";
@@ -5433,17 +5451,36 @@ const fySwap = (btn, apply, toTop = false) => { const v = $("view"), rows = new 
   old.forEach(e => e.animate([{ opacity: 0, transform: "translateY(-6px)" }], { duration: 140, easing: "ease-in", fill: "forwards" }));
   setTimeout(run, 140); };
 const quietView = () => { for (const x of $("view").getAnimations?.({ subtree: true }) ?? []) { try { if (x.effect?.getComputedTiming().iterations !== Infinity) x.finish(); } catch {} } };
-// Going full page (and back) glides: the sheet grows to the top while the cover slides and scales into place
-const setFull = (on, fromDy = 0) => { const rz = riseStop(true); if (rz?.y && !fromDy) fromDy = rz.y; const sh = $("sheet"), was = sh.classList.contains("full"); sh.style.transition = "none"; sh.style.transform = ""; void sh.offsetHeight; sh.style.transition = "";
-  if (was === on || still.matches || !sh.animate) { sh.classList.toggle("full", on); if (!on) underPeek(); $("grab")?.setAttribute("aria-label", on ? "Shrink to half page" : "Expand to full page"); if (!on) sh.scrollTop = 0; return; }
-  sh.getAnimations().forEach(a => a.cancel()); const r0 = sh.getBoundingClientRect(), cv = sh.querySelector(".sh .cv"), c0 = cv?.getBoundingClientRect();
-  sh.classList.add("morph"); sh.classList.toggle("full", on); if (!on) { sh.scrollTop = 0; underPeek(); } $("grab")?.setAttribute("aria-label", on ? "Shrink to half page" : "Expand to full page");
-  const r1 = sh.getBoundingClientRect(), T = on ? { duration: 720, easing: "cubic-bezier(.22,.9,.28,1)" } : { duration: 560, easing: "cubic-bezier(.32,.72,0,1)" };
-  sh.animate([{ height: Math.max(120, r0.height - fromDy) + "px", maxHeight: "none", borderRadius: was ? "0px" : "24px 24px 0 0" }, { height: r1.height + "px", maxHeight: "none", borderRadius: on ? "0px" : "24px 24px 0 0" }], T).finished.then(() => sh.classList.remove("morph"), () => sh.classList.remove("morph"));
-  if (cv && c0) { const c1 = cv.getBoundingClientRect(), dx = c0.left - c1.left, dy = (c0.top - r0.top) - (c1.top - r1.top), k = c0.width / Math.max(1, c1.width);
-    cv.animate([{ transform: `translate(${dx}px,${dy}px) scale(${k})`, transformOrigin: "0 0" }, { transform: "none", transformOrigin: "0 0" }], T); }
-  for (const el of sh.children) if (!el.classList.contains("sh") && !el.classList.contains("grab")) el.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { ...T, duration: on ? 560 : 420, delay: on ? 90 : 60, fill: "backwards" });
-  sh.querySelector(".sh .shx")?.animate([{ opacity: .2 }, { opacity: 1 }], { ...T, duration: 380 }); };
+/* Build 394: half card to full page and back. The new layout is in place from the first frame and every piece starts exactly where it was, then glides to its new spot.
+   Only moves and fades, so nothing is laid out again while it runs; it can be caught by a finger or turned around at any moment */
+let MPH = null, MPL = []; const MEZ = "cubic-bezier(.33,.75,.12,1)";
+const mphClr = () => { for (const m of MPL.splice(0)) { m.as.forEach(a => a.cancel()); m.gone.forEach(x => x.remove()); } };
+const mphEnd = () => { mphClr(); const m = MPH; if (!m) return; MPH = null; m.a.cancel(); m.as.forEach(a => a.cancel()); m.gone.forEach(x => x.remove()); const sh = $("sheet"); sh.classList.remove("morph"); sh.style.height = ""; sh.style.removeProperty("max-height"); };
+// a finger lands on it mid-way: the card stays under the finger. Returns how far it is from where it rests
+const mphGrab = () => { const m = MPH; if (!m) return null; const sh = $("sheet"), y = sh.getBoundingClientRect().top; MPH = null; m.a.cancel(); MPL.push(m); Promise.allSettled(m.as.map(a => a.finished)).then(() => { const i = MPL.indexOf(m); if (i >= 0) { MPL.splice(i, 1); m.gone.forEach(x => x.remove()); } }); sh.classList.remove("morph"); sh.style.height = ""; sh.style.removeProperty("max-height"); return y - (sh.getBoundingClientRect().top - shY()); };
+const mphParts = sh => { const L = []; for (const k of sh.children) { if (k.classList.contains("mgone")) continue; if (k.matches(".sh,.llrow")) L.push(...k.children); else L.push(k); } return L; };
+const setFull = (on, fromDy = 0, now = false) => { const sh = $("sheet"), was = sh.classList.contains("full"), label = () => $("grab")?.setAttribute("aria-label", on ? "Shrink to half page" : "Expand to full page");
+  if (was === on || now || still.matches || !sh.animate) { mphEnd(); riseStop(true); sh.style.transition = "none"; if (was !== on || now) sh.style.transform = ""; sh.classList.toggle("full", on); if (!on) { underPeek(); sh.scrollTop = 0; } label(); void sh.offsetHeight; sh.style.transition = ""; if (was === on) sh.style.transform = ""; return; }
+  const vh = innerHeight, seen = r => r.width && r.height && r.bottom > 0 && r.top < vh, tx = e => e.getBoundingClientRect();
+  const y0 = sh.getBoundingClientRect().top, P0 = new Map(mphParts(sh).map(e => { const r = e.getBoundingClientRect(); return [e, { r, t: seen(r) ? tx(e) : r, o: +getComputedStyle(e).opacity, h: r.height, fs: parseFloat(getComputedStyle(e).fontSize), d: getComputedStyle(e).display }]; }));
+  const ghosts = [...P0].filter(([e, p]) => seen(p.r) && e.matches(".upcue,.swipehint,.shx,.lohalf,.amhalf")).map(([e, p]) => { const c = e.cloneNode(true), cs = getComputedStyle(e); c.removeAttribute("id"); c.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); c.setAttribute("aria-hidden", "true"); Object.assign(c.style, { display: p.d, opacity: p.o }); if (e.matches(".amhalf")) { for (const q of ["font-size", "font-weight", "padding", "gap", "align-items", "justify-content", "white-space"]) c.style.setProperty(q, cs.getPropertyValue(q), "important"); const v = e.querySelector("svg"), w = c.querySelector("svg"); if (v && w) { const z = getComputedStyle(v); w.style.cssText = `display:${z.display};width:${z.width};height:${z.height};flex:none`; } } if (e.matches(".shx")) { const O = [...e.querySelectorAll("*")]; [...c.querySelectorAll("*")].forEach((x, i) => { const o = getComputedStyle(O[i]); for (const q of ["display", "font-size", "line-height", "max-width", "white-space", "overflow", "text-overflow", "margin", "-webkit-line-clamp", "-webkit-box-orient"]) x.style.setProperty(q, o.getPropertyValue(q), "important"); }); } return { e, c, p }; });
+  mphEnd(); riseStop(true); sh.getAnimations().forEach(a => a.cancel());
+  sh.style.transition = "none"; sh.style.transform = ""; sh.classList.toggle("full", on); if (!on) { sh.scrollTop = 0; underPeek(); } label(); void sh.offsetHeight; const y1 = sh.getBoundingClientRect().top; sh.style.transition = ""; sh.classList.add("morph");
+  sh.style.height = sh.parentElement.clientHeight + "px"; sh.style.setProperty("max-height", "none", "important"); const yT = sh.getBoundingClientRect().top;
+  const T = { duration: on ? 760 : 620, easing: MEZ, fill: "backwards" }, as = [], go = (e, k, o) => as.push(e.animate(k, { ...T, ...o })); let late = 0;
+  // where everything sits in the new layout, all read before anything starts to move
+  const N = mphParts(sh).map(e => { const r = e.getBoundingClientRect(); return { e, r, t: r.height && r.top < vh + 40 ? tx(e) : r, fs: parseFloat(getComputedStyle(e).fontSize), p: P0.get(e) } }), gs = ghosts.filter(g => { const n = N.find(x => x.e === g.e); g.n = n; return !n || !n.r.height || g.e.matches(".shx"); });
+  const row = N.find(n => n.e.matches(".ll") && n.p && n.r.height), rdy = row ? row.p.r.top - y0 - (row.r.top - yT) : 0;
+  for (const { e, r, t, fs, p } of N) { if (!r.height || r.top - yT > vh + 40) continue; const old = p && seen(p.r) && p.o > .02;
+    if (!old) { const d = Math.min(200, 60 + 28 * late++), btn = e.matches(".amhalf"), y = btn ? rdy : e.matches(".upcue") ? 0 : on ? 22 : Math.max(22, Math.min(vh, rdy)); go(e, [{ transform: `translateY(${y}px)` }, { transform: "none" }]); go(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 380, delay: on ? d : 110, easing: "ease-out" }); continue; }
+    const cover = e.classList.contains("cv") || !!e.querySelector?.(".cv") && e.parentElement.classList.contains("sh"), k = cover ? p.r.width / r.width : 1, A = cover ? r : t, B = cover ? p.r : p.t, dx = B.left - A.left, dy = B.top - y0 - (A.top - yT), ox = A.left - r.left, oy = A.top - r.top, text = e.matches(".shx");
+    // the title and artist change places behind the cover: the old ones fade as it grows over them, the new ones come up once there is room
+    if (text) { go(e, [{ opacity: 0, transform: `translateY(${on ? -16 : 0}px) translateX(${on ? 0 : 18}px)` }, { opacity: 1, transform: "none" }], { duration: 420, delay: on ? 210 : 170, easing: "cubic-bezier(.25,.7,.3,1)" }); continue; }
+    if (Math.abs(dx) < .5 && Math.abs(dy) < .5 && Math.abs(k - 1) < .004) continue; const f = { transformOrigin: `${ox}px ${oy}px` };
+    go(e, [{ ...f, transform: `translate(${dx}px,${dy}px) scale(${k})` }, { ...f, transform: "none" }]); }
+  // the old title, and things only the old layout had, melt away along the same path
+  for (const g of gs) { const { c, p, n } = g; Object.assign(c.style, { left: p.r.left - sh.getBoundingClientRect().left + "px", top: p.r.top - y0 + "px", width: p.r.width + "px", height: p.r.height + "px" }); sh.append(c); c.classList.add("mgone"); c.style.zIndex = g.e.matches(".shx") ? 0 : 1; if (g.e.matches(".amhalf")) { if (row) go(c, [{ transform: "none" }, { transform: `translateY(${-rdy}px)` }], { fill: "both" }); } go(c, [{ opacity: p.o }, { opacity: 0 }], { duration: g.e.matches(".shx") ? on ? 190 : 100 : 160, easing: "ease-out", fill: "both" }); }
+  const a = sh.animate([{ transform: `translateY(${y0 - yT}px)` }, { transform: `translateY(${y1 - yT}px)` }], { ...T, fill: "both" }), me = MPH = { a, as, gone: gs.map(g => g.c) }; a.finished.then(() => { if (MPH === me) mphEnd(); }, () => {}); };
 // Reviews save as you type
 let revT = 0, revFor = null;
 const flushReview = () => { if (!revFor) return; clearTimeout(revT); const { a, text } = revFor; revFor = null; const t = text.trim(), m = mine(a);
@@ -5464,12 +5501,12 @@ sheetEl.addEventListener("touchstart", e => { if (e.touches.length !== 1 || e.ta
 sheetEl.addEventListener("touchmove", e => { if (!sw) return; const dy = e.touches[0].clientY - sw.y0; sw.dy = dy; const full = sheetEl.classList.contains("full");
   if (sw.mode === "back") { e.preventDefault(); const dx = Math.max(0, e.touches[0].clientX - sw.x0), f = Math.min(1, dx / innerWidth); sw.dx = dx; sheetEl.style.transform = `translateX(${dx}px)`;
     if (UNDER) { UNDER.style.transform = `translateX(${(-26 * (1 - f)).toFixed(2)}%)`; UNDER.style.setProperty("--ud", (.28 * (1 - f)).toFixed(3)); } else $("scrim").style.opacity = String(1 - f); return; }
-  if (!sw.mode) { const dx = e.touches[0].clientX - sw.x0; if (Math.abs(dy) < 6 && Math.abs(dx) < 6) return;
+  if (!sw.mode) { const dx = e.touches[0].clientX - sw.x0; if (Math.abs(dy) < 6 && Math.abs(dx) < 6) { if (!full && Math.abs(dy) > Math.abs(dx) && e.cancelable) e.preventDefault(); return; }
     if (dx > 0 && dx > Math.abs(dy) * 1.2 && !rating && !e.target.closest?.("#rate, .trate, .tracks li.trk.open") && sheetEl.classList.contains("full") && !e.target.closest?.(".abar") && (sw.x0 < 40 || !hScroller(e.target))) { sw.mode = "back"; sheetEl.classList.add("dragging"); sheetEl.style.boxShadow = "-12px 0 30px -10px #000"; if (underOn()) { UNDER.style.transform = "translateX(-26%)"; UNDER.style.setProperty("--ud", ".28"); } e.preventDefault(); return; }
-    if (Math.abs(dx) >= Math.abs(dy)) { sw = null; return; } if (rating?.live) { sw = null; return; } sw.mode = dy < 0 && !full && sw.top ? "up" : dy > 0 && sw.top && sheetEl.scrollTop <= 0 ? "down" : "scroll"; if (sw.mode === "down") underPeek(); }
+    if (Math.abs(dx) >= Math.abs(dy)) { sw = null; return; } if (rating?.live) { sw = null; return; } sw.mode = dy < 0 && !full ? "up" : dy > 0 && (!full || sw.top && sheetEl.scrollTop <= 0) ? "down" : "scroll"; if (sw.mode === "down") underPeek(); }
   if (sw.mode === "scroll") { const y = e.touches[0].clientY, d = y - (sw.ly ?? sw.y0), st = sheetEl.scrollTop, max = sheetEl.scrollHeight - sheetEl.clientHeight; sw.ly = y;
     if (max <= 1 || (d > 0 && st <= 0) || (d < 0 && st >= max - 1)) e.preventDefault(); return; }
-  e.preventDefault(); if (sw.r0 == null) sw.r0 = riseStop(true)?.y ?? 0; sheetEl.classList.add("dragging");
+  e.preventDefault(); if (sw.r0 == null) sw.r0 = mphGrab() ?? riseStop(true)?.y ?? 0; sheetEl.classList.add("dragging");
   sheetEl.style.transform = sw.mode === "down" ? `translateY(${Math.max(0, dy + sw.r0)}px)` : `translateY(${Math.max(-60, dy * .35 + sw.r0)}px)`; }, { passive: false });
 const swEnd = () => { if (!sw) return; const { mode, dy, t0 } = sw; if (mode === "back") return backEnd(sw); const cy = mode === "up" || mode === "down" ? shY() : 0; sw = null; sheetEl.classList.remove("dragging"); const fast = Math.abs(dy) / Math.max(1, Date.now() - t0) > .5;
   if (mode === "up") { if (dy < -40 || fast) setFull(true, cy); else sheetEl.style.transform = ""; }
@@ -5510,7 +5547,8 @@ const backEnd = g => { sw = null; sheetEl.classList.remove("dragging"); const dx
     if (u) u.animate([{ transform: `translateX(${-26 * (1 - f)}%)` }, { transform: "translateX(-26%)" }], back).finished.catch(() => {}).then(underOff); else sc.style.opacity = ""; setTimeout(done, 300); } };
 $("scrim").addEventListener("touchstart", () => pushFin?.(), { passive: true, capture: true });
 sheetEl.addEventListener("touchend", swEnd); sheetEl.addEventListener("touchcancel", swEnd);
-// Mouse and keyboard: the handle toggles the full page
+// Mouse and keyboard: the handle toggles the full page, and so does scrolling down on the half card
+sheetEl.addEventListener("wheel", e => { if (!sheetEl.classList.contains("full") && !MPH && e.deltaY > 24 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) setFull(true); }, { passive: true });
 $("scrim").addEventListener("keydown", e => { if (e.target.id === "grab" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setFull(!sheetEl.classList.contains("full")); } });
 $("scrim").addEventListener("touchmove", e => { if (!e.target.closest("#sheet")) return e.preventDefault(); if (!sw && !e.target.closest(".shelf,.hs,.fams,.kpills,.relrow,.car,.ashelf,.mrow,.follows,.adseg,.nheros,.nshelf,.oushelf,textarea")) e.preventDefault(); }, { passive: false });
 const setMine = (a, patch) => { if ("stars" in patch) setTimeout(rkPaint, 0); setTimeout(() => cmPaint(a), 0); const v = { ...mine(a), ...patch }, dn0 = hrdM(mine(a)); if (hrdM(v)) { if (!dn0) DNNEW.add(a.k); } else DNNEW.delete(a.k); if (patch.stars) v.rt = Date.now(); if (!v.saved && (patch.stars || patch.later || patch.logged)) v.saved = Date.now();
@@ -5718,7 +5756,7 @@ let BX = 0; // where the bar starts on screen: measured once per drag, not on ev
 const tabAt = (x, cur) => { const p = x - BX, L = NB.L; if (p < 0 || p > NB.W) return null; const c = cur && L.find(t => t.b === cur); if (c && p > c.l - 6 && p < c.l + c.w + 6) return cur; return L.reduce((a, t) => Math.abs(p - t.l - t.w / 2) < Math.abs(p - a.l - a.w / 2) ? t : a).b; };
 const nbPull = (x, b) => { const t = NB.L.find(t => t.b === b); return t ? Math.max(-1, Math.min(1, (x - BX - t.l - t.w / 2) / (t.w / 2))) * 6 : 0; };
 bar.addEventListener("pointerdown", e => { if (tdrag) { if (!e.isPrimary) return; barFree(); } nbHalt(); nbSize(); const r = bar.getBoundingClientRect(); BX = r.left + (r.width - NB.W) / 2; const b = tabAt(e.clientX); if (!b) return; if (document.activeElement?.matches?.("input,textarea")) document.activeElement.blur(); tdrag = { x0: e.clientX, lx: e.clientX, id: e.pointerId, moved: false, over: b }; bar.classList.add("press"); b.classList.add("over");
-  if (Math.abs(NB.s) < .05) { NB.f = NB.L.find(t => t.b === b).l + b.offsetWidth / 2; NB.vf = 0; } nbAim(b, nbPull(e.clientX, b)); nbGo(); try { bar.setPointerCapture(e.pointerId); } catch {} if (b.dataset.tab !== tabOf()) { const me = tdrag; requestAnimationFrame(() => requestAnimationFrame(() => { if (tdrag !== me || me.moved || b.dataset.tab === tabOf()) return; me.went = true; tabGo(b.dataset.tab); })); } }); // frames, not a timer: browsers hold timers back right after a touch
+  if (Math.abs(NB.s) < .05) { NB.f = NB.L.find(t => t.b === b).l + b.offsetWidth / 2; NB.vf = 0; } nbAim(b, nbPull(e.clientX, b)); nbGo(); try { bar.setPointerCapture(e.pointerId); } catch {} if (b.dataset.tab !== tabOf()) { const me = tdrag; requestAnimationFrame(() => { if (tdrag !== me || me.moved || b.dataset.tab === tabOf()) return; me.went = true; tabGo(b.dataset.tab); }); } }); // frames, not a timer: browsers hold timers back right after a touch
 let moveRaf = 0, moveX = 0;
 bar.addEventListener("pointermove", e => { if (!tdrag || e.pointerId !== tdrag.id) return; if (Math.abs(e.clientX - tdrag.x0) > 6) tdrag.moved = true; moveX = e.clientX; if (!moveRaf) moveRaf = requestAnimationFrame(dragStep); });
 const dragStep = () => { moveRaf = 0; if (!tdrag) return; const e = { clientX: moveX }, b = tabAt(e.clientX, tdrag.over) ?? tdrag.over; nbAim(b, nbPull(e.clientX, b)); nbGo(); if (b !== tdrag.over) TBTN.forEach(t => t.classList.toggle("over", t === b));
@@ -5823,7 +5861,9 @@ const TAB_ORDER = ["home", "for-you", "new", "search", "activity", "profile"];
 /* Build 317: someone else's profile (and their lists and followers) wears the accent they picked; the tab bar stays yours */
 const viewAcc = () => { const v = $("view"), m = tabOf() === "profile" && /^(u|uf|ul):([^/]+)/.exec(pView ?? ""), p = m && PPL.users[m[2]]?.p, a = p && (p.id === AU?.uid ? lookNow().acc : p.accent);
   if (a && (LOOKA.some(x => x[0] === a) || lookX(a))) v.dataset.acc = a; else delete v.dataset.acc; };
-const TPICS = {}; // each tab's covers, kept loaded for when you come back
+// the new page is there in the very next frame and clears up out of the background: one flat layer fades, the page itself never moves
+const VEIL = Object.assign(document.createElement("i"), { className: "tveil" }); VEIL.setAttribute("aria-hidden", "true"); document.querySelector(".tabs").before(VEIL);
+let veilA = null; const veil = () => { if (still.matches || !VEIL.animate) return; veilA?.cancel(); veilA = VEIL.animate([{ opacity: .45 }, { opacity: 0 }], { duration: 150, easing: "cubic-bezier(.2,.6,.3,1)" }); };
 /* Build 376: the tile you tap grows into the genre's banner, a subgenre's name glides up to become the page title, and everything else just fades. Back does the same in reverse */
 const sgMove = (dir, fn, el) => { const R = $("results"); if (still.matches || Date.now() - natAt < 600 || !R || shownTab !== "search") return fn();
   const ez = "cubic-bezier(.32,.72,.16,1)", ms = 460, box = n => n && n.getBoundingClientRect(), b0 = R.querySelector(".sgbig"), h0 = R.querySelector(".sght"), r0 = box(el), t0 = el && txtBox(el.querySelector(".sgtl b") ?? el), hb = box(b0), ht = h0 && txtBox(h0), fs0 = h0 && getComputedStyle(h0), hs = h0 && { font: fs0.font, letterSpacing: fs0.letterSpacing, color: fs0.color }, was = document.querySelector("#results .sght") ? SGAT.s : null, wasG = SGAT.g, bc = dir < 0 && b0 && !h0 ? b0.cloneNode(true) : null;
@@ -5838,7 +5878,7 @@ const sgMove = (dir, fn, el) => { const R = $("results"); if (still.matches || D
   for (const n of N.children) { if (n === hero || !seen(box(n))) continue; if (head && n.contains(head)) { for (const c of n.children) if (c !== head || !t0) fade(c, false); } else fade(n, dir > 0); } };
 const natNow = () => !HX.tap && Date.now() - natAt < 600;
 const render = () => { if (drag?.moved) { renderLater = true; return; } const t = tabOf(); const cx = t === shownTab ? $("car")?.scrollLeft ?? 0 : 0, hx = t === shownTab ? $("hs")?.scrollLeft : null; const vw = $("view"), di = TAB_ORDER.indexOf(t) - TAB_ORDER.indexOf(shownTab);
-  vw.classList.remove("enter", "sl", "sr"); if (t === "new" && shownTab !== "new") { aDock = "suggested"; aBig = false; } const was = shownTab, inn = t !== was && !natNow(); if (was && was !== t) TPICS[was] = picsOf(vw); shownTab = t; document.documentElement.dataset.tab = t; if (inn) { vw.classList.add("enter", was && di ? (di > 0 ? "sr" : "sl") : "up"); } viewPut(vw, TABS[t](), was === t ? null : TPICS[t]); if (was !== t) delete TPICS[t]; viewAcc(); const car = $("car"); if (car) { car.scrollLeft = cx; carSync(car); }
+  vw.classList.remove("enter", "sl", "sr"); if (t === "new" && shownTab !== "new") { aDock = "suggested"; aBig = false; } const was = shownTab, inn = t !== was && !natNow(); if (was !== t) keepShow(vw, t); else { const html = TABS[t](); viewPut(vw, html, null); SHOWN = { t, html, root: keepRoot(t), key: keepKey(), at: Date.now() }; } shownTab = t; document.documentElement.dataset.tab = t; if (inn && was) veil(); keepWarm(); viewAcc(); const car = $("car"); if (car) { car.scrollLeft = cx; carSync(car); }
   document.querySelectorAll(".tab").forEach(b => b.dataset.tab === t ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")); if (!tdrag) moveLens();
   const hs = $("hs"); if (hs) hs.scrollLeft = hx ?? hs.scrollWidth; armArtMore(); dnGo();
   if (t === "new") { if (!Object.keys(REL).length || Object.values(REL).some(v => v.t < feedSlot())) setTimeout(refreshFeed, 480); } // once the page has settled badge();
@@ -5945,7 +5985,7 @@ const swLayer = (o, cls) => { const l = document.createElement("div"); l.classNa
   document.addEventListener("touchstart", start, { passive: false, capture: true }); document.addEventListener("touchmove", move, { passive: false, capture: true }); document.addEventListener("touchend", end, { capture: true }); document.addEventListener("touchcancel", end, { capture: true }); }
 let hashWas = location.hash, ixWas = HX.i;
 addEventListener("hashchange", () => { GOFF = scrollY - seenY; const tg = tagPlan(), n1 = location.hash.split("/").length, n0 = hashWas.split("/").length, mv = !tg && tabOf() === shownTab && location.hash !== hashWas && !HX.tap && !still.matches && $("scrim").hidden && Date.now() - natAt > 600 ? (n1 !== n0 ? Math.sign(n1 - n0) : HX.i < ixWas ? -1 : 1) : 0; if (location.hash !== hashWas) swSave(hashWas); hashWas = location.hash; ixWas = HX.i; if (mv) requestAnimationFrame(() => slideView(mv));
-  if (tg) ghostView(0); else if (tabOf() !== shownTab) { if (!natNow()) ghostView(); } else if (mv) ghostView(mv); GOFF = 0; artKeep.clear(); artList = null; histArmed = false; if (!$("scrim").hidden) closeSheet(); pView = viewOf(); if (!pView) { pPushed = false; pSorts = PSORTS; } window.scrollTo(0, 0); render(); if (tabOf() === "profile" && !pView && pScroll != null) { window.scrollTo(0, pScroll); pScroll = null; } else if (tabOf() !== "profile") pScroll = null;
+  if (tg) ghostView(0); else if (tabOf() === shownTab && mv) ghostView(mv); GOFF = 0; artKeep.clear(); artList = null; histArmed = false; if (!$("scrim").hidden) closeSheet(); pView = viewOf(); if (!pView) { pPushed = false; pSorts = PSORTS; } window.scrollTo(0, 0); render(); if (tabOf() === "profile" && !pView && pScroll != null) { window.scrollTo(0, pScroll); pScroll = null; } else if (tabOf() !== "profile") pScroll = null;
   if (HX.tap && tabOf() === "search") for (let j = 1, d = sgDepth(); j <= d; j++) history.pushState({ sgnav: j, sgk: sG }, "");
   if (memBack && memBack.tab === tabOf() && location.hash.slice(1) === memBack.hash) { const m = memBack; memBack = null; pScroll = m.pScroll; window.scrollTo(0, m.y); requestAnimationFrame(() => window.scrollTo(0, m.y)); if (m.sheet) memOpen(m.sheet); } else memBack = null;
   if (tabOf() !== "home") hgPushed = false; if (tabOf() !== "search") try { history.scrollRestoration = "auto"; } catch {}
@@ -6330,7 +6370,7 @@ $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return 
   if (el.id === "offretry" && artistOf) { const k = String(artistOf.id || norm(artistOf.name)); delete OFF[k]; paintArtist(artistOf); return loadOff(artistOf); }
   if (el.id === "aretry" && artistOf) { artistOf.err = false; paintArtist(artistOf); return showArtist(artistOf); }
   if (el.dataset.relt != null) { const w = el.closest(".relwrap"), k = el.dataset.relt, on = !w.classList.contains("on"); w.classList.toggle("on", on); el.setAttribute("aria-expanded", String(on)); on ? RELOPEN.add(k) : RELOPEN.delete(k); return; }
-  if (el.dataset.rel) { pushSheet(); const nm = el.dataset.rel; artistOf = { name: nm, id: AID[nm] ?? null, from: null, more: {} }; swapOpen = false; setFull(true); $("sheet").innerHTML = artistPage(); sheetEl.scrollTop = 0; pushIn(); showArtist(artistOf); return; }
+  if (el.dataset.rel) { pushSheet(); const nm = el.dataset.rel; artistOf = { name: nm, id: AID[nm] ?? null, from: null, more: {} }; swapOpen = false; setFull(true, 0, true); $("sheet").innerHTML = artistPage(); sheetEl.scrollTop = 0; pushIn(); showArtist(artistOf); return; }
   if (el.dataset.atab && artistOf) { if ((artistOf.tab ?? "all") === el.dataset.atab) return; artistOf.dir = Math.sign(ATABS.indexOf(el.dataset.atab) - ATABS.indexOf(artistOf.tab ?? "all")); artistOf.tab = el.dataset.atab; const sg = sheetEl.querySelector(".aseg"); sg?.querySelectorAll("[data-atab]").forEach(b => { b.setAttribute("aria-selected", String(b === el)); b.setAttribute("aria-pressed", String(b === el)); }); if (artistOf.tab === "off") loadOff(artistOf); atabSwap(artistOf); return; }
   if (el.dataset.more && artistOf) { artistOf.more = { ...artistOf.more, [el.dataset.more]: !artistOf.more?.[el.dataset.more] }; return paintArtist(artistOf); }
   if (el.id === "backalb" && artistOf?.from) { const b = artistOf.from; if (histArmed && SHSTACK[SHSTACK.length - 1]?.open?.k === b.k) return history.back(); artistOf = null; open = b; $("sheet").innerHTML = sheet(b); sheetEl.scrollTop = 0; return; }
@@ -6340,7 +6380,7 @@ $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return 
   if (el.id === "pin") { if (S.top.includes(a.k)) { S.top = S.top.filter(k => k !== a.k); } else if (S.top.length >= 5) { swapOpen = !swapOpen; if (swapOpen && !$("sheet").classList.contains("full")) setFull(true); swapGlide(() => { $("sheet").innerHTML = sheet(a); }); if (swapOpen) $("swapbox")?.scrollIntoView({ behavior: "smooth", block: "nearest" }); return; } else { S.top = [...S.top, a.k]; } saveMeta(); }
   if (el.dataset.swap != null) { const i = +el.dataset.swap, out = BYK.get(S.top[i]); S.top = S.top.map((k, j) => j === i ? a.k : k); swapOpen = false; saveMeta(); }
   if (el.dataset.mball) { const b2 = BYK.get(el.dataset.mball) ?? a; MBX.has(b2.artist) ? MBX.delete(b2.artist) : MBX.add(b2.artist); el.closest(".moreby").innerHTML = moreByHtml(b2); return; }
-  if (el.id === "artist" || el.id === "artistall") { pushSheet(); artistOf = { name: a.artist, id: a.x ? a.artistId : AID[a.artist] ?? null, from: a, more: {} }; swapOpen = false; setFull(true); $("sheet").innerHTML = artistPage(); sheetEl.scrollTop = 0; pushIn(); showArtist(artistOf); return; }
+  if (el.id === "artist" || el.id === "artistall") { pushSheet(); artistOf = { name: a.artist, id: a.x ? a.artistId : AID[a.artist] ?? null, from: a, more: {} }; swapOpen = false; setFull(true, 0, true); $("sheet").innerHTML = artistPage(); sheetEl.scrollTop = 0; pushIn(); showArtist(artistOf); return; }
   if (el.id === "libout" || el.id === "libout2") { setMine(a, { saved: null }); }
   if (el.id === "later") setMine(a, { later: m.later ? 0 : Date.now() });
   if (el.dataset.swap != null) swapGlide(() => { $("sheet").innerHTML = sheet(a); }); else $("sheet").innerHTML = sheet(a); if (el.id === "later" && !m.later) popLater(); if (el.id === "later") ripple($("later"), "var(--acc)"); if (el.id === "pin") ripple($("pin"), "#cfd6df"); if (el.id === "log") ripple($("log"), "var(--acc)"); });
