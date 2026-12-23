@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 392 · Dec 23, 2026
+- Snappier buttons, search sorted by taste
+
 ## Build 391 · Dec 23, 2026
 - Album buttons magnify and snap
 
