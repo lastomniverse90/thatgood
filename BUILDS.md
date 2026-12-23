@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 353 · Dec 23, 2026
+- One accent list, new colors unlock by albums rated
+
 ## Build 352 · Dec 23, 2026
 - Glass follow button on artist pages, text visible again
 
