@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 406 · Dec 23, 2026
+- Full album page fits on screen, push the wheel to clear or undo
+
 ## Build 405 · Dec 23, 2026
 - Rating wheel, smoother swipe back from genres, cleaner profile row
 

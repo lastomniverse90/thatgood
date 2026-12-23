@@ -1,5 +1,6 @@
 # small template swaps. Each asserts it finds exactly one match, so a future build that moves things fails loudly instead of half-applying
 R('const starsRow = v => [1, 2, 3, 4, 5].map(','const starsRow = v => `<span class="lb">${Array.from({ length: 10 }, (_, i) => `<i${i < v * 2 ? \' class="on"\' : ""}></i>`).join("")}</span>`, starsRow0 = v => [1, 2, 3, 4, 5].map(')
+R(' + (DEMO ? "" : " · tap the wheel to clear")','')
 R('${DEMO ? "" : wheelHtml(a.k, m.stars ?? 0)}\n','\n')
 R('${starsRow(m.stars ?? 0)}</div>\n','${starsRow(m.stars ?? 0)}</div><div class="whw" aria-hidden="true"><div class="whl" id="whl" style="--f:${window.WHF ?? 0}"></div></div>\n')
 R('"#rate, .rwh, .trate, .tracks li.trk.open"','"#rate, .whl, .trate, .tracks li.trk.open"')
