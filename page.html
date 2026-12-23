@@ -393,7 +393,8 @@ html.locked,html.locked body{overscroll-behavior:none}
 .review:focus{outline:2px solid var(--acc);outline-offset:1px}
 .revsaved{font-size:13px;color:var(--dim);margin:6px 0 0;min-height:18px}
 .quote{margin:4px 0 0;color:var(--soft);font-size:14px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-style:italic}
-.sheet{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);box-shadow:inset 0 1px 0 var(--glass-hi);width:100%;max-width:560px;max-height:58%;overflow:auto;border-radius:24px 24px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom));animation:up .45s var(--ease)}
+.sheet{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);box-shadow:inset 0 1px 0 var(--glass-hi);width:100%;max-width:560px;max-height:58%;overflow:auto;border-radius:24px 24px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom))}
+.scdim{position:absolute;inset:0;pointer-events:none;will-change:opacity}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
 .sh{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:end}
@@ -2457,7 +2458,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 371;
+const BUILD = 372;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2644,7 +2645,7 @@ const row = (a, extra = "") => `<button class="row" data-a="${a.i}">${cover(a)}<
 const RKS = { m: {}, t: 0, u: null, busy: false }; try { Object.assign(RKS, JSON.parse(localStorage.getItem("thatgood-rks") || "{}")); } catch {}
 const rkStar = v => { v = Math.round((+v || 0) * 2) / 2; return v > 0 && v <= 5 ? v : 0; };
 const rkOf = a => { const o = (AU && RKS.u === AU.uid && RKS.m[a.k]) || [0, 0], my = rkStar(mine(a).stars), n = o[0] + (my ? 1 : 0); return n >= 2 ? { n, v: (o[1] + my) / n } : null; };
-const rkPaint = () => document.querySelectorAll("#sheet .rtrow").forEach(el => { const a = BYK.get(el.dataset.rtk); if (a) el.innerHTML = rtHtml(a); });
+const rkPaint = () => growSheet(() => document.querySelectorAll("#sheet .rtrow").forEach(el => { const a = BYK.get(el.dataset.rtk), h = a && rtHtml(a); if (a && el._h !== h) { el.innerHTML = h; el._h = h; } }));
 const rkLoad = async () => { if (!AU || RKS.busy || document.hidden || (RKS.u === AU.uid && Date.now() - RKS.t < 36e5)) return; RKS.busy = true; const uid = AU.uid;
   try { const m = {}; for (const p of await sbf("/rest/v1/profiles?select=id,recent&username=not.is.null&limit=300")) { if (p.id === uid || !Array.isArray(p.recent)) continue; const seen = new Set();
       for (const x of p.recent) { const s = rkStar(x?.s); if (!s || typeof x.k !== "string") continue; const k = (BYK.get(x.k) ?? LINKID.get(x.k.replace(/^am:/, "")) ?? CRATEK.get(ntitle(x.t) + "|" + norm(x.a)))?.k ?? x.k; if (seen.has(k)) continue; seen.add(k); const o = m[k] ??= [0, 0]; o[0]++; o[1] += s; } }
@@ -4076,7 +4077,7 @@ const keepPics = () => { try { localStorage.setItem(PICK, JSON.stringify(PIC)); 
 const FANS = {}, FASKED = new Set();
 const fansOf = name => fansInfo(name)[0];
 /* Build 180: ratings inside every album: AOTY, Metacritic, Rate Your Music (Build 184: and Fantano) */
-let RT = null, RTL = null; const rtLoad = () => RTL ??= fetch("data/ratings.json").then(r => r.ok ? r.json() : null).catch(() => null).then(j => { RT = j || {}; document.querySelectorAll("#sheet .rtrow").forEach(el => { const a = BYK.get(el.dataset.rtk); if (a) el.innerHTML = rtHtml(a); }); });
+let RT = null, RTL = null; const rtLoad = () => RTL ??= fetch("data/ratings.json").then(r => r.ok ? r.json() : null).catch(() => null).then(j => { RT = j || {}; const els = document.querySelectorAll("#sheet .rtrow"); growSheet(() => els.forEach(el => { const a = BYK.get(el.dataset.rtk); if (!a) return; el.innerHTML = rtHtml(a); if (!still.matches) el.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease-out" }); })); });
 const rtOf = a => RT?.[ntitle(a.title) + "|" + norm(a.artist)] ?? null;
 const cnt = n => n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, "") + "K" : String(n);
 const rtHtml = a => { if (!RT) { rtLoad(); return ""; } const t = rtOf(a) ?? {}, ao = a.r != null && a.r !== "" ? [+a.r, String(a.n ?? "").replace(/,/g, "")] : t.a != null ? [t.a, t.an] : null;
@@ -4499,7 +4500,7 @@ const pushIn = () => { pushFin?.(); const sh = sheetEl, v = SHSTACK[SHSTACK.leng
   if (!v.full) { for (const c of [...sh.children]) if (c.id !== "grab") c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: "ease-out" }); return; }
   const u = underOn(), W = innerWidth, T = { duration: 440, easing: "cubic-bezier(.22,.8,.25,1)", fill: "both" }; picsIn(u, m); u.scrollTop = v.top; u.classList.add("fade"); void u.offsetWidth; u.style.setProperty("--ud", ".28"); sh.style.boxShadow = "-12px 0 30px -10px #000";
   const A = [sh.animate([{ transform: `translateX(${W}px)` }, { transform: "translateX(0)" }], T), u.animate([{ transform: "translateX(0)" }, { transform: "translateX(-26%)" }], T)], fin = pushFin = () => { if (pushFin !== fin) return; pushFin = null; A.forEach(a => a.cancel()); sh.style.boxShadow = ""; if (UNDER === u && sh.classList.contains("full")) underOff(); }; A[0].finished.then(fin, () => {}); };
-const pushSheet = () => { pushFin?.(); underOff(); const sh = $("sheet"), full = sh.classList.contains("full"); SHSTACK.push({ open, artist: artistOf, top: sh.scrollTop, full, h: full ? 0 : sh.getBoundingClientRect().height, html: snapSheet(sh), pics: picsOf(sh) }); };
+const pushSheet = () => { riseStop(); pushFin?.(); underOff(); const sh = $("sheet"), full = sh.classList.contains("full"); SHSTACK.push({ open, artist: artistOf, top: sh.scrollTop, full, h: full ? 0 : sh.getBoundingClientRect().height, html: snapSheet(sh), pics: picsOf(sh) }); };
 // The page underneath: while you swipe the top page away, the previous one is already there behind it, exactly as you left it
 let UNDER = null;
 const underOn = () => { if (UNDER || !SHSTACK.length) return UNDER; const v = SHSTACK[SHSTACK.length - 1], u = document.createElement("div"); u.className = "sheet under" + (v.full ? " full" : ""); u.setAttribute("aria-hidden", "true");
@@ -4990,7 +4991,7 @@ const atabSwap = v => { if (artistOf !== v || $("scrim").hidden) return; const s
     nw.animate([{ opacity: 0, transform: dir ? `translateX(${dir * 44}px)` : "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 460, delay: 70, easing: "cubic-bezier(.22,.9,.28,1)", fill: "backwards" });
     for (let n = old.nextElementSibling; n; n = n.nextElementSibling) n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 460, delay: 90, easing: "ease-out", fill: "backwards" }); }); };
 const showArtist = async v => { try { if (!v.id) { v.id = await artistIdFor(v.name, v.from ?? v.hint); paintArtist(v); } if (!v.id) throw new Error("no artist"); await loadDisc(v.id); v.err = false; } catch { v.err = true; } paintArtist(v); };
-const openArtist = v => { if ($("scrim").hidden) { SHSTACK.length = 0; armHist(); } flushReview(); open = null; artistOf = v; swapOpen = false; const sh = $("sheet"); sh.classList.add("full"); sh.innerHTML = artistPage(); $("scrim").hidden = false; lockPage(); sh.scrollTop = 0; sh.style.transform = ""; showArtist(v); };
+const openArtist = v => { const rise = riseFrom(); if ($("scrim").hidden) { SHSTACK.length = 0; armHist(); } flushReview(); open = null; artistOf = v; swapOpen = false; const sh = $("sheet"); sh.classList.add("full"); sh.innerHTML = artistPage(); $("scrim").hidden = false; lockPage(); sh.scrollTop = 0; sh.style.transform = ""; sheetRise(rise); showArtist(v); };
 // ---------- Off streaming: mixtapes and projects that aren't on Apple Music, from MusicBrainz; covers from the Cover Art Archive
 const OFF = (() => { try { return JSON.parse(localStorage.getItem("thatgood-off") || "{}"); } catch { return {}; } })();
 const OFFP = new Set(); let mbQ = Promise.resolve();
@@ -5170,15 +5171,28 @@ let sheetY = 0;
 let sheetHash = "";
 const lockPage = () => { sheetY = scrollY; sheetHash = location.hash; document.documentElement.classList.add("locked"); };
 const unlockPage = () => { document.documentElement.classList.remove("locked"); if (location.hash === sheetHash && Math.abs(scrollY - sheetY) > 2) scrollTo({ top: sheetY, behavior: "instant" }); };
-const openSheet = (a, full) => { try { seenOne(a); } catch {} if ($("sheet").dataset.closing) { closeTok++; delete $("sheet").dataset.closing; $("sheet").getAnimations().forEach(x => x.cancel()); $("scrim").getAnimations().forEach(x => x.cancel()); $("sheet").style.transition = ""; $("sheet").style.transform = ""; } sheetAt = Date.now(); if ($("scrim").hidden) { SHSTACK.length = 0; armHist(); } open = a; artistOf = null; const sh = $("sheet"); if (!full) sh.classList.remove("full"); sh.innerHTML = sheet(a); $("scrim").hidden = false; lockPage(); sh.scrollTop = 0; sh.style.transform = ""; sh.querySelector(".star")?.focus({ preventScroll: true }); };
+/* Build 372: an album slides up from below the screen while the page behind it dims, both on the phone's own animation track so loading can't make them stutter.
+   Closing, dragging, swiping up or opening another one mid-way carries on from wherever the card is */
+let RISE = null, riseSoft = false; const shY = () => new DOMMatrix(getComputedStyle($("sheet")).transform).m42;
+const riseStop = keepDim => { const r = RISE; if (!r) return null; const y = r.a ? shY() : 0, f = +getComputedStyle(r.d).opacity, c = /([\d.]+)\)$/.exec(r.c)?.[1] ?? 1; r.a?.cancel(); r.a = null; if (!keepDim) { RISE = null; r.da.cancel(); r.sa.cancel(); r.d.remove(); } return { y, dim: `rgba(0,0,0,${(c * f).toFixed(3)})` }; };
+// where a card that is still closing is right now, so the next one can start from there
+const riseFrom = () => { const sh = $("sheet"), sc = $("scrim"); if (sc.hidden) return {}; if (!sh.dataset.closing) return null; const y = shY(), k = +(/([\d.]+)\)$/.exec(getComputedStyle(sc).backgroundColor)?.[1] ?? 0); closeTok++; delete sh.dataset.closing; for (const x of [...sh.getAnimations(), ...sc.getAnimations()]) x.cancel(); sh.style.transition = sh.style.transform = ""; return { y, k }; };
+const sheetRise = f => { if (!f) return; riseStop(); const sh = $("sheet"), sc = $("scrim"); if (still.matches || !sh.animate) return;
+  if (riseSoft) { if (!natNow()) sc.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" }); return; }
+  const h = sh.getBoundingClientRect().height + 12, c = getComputedStyle(sc).backgroundColor, full = +(/([\d.]+)\)$/.exec(c)?.[1] ?? 1), d = document.createElement("div"); d.className = "scdim"; d.style.background = c; sc.prepend(d);
+  const a = sh.animate([{ transform: `translateY(${Math.min(f.y ?? h, h)}px)` }, { transform: "translateY(0px)" }], { duration: 560, easing: "cubic-bezier(.32,.72,0,1)" }), da = d.animate([{ opacity: Math.min(1, (f.k ?? 0) / full) }, { opacity: 1 }], { duration: 460, easing: "ease-out", fill: "both" }), sa = sc.animate([{ backgroundColor: "rgba(0,0,0,0)" }, { backgroundColor: "rgba(0,0,0,0)" }], { duration: 1e3, fill: "both" }), me = RISE = { a, da, sa, d, c };
+  a.finished.then(() => { me.a = null; }, () => {}); Promise.all([a.finished.catch(() => {}), da.finished]).then(() => { if (RISE === me) riseStop(); }, () => {}); };
+// something that arrives late and makes the half card taller eases in instead of jumping
+const growSheet = fn => { const sh = $("sheet"), on = !$("scrim").hidden && !sh.dataset.closing && !still.matches && sh.animate && !/\b(full|dragging|morph)\b/.test(sh.className), h0 = on ? sh.offsetHeight : 0; fn(); const g = on ? sh.offsetHeight - h0 : 0; if (g) sh.animate([{ transform: `translateY(${g}px)` }, { transform: "translateY(0px)" }], { duration: 420, easing: "cubic-bezier(.3,.7,.2,1)", composite: "add" }); return g; };
+const openSheet = (a, full) => { const rise = riseFrom(); try { seenOne(a); } catch {} sheetAt = Date.now(); if ($("scrim").hidden) { SHSTACK.length = 0; armHist(); } open = a; artistOf = null; const sh = $("sheet"); if (!full) sh.classList.remove("full"); sh.innerHTML = sheet(a); $("scrim").hidden = false; lockPage(); sh.scrollTop = 0; sh.style.transform = ""; sheetRise(rise); sh.querySelector(".star")?.focus({ preventScroll: true }); };
 // Swipe-down, tapping outside and Escape glide the sheet off the bottom while the dim fades, then close
 let closeTok = 0;
 const dismissSheet = (fromY = 0) => { const sh = $("sheet"), sc = $("scrim"); if (sc.hidden || sh.dataset.closing) return; if (still.matches || !sh.animate) return SHSTACK.length ? popSheet(0) : closeSheet();
-  sh.dataset.closing = "1"; const tok = ++closeTok; sh.getAnimations().forEach(a => a.cancel()); const h = sh.getBoundingClientRect().height + 40, from = Math.max(0, fromY);
+  sh.dataset.closing = "1"; const tok = ++closeTok, rz = riseStop(); sh.getAnimations().forEach(a => a.cancel()); const h = sh.getBoundingClientRect().height + 40, from = Math.max(0, fromY || rz?.y || 0);
   const T = from > 0 ? { duration: Math.round(Math.max(380, Math.min(560, (h - from) * .8))), easing: "cubic-bezier(.22,.61,.36,1)", fill: "forwards" } : { duration: 460, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" };
   sh.style.transition = "none"; sh.style.transform = `translateY(${from}px)`;
   const go = sh.animate([{ transform: `translateY(${from}px)` }, { transform: `translateY(${h}px)` }], T);
-  sc.animate([{ backgroundColor: getComputedStyle(sc).backgroundColor }, { backgroundColor: "rgba(0,0,0,0)" }], T);
+  sc.animate([{ backgroundColor: rz?.dim ?? getComputedStyle(sc).backgroundColor }, { backgroundColor: "rgba(0,0,0,0)" }], T);
   if (SHSTACK.length) { sc.getAnimations().forEach(a => a.cancel()); const u = underOn(); if (u) { u.classList.add("fade"); void u.offsetWidth; u.style.setProperty("--ud", "0"); } }
   go.finished.catch(() => {}).then(() => { if (tok !== closeTok) return; if (SHSTACK.length) { delete sh.dataset.closing; sh.getAnimations().forEach(a => a.cancel()); sh.style.transform = ""; return popSheet(0); } closeSheet(); sh.getAnimations().forEach(a => a.cancel()); sc.getAnimations().forEach(a => a.cancel()); sh.style.transition = ""; sh.style.transform = ""; delete sh.dataset.closing; }); };
 // Back one step: the previous page rises back into place where you left it
@@ -5187,7 +5201,7 @@ const popSheet = h => { const v = SHSTACK.pop(), sh = $("sheet"); if (!v) return
   if (artistOf && !DISC.get(String(artistOf.id))) showArtist(artistOf);
   underOff(); if (!v.full && SHSTACK.length) underPeek(); if (h && sh.animate && !still.matches) { sh.style.transform = ""; sh.animate([{ transform: `translateY(${h}px)` }, { transform: "translateY(0)" }], { duration: 480, easing: "cubic-bezier(.32,.72,0,1)" }).finished.catch(() => {}).then(() => { sh.style.transition = ""; }); }
   else { sh.style.transform = ""; sh.style.transition = ""; } };
-const closeSheet = () => { disarmHist(); underOff(); SHSTACK.length = 0; flushReview(); artKeep.clear(); open = null; artistOf = null; swapOpen = false; $("scrim").hidden = true; $("sheet").classList.remove("full"); $("sheet").style.transform = ""; render(); quietView(); unlockPage(); };
+const closeSheet = () => { riseStop(); disarmHist(); underOff(); SHSTACK.length = 0; flushReview(); artKeep.clear(); open = null; artistOf = null; swapOpen = false; $("scrim").hidden = true; $("sheet").classList.remove("full"); $("sheet").style.transform = ""; render(); quietView(); unlockPage(); };
 // Closing an album redraws the page underneath in place: skip the little entrance effects so nothing seems to reload
 // For you tabs and sorts: the pill lights up at once, the list fades down, the new one rises in and its covers fade in as they arrive
 const FYB = ".fyttl,.fytal,.top3,.bento,#view>.grid,#view>.empty";
@@ -5205,7 +5219,7 @@ const fySwap = (btn, apply, toTop = false) => { const v = $("view"), rows = new 
   setTimeout(run, 140); };
 const quietView = () => { for (const x of $("view").getAnimations?.({ subtree: true }) ?? []) { try { if (x.effect?.getComputedTiming().iterations !== Infinity) x.finish(); } catch {} } };
 // Going full page (and back) glides: the sheet grows to the top while the cover slides and scales into place
-const setFull = (on, fromDy = 0) => { const sh = $("sheet"), was = sh.classList.contains("full"); sh.style.transition = "none"; sh.style.transform = ""; void sh.offsetHeight; sh.style.transition = "";
+const setFull = (on, fromDy = 0) => { const rz = riseStop(true); if (rz?.y && !fromDy) fromDy = rz.y; const sh = $("sheet"), was = sh.classList.contains("full"); sh.style.transition = "none"; sh.style.transform = ""; void sh.offsetHeight; sh.style.transition = "";
   if (was === on || still.matches || !sh.animate) { sh.classList.toggle("full", on); if (!on) underPeek(); $("grab")?.setAttribute("aria-label", on ? "Shrink to half page" : "Expand to full page"); if (!on) sh.scrollTop = 0; return; }
   sh.getAnimations().forEach(a => a.cancel()); const r0 = sh.getBoundingClientRect(), cv = sh.querySelector(".sh .cv"), c0 = cv?.getBoundingClientRect();
   sh.classList.add("morph"); sh.classList.toggle("full", on); if (!on) { sh.scrollTop = 0; underPeek(); } $("grab")?.setAttribute("aria-label", on ? "Shrink to half page" : "Expand to full page");
@@ -5240,13 +5254,13 @@ sheetEl.addEventListener("touchmove", e => { if (!sw) return; const dy = e.touch
     if (Math.abs(dx) >= Math.abs(dy)) { sw = null; return; } if (rating?.live) { sw = null; return; } sw.mode = dy < 0 && !full && sw.top ? "up" : dy > 0 && sw.top && sheetEl.scrollTop <= 0 ? "down" : "scroll"; if (sw.mode === "down") underPeek(); }
   if (sw.mode === "scroll") { const y = e.touches[0].clientY, d = y - (sw.ly ?? sw.y0), st = sheetEl.scrollTop, max = sheetEl.scrollHeight - sheetEl.clientHeight; sw.ly = y;
     if (max <= 1 || (d > 0 && st <= 0) || (d < 0 && st >= max - 1)) e.preventDefault(); return; }
-  e.preventDefault(); sheetEl.classList.add("dragging");
-  sheetEl.style.transform = sw.mode === "down" ? `translateY(${Math.max(0, dy)}px)` : `translateY(${Math.max(-60, dy * .35)}px)`; }, { passive: false });
-const swEnd = () => { if (!sw) return; const { mode, dy, t0 } = sw; if (mode === "back") return backEnd(sw); sw = null; sheetEl.classList.remove("dragging"); const fast = Math.abs(dy) / Math.max(1, Date.now() - t0) > .5;
-  if (mode === "up") { if (dy < -40 || fast) setFull(true); else sheetEl.style.transform = ""; }
-  else if (mode === "down") { if (dy > 110 || (fast && dy > 30)) { if (!sheetEl.classList.contains("full")) return dismissSheet(dy);
+  e.preventDefault(); if (sw.r0 == null) sw.r0 = riseStop(true)?.y ?? 0; sheetEl.classList.add("dragging");
+  sheetEl.style.transform = sw.mode === "down" ? `translateY(${Math.max(0, dy + sw.r0)}px)` : `translateY(${Math.max(-60, dy * .35 + sw.r0)}px)`; }, { passive: false });
+const swEnd = () => { if (!sw) return; const { mode, dy, t0 } = sw; if (mode === "back") return backEnd(sw); const cy = mode === "up" || mode === "down" ? shY() : 0; sw = null; sheetEl.classList.remove("dragging"); const fast = Math.abs(dy) / Math.max(1, Date.now() - t0) > .5;
+  if (mode === "up") { if (dy < -40 || fast) setFull(true, cy); else sheetEl.style.transform = ""; }
+  else if (mode === "down") { if (dy > 110 || (fast && dy > 30)) { if (!sheetEl.classList.contains("full")) return dismissSheet(cy);
       // from the full page: a short swipe settles back on the card, a long one closes
-      const H = sheetEl.getBoundingClientRect().height; if (dy > H * .55 || (fast && dy > H * .4)) dismissSheet(dy); else setFull(false, dy); } else sheetEl.style.transform = ""; } };
+      const H = sheetEl.getBoundingClientRect().height; if (dy > H * .55 || (fast && dy > H * .4)) dismissSheet(cy); else setFull(false, cy); } else sheetEl.style.transform = ""; } };
 // Swipe right (from the left edge, or anywhere that isn't a sideways row) on a full page to go back one step
 const hScroller = el => { for (let n = el; n && n !== sheetEl; n = n.parentElement) if (n.scrollWidth > n.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return true; return false; };
 let swPopAt = 0;
@@ -5486,7 +5500,7 @@ const tabGo = (t, n = 0) => { if (ignorePop && n < 12) return void setTimeout(()
 const memSave = () => { const t = tabOf(), shown = !$("scrim").hidden && !$("sheet").dataset.closing && (open || artistOf);
   TABMEM[t] = { tab: t, st: tabTrail(t), hash: location.hash.slice(1) || t, y: scrollY, pScroll, sheet: shown ? { open, artist: artistOf, full: $("sheet").classList.contains("full"), top: $("sheet").scrollTop, stack: SHSTACK.slice() } : null }; };
 const memTarget = t => { memSave(); const m = TABMEM[t]; memBack = m ?? null; pScroll = null; return m?.hash ?? t; };
-const memOpen = s => { if (s.artist) openArtist(s.artist); else if (s.open) openSheet(s.open, s.full); else return; const sh = $("sheet");
+const memOpen = s => { riseSoft = true; try { if (s.artist) openArtist(s.artist); else if (s.open) openSheet(s.open, s.full); else return; } finally { riseSoft = false; } const sh = $("sheet");
   if (s.full && !sh.classList.contains("full")) { sh.style.transition = "none"; sh.classList.add("full"); sh.innerHTML = s.artist ? artistPage() : sheet(s.open); void sh.offsetHeight; sh.style.transition = ""; }
   SHSTACK.push(...s.stack); sh.scrollTop = s.top; requestAnimationFrame(() => { sh.scrollTop = s.top; }); };
 const goTab = t => tabGo(t);
@@ -6426,7 +6440,7 @@ render();
 if (RESUME) { const r = RESUME; requestAnimationFrame(() => { scrollTo(0, r.y || 0); const s2 = r.sheet; if (!s2) return;
   if (s2.a?.name) openArtist({ name: s2.a.name, id: s2.a.id ?? AID[s2.a.name] ?? null, from: null, more: {} }); else if (s2.o && BYK.get(s2.o)) openSheet(BYK.get(s2.o), s2.full); else return;
   [350, 900].forEach(t => setTimeout(() => { const sh = $("sheet"); if (!sh || $("scrim").hidden) return; if (s2.full) sh.classList.add("full"); if (s2.top) sh.scrollTop = s2.top; }, t)); }); }
-preGo(1100); document.fonts?.load("850 40px RekkoWide").catch(() => {}); markOpen(); refreshFeed(); feedArm(); setTimeout(() => (window.requestIdleCallback ?? setTimeout)(warmPics), 1500); addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { preGo(1500); markOpen(); refreshFeed(); feedArm(); setTimeout(cloudTick, 2500); setTimeout(acCheck, 1200); } else if (AU && localStorage.getItem(DIRTY)) acPush(true); });
+preGo(1100); preDone(() => rtLoad()); document.fonts?.load("850 40px RekkoWide").catch(() => {}); markOpen(); refreshFeed(); feedArm(); setTimeout(() => (window.requestIdleCallback ?? setTimeout)(warmPics), 1500); addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { preGo(1500); markOpen(); refreshFeed(); feedArm(); setTimeout(cloudTick, 2500); setTimeout(acCheck, 1200); } else if (AU && localStorage.getItem(DIRTY)) acPush(true); });
 setTimeout(acCheck, 2500);
 setTimeout(cloudTick, 4000); setInterval(cloudTick, 20 * 60e3);
 }
