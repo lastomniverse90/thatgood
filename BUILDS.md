@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 362 · Dec 23, 2026
+- Tune tomorrow keeps your ratings in charge
+
 ## Build 361 · Dec 23, 2026
 - Smooth transitions across the whole app
 

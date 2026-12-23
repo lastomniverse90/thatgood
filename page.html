@@ -2435,7 +2435,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 361;
+const BUILD = 362;
 const RAW = __DATA__;
 /* Build 332, main only while it is being tried out (LAB): stars read against your own average, and the quick question */
 const LAB = !/\/demo\//.test(location.pathname);
@@ -2640,13 +2640,24 @@ const tuneList = tn => { const l = tn?.list ? clGet(tn.list) : null, al = clAlbu
   const f = {}, fam = {}, art = {}, bro = {}, n = al.length, inn = new Set(al); for (const b of al) { if (b.x) for (const k of broadsOf(b)) bro[k] = (bro[k] ?? 0) + .8 / n; for (const x of featOf(b)) f[x] = (f[x] ?? 0) + featW(b, x) / n; if (b.fam >= 0) fam[b.fam] = (fam[b.fam] ?? 0) + 1 / n; art[b.artist] = (art[b.artist] ?? 0) + 1 / n; }
   const raw = a => featOf(a).reduce((x, g) => x + (f[g] ?? 0) * featW(a, g), 0) + .3 * (fam[a.fam] ?? 0) + .4 * (art[a.artist] ?? 0) + Math.max(0, ...broadsOf(a).map(k => bro[k] ?? 0)); let mx = 0; for (const a of A) if (!inn.has(a)) mx = Math.max(mx, raw(a));
   TLM = { k: key, v: { n: l.n, fit: a => mx && !inn.has(a) ? Math.min(1, raw(a) / mx) : 0 } }; return TLM.v; };
-const tuneScore = (a, tn) => { let x = 0; const tl = tuneList(tn); if (tl) x += 1.1 * tl.fit(a); for (const f of tn.more ?? []) if (tuneHit(a, f)) x += .45; for (const f of tn.less ?? []) if (tuneHit(a, f)) x -= 1.5;
-  for (const k of tn.albums ?? []) { const b = BYK.get(k); if (b && b !== a) x += Math.min(.6, tuneSim(a, b) * .5); } return x; };
-const tuned = (list, tn) => { const out = list.map((a, i) => [a, 1 / (1 + i / 60) + tuneScore(a, tn)]).sort((x, y) => y[1] - x[1]).map(x => x[0]), skip = a => (tn.less ?? []).some(f => tuneHit(a, f));
-  // the top spots go round what you asked for: the best match for your albums, then for each sound, one artist each
-  const asks = [...((tn.albums ?? []).length ? [a => tn.albums.some(k => { const b = BYK.get(k); return b && b !== a && tuneSim(a, b) > .5; })] : []), ...(tn.more ?? []).map(f => a => tuneHit(a, f)), ...(tuneList(tn) ? [a => tuneList(tn).fit(a) > .55] : [])], head = [];
-  for (let r = 0; r < 2 && head.length < 3; r++) for (const ok of asks) { if (head.length >= 3) break; const a = out.find(x => !head.includes(x) && !skip(x) && ok(x) && !head.some(h => h.artist === x.artist)); if (a) head.push(a); }
-  return head.concat(out.filter(a => !head.includes(a))); };
+/* Build 362: tuning pushes, your ratings still decide. Both halves of the day are ordered by the same taste as every other day (last 3 weeks counting most):
+   - the asks take turns, each giving the albums that fit what you asked for AND your ratings; ones your ratings don't back up are left out
+   - the rest is your normal list, minus what you asked to skip
+   Big 3: two asked for, one straight from your ratings. After that they alternate, so about half of the top 50 is a push. */
+const tuned = (list, tn, W, bar = () => false) => { const skip = a => (tn.less ?? []).some(f => tuneHit(a, f)), tl = tuneList(tn), alb = (tn.albums ?? []).map(k => BYK.get(k)).filter(Boolean);
+  const vs = W ? list.map(a => W.get(a)).sort((x, y) => y - x) : null, hi = vs?.[Math.min(4, vs.length - 1)] ?? 1, mid = vs?.[vs.length >> 1] ?? 0, pos = W ? null : new Map(list.map((a, i) => [a, i]));
+  const bk = vs ? Math.max(0, (vs[vs.length >> 2] - mid) / Math.max(1e-9, hi - mid)) : 0; // backed by your ratings: in the top quarter of everything for you
+  const fit = a => W ? (W.get(a) - mid) / Math.max(1e-9, hi - mid) : 1 / (1 + pos.get(a) / 60); // 1 = your best matches, 0 = a middling album for you
+  const lcut = tl ? Math.max(.15, Math.min(.5, list.map(tl.fit).sort((x, y) => y - x)[99] ?? .5)) : 1; // a list too scattered to have 100 close matches takes its 100 closest
+  const asks = [...(alb.length ? [a => { let m = 0; for (const b of alb) if (b !== a) m = Math.max(m, tuneSim(a, b)); return m > .5 ? Math.min(1, m / 1.6) : 0; }] : []), ...(tn.more ?? []).map(f => a => tuneHit(a, f) ? .5 : 0), ...(tl ? [a => { const v = tl.fit(a); return v >= lcut ? v : 0; }] : [])];
+  const keep = list.filter(a => !skip(a)), qs = asks.map(ask => keep.map(a => [a, ask(a), fit(a)]).filter(x => x[1]).map(([a, m, f]) => [a, f + .4 * m, f]).sort((x, y) => y[1] - x[1])), out = [], used = new Set(), per = {}, add = a => { out.push(a); used.add(a); per[a.artist] = (per[a.artist] ?? 0) + 1; };
+  const head = (l, ok = () => true) => l.find(a => !used.has(a) && !bar(a) && !per[a.artist] && ok(a));
+  for (let r = 0; r < 2 && out.length < 2; r++) for (const q of qs) { if (out.length >= 2) break; const a = head(q.filter(x => x[2] > bk).map(x => x[0])) ?? head(q.map(x => x[0])); if (a) add(a); }
+  if (qs.length) { const a = (asks[2] && head(keep.slice(0, 40), a => asks[2](a))) || head(keep); if (a) add(a); }
+  const ql = qs.map(q => { const l = q.filter(x => x[2] > bk); return (l.length < 8 ? q.filter(x => x[2] > 0).sort((x, y) => y[2] - x[2]).slice(0, 8) : l).map(x => x[0]); }), at = ql.map(() => 0), free = a => !used.has(a) && (per[a.artist] ?? 0) < 2; let ti = 0, qi = 0;
+  const own = () => { while (ti < keep.length && !free(keep[ti])) ti++; if (ti < keep.length) add(keep[ti++]); }, ask = () => { for (let n = 0; n < ql.length; n++) { const i = qi++ % ql.length; while (at[i] < ql[i].length && !free(ql[i][at[i]])) at[i]++; if (at[i] < ql[i].length) return add(ql[i][at[i]++]); } own(); };
+  while (out.length < 80 && ti < keep.length) { ask(); own(); }
+  return out.concat(keep.filter(a => !used.has(a)), list.filter(skip)); };
 const tuneLabel = f => f.startsWith("b:") ? (BROAD.find(b => b[0] === f.slice(2))?.[1] ?? f.slice(2)) : titleCase(f.slice(2));
 const tuneWhy = (a, d) => { const tn = S.tune; if (tn?.d !== d) return ""; const m = (tn.more ?? []).find(f => tuneHit(a, f)); if (m) return `You asked for more ${tuneLabel(m)} today.`;
   let best = null, bs = .5; for (const k of tn.albums ?? []) { const b = BYK.get(k); if (!b || b === a) continue; const v = tuneSim(a, b); if (v > bs) { bs = v; best = b; } } if (best) return `You asked for more like ${best.title} today.`; const tl = tuneList(tn); return tl && tl.fit(a) > .5 ? `You asked for more like your list “${tl.n}” today.` : ""; };
@@ -2691,19 +2702,18 @@ const qkSwap = () => { const w = document.getElementById("qkw"); if (!w) return;
 const pickable = a => !a.un || (a.kd !== "S" && a.pp >= 3);
 const rankOn = (d, gk = null) => { const key = d + "|" + gk + "|" + Object.keys(S.albums).length + "|" + Object.keys(S.nope ?? {}).length; if (RANKS.has(key)) return RANKS.get(key); if (RANKS.size > 30) RANKS.clear();
   const t = tasteOf(d),  ok = a => { const v = before(mine(a), d); return a.art && pickable(a) && !v.stars && !v.logged && !mine(a).classic && !S.nope?.[a.k] && !S.seed?.al?.includes(a.k) && (!gk || (gk.startsWith("n:") ? featOf(a).includes(gk.slice(2)) : broadsOf(a).includes(gk))); };
-  let list;
+  let list, W = null;
   if (t.mass) { // your taste decides; AOTY score only breaks near-ties
-    list = A.filter(ok).map(a => ({ a, w: weightOf(t, a) + .04 * qMul(d) * ((a.un ? 74 : a.q) - 80) / 10 })).sort((x, y) => y.w - x.w); const qa = qkOn(d); if (qa && list.length) { const span = list[0].w - list[Math.min(199, list.length - 1)].w; list = list.map(x => ({ a: x.a, w: x.w + .6 * span * qkFit(qa, x.a, t) })).sort((x, y) => y.w - x.w); } list = list.map(x => x.a);
+    list = A.filter(ok).map(a => ({ a, w: weightOf(t, a) + .04 * qMul(d) * ((a.un ? 74 : a.q) - 80) / 10 })).sort((x, y) => y.w - x.w); const qa = qkOn(d); if (qa && list.length) { const span = list[0].w - list[Math.min(199, list.length - 1)].w; list = list.map(x => ({ a: x.a, w: x.w + .6 * span * qkFit(qa, x.a, t) })).sort((x, y) => y.w - x.w); } W = new Map(list.map(x => [x.a, x.w])); list = list.map(x => x.a);
     // keep it varied: at most 2 per artist and 8 per primary genre near the top
     const per = {}, gen = {}, top = [], rest = []; for (const a of list) { if (top.length < 60 && ((per[a.artist] ?? 0) >= 2 || (gen[a.genre] ?? 0) >= 8)) { rest.push(a); continue; } per[a.artist] = (per[a.artist] ?? 0) + 1; gen[a.genre] = (gen[a.genre] ?? 0) + 1; top.push(a); }
     list = top.concat(rest);
   } else { // nothing rated yet: a spread of starter picks across every sound, so your first ratings teach it something
     const by = {}; for (const a of A.filter(ok).sort((x, y) => y.q - x.q)) (by[a.fam] ??= []).push(a);
     const fams = Object.values(by); list = []; for (let r = 0; fams.some(f => f.length > r); r++) for (const f of fams) if (f[r]) list.push(f[r]); }
-  if (S.tune?.d === d) list = tuned(list, S.tune);
-  list = arSink(list, d);
   // the Big 3 stays fresh: anything that was in a Big 3 in the last 45 days can't take a top 3 spot again (it can still sit lower down)
   { const past = new Set(); for (const [k, f] of Object.entries(S.days ?? {})) if (+k < d && +k >= d - 45 && Array.isArray(f)) f.slice(0, 3).forEach(x => past.add(x));
+    if (S.tune?.d === d) { const no = new Set(arNoL(d)); list = tuned(list, S.tune, W, a => past.has(a.k) || no.has(a._an ??= norm(a.artist))); } list = arSink(list, d);
     if (past.size) { const head = []; for (const a of list) { if (head.length >= 3) break; if (!past.has(a.k)) head.push(a); } const hs = new Set(head); list = head.concat(list.filter(a => !hs.has(a))); } }
   // today's order is written down the first time it's worked out, so nothing you do during the day reshuffles it; a fresh one comes at midnight with Home's
   if (d === today()) { const fz = S.fyFreeze?.d === d ? S.fyFreeze : (S.fyFreeze = { d, l: {} }), fk = String(gk);
