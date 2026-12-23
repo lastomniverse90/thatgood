@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 351 · Dec 23, 2026
+- Glass bars snap from tab to tab and magnify
+
 ## Build 350 · Dec 23, 2026
 - Accents blend live, solid profile name, main only
 
