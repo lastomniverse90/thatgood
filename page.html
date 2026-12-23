@@ -2406,24 +2406,29 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 .tl[aria-pressed="true"]{background:color-mix(in srgb,var(--acc) 14%,transparent);box-shadow:inset 0 0 0 1.5px var(--acc)}
 .tl .tck{position:absolute;inset:auto;right:10px;top:50%;width:22px;height:22px;margin-top:-11px;display:grid;place-items:center;border-radius:50%;background:var(--acc);color:var(--acc-ink);opacity:0;transform:scale(.5);transition:opacity .2s,transform .3s cubic-bezier(.3,1.4,.5,1)}.tl .tck svg{width:13px;height:13px;padding:0;background:none;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.tl[aria-pressed="true"] .tck{opacity:1;transform:none}
 .tl.sum{width:auto;padding-right:12px}
-/* Build 319: how Rekko works */
-#onb .wzs:has(.hw),.obgh[data-step] .wzs:has(.hw){display:block;padding:16px 22px 14px}
-.hw{display:flex;flex-direction:column;gap:14px;min-height:100%}
-.hw .wzk,.hw .wzh,.hw .wzp{margin-bottom:0}.hw .wzk{margin-top:0}.hw .wzh{margin-top:-6px;font-size:28px!important}.hw .wzp{margin-top:-6px}
-.hwl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden}
-.hwl li{display:flex;align-items:center;gap:14px;padding:13px 16px}.hwl li+li{border-top:1px solid var(--line)}
-.hwi{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:color-mix(in srgb,currentColor 13%,transparent)}
-.hwi svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.hwi svg.tdn{fill:currentColor;stroke:none;width:22px;height:22px}.hwi svg.tdn path{fill:currentColor}
-.hwi .fp{fill:currentColor;stroke:none}.hwi.acc,.hwi.bll{color:var(--acc)}.hwi.cls{color:#f2c14e}.hwi.ink svg{fill:currentColor}.hwi.hrk{background:none}.hwi.hrk .rkb{width:100%;height:100%}.hwi.hrk .rkb svg{width:100%;height:100%;fill:revert-layer;stroke:revert-layer;stroke-width:revert-layer}.hwi.red{color:#ff6464}.hwi.fire{color:#ff8a3d}.hwi.pin{color:#c79bff}.hwi.lst{color:var(--ink)}
-.hwt,.hwout>span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}.hwt b,.hwout b,.hwc>b{font-size:16px;font-weight:750;line-height:1.25}.hwt small,.hwout small,.hwc>small{font-size:13.5px;line-height:1.38;color:var(--dim)}
-.hwout{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;background:color-mix(in srgb,var(--acc) 11%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 30%,transparent)}
-.hwout.tip>svg{flex:none;width:26px;height:26px;margin:0 8px;fill:none;stroke:var(--acc);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.hwout .wzduo{flex:none}
-.hwc{display:flex;flex-direction:column;gap:3px;padding:16px;border:1px solid var(--line);border-radius:22px;background:var(--card)}
-.hwrk{display:flex;align-items:center;gap:13px;margin-bottom:9px}.hwrk .rkb{width:54px;height:54px;flex:none}.hwrk>span:last-child{flex:1;display:flex;flex-direction:column;gap:7px}.hwrk b{font-size:18px;color:#f2c14e}
-.hwrk i{height:7px;border-radius:9px;background:color-mix(in srgb,var(--ink) 13%,transparent);overflow:hidden}.hwrk em{display:block;height:100%;width:62%;border-radius:9px;background:linear-gradient(90deg,#c98f1e,#f7d774)}
-@media(min-height:760px){.hw{gap:18px}.hwl li{padding:18px 18px;gap:16px}.hwout{padding:19px 18px}.hwi{width:46px;height:46px}.hwi svg{width:23px;height:23px}.hwt b,.hwout b,.hwc>b{font-size:17px}.hwt small,.hwout small,.hwc>small{font-size:14.5px}.hwc{padding:20px 18px}.hw .wzh{font-size:31px!important}}
+/* Build 384: how Rekko works. A picture of the real thing on top, then short lines. Picture, title and first line sit in the same spot on all three pages */
+#onb .wzs:has(.hw),.obgh[data-step] .wzs:has(.hw){display:block;padding:14px 22px 10px}
+.hw{--sh:clamp(150px,34.5vh,316px);--u:calc(var(--sh)/296);display:flex;flex-direction:column}
+.hw .wzh{margin:24px 0 0;font-size:31px!important;letter-spacing:-.035em}.hw .wzp{margin:7px 0 0;font-size:15.5px;line-height:1.35}
+.hwz{position:relative;flex:none;height:var(--sh);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*22);color:#f4f4f2;background:#0c0d11}
+.hwz.p0{background:radial-gradient(90% 90% at 0% 0%,#a85a08,transparent 70%),radial-gradient(80% 90% at 72% 0%,#97083f,transparent 72%),radial-gradient(90% 90% at 0% 100%,#0d6b52,transparent 70%),radial-gradient(90% 100% at 62% 100%,#0a3f86,transparent 72%),#12141b}
+.hwz.p1{background:radial-gradient(75% 85% at 22% 22%,#35363b,transparent 75%),radial-gradient(80% 90% at 88% 90%,#1b2740,transparent 72%),#0a0b0e}
+.hwz.p2{background:radial-gradient(85% 90% at 14% 12%,#54335f,transparent 74%),radial-gradient(80% 90% at 92% 8%,#2c2f5e,transparent 72%),radial-gradient(70% 70% at 76% 100%,#5a2f28,transparent 74%),#17131d}
+.hwzc{display:flex;align-items:center;justify-content:center}.hwzc img{display:block;flex:none;object-fit:cover;width:calc(var(--u)*var(--w));height:calc(var(--u)*var(--w));border-radius:calc(var(--u)*20);background:#ffffff14;box-shadow:0 calc(var(--u)*16) calc(var(--u)*36) #0009}
+.hwz.p0 img{--w:106}.hwz.p0 img:nth-child(2){--w:148;position:relative;z-index:1}.hwz.p0 img:first-child{transform:rotate(-7deg);margin-right:calc(var(--u)*-27)}.hwz.p0 img:last-child{transform:rotate(7deg);margin-left:calc(var(--u)*-27)}
+.hwz.p1 img{--w:136}.hwz.p2 .hwzc{gap:calc(var(--u)*11)}.hwz.p2 img{--w:92}.hwz.p2 img:nth-child(2){--w:114}
+.hwz svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.hwz .fp{fill:currentColor;stroke:none}
+.hwzs{display:flex;gap:calc(var(--u)*8)}.hwzs svg{width:calc(var(--u)*31);height:calc(var(--u)*31);fill:#f4f4f2;stroke:none}.hwzs svg:last-child{fill:#ffffff3d}
+.hwzb{display:flex;gap:calc(var(--u)*9);padding:calc(var(--u)*8);border-radius:99px;background:#ffffff1c;box-shadow:inset 0 0 0 1px #ffffff2b}.hwzb i{width:calc(var(--u)*45);height:calc(var(--u)*45);border-radius:50%;display:grid;place-items:center;background:#ffffff14}.hwzb i:first-child{background:#f4f4f2;color:#0a0a0b}.hwzb svg{width:calc(var(--u)*24);height:calc(var(--u)*24)}
+.hwzr{display:flex;align-items:center;gap:calc(var(--u)*13);width:calc(var(--u)*270);padding:calc(var(--u)*9) calc(var(--u)*20) calc(var(--u)*9) calc(var(--u)*11);border-radius:99px;background:#0000008c;box-shadow:inset 0 0 0 1px #ffffff24}
+.hwzr .rkb{flex:none;width:calc(var(--u)*46);height:calc(var(--u)*46)}.hwzr .rkb svg{width:100%;height:100%;fill:revert-layer;stroke:revert-layer;stroke-width:revert-layer}.hwzr>span:last-child{flex:1;display:flex;flex-direction:column;gap:calc(var(--u)*7)}.hwzr b{font-size:max(12px,calc(var(--u)*15));line-height:1;font-weight:750;color:#f7d774}.hwzr u{display:block;height:6px;border-radius:9px;background:linear-gradient(90deg,#f2c14e 62%,#ffffff33 62%)}
+.hwl{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:var(--g)}.hwl.n3{--g:clamp(9px,3.7vh,34px)}.hwl.n4{--g:clamp(8px,2.7vh,25px)}.hwl.n5{--g:clamp(5px,1.65vh,15px)}
+.hwl li{display:flex;align-items:center;gap:17px;height:40px}.hwi{flex:none;width:28px;display:grid;place-items:center;color:var(--acc)}.hwi.ink{color:var(--ink)}.hwi svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.hwi.ink svg,.hwi .fp,.hwi svg.tdn,.hwi svg.tdn path{fill:currentColor;stroke:none}
+.hwt{display:flex;flex-direction:column;gap:2px;min-width:0}.hwt b{font-size:17px;font-weight:700;line-height:1.2}.hwt small{font-size:14.5px;line-height:1.25;color:var(--dim);white-space:nowrap}
+@media(max-height:740px){.hw{--sh:clamp(118px,29vh,214px)}.hwz{border-radius:24px}.hw .wzh{margin-top:16px;font-size:26px!important}.hw .wzp{margin-top:4px;font-size:14.5px}.hwl{margin-top:14px}.hwl.n5{--g:clamp(1px,1.5vh,11px)}.hwl li{height:37px}.hwt b{font-size:16px}.hwt small{font-size:13.5px}}
+@media(max-height:600px){.hw{--sh:clamp(96px,22vh,140px)}.hw .wzh{margin-top:11px;font-size:23px!important}.hw .wzp{font-size:13.5px;margin-top:2px}.hwl{margin-top:9px}.hwl li{height:33px;gap:12px}.hwl.n5{--g:6px}.hwt{gap:0}.hwt b{font-size:14.5px}.hwt small{font-size:12.5px}.hwi svg{width:21px;height:21px}}
+@media(max-width:350px){.hw .wzp{font-size:12.5px;letter-spacing:-.02em;white-space:nowrap}.hwt small{font-size:12.5px}}
 @media(max-width:380px){.wznext{padding:0 14px!important;font-size:15.5px!important}}
-@media(max-height:620px){.hw{gap:9px}.hwl li{padding:7px 13px;gap:12px}.hwout{padding:8px 13px}.hwc{padding:11px 13px}.hwi{width:32px;height:32px}.hwi svg{width:18px;height:18px}.hw .wzh{font-size:24px!important}.hwt small,.hwout small,.hwc>small{font-size:12.5px}.hwt b,.hwout b,.hwc>b{font-size:15px}}
 @media(max-width:350px){#onb .wznext{padding-left:4px!important;padding-right:4px!important;font-size:12.5px!important}}
 </style>
 </head>
@@ -2470,7 +2475,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 383;
+const BUILD = 384;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -6462,18 +6467,18 @@ const obStepHtml = () => { const st = ONB.step;
     <div class="wztabs">${tabs.map(([k, l]) => `<button class="wztab${k === ONB.btab ? " on" : ""}" data-obbt="${esc(k)}">${esc(l)}</button>`).join("")}</div>
     <div class="wzalb" id="obalb">${obAlGrid()}</div>`; }
   /* Build 319: how Rekko works, in three short pages you can swipe: your taste, the album buttons, and the rest */
-  const pg = st - OBTOUR, row = ([cls, ic, t, d]) => `<li><span class="hwi ${cls}">${ic}</span><span class="hwt"><b>${t}</b><small>${d}</small></span></li>`, list = a => `<ul class="hwl">${a.map(row).join("")}</ul>`;
-  const head = (t, d) => `<p class="wzk">How Rekko works · ${pg + 1} of 3</p><h2 class="wzh">${t}</h2><p class="wzp">${d}</p>`;
-  if (pg === 0) return `<div class="hw">${head("Build your taste profile", "Rekko learns what you like. These shape it:")}
-    ${list([["ink", obIc(OBI.star), "Rate albums", "This teaches Rekko the most."],
-      ["acc", obIc(OBI.tune), "Tune tomorrow", "Ask for more or less of a sound."], ["red", TDN, "Thumbs down", "See less of an album or artist."]])}
-    <div class="hwout"><span class="wzduo">${obIc(OBI.home)}<em>+</em>${obIc(OBI.fy)}</span><span><b>New picks every day</b><small>A Big 3 on Home and a top 50 in For You. They get sharper after day one.</small></span></div></div>`;
-  if (pg === 1) return `<div class="hw">${head("The album buttons", "You'll see these on every album.")}
-    ${list(albumBtns().map(([c, d, t, , sh]) => [c, obIc(d), t, sh]))}
-    <div class="hwout tip">${obIc(OBI.hand)}<span><b>Forgot what one does?</b><small>Hold it down to see this again.</small></span></div></div>`;
+  const pg = st - OBTOUR, star = obIc(OBI.star), row = ([cls, ic, t, d]) => `<li><span class="hwi ${cls}">${ic}</span><span class="hwt"><b>${t}</b><small>${d}</small></span></li>`;
+  const cv = (...k) => `<div class="hwzc">${k.map(i => `<img src="${esc(HWPIC[i])}" alt="" decoding="sync">`).join("")}</div>`;
+  const page = (pic, t, d, l) => `<div class="hw"><div class="hwz p${pg}" aria-hidden="true">${pic}</div><h2 class="wzh">${t}</h2><p class="wzp">${d}</p><ul class="hwl n${l.length}">${l.map(row).join("")}</ul></div>`;
+  if (pg === 0) return page(cv(1, 0, 2) + `<div class="hwzs">${star.repeat(5)}</div>`, "Build your taste", "Three things teach Rekko what you like.",
+    [["ink", star, "Rate albums", "This teaches Rekko the most."], ["", obIc(OBI.tune), "Tune tomorrow", "Ask for more or less of a sound."], ["", TDN, "Thumbs down", "See less of an album or artist."]]);
+  if (pg === 1) return page(cv(3) + `<div class="hwzb">${albumBtns().map(b => `<i>${obIc(b[1])}</i>`).join("")}</div>`, "The album buttons", "On every album. Hold one to see what it does.", albumBtns().map(([, d, t, , sh]) => ["", obIc(d), t, sh]));
   let rk = ""; try { rk = rankBadge(TIERS.find(t => t[0] === "Gold" && t[1] === "II")); } catch {}
-  return `<div class="hw">${head("A few last things", "Then you're in.")}
-    ${list([["hrk", rk, "XP and ranks", "Rate and show up daily to climb."], ["acc", obIc(OBI.newt), "New releases", "The latest from who you follow."], ["red", obIc(OBI.chat), "Feedback", "Tap the speech bubble on Home."]])}</div>`; };
+  return page(cv(4, 5, 6) + `<div class="hwzr">${rk}<span><b>Gold II</b><u></u></span></div>`, "You're all set", "A few last things.",
+    [["", obIc(OBI.home), "New picks every day", "A Big 3 on Home, a top 50 in For You."], ["ink", star, "XP and ranks", "Rate and show up daily to climb."], ["", obIc(OBI.newt), "New releases", "The latest from who you follow."], ["", obIc(OBI.chat), "Feedback", "Tap the speech bubble on Home."]]); };
+// the covers on those pages, fetched while albums are being picked so they're there when the page slides in
+const HWPIC = ["0e24b8c4e5ace3a84fce519f36f8c9d4", "22d68d10ed024e92b65d010d5df24c04", "5651bc10ce0fa4d75df6ad4321afef7c", "5718f7c81c27e0b2417e2a4c45224f8a", "041ab5ceb6fb6ebf9512966835be9e1b", "de5b9b704cd4ec36f8bf49beb3e17ba2", "aa7e6de00b0810f5051aa60b489f58d8"].map(m => DZ("dz:" + m, 500));
+const hwWarm = () => { if (ONB.reset || ONB.step < 4) return; hwWarm.i ??= HWPIC.map(u => { const i = new Image(); i.src = u; i.decode?.().catch(() => {}); return i; }); };
 // what's still needed before Continue unlocks
 const obBlock = () => { const st = ONB.step;
   if (st === 1) { if (!(S.profile?.name ?? "").trim()) return "Add your name"; if (!AU) return "Verify email"; if (ONB.unSt !== "ok") return "Pick a username"; return ""; }
@@ -6485,10 +6490,10 @@ const obBlock = () => { const st = ONB.step;
 const obDiag = () => { if (AU?.uid !== FB_ADMIN) return ""; const pr = document.createElement("div"); pr.style.cssText = "position:fixed;bottom:0;height:env(safe-area-inset-bottom);width:1px;visibility:hidden"; document.body.appendChild(pr); const sab = pr.offsetHeight; pr.remove(); const o = $("onb")?.getBoundingClientRect();
   return `<p class="obdiag">ih ${innerHeight} · vv ${Math.round(visualViewport?.height ?? 0)} · ch ${document.documentElement.clientHeight} · sh ${screen.height} · sab ${sab} · ob ${Math.round(o?.bottom ?? 0)} · ${matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "app" : "web"}</p>`; };
 const obFoot = () => { if (ONB.step === 0 && ONB.signin) return `<div class="wzfl"><button class="wzback" id="obsback" aria-label="Back">${obIc(OBI.back)}</button></div><div class="wzgo"><button class="wznext" id="obsin"${ONB.busy ? " disabled" : ""}>${ONB.busy ? (ONB.code ? "Checking…" : "Sending…") : ONB.code ? "Sign in" : "Email me a code"}</button></div>${obDiag()}`;
-  const b = obBlock(), st = ONB.step, lbl = st === 0 || st === obLast() ? "Let's get started" : "Continue";
+  const b = obBlock(), st = ONB.step, lbl = st === OBN - 1 ? "Let's go" : st === 0 || st === obLast() ? "Let's get started" : "Continue";
   const cn = st === 4 ? ONB.ar.size : st === 5 ? ONB.al.size : st === 3 ? ONB.like.size : -1, cw = st === 4 ? "followed" : st === 3 ? "selected" : "picked", bump = cn > 0 && ONB._cn?.[st] !== undefined && ONB._cn[st] !== cn; (ONB._cn ??= {})[st] = cn;
   return `<div class="wzfl">${st === 0 && !AU && !ONB.reset ? `<button class="wzsin" id="obsignin">Sign in</button>` : ""}${st > obFirst() ? `<button class="wzback" id="obback" aria-label="Back">${obIc(OBI.back)}</button>` : ""}${cn >= 0 ? `<span class="wzcnt${cn ? " on" : ""}${bump ? " bump" : ""}" aria-hidden="true"><b>${cn}</b> ${cw}</span>` : ""}</div><div class="wzgo"><button class="wznext" id="obnext"${b ? " disabled" : ""}${cn >= 0 ? ` aria-label="${esc(b && st > 0 ? b : lbl)}, ${cn} ${cw}"` : ""}>${b && st > 0 ? esc(b) : lbl}</button></div>${obDiag()}`; };
-const obPaint = (anim = 0) => { const el = $("onb"); if (!el) return;
+const obPaint = (anim = 0) => { const el = $("onb"); if (!el) return; hwWarm();
   const f0 = obFirst(); el.querySelector(".wztop").innerHTML = Array.from({ length: obLast() - f0 + 1 }, (_, i) => `<i class="${i + f0 < ONB.step ? "on" : i + f0 === ONB.step ? "now" : ""}"></i>`).join("");
   el.querySelector(".wztop").classList.toggle("go", anim > 0); el.classList.toggle("si", !!ONB.signin); setTimeout(() => window.__obFit?.(false), 0); const sc = el.querySelector(".wzs"), gone = anim && sc.children.length ? obGhost(sc, anim * -28) : null; sc.innerHTML = obStepHtml(); gone?.(); el.querySelector(".wzfoot").innerHTML = obFoot(); el.dataset.step = ONB.step; foldRows(sc.querySelector(".wzgs"));
   if (anim) { sc.scrollTop = 0; if (!still.matches) sc.animate([{ opacity: 0, transform: `translateX(${anim * 28}px)` }, { opacity: 1, transform: "none" }], { duration: 340, delay: 90, fill: "backwards", easing: "cubic-bezier(.22,.9,.28,1)" }); } };

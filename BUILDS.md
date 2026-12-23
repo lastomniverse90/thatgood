@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 384 · Dec 23, 2026
+- New look for the last three sign-up pages
+
 ## Build 383 · Dec 23, 2026
 - Genres led by their own artists, balanced daily mix, bio placement
 
