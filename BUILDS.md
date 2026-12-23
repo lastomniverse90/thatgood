@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 402 · Dec 23, 2026
+- Swipe back fixed in Safari, accent glow past the top, cleaner buttons
+
 ## Build 401 · Dec 23, 2026
 - Icon swap, glowing accents, real mood pages, five in common
 
