@@ -52,7 +52,7 @@ html.lkfade,html.lkfade *{transition:background-color .45s ease,color .45s ease,
 .tagfly{position:fixed;z-index:10;margin:0;pointer-events:none;transform-origin:0 0;will-change:transform;color:var(--ink)}
 .tagpill{position:fixed;z-index:10;box-sizing:border-box;margin:0;pointer-events:none;will-change:transform,opacity}
 .tagsg{position:fixed;inset:0;z-index:10;pointer-events:none;overflow:hidden}
-.vghost{filter:none!important;transition:opacity .3s ease,transform .38s cubic-bezier(.3,.6,.3,1)!important}
+.vghost{filter:none!important;transition:opacity .3s ease,transform .38s cubic-bezier(.3,.6,.3,1)!important}.vghost.tbg{transition:opacity .15s ease-out,transform .3s cubic-bezier(.3,.6,.3,1)!important}
 .hgo{flex:none;display:inline-flex;align-items:center;gap:1px;width:auto!important;height:auto!important;margin-left:auto;padding:4px 0 4px 6px;border-radius:0;background:none!important;box-shadow:none!important;color:var(--acc);font-size:13px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;transition:transform .35s var(--ease),opacity .2s}
 .hgo svg{width:14px;height:14px;margin-right:-3px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .hcard.tap:active .hgo{transform:translateX(3px);opacity:.7}
@@ -163,9 +163,9 @@ a{color:inherit}
 img{max-width:100%;display:block}
 #view{max-width:760px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
 h1{font-size:34px;line-height:1.05;letter-spacing:-.035em;margin:8px 0 2px;font-weight:800;background:linear-gradient(100deg,var(--ink) 30%,var(--acc) 130%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:2px}
-#view.enter>*{animation:rise .5s var(--ease) both}#view.enter.sr>*{animation:slr .56s cubic-bezier(.2,.75,.25,1) both}#view.enter.sl>*{animation:sll .56s cubic-bezier(.2,.75,.25,1) both}@keyframes slr{from{opacity:0;transform:translateX(26px)}}@keyframes sll{from{opacity:0;transform:translateX(-26px)}}#view.enter>*:nth-child(2){animation-delay:.03s}#view.enter>*:nth-child(3){animation-delay:.06s}#view.enter>*:nth-child(n+4){animation-delay:.09s}
+#view.enter>*{animation:rise .42s var(--ease) both,vfade .17s ease-out both}#view.enter.sr>*{animation:slr .44s cubic-bezier(.2,.75,.25,1) both,vfade .17s ease-out both}#view.enter.sl>*{animation:sll .44s cubic-bezier(.2,.75,.25,1) both,vfade .17s ease-out both}@keyframes slr{from{opacity:0;transform:translateX(26px)}}@keyframes sll{from{opacity:0;transform:translateX(-26px)}}#view.enter>*:nth-child(2){animation-delay:.012s}#view.enter>*:nth-child(3){animation-delay:.024s}#view.enter>*:nth-child(n+4){animation-delay:.036s}
 h1.wordmark{font-size:36px;letter-spacing:-.045em;font-weight:900}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}@keyframes vfade{from{opacity:0}}
 .tile,.btn,.chip,.ib{transition:transform .3s var(--ease),background .2s}.tile:active,.btn:active,.chip:active{transform:scale(.96)}
 h2{font-size:20px;letter-spacing:-.02em;margin:30px 0 12px;font-weight:700;display:flex;align-items:baseline;gap:8px}
 h2 small{font-size:14px;color:var(--dim);font-weight:500;margin-left:auto}
@@ -174,6 +174,7 @@ h2 small{font-size:14px;color:var(--dim);font-weight:500;margin-left:auto}
 /* covers */
 .cv{aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--tint);position:relative;box-shadow:0 1px 2px #0000001f,0 8px 24px -12px #00000059}
 .cv img{width:100%;height:100%;object-fit:cover}
+.cv>.cvlo,.cv>.cvhi{position:absolute;inset:0}.cv>.cvhi{opacity:0;transition:opacity .28s ease}.cv>.cvhi.on{opacity:1}
 .cv.none{display:grid;place-items:center;color:var(--dim);font-weight:700;font-size:13px;text-align:center;padding:8px;background:radial-gradient(circle,var(--tint) 0 9%,var(--line) 10% 12%,var(--tint) 13%)}
 /* day bar */
 .daybar{display:flex;align-items:center;gap:4px;margin-top:6px}
@@ -2456,7 +2457,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 369;
+const BUILD = 370;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2494,7 +2495,8 @@ let S = blank(); try { S = { ...blank(), ...JSON.parse(localStorage.getItem(LS) 
 if (!S.ratedOffList) { for (const v of Object.values(S.albums ?? {})) if (v.stars && v.later) { v.laterXp = v.later; delete v.later; } S.ratedOffList = 1; try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} }
 if (!S.autoLib) { for (const v of Object.values(S.albums ?? {})) if (!v.saved && (v.stars || v.later || v.logged)) v.saved = v.logged || v.later || (v.on ? v.on * 864e5 : Date.now()); S.autoLib = 1; try { localStorage.setItem(LS, JSON.stringify(S)); } catch {} }
 if (!Number.isInteger(S.start)) S.start = today();
-const keep = () => { if (window.__wiped) return; try { const lk = new Set((S.lists ?? []).flatMap(l => l.it.map(i => i.k))); S.ext = Object.fromEntries([...X.values(), ...A.filter(a => a.m)].filter(a => S.albums[a.k] || S.top.includes(a.k) || lk.has(a.k)).map(a => [a.k, a.m])); localStorage.setItem(LS, JSON.stringify(S)); } catch {} window.__acMark?.(); try { unlSoon(); } catch {} };
+let preTok = 0;
+const keep = () => { preTok++; if (window.__wiped) return; try { const lk = new Set((S.lists ?? []).flatMap(l => l.it.map(i => i.k))); S.ext = Object.fromEntries([...X.values(), ...A.filter(a => a.m)].filter(a => S.albums[a.k] || S.top.includes(a.k) || lk.has(a.k)).map(a => [a.k, a.m])); localStorage.setItem(LS, JSON.stringify(S)); } catch {} window.__acMark?.(); try { unlSoon(); } catch {} };
 // ---------- albums from Apple's catalog: discographies and new releases live beside the crate ----------
 const NORMC = new Map(); const norm = s => { s = String(s ?? ""); let v = NORMC.get(s); if (v === undefined) { v = s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim(); if (NORMC.size > 60000) NORMC.clear(); NORMC.set(s, v); } return v; };
 const cleanName = s => String(s ?? "").replace(/\s-\s*(single|ep)$/i, "").trim();
@@ -2625,7 +2627,12 @@ const draw3 = (pool, ws, rnd, N = 5) => { pool = pool.slice(); ws = ws.slice(); 
 // Build 191: a small gold ribbon on covers you've marked as a classic
 const CLSV = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="5.5"/><path d="m8.6 13 -1.6 8 5-2.6 5 2.6-1.6-8"/></svg>';
 const clsMark = a => mine(a).classic ? `<span class="clsm" role="img" aria-label="Classic">${CLSV}</span>` : "";
-const cover = (a, cls = "", hi = false) => a.art ? `<div class="cv ${cls}"><img src="${hi ? srcHi(a) : src(a)}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">${hi ? "" : clsMark(a)}</div>` : `<div class="cv none ${cls}">${esc(a.title)}</div>`;
+/* Build 370: the big cover on an album never starts blank. The copy already loaded behind it shows straight away and the sharp one fades in on top */
+const shownArt = a => { const hi = srcHi(a), lo = src(a), k = isDz(a) ? String(a.art).split(":")[1] : /mzstatic\.com/.test(lo) ? lo.replace(/\/[^/]*$/, "/") : null; let got = null; for (const i of document.images) { if (!i.complete || !i.naturalWidth) continue; const u = i.getAttribute("src"); if (u === hi) return hi; if (u === lo) got = u; else if (!got && k && u.includes(k)) got = u; } return got ?? lo; };
+document.addEventListener("load", e => { if (e.target.classList?.contains("cvhi")) e.target.classList.add("on"); }, true);
+const cover = (a, cls = "", hi = false) => { if (!hi || !a.art) return cover0(a, cls); const u = srcHi(a), lo = shownArt(a), alt = `alt="Cover of ${esc(a.title)}"`;
+  return `<div class="cv ${cls}">${lo === u ? `<img src="${esc(u)}" ${alt} decoding="sync">` : `<img class="cvlo" src="${esc(lo)}" alt="" aria-hidden="true" decoding="sync"><img class="cvhi" src="${esc(u)}" ${alt} decoding="async">`}</div>`; };
+const cover0 = (a, cls = "", hi = false) => a.art ? `<div class="cv ${cls}"><img src="${hi ? srcHi(a) : src(a)}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">${hi ? "" : clsMark(a)}</div>` : `<div class="cv none ${cls}">${esc(a.title)}</div>`;
 const STARP = "M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8z";
 const starIcons = v => !v ? "" : `<span class="ms" role="img" aria-label="${v} star${v === 1 ? "" : "s"}">${`<svg viewBox="0 0 24 24"><path d="${STARP}"/></svg>`.repeat(Math.floor(v))}${v % 1 ? `<span class="hs"><svg class="o" viewBox="0 0 24 24"><path d="${STARP}"/></svg><span><svg viewBox="0 0 24 24"><path d="${STARP}"/></svg></span></span>` : ""}</span>`;
 const starsTxt = n => n ? "★".repeat(Math.floor(n)) + (n % 1 ? "½" : "") : "";
@@ -4130,7 +4137,7 @@ const glSync = (o, n) => { const B = glBtns(n); glBtns(o).forEach((b, i) => { co
 /* Build 361: when a page is redrawn, every cover that was already loaded is carried over as is, so nothing blinks */
 const picsOf = v => { const m = new Map(); for (const i of v.getElementsByTagName("img")) if (i.complete && i.naturalWidth) { const k = i.outerHTML, l = m.get(k); l ? l.push(i) : m.set(k, [i]); } return m; };
 const picsIn = (v, m, copy) => { if (m?.size) for (const i of [...v.getElementsByTagName("img")]) { const l = m.get(i.outerHTML); let o; while (l?.length && (o = l.shift()).isConnected) o = null; if (!o || o === i) continue; if (copy && o.parentNode) o.replaceWith(o.cloneNode()); i.replaceWith(o); } };
-const viewPut = (v, html) => { const m = picsOf(v); viewPut0(v, html); picsIn(v, m, !!RTAP); slideOn(); };
+const viewPut = (v, html, pics) => { const m = pics ?? picsOf(v); viewPut0(v, html); picsIn(v, m, !!RTAP); slideOn(); };
 const viewPut0 = (v, html) => { const olds = [...v.children].map(c => c.classList.contains("glw") ? [c, c.firstElementChild] : c.matches(GLR) ? [c, c] : null).filter(x => x?.[1]?._gl); if (!olds.length) { v.innerHTML = html; return; }
   const t = document.createElement("template"); t.innerHTML = html; const keep = new Map(); let j = 0; for (const n of t.content.children) { if (!n.matches(GLR)) continue; const sg = glSig(n), k = olds.findIndex((o, i) => i >= j && glSig(o[1]) === sg); if (k >= 0) { keep.set(n, olds[k]); j = k + 1; } }
   if (!keep.size) { v.innerHTML = html; return; } const K = new Set([...keep.values()].map(o => o[0])); for (const c of [...v.childNodes]) if (!K.has(c)) c.remove();
@@ -5440,7 +5447,7 @@ let BX = 0; // where the bar starts on screen: measured once per drag, not on ev
 const tabAt = (x, cur) => { const p = x - BX, L = NB.L; if (p < 0 || p > NB.W) return null; const c = cur && L.find(t => t.b === cur); if (c && p > c.l - 6 && p < c.l + c.w + 6) return cur; return L.reduce((a, t) => Math.abs(p - t.l - t.w / 2) < Math.abs(p - a.l - a.w / 2) ? t : a).b; };
 const nbPull = (x, b) => { const t = NB.L.find(t => t.b === b); return t ? Math.max(-1, Math.min(1, (x - BX - t.l - t.w / 2) / (t.w / 2))) * 6 : 0; };
 bar.addEventListener("pointerdown", e => { if (tdrag) return; nbHalt(); nbSize(); const r = bar.getBoundingClientRect(); BX = r.left + (r.width - NB.W) / 2; const b = tabAt(e.clientX); if (!b) return; if (document.activeElement?.matches?.("input,textarea")) document.activeElement.blur(); tdrag = { x0: e.clientX, lx: e.clientX, id: e.pointerId, moved: false, over: b }; bar.classList.add("press"); b.classList.add("over");
-  if (Math.abs(NB.s) < .05) { NB.f = NB.L.find(t => t.b === b).l + b.offsetWidth / 2; NB.vf = 0; } nbAim(b, nbPull(e.clientX, b)); nbGo(); try { bar.setPointerCapture(e.pointerId); } catch {} });
+  if (Math.abs(NB.s) < .05) { NB.f = NB.L.find(t => t.b === b).l + b.offsetWidth / 2; NB.vf = 0; } nbAim(b, nbPull(e.clientX, b)); nbGo(); try { bar.setPointerCapture(e.pointerId); } catch {} if (b.dataset.tab !== tabOf()) { const me = tdrag; requestAnimationFrame(() => setTimeout(() => { if (tdrag === me && !me.moved) tabPre(b.dataset.tab); }, 0)); } });
 let moveRaf = 0, moveX = 0;
 bar.addEventListener("pointermove", e => { if (!tdrag || e.pointerId !== tdrag.id) return; if (Math.abs(e.clientX - tdrag.x0) > 6) tdrag.moved = true; moveX = e.clientX; if (!moveRaf) moveRaf = requestAnimationFrame(dragStep); });
 const dragStep = () => { moveRaf = 0; if (!tdrag) return; const e = { clientX: moveX }, b = tabAt(e.clientX, tdrag.over) ?? tdrag.over; nbAim(b, nbPull(e.clientX, b)); nbGo(); if (b !== tdrag.over) TBTN.forEach(t => t.classList.toggle("over", t === b));
@@ -5533,8 +5540,13 @@ const TAB_ORDER = ["home", "for-you", "new", "search", "activity", "profile"];
 /* Build 317: someone else's profile (and their lists and followers) wears the accent they picked; the tab bar stays yours */
 const viewAcc = () => { const v = $("view"), m = tabOf() === "profile" && /^(u|uf|ul):([^/]+)/.exec(pView ?? ""), p = m && PPL.users[m[2]]?.p, a = p && (p.id === AU?.uid ? lookNow().acc : p.accent);
   if (a && (LOOKA.some(x => x[0] === a) || lookX(a))) v.dataset.acc = a; else delete v.dataset.acc; };
+const TPICS = {}; let TPRE = null;
+// the finger is on another tab: work its page out now, so it is ready when the finger lifts. Any other change in between throws it away
+const tabPre = t => { TPRE = null; if (t === tabOf() || (TABMEM[t] && TABMEM[t].hash !== t) || t === "new") return; try { const html = TABS[t](); TPRE = { t, html, n: preTok, at: performance.now() }; } catch { TPRE = null; } };
+const tabHtml = t => { const p = TPRE; TPRE = null; return p && p.t === t && p.n === preTok && !pView && performance.now() - p.at < 600 ? p.html : TABS[t](); };
+const natNow = () => !HX.tap && Date.now() - natAt < 600;
 const render = () => { if (drag?.moved) { renderLater = true; return; } const t = tabOf(); const cx = t === shownTab ? $("car")?.scrollLeft ?? 0 : 0, hx = t === shownTab ? $("hs")?.scrollLeft : null; const vw = $("view"), di = TAB_ORDER.indexOf(t) - TAB_ORDER.indexOf(shownTab);
-  vw.classList.remove("enter", "sl", "sr"); if (t === "new" && shownTab !== "new") { aDock = "suggested"; aBig = false; } if (t !== shownTab) { void vw.offsetWidth; vw.classList.add("enter", shownTab && di ? (di > 0 ? "sr" : "sl") : "up"); } shownTab = t; document.documentElement.dataset.tab = t; viewPut(vw, TABS[t]()); viewAcc(); const car = $("car"); if (car) { car.scrollLeft = cx; carSync(car); }
+  vw.classList.remove("enter", "sl", "sr"); if (t === "new" && shownTab !== "new") { aDock = "suggested"; aBig = false; } if (t !== shownTab && !natNow()) { void vw.offsetWidth; vw.classList.add("enter", shownTab && di ? (di > 0 ? "sr" : "sl") : "up"); } const was = shownTab; if (was && was !== t) TPICS[was] = picsOf(vw); shownTab = t; document.documentElement.dataset.tab = t; viewPut(vw, was === t ? TABS[t]() : tabHtml(t), was === t ? null : TPICS[t]); if (was !== t) delete TPICS[t]; viewAcc(); const car = $("car"); if (car) { car.scrollLeft = cx; carSync(car); }
   document.querySelectorAll(".tab").forEach(b => b.dataset.tab === t ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")); if (!tdrag) moveLens();
   const hs = $("hs"); if (hs) hs.scrollLeft = hx ?? hs.scrollWidth; armArtMore(); dnGo();
   if (t === "new") { if (!Object.keys(REL).length || Object.values(REL).some(v => v.t < feedSlot())) setTimeout(refreshFeed, 480); } // once the page has settled badge();
@@ -5571,7 +5583,7 @@ let visPin = null;
 const visCopy = (n, deep = 0) => { const c = n.cloneNode(false); for (const k of n.childNodes) { if (k.nodeType !== 1) { c.append(k.cloneNode()); continue; } const r0 = k.getBoundingClientRect(), r = GOFF ? new DOMRect(r0.x, r0.y + GOFF, r0.width, r0.height) : r0; if (r.top >= innerHeight && r.height) continue; if (r.bottom <= 0 && r.height) { const e = k.cloneNode(false); e.style.height = r.height + "px"; e.style.boxSizing = "border-box"; c.append(e); continue; } const big = deep < 2 && k.children.length > 12 && !k.closest("svg"), e = big ? visCopy(k, deep + 1) : k.cloneNode(true); if (!big && !visPin && r.height) visPin = [e, r.top]; c.append(e); } return c; };
 const ghostView = dir => { document.querySelectorAll(".vghost").forEach(g => g.remove()); if (matchMedia("(prefers-reduced-motion: reduce)").matches || !shownTab) return;
   const vw = $("view"), r0 = vw.getBoundingClientRect(), r = GOFF ? new DOMRect(r0.x, r0.y + GOFF, r0.width, r0.height) : r0, cs = getComputedStyle(vw), di = dir ?? TAB_ORDER.indexOf(tabOf()) - TAB_ORDER.indexOf(shownTab), g = (visPin = null, visCopy(vw));
-  g.removeAttribute("id"); g.removeAttribute("aria-live"); g.className = "vghost"; g.setAttribute("aria-hidden", "true"); { const c = getComputedStyle(document.documentElement); if (!g.dataset.acc) g.style.setProperty("--acc", c.getPropertyValue("--acc")); } g.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+  g.removeAttribute("id"); g.removeAttribute("aria-live"); g.className = dir == null ? "vghost tbg" : "vghost"; g.setAttribute("aria-hidden", "true"); { const c = getComputedStyle(document.documentElement); if (!g.dataset.acc) g.style.setProperty("--acc", c.getPropertyValue("--acc")); } g.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
   const h = Math.min(r.height, innerHeight - Math.max(0, r.top));
   Object.assign(g.style, { left: r.left + "px", top: Math.max(r.top, 0) + "px", width: r.width + "px", height: h + "px", overflow: "hidden", padding: cs.padding, paddingBottom: "50vh", boxSizing: cs.boxSizing });
   if (r.top < 0) g.scrollTop = -r.top; g.style.setProperty("--gx", (di > 0 ? -26 : di < 0 ? 26 : 0) + "px"); document.body.appendChild(g); if (r.top < 0) { g.scrollTop = -r.top; if (visPin) g.scrollTop += visPin[0].getBoundingClientRect().top - visPin[1]; } visPin = null;
@@ -5606,11 +5618,11 @@ const tagRun = () => { const t = tagT; tagT = null; if (!t) return; const v = $(
   const hid = el.animate([{ opacity: 0 }, { opacity: 0 }], { duration: 2000 }); tagFly(t.ti, pi, -1).then(() => hid.cancel()); };
 let hashWas = location.hash, ixWas = HX.i;
 addEventListener("hashchange", () => { GOFF = scrollY - seenY; const tg = tagPlan(), n1 = location.hash.split("/").length, n0 = hashWas.split("/").length, mv = !tg && tabOf() === shownTab && location.hash !== hashWas && !HX.tap && !still.matches && $("scrim").hidden && Date.now() - natAt > 600 ? (n1 !== n0 ? Math.sign(n1 - n0) : HX.i < ixWas ? -1 : 1) : 0; hashWas = location.hash; ixWas = HX.i; if (mv) requestAnimationFrame(() => slideView(mv));
-  if (tg) ghostView(0); else if (tabOf() !== shownTab) ghostView(); else if (mv) ghostView(mv); GOFF = 0; artKeep.clear(); artList = null; histArmed = false; if (!$("scrim").hidden) closeSheet(); pView = viewOf(); if (!pView) { pPushed = false; pSorts = PSORTS; } window.scrollTo(0, 0); render(); if (tabOf() === "profile" && !pView && pScroll != null) { window.scrollTo(0, pScroll); pScroll = null; } else if (tabOf() !== "profile") pScroll = null;
+  if (tg) ghostView(0); else if (tabOf() !== shownTab) { if (!natNow()) ghostView(); } else if (mv) ghostView(mv); GOFF = 0; artKeep.clear(); artList = null; histArmed = false; if (!$("scrim").hidden) closeSheet(); pView = viewOf(); if (!pView) { pPushed = false; pSorts = PSORTS; } window.scrollTo(0, 0); render(); if (tabOf() === "profile" && !pView && pScroll != null) { window.scrollTo(0, pScroll); pScroll = null; } else if (tabOf() !== "profile") pScroll = null;
   if (HX.tap && tabOf() === "search") for (let j = 1, d = sgDepth(); j <= d; j++) history.pushState({ sgnav: j, sgk: sG }, "");
   if (memBack && memBack.tab === tabOf() && location.hash.slice(1) === memBack.hash) { const m = memBack; memBack = null; pScroll = m.pScroll; window.scrollTo(0, m.y); requestAnimationFrame(() => window.scrollTo(0, m.y)); if (m.sheet) memOpen(m.sheet); } else memBack = null;
   if (tabOf() !== "home") hgPushed = false;
-  if (tabOf() === "home" && !homeG()) { hgPushed = false; if (homeRet) { const y = homeRet.y, c = $("car"); if (c && homeRet.c) { c.style.scrollBehavior = "auto"; c.scrollLeft = homeRet.c; c.style.scrollBehavior = ""; carSync(c); } homeRet = null; window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y)); } } const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; seenY = scrollY; tagRun(); });
+  if (tabOf() === "home" && !homeG()) { hgPushed = false; if (homeRet) { const y = homeRet.y, c = $("car"); if (c && homeRet.c) { c.style.scrollBehavior = "auto"; c.scrollLeft = homeRet.c; c.style.scrollBehavior = ""; carSync(c); } homeRet = null; window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y)); } } const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; if (natNow() && !tg) quietView(); seenY = scrollY; tagRun(); });
 document.querySelector(".tabs").addEventListener("click", e => { if (skipTab) return; const b = e.target.closest(".tab"); if (b) { if (tabOf() === b.dataset.tab) retap(); else tabGo(b.dataset.tab); } });
 let editing = false, noClick = false, drag = null, typeT = 0;
 $("view").addEventListener("click", e => {
