@@ -1,0 +1,28 @@
+{
+  "name": "Rekko 2",
+  "short_name": "Rekko 2",
+  "description": "A personal album diary: daily picks, ratings, reviews and recommendations.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#5d3408",
+  "theme_color": "#5d3408",
+  "icons": [
+    {
+      "src": "../icon-192.png?v=11",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../icon-512.png?v=11",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "../icon-512.png?v=11",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

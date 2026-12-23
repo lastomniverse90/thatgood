@@ -1,0 +1,12 @@
+/* Demo 2: the moving parts */
+{ // the dial under each lens turns as the Big 3 slides by
+  let q = 0; const turn = c => { q = 0; const w = c.clientWidth || 1, mid = c.scrollLeft + w / 2; for (const e of c.children) { const d = (e.offsetLeft + e.offsetWidth / 2 - mid) / w; if (Math.abs(d) < 1.6) e.style.setProperty("--dr", (d * 96).toFixed(1) + "deg"); } };
+  document.addEventListener("scroll", e => { if (e.target.id === "car" && !q) q = requestAnimationFrame(() => turn(e.target)); }, { capture: true, passive: true });
+  // the rating wheel: drag it sideways, every notch is half a star. It keeps its place when the card redraws
+  let d = null, ph = 0; const TOOTH = 5.6, NOTCH = 21, el = () => document.getElementById("whl"), show = () => { const w = el(); window.WHF = ((Math.floor(ph / TOOTH * 8) % 8) + 8) % 8; w?.style.setProperty("--f", window.WHF); };
+  let run = 0; const ease = to => { cancelAnimationFrame(run); const a = ph, t0 = performance.now(), f = n => { const u = Math.min(1, (n - t0) / 260); ph = a + (to - a) * (1 - Math.pow(1 - u, 3)); show(); if (u < 1) run = requestAnimationFrame(f); }; run = requestAnimationFrame(f); };
+  document.addEventListener("pointerdown", e => { if (!e.isPrimary || !e.target.closest?.("#whl") || typeof open === "undefined" || !open) return; cancelAnimationFrame(run); d = { id: e.pointerId, x: e.clientX, y: e.clientY, v0: mine(open).stars ?? 0, v: mine(open).stars ?? 0, p0: ph, on: false }; });
+  document.addEventListener("pointermove", e => { if (!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; if (!d.on) { if (Math.abs(dy) > 9 && Math.abs(dy) > Math.abs(dx)) { d = null; return; } if (Math.abs(dx) < 5) return; d.on = true; d.x += Math.sign(dx) * 5; try { el()?.setPointerCapture(e.pointerId); } catch {} }
+    const m = e.clientX - d.x; ph = d.p0 + m; show(); const v = Math.max(d.v0 ? .5 : 0, Math.min(5, d.v0 + Math.round(m / NOTCH) / 2)); if (v !== d.v) { d.v = v; tick?.(); if (v) paintRate(v); else $("rate").innerHTML = starsRow(0); } });
+  const up = e => { const k = d; if (!k || e.pointerId !== k.id) return; d = null; if (!k.on) return; const cancel = e.type === "pointercancel"; if (!cancel && k.v && k.v !== k.v0) setRate(k.v); else if (open) { $("rate").innerHTML = starsRow(mine(open).stars ?? 0); if (k.v0) paintRate(k.v0); } ease(Math.round(ph / TOOTH) * TOOTH); };
+  document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up); }
