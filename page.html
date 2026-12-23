@@ -222,11 +222,11 @@ h2 small{font-size:14px;color:var(--dim);font-weight:500;margin-left:auto}
 .btn.acc{background:var(--acc);color:var(--acc-ink)}
 .btn.on{background:var(--acc);color:var(--acc-ink)}
 /* Build 352: the artist follow button is glass. White outline and words before; the same glass with a thicker accent outline after. The doubled id outranks the accent gradient that used to cover the words */
-#afollow#afollow{display:grid;color:var(--ink);background:linear-gradient(170deg,light-dark(#ffffffb3,#ffffff2b),transparent 44%,transparent 70%,light-dark(#ffffff66,#ffffff12)),light-dark(#ffffff59,#ffffff0d);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 78%,transparent),inset 0 1.5px 3px light-dark(#ffffffcc,#ffffff45),inset 0 0 16px -4px light-dark(#ffffff,#ffffff33),0 6px 20px -10px transparent;transition:color .2s ease .07s,box-shadow .24s ease .07s,scale .3s ease-out}
-#afollow#afollow:active{transform:none;scale:.93;transition:color .2s ease .07s,box-shadow .24s ease .07s,scale .1s ease-out}
-#afollow#afollow.on{color:var(--acc);box-shadow:inset 0 0 0 2.75px var(--acc),inset 0 4px 5px -1px light-dark(#ffffffcc,#ffffff45),inset 0 0 16px -4px color-mix(in srgb,var(--acc) 62%,transparent),0 6px 20px -10px color-mix(in srgb,var(--acc) 70%,transparent)}
-#afollow>span{grid-area:1/1;transition:opacity .2s ease .06s,transform .34s cubic-bezier(.25,.8,.3,1) .06s}#afollow>span+span,#afollow.on>span:first-child{opacity:0;transform:scale(.92)}#afollow.on>span+span{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){#afollow#afollow,#afollow>span{transition:none}}
+:is(#afollow,.afw):is(#afollow,.afw){display:grid;color:var(--ink);background:linear-gradient(170deg,light-dark(#ffffffb3,#ffffff2b),transparent 44%,transparent 70%,light-dark(#ffffff66,#ffffff12)),light-dark(#ffffff59,#ffffff0d);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 78%,transparent),inset 0 1.5px 3px light-dark(#ffffffcc,#ffffff45),inset 0 0 16px -4px light-dark(#ffffff,#ffffff33),0 6px 20px -10px transparent;transition:color .2s ease .07s,box-shadow .24s ease .07s,scale .3s ease-out}
+:is(#afollow,.afw):is(#afollow,.afw):active{transform:none;scale:.93;transition:color .2s ease .07s,box-shadow .24s ease .07s,scale .1s ease-out}
+:is(#afollow,.afw):is(#afollow,.afw).on{color:var(--acc);box-shadow:inset 0 0 0 2.75px var(--acc),inset 0 4px 5px -1px light-dark(#ffffffcc,#ffffff45),inset 0 0 16px -4px color-mix(in srgb,var(--acc) 62%,transparent),0 6px 20px -10px color-mix(in srgb,var(--acc) 70%,transparent)}
+:is(#afollow,.afw)>span{grid-area:1/1;transition:opacity .2s ease .06s,transform .34s cubic-bezier(.25,.8,.3,1) .06s}:is(#afollow,.afw)>span+span,:is(#afollow,.afw).on>span:first-child{opacity:0;transform:scale(.92)}:is(#afollow,.afw).on>span+span{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){:is(#afollow,.afw):is(#afollow,.afw),:is(#afollow,.afw)>span{transition:none}}
 .btn[hidden]{display:none}.btn[disabled]{opacity:.4;pointer-events:none}
 .mode{font-size:13px;font-weight:700;color:var(--acc);margin:16px 0 0}
 /* shelves and grids */
@@ -266,6 +266,12 @@ h2 small{font-size:14px;color:var(--dim);font-weight:500;margin-left:auto}
 @keyframes recPop{from{opacity:0;transform:translateY(-6px) scale(.97)}}
 label.search{position:relative}
 label.search:focus-within{z-index:31}
+/* Build 373: held in view while the keyboard is up */
+html.sgtype label.search{position:sticky;top:calc(max(8px,env(safe-area-inset-top)) + var(--vt,0px));z-index:31}
+html.sgtype label.search{-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);background-color:color-mix(in srgb,var(--card) 80%,transparent)!important}
+html.sgtype .recwrap{position:sticky;top:calc(max(8px,env(safe-area-inset-top)) + var(--vt,0px) + 50px)}
+html.sgtype .recent{max-height:min(60vh,430px,calc(var(--vb,60vh) - max(8px,env(safe-area-inset-top)) - 70px))}
+.sgbye{position:fixed!important;z-index:9;margin:0!important;pointer-events:none;box-sizing:border-box}
 html.locked label.search,html:has(#scrim:not([hidden])) label.search{z-index:auto!important}
 html.sgfloat.sgon #view>h1{display:none}
 html.sgfloat label.search{position:fixed;z-index:9;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 74px);margin:0 auto;max-width:430px;border-radius:999px;padding:0 16px;
@@ -2458,7 +2464,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 372;
+const BUILD = 373;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2838,10 +2844,21 @@ document.addEventListener("pointermove", e => { if (!CD || e.pointerId !== CD.id
   if (!CD.on) return; const n = cdAt(e.clientX); if (n !== CD.cur) { CD.cur = n; cdGo(n); if (CD.moved) tick(); } CD.moved = true; });
 const cdEnd = e => { if (!CD || (e && e.pointerId !== CD.id)) return; clearTimeout(CD.t); if (!CD.on) cdGo(cdAt(CD.x)); CD.row.classList.remove("scrub"); CD = null; };
 document.addEventListener("pointerup", cdEnd); document.addEventListener("pointercancel", cdEnd);
-const sgFloat = () => { const inp = document.getElementById("q"), lab = inp?.closest("label.search"); const on = !!(inp && !q.trim() && document.activeElement !== inp); document.documentElement.classList.toggle("sgon", !!(inp && sG)); const H = document.documentElement; if (H.classList.contains("sgfloat") === on) return;
-  const r0 = lab?.getBoundingClientRect(); H.classList.toggle("sgfloat", on); if (!lab || !r0 || matchMedia("(prefers-reduced-motion:reduce)").matches) return; const r1 = lab.getBoundingClientRect(); if (!r1.height) return;
+const sgFloat = up => { const inp = document.getElementById("q"), lab = inp?.closest("label.search"); const on = up !== true && !!(inp && !q.trim() && document.activeElement !== inp); document.documentElement.classList.toggle("sgon", !!(inp && sG)); const H = document.documentElement; if (H.classList.contains("sgfloat") === on) return;
+  const r0 = lab?.getBoundingClientRect(), gh = !on && lab && r0?.height ? lab.cloneNode(true) : null; H.classList.toggle("sgfloat", on); if (!lab || !r0 || matchMedia("(prefers-reduced-motion:reduce)").matches) return; const r1 = lab.getBoundingClientRect(); if (!r1.height) return;
+  // Build 373: opening it never slides the real bar up the screen: iPhone measured it mid-slide and scrolled the page after it. A copy fades away below while the bar fades in where it stays
+  if (gh) { gh.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); gh.setAttribute("aria-hidden", "true"); gh.className = "search sgbye"; gh.style.cssText = `left:${r0.left}px;top:${r0.top}px;width:${r0.width}px;height:${r0.height}px`; document.body.append(gh); const fin = () => gh.remove();
+    gh.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-26px) scale(.97)" }], { duration: 260, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" }).finished.then(fin, fin); lab.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: "ease-out" }); return; }
   lab.animate([{ transform: `translate(${r0.left - r1.left}px,${r0.top - r1.top}px)`, opacity: .4 }, { transform: "none", opacity: 1 }], { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" }); };
-document.addEventListener("focusin", e => { if (e.target.id === "q" && document.documentElement.classList.contains("sgfloat")) { sgFloat(); scrollTo(0, 0); } });
+document.addEventListener("focusin", e => { if (e.target.id === "q" && document.documentElement.classList.contains("sgfloat")) { sgFloat(true); scrollTo(0, 0); } });
+// a tap on the floating bar seats it at the top first and only then opens the keyboard, so there is nothing below the keyboard to scroll to
+let sgTap = null; document.addEventListener("touchstart", e => { const l = e.touches.length === 1 && e.target.closest?.("label.search"), t = e.touches[0]; sgTap = l && document.documentElement.classList.contains("sgfloat") ? [t.clientX, t.clientY] : null; }, { passive: true });
+document.addEventListener("touchend", e => { const s = sgTap, t = e.changedTouches[0]; sgTap = null; if (!s || !t || Math.hypot(t.clientX - s[0], t.clientY - s[1]) > 10 || !e.cancelable) return; const inp = document.getElementById("q"); if (!inp) return; e.preventDefault(); sgFloat(true); scrollTo(0, 0); inp.focus({ preventScroll: true }); }, { passive: false });
+/* While you type, the bar holds at the top of what you can see: --vt is how far iPhone has pushed the page under the keyboard, --vb is the height left above it */
+const sgPin = () => { const v = window.visualViewport, H = document.documentElement, on = document.activeElement?.id === "q"; H.classList.toggle("sgtype", on); if (!on || !v) { H.style.removeProperty("--vt"); H.style.removeProperty("--vb"); return; } H.style.setProperty("--vt", Math.max(0, Math.round(v.offsetTop)) + "px"); H.style.setProperty("--vb", Math.round(v.height) + "px"); };
+for (const ev of ["focusin", "focusout"]) document.addEventListener(ev, e => { if (e.target.id === "q") { if (ev === "focusin") sgPin(); setTimeout(sgPin, 70); setTimeout(sgPin, 380); } });
+if (window.visualViewport) for (const ev of ["scroll", "resize"]) visualViewport.addEventListener(ev, sgPin);
+document.addEventListener("input", e => { if (e.target.id === "q" && scrollY > 1) scrollTo(0, 0); }); // new letters, new results: start at the first one
 document.addEventListener("focusout", e => { if (e.target.id === "q") setTimeout(sgFloat, 60); });
 let sgGq = 0; const sgGlint = () => { if (sgGq) return; sgGq = requestAnimationFrame(() => { sgGq = 0; const h = innerHeight || 1, cx = (innerWidth || 390) / 2, beam = h * .42;
   for (const t of document.querySelectorAll(".sgtile")) { const r = t.getBoundingClientRect(); if (r.bottom < -50 || r.top > h + 50) continue; const bar = t.querySelector(".sgtl b"); if (!bar) continue; const br = bar.getBoundingClientRect(), y = br.bottom;
@@ -3192,12 +3209,13 @@ const BROAD = [["electronic", "Electronic", /electro|house|techno|trance|\bbass\
   ["jazz", "Jazz", /jazz/],
   ["folk", "Folk & Country", /folk|singer-songwriter|singer\/songwriter|country|americana|bluegrass/],
   ["experimental", "Experimental", /experimental|noise|avant-garde|drone|industrial|musique concr|sound collage/],
-  ["dance", "Dance", /\bhouse\b|techno|trance|\bedm\b|\bdance\b|garage|drum and bass|dubstep|eurodance|\bclub\b/]];
+  ["dance", "Dance", /\bhouse\b|techno|trance|\bedm\b|\bdance\b|garage|drum and bass|dubstep|eurodance|\bclub\b/],
+  ["indie", "Indie", /\bindie\b|bedroom pop|chillwave|hypnagogic|psychedelic pop|neo-psychedel|dream pop/]];
 /* Build 312: where a genre tag really belongs, for the whole app since 313. First rule that fits wins, so "pop rock" is mostly pop and "experimental hip hop" is rap first.
    An artist is judged on every album they have (main tag counts most), and only sits under a genre that is a real part of their sound */
 /* Build 318: a genre page only holds albums where that genre is the main point. Catalog albums have theirs worked out ahead of time (their own tags plus what the artist mostly makes);
    anything else is worked out here the same way */
-const HOMER = [[/reggae|dancehall|lovers rock|^dub$|rocksteady|^ska$/, {  }], [/^art pop$/, { pop: .75 }], [/dream pop/, { rock: .8, pop: .25 }], [/indie pop|twee/, { rock: .55, pop: .55 }], [/(baroque|chamber|psychedelic|progressive|sunshine) pop/, { rock: .6, pop: .45 }], [/^new wave$/, { rock: .75, pop: .35 }], [/synth-?pop/, { pop: .8, electronic: .4 }], [/electroclash|alternative dance/, { electronic: 1 }], [/electro-?pop/, { pop: 1, electronic: .2 }], [/dance-?pop/, { pop: 1 }], [/alt.?pop/, { pop: 1 }],
+const HOMER = [[/^underground$/, { hiphop: 1 }], [/reggae|dancehall|lovers rock|^dub$|rocksteady|^ska$/, {  }], [/^art pop$/, { pop: .75 }], [/dream pop/, { rock: .8, pop: .25 }], [/indie pop|twee/, { rock: .55, pop: .55 }], [/(baroque|chamber|psychedelic|progressive|sunshine) pop/, { rock: .6, pop: .45 }], [/^new wave$/, { rock: .75, pop: .35 }], [/synth-?pop/, { pop: .8, electronic: .4 }], [/electroclash|alternative dance/, { electronic: 1 }], [/electro-?pop/, { pop: 1, electronic: .2 }], [/dance-?pop/, { pop: 1 }], [/alt.?pop/, { pop: 1 }],
   [/^(alternative|indie|alternative\/indie|indie\/alternative)$/, { rock: .85, pop: .2 }], [/^(music|christmas|comedy|spoken word|standards|soundtrack|score|vocal)$/, null],
   [/\[edm\]|\bedm\b|trip hop|glitch hop|festival trap/, { electronic: 1 }], [/new jack swing/, { rnb: 1 }], [/rap rock/, { rock: .7, hiphop: .5 }], [/rap ?metal/, { metal: .8, hiphop: .4 }], [/hip house/, { electronic: .7, hiphop: .4 }], [/(experimental|industrial|avant\S*|noise|abstract experimental) (hip.?hop|rap)/, { hiphop: 1, experimental: .45 }], [/pop rap/, { hiphop: .9, pop: .3 }], [/instrumental hip.?hop/, { hiphop: .7, electronic: .3 }], [/hip.?hop|\brap\b|grime|\btrap\b|drill|boom bap|g-funk|crunk|drumless|horrorcore|^rage$|phonk|hyphy|turntablism/, { hiphop: 1 }],
   [/drone metal|avant\S* metal|experimental metal/, { metal: .9, experimental: .4 }], [/glam metal/, { metal: .7, rock: .6 }], [/metal|grindcore|deathcore|metalcore|mathcore|djent|deathgrind|blackgaze/, { metal: 1 }],
@@ -3213,21 +3231,24 @@ const HOMER = [[/reggae|dancehall|lovers rock|^dub$|rocksteady|^ska$/, {  }], [/
   [/blues/, { rnb: .5, rock: .4 }]];
 /* Build 320: Dance is club music (house, techno, trance, garage, drum and bass, EDM). It sits on top of the rules above: how much of a dance record each sound is, first match wins */
 const DANCEW = [[/witch house|trance metal|nerdcore|garage (rock|punk)|dancehall|drill and bass|drilland/, 0], [/dance-?pop|dance pop/, .3], [/dance-punk|deconstructed|alternative dance|ambient (house|techno)|future garage|electroclash/, .45], [/nu.?disco|electro-disco|space disco|disco house|italo dance/, .75], [/disco/, .3], [/hip house|new rave|indie dance|footwork|big beat|breakbeat|\belectro$|uk ?bass|bass music|future bass|baltimore|jersey club|miami bass|french electro/, .85], [/\bhouse\b|house$|techno|trance|\bedm\b|dance music|^dance$|eurodance|hard dance|uk garage|speed garage|^garage$|2-step|drum ?and bass|^jungle$|dubstep|hardstyle|gabber|ballroom|amapiano|gqom|balearic|\brave\b|hardcore ?\[edm\]|hardcore breaks/, 1]];
-const HOMET = new Map(), homeTag = t => { if (!HOMET.has(t)) { const r = HOMER.find(([re]) => re.test(t)), h = r ? r[1] : {}, d = DANCEW.find(([re]) => re.test(t))?.[1]; HOMET.set(t, d && h ? { ...h, dance: d } : h); } return HOMET.get(t); };
+/* Build 373: Indie is the hazy, groovy, home-made side (Steve Lacy, Clairo, Tame Impala, Neon Indian). Catalog albums have it worked out ahead of time ("b"); this is for the rest. It never pushes a genre out */
+const INDIEW = [[/^(indie pop|bedroom pop|indie soul|lo-fi indie|french indie pop|indie surf|indie electronic)$/, .9], [/^(chillwave|hypnagogic pop|psychedelic pop|neo-psychedelia)$/, .8], [/^dream pop$/, .7], [/^(indietronica|slacker rock|jangle pop|twee pop|indie)$/, .5], [/^(sophisti-pop|psychedelic soul|alt-pop|indie rock)$/, .3]];
+const HOMET = new Map(), homeTag = t => { if (!HOMET.has(t)) { const r = HOMER.find(([re]) => re.test(t)), h = r ? r[1] : {}, d = DANCEW.find(([re]) => re.test(t))?.[1], n = INDIEW.find(([re]) => re.test(t))?.[1]; HOMET.set(t, h && (d || n) ? { ...h, ...(d ? { dance: d } : {}), ...(n ? { indie: n } : {}) } : h); } return HOMET.get(t); };
+const homeTop = h => { let t = 0; for (const k in h) if (k !== "indie" && h[k] > t) t = h[k]; return t || (h.indie ?? 0); };
 const homeAdd = (o, a, w) => { const g = String(a.genre || "").trim().toLowerCase(), seen = new Set([g]), put = (t, x) => { const h = homeTag(t); if (!h) { o.f[t] = (o.f[t] ?? 0) + x; return; } o.n += x; for (const k in h) o.h[k] = (o.h[k] ?? 0) + h[k] * x; o.f[t] = (o.f[t] ?? 0) + x; };
   if (g) put(g, 3 * w); let i = 0; for (const x of String(a.sound || "").split(",")) { const t = x.trim().toLowerCase(); if (t && !seen.has(t)) { seen.add(t); put(t, (i++ ? .7 : 1) * w); } } };
-const homeEnd = o => { const n = o.n || 1; for (const k in o.h) o.h[k] /= n; for (const k in o.f) o.f[k] /= n; o.top = Math.max(0, ...Object.values(o.h)); return o; };
+const homeEnd = o => { const n = o.n || 1; for (const k in o.h) o.h[k] /= n; for (const k in o.f) o.f[k] /= n; o.top = homeTop(o.h); return o; };
 const homeAl = a => a._ho ??= (() => { const o = { n: 0, h: {}, f: {} }; homeAdd(o, a, 1); return homeEnd(o); })();
 const homeRough = a => !String(a.sound || "").trim() && /^(electronic|hip.?hop|rock|pop|rap|music|r&b|jazz|metal|folk|country|experimental|indie|punk|alternative|)$/i.test(String(a.genre || "").trim());
 const homeAr = v => obArts.h?.get(v.name) ?? (() => { const o = { n: 0, h: {}, f: {} }; for (const a of v.albums) homeAdd(o, a, (homeRough(a) ? .05 : 1) * (1 + Math.log10(1 + obCnt(a)) / 2)); homeEnd(o);
   const h = {}; let n = 0; for (const a of v.albums) if (a.hm) { const w = 1 + Math.log10(1 + obCnt(a)) / 2; n += w; [...a.hm].forEach((c, i) => { const k = BROAD[parseInt(c, 36)][0]; h[k] = (h[k] ?? 0) + (i ? .6 : 1) * w; }); }
-  if (n) { for (const k in h) h[k] /= n; o.h = h; o.top = Math.max(...Object.values(h)); } (obArts.h ??= new Map()).set(v.name, o); return o; })();
-const homeIn = (o, k) => { const x = o.h[k] ?? 0; return x >= .25 && (x === o.top || x >= o.top * (k === "experimental" ? .5 : .59)); };
+  if (n) { for (const k in h) h[k] /= n; o.h = h; o.top = homeTop(h); } (obArts.h ??= new Map()).set(v.name, o); return o; })();
+const homeIn = (o, k) => { const x = o.h[k] ?? 0; return x >= (k === "indie" ? .36 : .25) && (x === o.top || x >= o.top * (k === "experimental" ? .5 : .59)); };
 const homeKeys = o => BROAD.map(b => b[0]).filter(k => homeIn(o, k)).sort((x, y) => o.h[y] - o.h[x]);
 const obCnt = a => parseFloat(a.n || 0) * (/K/i.test(a.n || "") ? 1000 : 1);
 const isBroad = k => BROAD.some(b => b[0] === k);
 const broadRun = a => { const own = homeAl(a).h; let v; if (a.artist) try { v = obArts().get(norm(a.artist)); } catch { return null; } const h = {}, ar = v && homeAr(v).h;
-  for (const k of new Set([...Object.keys(own), ...Object.keys(ar ?? {})])) h[k] = ar ? (own[k] ?? 0) * .5 + (ar[k] ?? 0) * .5 : own[k]; const top = Math.max(0, ...Object.values(h));
+  for (const k of new Set([...Object.keys(own), ...Object.keys(ar ?? {})])) h[k] = ar ? (own[k] ?? 0) * .5 + (ar[k] ?? 0) * .5 : own[k]; const top = homeTop(h);
   return Object.keys(h).filter(k => h[k] >= .25 && (h[k] === top || h[k] >= top * (k === "experimental" ? .6 : .75))).sort((x, y) => h[y] - h[x]); };
 const broadOf = a => a._bo ??= a.hm != null ? [...a.hm].map(c => BROAD[parseInt(c, 36)][0]) : (broadRun(a) ?? undefined);
 const broadsOf = a => broadOf(a) ?? homeKeys(homeAl(a));
@@ -3249,12 +3270,12 @@ const dnGo = () => { dnIO?.disconnect(); if (!DNNEW.size || !$("scrim").hidden) 
   dnIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; dnIO.unobserve(e.target); setTimeout(() => { if (!e.target.isConnected) return; DNNEW.delete(e.target.dataset.dk); e.target.classList.remove("wait"); }, 260); }), { threshold: .4 }); els.forEach(x => dnIO.observe(x)); };
 const doneMark = a => { const m = mine(a); return hrdM(m) ? `<span class="dn${DNNEW.has(a.k) ? " wait" : ""}" data-dk="${esc(a.k)}" role="img" aria-label="Done: ${m.stars ? "rated" : (m.review ?? "").trim() ? "reviewed" : "a classic you know"}"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5"/><path d="m15 24.8 6.2 6.2L33.5 18"/></svg></span>` : ""; };
 // The album's main genre on its cover, with a dot in that genre family's color
-const GSHORT = { electronic: "Electronic", pop: "Pop", hiphop: "Rap", rnb: "R&B", funk: "Funk", rock: "Rock", metal: "Metal", jazz: "Jazz", folk: "Folk", experimental: "Experimental", dance: "Dance", ambient: "Ambient", classical: "Classical" };
+const GSHORT = { electronic: "Electronic", pop: "Pop", hiphop: "Rap", rnb: "R&B", funk: "Funk", rock: "Rock", metal: "Metal", jazz: "Jazz", folk: "Folk", experimental: "Experimental", dance: "Dance", indie: "Indie", ambient: "Ambient", classical: "Classical" };
 // a main genre with no clear home here (blues, bossa nova, reggae) keeps its own name
 const gKey = a => { const h = Object.values(homeTag(String(a.genre || "").trim().toLowerCase()) ?? {}); return h.length && Math.max(...h) < .55 ? null : mainBroad(a)[0] ?? null; };
 const gBroad = a => GSHORT[gKey(a)] ?? titleCase(a.genre || "Other");
 const gTag = a => { if (!a.genre) return ""; const i = BROAD.findIndex(x => x[0] === gKey(a));
-  return `<span class="gtag"><i style="background:${i < 0 ? "var(--soft)" : sgColor(i / (BROAD.length - 1))}"></i><em>${esc(gBroad(a))}</em></span>`; };
+  return `<span class="gtag"><i style="background:${i < 0 ? "var(--soft)" : sgColor((i > 10 ? 4.5 : i) / 10)}"></i><em>${esc(gBroad(a))}</em></span>`; };
 const gShort = g => g.length <= 14 ? g : g.replace(/\bInstrumental\b/, "Instr.").replace(/\bProgressive\b/, "Prog").replace(/\bAlternative\b/, "Alt").replace(/\bContemporary\b/, "Contemp.").replace(/\bPsychedelic\b/, "Psych").replace(/\bExperimental\b/, "Exp.").replace(/\bTraditional\b/, "Trad.");
 const fyTile = (a, why, cls = "", tag = "", st = "") => { const m = mine(a); return `<button class="tile ${cls}" data-a="${a.i}"${st ? ` style="${st}"` : ""}>${cls === "long" && a.art ? `<img class="lbg" src="${esc(src(a))}" alt="" aria-hidden="true" loading="lazy" decoding="async">` : ""}<div class="cv">${a.art ? `<img src="${esc(src(a))}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}${tag}${gTag(a)}${clsMark(a)}${m.stars ? `<span class="badge">${starIcons(m.stars)}</span>` : ""}${doneMark(a)}</div><div class="cap"><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p>${why ? `<p class="why">${esc(why)}</p>` : ""}</div></button>`; };
 // why an album is in your For you list: shown under the artist only when you open it from there
@@ -3317,7 +3338,7 @@ let NRD = null, XTR = null, NRL = null;
 const nrLoad = () => NRL ??= Promise.all(["newrel.json", "extra.json"].map(f => fetch(f + "?d=" + new Date().toISOString().slice(0, 10), { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null)))
   .then(([n, x]) => { NRD = n ?? { g: {} }; XTR = x ?? {}; if (homeG()) { const y = scrollY; render(); scrollTo(0, y); } if (tabOf() === "search" && sG && !q.trim() && $("results")) { const y = scrollY; $("results").innerHTML = results(); scrollTo(0, y); } });
 const regAll = ms => (ms ?? []).map(m => { try { return register(m); } catch { return null; } }).filter(a => a?.x);
-const newRel = k => { if (!NRD) { nrLoad(); return []; } if (k === "dance" && !NRD.g?.dance) return regAll(NRD.g?.electronic).filter(a => { const v = obArts().get(norm(a.artist)); return v ? homeKeys(homeAr(v)).includes(k) : broadsOf(a).includes(k); }); return regAll(NRD.g?.[k]).filter(a => { const v = isBroad(k) && obArts().get(norm(a.artist)); return !v || homeKeys(homeAr(v)).includes(k) || broadsOf(a).includes(k); }); };
+const newRel = k => { if (!NRD) { nrLoad(); return []; } if (k === "dance" && !NRD.g?.dance) return regAll(NRD.g?.electronic).filter(a => { const v = obArts().get(norm(a.artist)); return v ? homeKeys(homeAr(v)).includes(k) : broadsOf(a).includes(k); }); if (k === "indie") return regAll([...new Map(["rock", "pop", "rnb", "electronic", "folk"].flatMap(g => NRD.g?.[g] ?? []).map(m => [m[0], m])).values()]).filter(a => { const v = obArts().get(norm(a.artist)); return v && homeIn(homeAr(v), k); }); return regAll(NRD.g?.[k]).filter(a => { const v = isBroad(k) && obArts().get(norm(a.artist)); return !v || homeKeys(homeAr(v)).includes(k) || broadsOf(a).includes(k); }); };
 const popOf = a => a.pp || Math.log10(1 + nNum(a.n)) * .35 + Math.log10(1 + (a.fans || 0)) * .12;
 // most popular first; an artist's second and third albums step back a little so one name can't fill the page
 const sgOrder = (list, by) => { if (by !== "mp") return list.sort(sgCmp[by]); const c = {}; return list.map(a => [a, popOf(a)]).sort((x, y) => y[1] - x[1]).map(([a, p]) => { const k = norm(a.artist); c[k] = (c[k] ?? -1) + 1; return [a, p - c[k] * .45]; }).sort((x, y) => y[1] - x[1]).map(x => x[0]); };
@@ -3347,12 +3368,12 @@ const sgPush = d0 => { const d1 = sgDepth(); if (d1 > d0) history.pushState({ sg
 addEventListener("popstate", () => { if (ignorePop || !$("scrim").hidden || !/^#search/.test(location.hash) || !sG) return; const d = history.state?.sgnav ?? 0, cur = sgDepth(); if (d >= cur) return;
   mvIn(-1, () => { if (d === 0) { sG = null; sSub = null; sAll = false; sLim = 90; if (sQback) { q = sQback; sQback = null; } render(); scrollTo(0, sBrowseY); } else { sSub = null; sAll = false; sLim = 90; render(); scrollTo(0, 0); } }); });
 // Build 324: Dance has the club styles (house, techno, dubstep...), so Electronic leads with its own side instead of repeating them
-const SG_LEAD = { electronic: ["electropop", "indietronica", "trip hop", "downtempo", "idm", "ambient", "synthwave", "chillwave", "electroclash", "hyperpop", "glitch", "alternative dance"] };
+const SG_LEAD = { indie: ["bedroom pop", "indie pop", "chillwave", "psychedelic pop", "neo-psychedelia", "dream pop", "indie soul", "hypnagogic pop", "indietronica", "jangle pop", "sophisti-pop", "indie rock"], electronic: ["electropop", "indietronica", "trip hop", "downtempo", "idm", "ambient", "synthwave", "chillwave", "electroclash", "hyperpop", "glitch", "alternative dance"] };
 const clubby = f => (DANCEW.find(([re]) => re.test(f))?.[1] ?? 0) >= .6;
-const SG_PIN = { hiphop: ["memphis rap"] }; // subgenres that always get a tile
+const SG_PIN = { hiphop: ["memphis rap", "underground"] }; // subgenres that always get a tile
 let SGC = null; // genres sorted by size, each with its subgenres
-const SGE = new Map(), sgList = () => SGC ??= SGL.map(g => SGE.get(g[0]) ?? sgOne(g))
-  .filter(g => g.n >= 3).sort((x, y) => y.n - x.n);
+const SGE = new Map(), sgFirst = l => { const i = l.findIndex(g => g.k === "indie"); if (i > 0) { const [g] = l.splice(i, 1); l.splice(Math.min(i, l.findIndex(x => x.k === "pop") + 1), 0, g); } return l; }, // Indie sits up front, right after Pop
+  sgList = () => SGC ??= sgFirst(SGL.map(g => SGE.get(g[0]) ?? sgOne(g)).filter(g => g.n >= 3).sort((x, y) => y.n - x.n));
 const sgOne = ([k, l, re]) => { const as = A.filter(a => inSG(a, k)), c = {};
     const own = isBroad(k) ? f => (homeTag(f)?.[k] ?? 0) >= (k === "experimental" ? .4 : .5) : f => re.test(f);
     for (const a of as) for (const f of featOf(a)) if (own(f)) c[f] = (c[f] ?? 0) + 1;
@@ -3413,7 +3434,7 @@ const SGTINT = ["#e0414f", "#e0a81e", "#4f7fe6", "#e2588d", "#8a5ee6", "#e07a22"
 const sgTint = i => SGTINT[i % SGTINT.length];
 let SGPICK = null;
 // An artist fits a genre tile only if every album's main genre is in it (and rock/metal acts stay on the Rock and Metal tiles)
-const sgMain = (v, k) => { const re = SGL.find(x => x[0] === k)?.[2]; if (!re) return false; if (isBroad(k)) { const o = homeAr(v); return o.top >= .55 && o.h[k] === o.top; } const gs = v.albums.map(a => String(a.genre).toLowerCase());
+const sgMain = (v, k) => { const re = SGL.find(x => x[0] === k)?.[2]; if (!re) return false; if (isBroad(k)) { const o = homeAr(v); if (k === "indie") return (o.h.indie ?? 0) >= .55; return o.top >= .55 && o.h[k] === o.top; } const gs = v.albums.map(a => String(a.genre).toLowerCase());
   return gs.every(x => re.test(x)) && (k === "rock" || k === "metal" || !gs.some(x => /rock|metal|punk|grunge/.test(x))) && (k !== "electronic" || !gs.some(x => /garage rock|pop\b/.test(x))); };
 const sgPicks = () => { for (const _ of sgPickG()); return SGPICK.m; };
 const sgPickG = function* () { const d = today(); if (SGPICK?.d === d) return; const m = {}, used = new Set();
@@ -4944,7 +4965,7 @@ const artistPage = () => { const v = artistOf, d = v.id ? DISC.get(String(v.id))
   <div class="ahead" data-pid="${v.pid ??= ++artPid}"><span class="av big" data-pic="${esc(name)}">${newest ? `<img src="${esc(src(newest.a))}" alt="">` : crate[0]?.art ? `<img src="${esc(src(crate[0]))}" alt="">` : esc(name.charAt(0))}</span>
   <div><p class="rank">Artist</p><div class="anrow"><p class="ht" style="font-size:28px">${esc(name)}</p>${avg ? `<span class="aavg"><b>${avg}</b>${starIcons(Math.round(avg * 2) / 2)}<small>Your average</small></span>` : ""}</div><p class="afans" data-n="${esc(norm(name))}" data-name="${esc(name)}">${(spfLoad(), fansOf(name)) ? fansLine(name) : (FASKED.has(name) || (FASKED.add(name), PICQ.add(name), queueMicrotask(pumpPics)), "")}</p></div></div>
   <div class="chips achips" style="margin-top:12px">${d ? KINDS.slice(0, 3).map(([k, l]) => count(k) ? `<span class="chip">${count(k)} ${count(k) === 1 ? l.slice(0, -1) : l}</span>` : "").join("") : ""}</div>
-  <div class="sacts aacts" style="margin-top:16px"><button class="btn ${on ? "on" : "pri"}" id="afollow" aria-label="${on ? "Following" : "Follow"}" ${v.id ? "" : "disabled"}><span>Follow</span><span>Following</span></button>
+  <div class="sacts aacts" style="margin-top:16px"><button class="btn afw ${on ? "on" : "pri"}" id="afollow" aria-label="${on ? "Following" : "Follow"}" ${v.id ? "" : "disabled"}><span>Follow</span><span>Following</span></button>
   <a class="btn" href="${esc(MAPP() === "spotify" ? spotQ(name) : v.id ? "https://music.apple.com/us/artist/" + v.id : "https://music.apple.com/us/search?term=" + encodeURIComponent(name))}" target="_blank" rel="noopener">${appName()}</a>
   <button class="btn anope${arNo(name) ? " on" : ""}" id="anope" data-n="${esc(name)}" aria-pressed="${arNo(name)}" aria-label="Recommend less of ${esc(name)}">${TDN}</button></div>
 

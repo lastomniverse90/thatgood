@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 373 · Dec 23, 2026
+- Indie and Underground, search bar stays in view, follow button fix
+
 ## Build 372 · Dec 23, 2026
 - Album cards glide up smoothly
 
