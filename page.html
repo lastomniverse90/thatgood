@@ -1729,7 +1729,7 @@ html[data-base=light] .fcard,html[data-base=white] .fcard{box-shadow:0 16px 30px
 .pnrow+.tastebtn.tbsm{margin-top:10px}
 /* Build 210: profile header: bigger photo, name centred, gear + Your taste in a row under the photo */
 .me .avr .av{width:112px;height:112px;font-size:38px}
-.pname{min-width:0;text-align:left}.pname .pbio{display:block;margin:5px 0 2px;max-width:100%;font-size:15px;font-weight:500;line-height:1.35;text-align:left;text-wrap:balance}.pname h1{overflow-wrap:anywhere}
+.pname{min-width:0;text-align:left}.pname .pbio{display:block;margin:-1px 0 8px;max-width:100%;font-size:16px;font-weight:500;line-height:1.3;letter-spacing:-.01em;color:color-mix(in srgb,var(--ink) 78%,transparent);text-align:left;text-wrap:balance}.pname h1{overflow-wrap:anywhere}
 .pacts{display:flex;align-items:center;gap:10px;margin-top:12px}
 .pacts .gear{position:static;translate:none;width:36px;height:36px;padding:0;border-radius:50%;flex:none}.pacts .gear svg{width:17px;height:17px}
 .pacts .tastebtn.tbsm{margin-top:0}
@@ -2470,7 +2470,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 382;
+const BUILD = 383;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2747,7 +2747,8 @@ const qkShut = () => { const w = document.getElementById("qkw"); if (!w || w._sh
 const qkSwap = () => { const w = document.getElementById("qkw"); if (!w) return; const h = w.getBoundingClientRect().height; w.outerHTML = qkCard(); const n = document.getElementById("qkw"); if (!n?.animate || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
   const c = n.firstElementChild, H = n.getBoundingClientRect().height, m = parseFloat(getComputedStyle(c).marginTop) || 0, o = { duration: 320, easing: "cubic-bezier(.3,0,.1,1)" }; c.style.animation = "none"; n.animate([{ height: h + "px" }, { height: H + "px" }], o); c.animate([{ height: h - m + "px", overflow: "hidden" }, { height: H - m + "px", overflow: "hidden" }], o);
   for (const x of c.children) x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 80, fill: "backwards" }); };
-const pickable = a => !a.un || (a.kd !== "S" && a.pp >= 3);
+const YNOW = new Date().getFullYear();
+const pickable = a => !(+a.year > YNOW) && (!a.un || (a.kd !== "S" && a.pp >= (a.fam === 4 || a.fam === 6 ? 2.8 : 3))); /* dance acts live on singles, so their few albums and EPs count a little sooner */
 /* Build 367: how well each album fits is worked out once per taste and kept; rating something today doesn't change today's list, so nothing is redone */
 const WMEM = new Map();
 const myOwnL = f => Object.keys(S.albums).map(k => BYK.get(k)).filter(a => a && A[a.i] === a && f(a)).sort((x, y) => x.i - y.i);
@@ -2770,6 +2771,16 @@ const knOf = d => { ARALB ??= A.reduce((m, a) => (pickable(a) && (m.get(a.artist
   const q = qkOn(d); return { lv, big, on: !(q?.id === "who" && q.v < 0) }; }; // a week you asked for artists you know, nothing is held back
 const knAdj = (kn, a) => { const v = kn.lv[a.artist]; return !v || !kn.on && v > 0 ? 0 : v < 0 ? .08 : -.35 * Math.min(1, v); };
 const knSink = (list, kn) => { if (!kn.on) return list; const lo = [], hi = list.filter(a => !(kn.lv[a.artist] === 2 || kn.big.has(a.k)) || (lo.push(a), false)); return lo.length ? hi.concat(lo) : list; };
+/* Build 383: scoring alone lets one sound and one decade win every spot (20 rated albums from the 2020s, none in the top 50). So the top 60 is filled to match the mix
+   of what you've liked: every genre and decade gets about the share it has among your likes, and inside each the best fits go first. An older album you save opens a spot for older albums.
+   At most 2 per artist and 8 per main style, as before */
+const MIXG = .8, MIXD = .8;
+const mixT = t => { const b = {}, d = {}; let m = 0; for (const [a, w] of t.sig) { if (!(w > 0)) continue; const bs = broadsOf(a), y = decOf(a); if (!bs.length) continue; m += w; const q = 1 + .5 * (bs.length - 1); bs.forEach((k, i) => b[k] = (b[k] ?? 0) + w * (i ? .5 : 1) / q); if (y > 0) d[y] = (d[y] ?? 0) + w; } const nz = o => { const z = Object.values(o).reduce((x, y) => x + y, 0); for (const k in o) o[k] /= z || 1; return o; }; return m ? { b: nz(b), d: nz(d) } : null; };
+const mixG = function* (list, W, t, gk, N = 60) { const T = mixT(t), per = {}, gen = {}, out = [], used = new Set(); if (!T || list.length < 2) return list; const top = W.get(list[0]), span = Math.max(1e-9, top - W.get(list[Math.min(199, list.length - 1)])), nb = {}, nd = {}, C = []; let n = 0;
+  for (let i = 0; i < list.length; i++) { const a = list[i], bs = broadsOf(a), y = decOf(a); let ok = i < 700; if (!ok) for (const k of bs) if (T.b[k] && (nb[k] ?? 0) < 90) ok = true; if (!ok && T.d[y] && (nd[y] ?? 0) < 90) ok = true; if (ok) { bs.forEach((k, j) => { if (!j) nb[k] = (nb[k] ?? 0) + 1; }); nd[y] = (nd[y] ?? 0) + 1; const q = 1 + .5 * Math.max(0, bs.length - 1); C.push({ a, v: (W.get(a) - top) / span, b: bs.map((k, j) => [k, (j ? .5 : 1) / q]), y }); } if (!(++n % 3000)) yield; }
+  const cb = {}, cd = {}; while (out.length < N) { let best = null, bv = -Infinity; const m = out.length + 1; for (const c of C) { if (c.x || (per[c.a.artist] ?? 0) >= 2 || (gen[c.a.genre] ?? 0) >= 8) continue; let v = c.v; if (!gk) for (const [k, s] of c.b) v += MIXG * s * ((T.b[k] ?? 0) * m - (cb[k] ?? 0)); v += MIXD * ((T.d[c.y] ?? 0) * m - (cd[c.y] ?? 0)); if (v > bv) { bv = v; best = c; } }
+    if (!best) break; best.x = true; out.push(best.a); used.add(best.a); per[best.a.artist] = (per[best.a.artist] ?? 0) + 1; gen[best.a.genre] = (gen[best.a.genre] ?? 0) + 1; for (const [k, s] of best.b) cb[k] = (cb[k] ?? 0) + s; cd[best.y] = (cd[best.y] ?? 0) + 1; if (!(out.length % 12)) yield; }
+  return out.concat(list.filter(a => !used.has(a))); };
 let RCORE = { sig: null, base: null, m: new Map() };
 /* Build 378: the ranking is worked out in steps, so warming it up after opening never holds the screen */
 const rankCoreG = function* (d, gk = null) {
@@ -2780,8 +2791,7 @@ const rankCoreG = function* (d, gk = null) {
   if (t.mass) { // your taste decides; AOTY score only breaks near-ties
     const fit = wMem(t); if (!C.base) { const l = []; let n = 0; for (const a of A) { if (a.art && pickable(a) && !out.has(a.k)) l.push({ a, w: fit(a) + .04 * qMul(d) * ((a.un ? 74 : a.q) - 80) / 10 }); if (!(++n % 600)) yield; } C.base = l.sort((x, y) => y.w - x.w); yield; } list = C.base;  if (list.length && Object.values(kn.lv).some(v => v)) { const span = list[0].w - list[Math.min(199, list.length - 1)].w; list = list.map(x => { const j = knAdj(kn, x.a); return j ? { a: x.a, w: x.w + j * span } : x; }).sort((x, y) => y.w - x.w); } if (gk) list = list.filter(x => inGk(x.a)); yield; const qa = qkOn(d); if (qa && list.length) { const span = list[0].w - list[Math.min(199, list.length - 1)].w; list = list.map(x => ({ a: x.a, w: x.w + .6 * span * qkFit(qa, x.a, t) })).sort((x, y) => y.w - x.w); } yield; W = new Map(list.map(x => [x.a, x.w])); list = list.map(x => x.a);
     yield; // keep it varied: at most 2 per artist and 8 per primary genre near the top
-    const per = {}, gen = {}, top = [], rest = []; for (const a of list) { if (top.length < 60 && ((per[a.artist] ?? 0) >= 2 || (gen[a.genre] ?? 0) >= 8)) { rest.push(a); continue; } per[a.artist] = (per[a.artist] ?? 0) + 1; gen[a.genre] = (gen[a.genre] ?? 0) + 1; top.push(a); }
-    list = top.concat(rest);
+    list = yield* mixG(list, W, t, gk);
   } else { // nothing rated yet: a spread of starter picks across every sound, so your first ratings teach it something
     const by = {}; for (const a of A.filter(ok).sort((x, y) => y.q - x.q)) (by[a.fam] ??= []).push(a);
     const fams = Object.values(by); list = []; for (let r = 0; fams.some(f => f.length > r); r++) for (const f of fams) if (f[r]) list.push(f[r]); }
@@ -4511,7 +4521,7 @@ const suggestedG = function* () { const t = tasteOf(today() + 1), fitA = t.mass 
   const g = Object.entries(t.g).filter(([, w]) => w > 0).sort((x, y) => y[1] - x[1]).map(([f]) => f);
   const row = v => { const w = Math.max(...v.albums.slice(0, 4).map(a => fitA(a))), mine2 = liked.get(norm(v.name));
       const fav = loved.get(norm(v.name)), share = g.filter(f => v.albums.some(a => featOf(a).includes(f))).slice(0, 2).map(titleCase);
-      return { ...v, score: w + (mine2 ? .25 + mine2 / 20 : 0) + .02 * (v.best.q - 80) / 10, why: fav ? `Because you liked ${fav.a.title}` : share.length ? `Because you like ${share.join(" and ")}` : "Fits your taste" }; };
+      return { ...v, score: w + (mine2 ? .25 + mine2 / 20 : 0) + .02 * (v.best.q - 80) / 10 + .012 * Math.min(5.5, Math.max(...v.albums.slice(0, 4).map(popOf))), why: fav ? `Because you liked ${fav.a.title}` : share.length ? `Because you like ${share.join(" and ")}` : "Fits your taste" }; };
   const res = []; let n = 0; for (const v of artists()) { if (v.cover && showArt(v)) res.push(row(v)); if (!(++n % 150)) yield; } return res
     .filter(v => v.score > 0).sort((x, y) => y.score - x.score); };
 const artCard = (v, why) => { const on = followedName(v.name); return `<div class="acard"><button class="acv" data-aname="${esc(v.name)}" data-ahint="${v.best.i}" aria-label="${esc(v.name)}: discography"><span class="av" data-pic="${esc(v.name)}">${v.cover ? `<img src="${esc(src(v.cover))}" alt="" loading="lazy">` : esc(v.name.charAt(0))}</span></button>
@@ -6371,15 +6381,20 @@ const obGenreScore = a => { const bs = broadsOf(a), fs = featOf(a), lb = ONB._lb
   for (const f of ONB.like) if (f.startsWith("f:") ? fs.includes(f.slice(2)) : inSG(a, f.slice(2))) s += f.startsWith("f:") ? 1.4 : 1;
   for (const k of bs) if (lb.has(k)) s += .2; if (bs.length && bs.every(k => ONB.hate.has("b:" + k)) || ONB.hate.size && ["latin", "world", "asia"].some(k => ONB.hate.has("b:" + k) && inSG(a, k))) s -= 3; return s; };
 // artists to choose from: for a genre tab, the most-followed artists in it; "For you" mixes every genre you liked
-const obArtTab = tab => (ONB._ar ??= {})[tab] ??= (() => { const f = tab.startsWith("f:") ? tab.slice(2) : null, out = [];
-  for (const v of topArtists()) { if (!v.best?.art) continue; const o = homeAr(v), x = f ? o.f[f] ?? 0 : !isBroad(tab) ? (exShare(o, tab) >= .4 ? Math.min(1, exShare(o, tab)) : 0) : homeIn(o, tab) ? o.h[tab] / (tab === "experimental" ? 1 : Math.max(.6, o.top)) : 0; if (f ? x >= .12 : x > 0) out.push([v, Math.log10(v.fans) * (tab === "experimental" ? .85 : 1) + (f ? Math.min(1, x * 2) : x) * 2.2 - (tab === "electronic" && (homeIn(o, "dance") || /^(major lazer|alan walker|hans zimmer)$/i.test(v.name)) ? 2.5 : 0)]); }
+const obFit = tab => tab.startsWith("f:") ? a => inSub(a, tab.slice(2)) : a => inSG(a, tab);
+const obStrong = (l, all) => { const p = l.map(popOf).sort((x, y) => y - x); return p[0] * .62 + (p[1] ?? p[0] - 1) * .25 + (p[2] ?? (p[1] ?? p[0] - 1) - .6) * .13 + 1.7 * Math.min(1, l.length / Math.max(1, all) * 1.15); };
+const obArtTab = tab => (ONB._ar ??= {})[tab] ??= (() => { const f = tab.startsWith("f:") ? tab.slice(2) : null, out = [], fit = obFit(tab);
+  for (const v of topArtists()) { if (!v.best?.art) continue; const o = homeAr(v); if (f ? (o.f[f] ?? 0) < .2 : !isBroad(tab) ? exShare(o, tab) < .4 : !homeIn(o, tab)) continue; const pk = v.albums.filter(pickable), l = pk.filter(fit); if (!l.length || l.length / pk.length < (f ? .34 : .4)) continue;
+    out.push([v, obStrong(l, pk.length) + .12 * Math.log10(v.fans) + (f ? 0 : .8 * Math.min(1, (o.h[tab] ?? 1) / Math.max(.6, o.top || 1))) - (tab === "electronic" && (homeIn(o, "dance") || homeIn(o, "latin")) ? 2.5 : 0)]); }
   return out.sort((x, y) => y[1] - x[1]).map(x => x[0]); })();
+const obTabSrc = () => { const L = [...ONB.like], st = L.filter(f => f.startsWith("f:")), own = k => st.some(f => tuneMore(k).includes(f)); return [st, L.filter(f => f.startsWith("b:") && !own(f.slice(2))), L.filter(f => f.startsWith("b:") && own(f.slice(2)))]; };
 const obArtistList = () => { const tab = ONB.tab; if (tab !== "all") return obArtTab(tab);
-  const hate = [...ONB.hate].map(f => f.slice(2)), ls = [...ONB.like].map(f => obArtTab(f.startsWith("b:") ? f.slice(2) : f)), seen = new Set(), out = [];
-  for (let r = 0; r < 400 && ls.some(l => l.length > r); r++) for (const l of ls) { const v = l[r]; if (!v || seen.has(v.name)) continue; seen.add(v.name); if (hate.length && hate.some(k => isBroad(k) ? (homeAr(v).h[k] ?? 0) >= homeAr(v).top && homeAr(v).top > 0 : exShare(homeAr(v), k) >= .5)) continue; out.push(v); }
+  const hate = [...ONB.hate].map(f => f.slice(2)), [st, wd, bk] = obTabSrc().map(l => l.map(f => obArtTab(f.startsWith("b:") ? f.slice(2) : f))), ls = [...st, ...wd], seen = new Set(), out = [];
+  for (let r = 0; r < 400 && [...ls, ...bk].some(l => l.length > r); r++) for (const l of r % 4 === 3 || r > 23 ? [...ls, ...bk] : ls) { const v = l[bk.includes(l) && r < 24 ? r >> 2 : r]; if (!v || seen.has(v.name)) continue; seen.add(v.name); if (hate.length && hate.some(k => isBroad(k) ? (homeAr(v).h[k] ?? 0) >= homeAr(v).top && homeAr(v).top > 0 : exShare(homeAr(v), k) >= .5)) continue; out.push(v); }
   return out; };
-const obSims = name => { const v = obArts().get(norm(name)); if (!v) return []; const seen = new Set([norm(name)]);
-  return similarTo(v.best, 14).map(b => obArts().get(norm(b.artist))).filter(x => x && x.best?.art && !seen.has(norm(x.name)) && seen.add(norm(x.name))).slice(0, 3); }; /* Build 263: picked ones stay in the row (checked) so all 3 can be chosen */
+const obMid = v => v._my ??= (() => { const y = v.albums.map(a => +a.year || 0).filter(Boolean).sort((a, b) => a - b); return y[y.length >> 1] ?? 2015; })();
+const obNear = (v, w) => { const p = homeAr(v).f, q = homeAr(w).f; let x = 0, m = 0, k = 0; for (const f in p) { m += p[f] * p[f]; if (q[f]) x += p[f] * q[f]; } for (const f in q) k += q[f] * q[f]; return x ? x / Math.sqrt(m * k) - .28 * Math.min(2, Math.abs(obMid(v) - obMid(w)) / 10) - .16 * Math.min(3, Math.abs(popOf(v.best) - popOf(w.best))) : -9; };
+const obSims = name => { const v = obArts().get(norm(name)); return !v ? [] : v._sims ??= [...obArts().values()].filter(w => w !== v && w.best?.art).map(w => [w, obNear(v, w)]).sort((x, y) => y[1] - x[1]).slice(0, 3).map(x => x[0]); }; /* Build 263: picked ones stay in the row (checked) so all 3 can be chosen */
 const obTile = (v, cls = "") => { const on = ONB.ar.has(v.name);
   return `<button class="wzat ${cls}${on ? " on" : ""}" data-oba="${esc(v.name)}" aria-pressed="${on}"><span class="wzai"><img src="${esc(src(v.best))}" alt="" loading="lazy" decoding="async"><i>${obIc(OBI.check)}</i></span><b>${esc(v.name)}</b></button>`; };
 const obGrid = () => { const list = obArtistList(), show = list.slice(0, ONB.aLim), out = [];
@@ -6390,15 +6405,16 @@ const obGrid = () => { const list = obArtistList(), show = list.slice(0, ONB.aLi
 /* the albums step has tabs: picks from the artists you followed, each genre you love, and the highest rated overall */
 const obAlTabs = () => [["all", "For you"], ...[...ONB.like].filter(f => f.startsWith("b:")).map(f => [f.slice(2), tuneLabel(f)]), ...[...ONB.like].filter(f => f.startsWith("f:")).map(f => [f, tuneLabel(f)]), ["top", "Top rated"]];
 const obAlFor = tab => tab === "all" ? obAlbumList() : (ONB._at ??= {})[tab] ??= (tab === "top" ? A.filter(a => a.art && obGenreScore(a) > -1 && obCnt(a) >= 4000).sort((x, y) => y.q - x.q || obCnt(y) - obCnt(x))
-  : sgOrder(A.filter(a => a.art && pickable(a) && obGenreScore(a) > -1 && (tab.startsWith("f:") ? inSub(a, tab.slice(2)) : inSG(a, tab))), "mp").sort((x, y) => tab === "electronic" ? broadsOf(x).includes("dance") - broadsOf(y).includes("dance") : 0)).slice(0, 120);
+  : sgOrder(A.filter(a => a.art && pickable(a) && obGenreScore(a) > -1 && (tab.startsWith("f:") ? inSub(a, tab.slice(2)) : inSG(a, tab))), "mp").sort((x, y) => obGuest(x, tab) - obGuest(y, tab))).slice(0, 120);
+const obGuest = (a, tab) => { const v = obArts().get(norm(a.artist)); if (!v) return 0; const o = homeAr(v); return +(tab.startsWith("f:") ? (o.f[tab.slice(2)] ?? 0) < .2 : tab === "electronic" ? broadsOf(a).includes("dance") : isBroad(tab) && !homeIn(o, tab)); };
 const obAlGrid = () => { const list = obAlFor(ONB.btab ?? "all"), show = list.slice(0, ONB.bLim);
   return show.map(a => { const on = ONB.al.has(a.k); return `<button class="wzal${on ? " on" : ""}" data-obal="${esc(a.k)}" aria-pressed="${on}"><span class="wzac"><img src="${esc(src(a))}" alt="" loading="lazy" decoding="async"><i>${obIc(OBI.check)}</i></span><b>${esc(a.title)}</b><small>${esc(a.artist)}</small></button>`; }).join("") + (list.length > ONB.bLim ? `<button class="wzmore" data-obmore="b">Show more albums</button>` : ""); };
 const obAlbumList = () => { const key = [...ONB.ar].join("|") + "#" + [...ONB.like].join("|") + "#" + [...ONB.hate].join("|"); if (ONB._alk === key) return ONB._al; ONB._alk = key; return ONB._al = obAlbumList0(); };
 const obAlbumList0 = () => { const seen = new Set(), out = [], add = a => { if (a?.art && !seen.has(a.k) && obGenreScore(a) > -1) { seen.add(a.k); out.push(a); } };
   const fol = [...ONB.ar].map(n => obArts().get(norm(n))).filter(Boolean);
   for (const v of fol) v.albums.filter(a => a.art).slice(0, 2).forEach(add);
-  for (const v of fol) similarTo(v.best, 3).forEach(add);
-  sgOrder(A.filter(a => a.art && pickable(a) && obGenreScore(a) > 0), "mp").map((a, i) => [a, obGenreScore(a) - i / 400]).sort((x, y) => y[1] - x[1]).slice(0, 80).forEach(x => add(x[0]));
+  for (const v of fol) obSims(v.name).forEach(w => add(w.best));
+  sgOrder(A.filter(a => a.art && pickable(a) && obGenreScore(a) > 0), "mp").map((a, i) => [a, obGenreScore(a) - i / 400 - ([...ONB.like].some(f => f.startsWith("f:") && inSub(a, f.slice(2)) && obGuest(a, f)) ? .6 : 0)]).sort((x, y) => y[1] - x[1]).slice(0, 80).forEach(x => add(x[0]));
   return out; };
 const obStepHtml = () => { const st = ONB.step;
   if (st === 0 && ONB.signin) return `<div class="wzsi"><div class="wzicon">${obIcon()}</div><h2 class="wzh wzc">Welcome back</h2><p class="wzp wzc">${ONB.code ? `Enter the code we sent to <b>${esc(ONB.email)}</b>.` : "Sign in with your email. We'll send you a code, no password."}</p>
