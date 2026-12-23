@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 365 · Dec 23, 2026
+- Review switch beside the heading
+
 ## Build 364 · Dec 23, 2026
 - Public/private switch on reviews
 
