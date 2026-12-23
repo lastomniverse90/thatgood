@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 369 · Dec 23, 2026
+- Your sounds opens in place without redrawing For You
+
 ## Build 368 · Dec 23, 2026
 - New profile header; classics keep today's picks in place
 
