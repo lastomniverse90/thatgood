@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 375 · Dec 23, 2026
+- Every subgenre checked, missing scenes added, more subgenres in setup
+
 ## Build 374 · Dec 23, 2026
 - Tabs open at once, subgenre pages only show albums that belong
 
