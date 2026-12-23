@@ -1,14 +1,13 @@
 # small template swaps. Each asserts it finds exactly one match, so a future build that moves things fails loudly instead of half-applying
 R('const starsRow = v => [1, 2, 3, 4, 5].map(','const starsRow = v => `<span class="lb">${Array.from({ length: 10 }, (_, i) => `<i${i < v * 2 ? \' class="on"\' : ""}></i>`).join("")}</span>`, starsRow0 = v => [1, 2, 3, 4, 5].map(')
+R('${DEMO ? "" : wheelHtml(a.k, m.stars ?? 0)}\n','\n')
 R('${starsRow(m.stars ?? 0)}</div>\n','${starsRow(m.stars ?? 0)}</div><div class="whw" aria-hidden="true"><div class="whl" id="whl" style="--f:${window.WHF ?? 0}"></div></div>\n')
-R('"#rate, .trate, .tracks li.trk.open"','"#rate, .whl, .trate, .tracks li.trk.open"')
-R('const rankLine = r => { const lo','const rankLine = r => { window.GZR = r; const lo')
-i=s.index('const tasteLines = p => { if (DEMO) return ""; '); j=s.index('return `<div class="tsls">',i); k=s.index('\n',j)
-s=s[:j]+'return gzRow(p, F, N); };'+s[k:]
-R('const tasteLines = p =>','''const gzD = (v, lab, name, sub, attr = "", mov = true) => { const T = []; for (let i = 0; i <= 30; i++) { const a = (-135 + i * 9) * Math.PI / 180, r1 = i % 5 ? 33 : 30.5, on = i / 30 <= v + .001; T.push(`<path d="M${(50 + r1 * Math.sin(a)).toFixed(1)} ${(50 - r1 * Math.cos(a)).toFixed(1)}L${(50 + 37 * Math.sin(a)).toFixed(1)} ${(50 - 37 * Math.cos(a)).toFixed(1)}"${on ? ' class="on"' : ""}/>`); }
+R('"#rate, .rwh, .trate, .tracks li.trk.open"','"#rate, .whl, .trate, .tracks li.trk.open"')
+R('return rk3Html(r, favFor(L), nicFor(L), p); };','window.GZR = r; return (p ? "" : rankLine(r).replace(">?</button>", ">?</button>" + gxStar(AU?.uid))) + gzRow(p, favFor(L), nicFor(L)); };')
+R('const rk3 = (r, p) =>','''const gzD = (v, lab, name, sub, attr = "", mov = true) => { const T = []; for (let i = 0; i <= 30; i++) { const a = (-135 + i * 9) * Math.PI / 180, r1 = i % 5 ? 33 : 30.5, on = i / 30 <= v + .001; T.push(`<path d="M${(50 + r1 * Math.sin(a)).toFixed(1)} ${(50 - r1 * Math.cos(a)).toFixed(1)}L${(50 + 37 * Math.sin(a)).toFixed(1)} ${(50 - 37 * Math.cos(a)).toFixed(1)}"${on ? ' class="on"' : ""}/>`); }
   return `<${attr ? "button" : "div"} class="gz" ${attr}><small class="gzl">${lab}</small><span class="gzd"><svg viewBox="0 0 100 100" aria-hidden="true">${T.join("")}<g class="gzn${mov ? " mv" : ""}" style="--r:${(-135 + 270 * Math.max(0, Math.min(1, v))).toFixed(1)}deg"><path d="M50 53V21"/></g><circle cx="50" cy="50" r="5"/></svg></span><b>${name}</b><small>${sub}</small></${attr ? "button" : "div"}>`; };
 let GZT = 0; const gzRow = (p, F, N) => { const r = window.GZR, mv = performance.now() - GZT > 1200 && !natNow(); GZT = performance.now(); const lo = r?.t[2], f = r?.next ? (r.xp - lo) / (r.next[2] - lo) : 1, D = [];
-  if (r) D.push(gzD(f, "Rank", tierName(r.t), Math.round(f * 100) + "% there", `data-xp aria-label="Rank: ${tierName(r.t)}. How XP and ranks work"`, mv)); if (F) D.push(gzD(F.n / F.of, "Genre", esc(F.l), F.f ? esc(F.f) : `${F.n} of ${F.of}`, "", mv)); if (N.v != null) D.push(gzD(N.v / 100, "Niche", NICT[N.i][1], N.v + " of 100", `data-nic="${p ? esc(p.username) : ""}" aria-label="Niche score ${N.v} of 100, ${NICT[N.i][1]}. See how it adds up"`, mv));
+  if (r) D.push(gzD(f, "Rank", tierName(r.t), p ? fmtXp(r.xp) + " XP" : Math.round(f * 100) + "% there", `data-xp aria-label="Rank: ${tierName(r.t)}. How XP and ranks work"`, mv)); if (F) D.push(gzD(F.n / F.of, "Genre", esc(F.l), F.f ? esc(F.f) : `${F.n} of ${F.of}`, "", mv)); if (N.v != null) D.push(gzD(N.v / 100, "Niche", NICT[N.i][1], N.v + " of 100", `data-nic="${p ? esc(p.username) : ""}" aria-label="Niche score ${N.v} of 100, ${NICT[N.i][1]}. See how it adds up"`, mv));
   return `<div class="gzs n${D.length}">${D.join("")}</div>${N.v == null && !p ? `<p class="muted nicn">Rate ${N.need} more album${N.need === 1 ? "" : "s"} to get your niche score.</p>` : ""}`; };
-const tasteLines = p =>''')
+const rk3 = (r, p) =>''')
 R('}[document.documentElement.dataset.base] || "#000000"; }; __bar();','}[""] || { white: "#d9d2c5", light: "#c3bdb1", gray: "#2c4c57" }[document.documentElement.dataset.base] || "#5d3408"; }; __bar();')

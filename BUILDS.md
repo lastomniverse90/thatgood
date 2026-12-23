@@ -2,8 +2,12 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 405 · Dec 23, 2026
+- Rating wheel, smoother swipe back from genres, cleaner profile row
+
 ## Build 403 · Dec 23, 2026
 - Swipe back shows both pages again, black outline on the empty obsession box
+- Demo 2: the app in a Blade Runner skin
 
 ## Build 402 · Dec 23, 2026
 - Swipe back fixed in Safari, accent glow past the top, cleaner buttons
