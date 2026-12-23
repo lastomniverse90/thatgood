@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 413 · Dec 23, 2026
+- Wheel colors ready the moment an album opens
+
 ## Build 412 · Dec 23, 2026
 - Rating wheel takes the colors of the album cover
 

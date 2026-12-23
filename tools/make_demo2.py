@@ -9,6 +9,8 @@ import json, os, re, shutil, subprocess, sys
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 skin = os.path.join(root, "tools", "demo2"); d = os.path.join(root, "demo2")
+# paused: while tools/demo2/PAUSED exists, demo2/ stays exactly as it was last published. Delete that file to resume
+if os.path.exists(os.path.join(skin, "PAUSED")): print("demo2/ is paused, left as it is"); sys.exit(0)
 os.makedirs(os.path.join(d, "a"), exist_ok=True)
 page = os.path.join(d, "index.html")
 subprocess.run([sys.executable, os.path.join(skin, "build.py"), os.path.join(root, "index.html"), page], check=True)
