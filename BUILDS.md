@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 357 · Dec 23, 2026
+- Glass follow on people, refollow alerts, fresh drops, new-account genres, tune draft
+
 ## Build 356 · Dec 23, 2026
 - MusicBrainz styles, buttons on the right, demo caught up
 

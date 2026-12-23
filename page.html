@@ -797,7 +797,7 @@ html{min-height:100%;overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adju
 .tsec{margin:16px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 .tchips{display:flex;flex-wrap:wrap;gap:8px}
 .tchip{min-height:34px;padding:0 14px;border-radius:999px;border:0;font:inherit;font-size:14px;font-weight:600;color:var(--soft);background:#ffffff0b;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:background .25s,color .25s,box-shadow .25s,transform .25s var(--ease);display:inline-flex;align-items:center}
-.tchip:active{transform:scale(.95)}
+.tchip,.tgc{transition:background .25s,color .25s,box-shadow .25s,scale .3s ease-out}.tchip:active,.tgc:has(.tchip:active){scale:.92;transition:background .25s,color .25s,box-shadow .25s,scale .1s ease-out}.tgc .tchip:active{scale:1}
 .tchip.more[aria-pressed="true"]{color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 55%,transparent)}
 .tchip.less[aria-pressed="true"]{color:#ff8f8f;background:#ff5a5a14;box-shadow:inset 0 0 0 1px #ff5a5a55}
 .tgc{display:inline-flex;align-items:center;gap:2px;padding-right:4px;border-radius:999px;background:#ffffff0b;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .25s,background .25s}
@@ -1355,7 +1355,12 @@ html.sgfloat label.search{background:color-mix(in srgb,var(--card) 78%,transpare
 .plist{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}.prow{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
 .pmain{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;color:inherit}.pav{flex:0 0 44px;width:44px;height:44px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 10%,transparent);font-weight:800}.pav img{width:100%;height:100%;object-fit:cover}.pav.big{flex-basis:84px;width:84px;height:84px;font-size:30px}
 .ptx{min-width:0;display:flex;flex-direction:column}.ptx b,.ptx span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ptx span,.puser{color:var(--soft);font-size:13.5px}.pbio{color:var(--soft);font-size:14px;margin:4px 0 0}
-.pfol{flex:0 0 auto;min-height:32px;padding:0 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:800;font-size:13.5px}.pfol.on{background:transparent;color:var(--ink);border:1px solid var(--line)}.pnone{margin:4px 0 14px}
+.pfol{flex:0 0 auto;display:grid;place-items:center;min-height:32px;padding:0 14px;border-radius:999px;font-weight:800;font-size:13.5px;color:var(--ink);background:linear-gradient(170deg,light-dark(#ffffffb3,#ffffff2b),transparent 44%,transparent 70%,light-dark(#ffffff66,#ffffff12)),light-dark(#ffffff59,#ffffff0d);box-shadow:inset 0 0 0 1.25px color-mix(in srgb,var(--ink) 78%,transparent),inset 0 1.5px 3px light-dark(#ffffffcc,#ffffff45),inset 0 0 14px -4px light-dark(#ffffff,#ffffff33),0 6px 20px -10px transparent;transition:color .2s ease .07s,box-shadow .24s ease .07s,scale .3s ease-out}
+.pfol:active{transform:none;scale:.93;transition:color .2s ease .07s,box-shadow .24s ease .07s,scale .1s ease-out}
+.pfol.on{color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc),inset 0 3px 4px -1px light-dark(#ffffffcc,#ffffff45),inset 0 0 14px -4px color-mix(in srgb,var(--acc) 62%,transparent),0 6px 20px -10px color-mix(in srgb,var(--acc) 70%,transparent)}
+.pfol>span{grid-area:1/1;transition:opacity .2s ease .06s,transform .34s cubic-bezier(.25,.8,.3,1) .06s}.pfol>span+span,.pfol.on>span:first-child{opacity:0;transform:scale(.92)}.pfol.on>span+span{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pfol,.pfol>span{transition:none}}
+.pnone{margin:4px 0 14px}
 .uhead{display:flex;align-items:center;gap:16px;margin:8px 0 14px}.uhtx{min-width:0;flex:1}.uhtx b{font-size:21px;display:block}
 .ustats{display:flex;align-items:baseline;gap:18px;margin:0 0 14px;color:var(--soft);font-size:14px}.ustats b{color:var(--ink)}.urank{display:inline-block;margin-top:6px}
 .utop{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 18px}.utop .ut{text-align:left;color:inherit;min-width:0}.utop img,.utop .cv{width:100%;aspect-ratio:1;border-radius:10px;object-fit:cover;display:block}.utc{font-size:11.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
@@ -2140,7 +2145,7 @@ html[data-led=acc] #onb .wzsim p b{color:var(--acc)}
 .urpm svg path{transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s;transform-origin:12px 12px}
 .urpm.on svg path.v{transform:rotate(90deg);opacity:0}
 @media(prefers-reduced-motion:reduce){.urmore,.urpm svg path{transition:none}}
-.uacts{margin:14px 0 0}.uacts .ufol{width:100%;height:40px;border-radius:12px;font-size:14.5px}.uself{margin:0}
+.uacts{margin:14px 0 0}.uacts .ufol{width:100%;height:44px;font-size:15px}.uacts .ufol.on{box-shadow:inset 0 0 0 2.75px var(--acc),inset 0 4px 5px -1px light-dark(#ffffffcc,#ffffff45),inset 0 0 16px -4px color-mix(in srgb,var(--acc) 62%,transparent),0 6px 20px -10px color-mix(in srgb,var(--acc) 70%,transparent)}.uself{margin:0}
 .ufc{margin-top:10px}
 .me.uv .obs.ro{cursor:pointer}
 span.rkchip{pointer-events:none}
@@ -2424,7 +2429,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="acts"><button class="btn" id="ccancel">Cancel</button><button class="btn pri" id="csave">Save photo</button></div></div></div>
 <script>
 {
-const BUILD = 356;
+const BUILD = 357;
 const RAW = __DATA__;
 /* Build 332, main only while it is being tried out (LAB): stars read against your own average, and the quick question */
 const LAB = !/\/demo\//.test(location.pathname);
@@ -2619,13 +2624,13 @@ const tile = (a, why = "", ov = aotyB(a)) => `<button class="tile" data-a="${a.i
 // "Tune tomorrow": albums to get more like, sounds to lean into and sounds to skip, for one day only.
 // It nudges the ranking (your taste still leads): close matches climb, skipped sounds sink out of sight
 const tuneHit = (a, f) => f.startsWith("b:") ? broadsOf(a).includes(f.slice(2)) : featOf(a).includes(f.slice(2));
-const tuneSim = (a, b) => featOf(a).reduce((x, f) => x + featW(b, f) * featW(a, f), 0) + (b.fam === a.fam && a.fam >= 0 ? .3 : 0) + (b.artist === a.artist ? .4 : 0);
+const tuneSim = (a, b) => featOf(a).reduce((x, f) => x + featW(b, f) * featW(a, f), 0) + (b.fam === a.fam && a.fam >= 0 ? .3 : 0) + (b.artist === a.artist ? .4 : 0) + (b.x && broadsOf(b).some(k => broadsOf(a).includes(k)) ? .6 : 0);
 // Build 311: one of your lists can steer the day too. The whole list becomes one sound profile (0 to 1 per album), so a long list weighs the same as a short one,
 // and albums already on the list get no lift: it finds more like them instead of handing them back
 let TLM = { k: "", v: null };
 const tuneList = tn => { const l = tn?.list ? clGet(tn.list) : null, al = clAlbums(l); if (!al.length) return null; const key = l.id + "|" + l.up + "|" + al.length; if (TLM.k === key) return TLM.v;
-  const f = {}, fam = {}, art = {}, n = al.length, inn = new Set(al); for (const b of al) { for (const x of featOf(b)) f[x] = (f[x] ?? 0) + featW(b, x) / n; if (b.fam >= 0) fam[b.fam] = (fam[b.fam] ?? 0) + 1 / n; art[b.artist] = (art[b.artist] ?? 0) + 1 / n; }
-  const raw = a => featOf(a).reduce((x, g) => x + (f[g] ?? 0) * featW(a, g), 0) + .3 * (fam[a.fam] ?? 0) + .4 * (art[a.artist] ?? 0); let mx = 0; for (const a of A) if (!inn.has(a)) mx = Math.max(mx, raw(a));
+  const f = {}, fam = {}, art = {}, bro = {}, n = al.length, inn = new Set(al); for (const b of al) { if (b.x) for (const k of broadsOf(b)) bro[k] = (bro[k] ?? 0) + .8 / n; for (const x of featOf(b)) f[x] = (f[x] ?? 0) + featW(b, x) / n; if (b.fam >= 0) fam[b.fam] = (fam[b.fam] ?? 0) + 1 / n; art[b.artist] = (art[b.artist] ?? 0) + 1 / n; }
+  const raw = a => featOf(a).reduce((x, g) => x + (f[g] ?? 0) * featW(a, g), 0) + .3 * (fam[a.fam] ?? 0) + .4 * (art[a.artist] ?? 0) + Math.max(0, ...broadsOf(a).map(k => bro[k] ?? 0)); let mx = 0; for (const a of A) if (!inn.has(a)) mx = Math.max(mx, raw(a));
   TLM = { k: key, v: { n: l.n, fit: a => mx && !inn.has(a) ? Math.min(1, raw(a) / mx) : 0 } }; return TLM.v; };
 const tuneScore = (a, tn) => { let x = 0; const tl = tuneList(tn); if (tl) x += 1.1 * tl.fit(a); for (const f of tn.more ?? []) if (tuneHit(a, f)) x += .45; for (const f of tn.less ?? []) if (tuneHit(a, f)) x -= 1.5;
   for (const k of tn.albums ?? []) { const b = BYK.get(k); if (b && b !== a) x += Math.min(.6, tuneSim(a, b) * .5); } return x; };
@@ -2880,10 +2885,14 @@ const toggleSnd = btn => { const box = $("sndbars"); if (!box) return; sndOpen =
 // ---------- Tune tomorrow: a few quick screens ----------
 let TN = null;
 const TSTEPS = 5;
+const TDK = "thatgood-tunedraft", tdClear = () => { try { localStorage.removeItem(TDK); } catch {} };
+const tdSave = () => { if (!TN || TN.sv) return; try { if (!TN.step && !tuneN()) return tdClear(); localStorage.setItem(TDK, JSON.stringify({ d: today() + 1, at: Date.now(), step: TN.step, al: [...TN.albums], mo: [...TN.more], le: [...TN.less], list: TN.list, op: [...TN.open], y: Math.round(TN.y || 0) })); } catch {} };
+const tdLoad = tn => { try { const o = JSON.parse(localStorage.getItem(TDK) || "null"); return o && o.d === today() + 1 && !((tn?.at ?? 0) > o.at) ? o : null; } catch { return null; } };
 const tuneOpen = () => { const tn = S.tune?.d === today() + 1 ? S.tune : null; TN = { open: new Set(), step: tn ? 4 : 0, albums: new Set(tn?.albums ?? []), more: new Set(tn?.more ?? []), less: new Set(tn?.less ?? []), list: clAlbums(clGet(tn?.list)).length ? tn.list : null, had: !!tn };
+  const o = tdLoad(tn); if (o) Object.assign(TN, { step: Math.min(TSTEPS - 1, o.step), albums: new Set(o.al.filter(k => BYK.has(k))), more: new Set(o.mo), less: new Set(o.le), list: o.list && clAlbums(clGet(o.list)).length ? o.list : null, open: new Set(o.op), y: o.y });
   let el = $("tunex"); if (!el) { el = document.createElement("div"); el.id = "tunex"; el.className = "tunex"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Tune tomorrow"); document.body.appendChild(el);
-    el.addEventListener("click", tuneClick); el.addEventListener("touchmove", e => { if (!e.target.closest(".tbody")) e.preventDefault(); }, { passive: false }); }
-  el.hidden = false; document.documentElement.classList.add("locked"); el.innerHTML = tuneHtml(); el.classList.remove("out"); void el.offsetWidth; el.classList.add("in"); tick(); };
+    el.addEventListener("click", e => { tuneClick(e); tdSave(); }); let st = 0; el.addEventListener("scroll", e => { if (!e.target.classList?.contains("tbody") || !TN) return; TN.y = e.target.scrollTop; clearTimeout(st); st = setTimeout(tdSave, 200); }, true); el.addEventListener("touchmove", e => { if (!e.target.closest(".tbody")) e.preventDefault(); }, { passive: false }); }
+  el.hidden = false; document.documentElement.classList.add("locked"); el.innerHTML = tuneHtml(); if (TN.y) el.querySelector(".tbody").scrollTop = TN.y; el.classList.remove("out"); void el.offsetWidth; el.classList.add("in"); tick(); };
 const tuneClose = () => { const el = $("tunex"); if (!el) return; el.classList.remove("in"); el.classList.add("out"); document.documentElement.classList.remove("locked"); setTimeout(() => { el.hidden = true; el.classList.remove("out"); }, still.matches ? 0 : 420); };
 const recentFeats = () => { const d = today(), sc = {}; let pool = ALL().filter(a => mine(a).stars && mine(a).on >= d - 21 && !S.nope?.[a.k]); if (pool.length < 3) pool = ALL().filter(a => mine(a).stars >= 3.5 && !S.nope?.[a.k]);
   for (const a of pool) featOf(a).forEach((f, i) => sc[f] = (sc[f] ?? 0) + mine(a).stars * (i ? 1 : 1.4)); return Object.entries(sc).sort((x, y) => y[1] - x[1]).slice(0, 12).map(([f]) => f); };
@@ -2903,7 +2912,7 @@ const tuneHtml = () => { const st = TN.step, n = tuneN(), L = tuneLists(), tom =
   let body = "", foot = "";
   if (st === 0) { body = `<div class="tintro"><span class="tbig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><h2>Tune ${esc(tom)}</h2><p>Shape tomorrow's Big 3 and your Top 50. Pick albums${L.length ? " or a list" : ""} you want more like, sounds to lean into, and anything you'd rather skip.</p><small>Just for one day. Your taste still leads.</small></div>`;
     foot = `<button class="btn pri wide" data-tact="next">Start</button>`; }
-  if (st === 1) { const rl = tuneRecent(); body = `<h2 class="tt">More like these</h2><p class="tsub">${L.length ? `Pick a list, up to 5 recent ratings, or both to steer ${esc(tom)}.` : `Pick up to 5 recent ratings to steer ${esc(tom)}.`}</p>${L.length ? tuneLs(L) + `<p class="tsec">Recent ratings</p>` : ""}${rl.length ? `<div class="tgrid">${rl.map(a => `<button class="tal" data-ta="${a.k.replace(/"/g, "&quot;")}" aria-pressed="${TN.albums.has(a.k)}" aria-label="${esc(a.title)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}<span class="tck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span><b>${esc(a.title)}</b><small>${starIcons(mine(a).stars)}</small></button>`).join("")}</div>` : `<p class="tnone">Rate a few albums and they'll show up here.</p>`}`;
+  if (st === 1) { const rl = tuneRecent(); body = `<h2 class="tt">More like these</h2>${L.length ? tuneLs(L) + `<p class="tsec">Recent ratings</p>` : ""}${rl.length ? `<div class="tgrid">${rl.map(a => `<button class="tal" data-ta="${a.k.replace(/"/g, "&quot;")}" aria-pressed="${TN.albums.has(a.k)}" aria-label="${esc(a.title)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}<span class="tck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span><b>${esc(a.title)}</b><small>${starIcons(mine(a).stars)}</small></button>`).join("")}</div>` : `<p class="tnone">Rate a few albums and they'll show up here.</p>`}`;
     foot = `<button class="btn pri wide" data-tact="next">${tuneNext()}</button>`; }
   if (st === 2) { body = `<h2 class="tt">Lean into</h2><p class="tsub">Sounds you want more of ${esc(tom)}.</p>${tuneChips(TN.more, "more")}`; foot = `<button class="btn pri wide" data-tact="next">${TN.more.size ? `Next · ${TN.more.size} picked` : "Skip"}</button>`; }
   if (st === 3) { body = `<h2 class="tt">Less of</h2><p class="tsub">Anything you'd rather not see ${esc(tom)}.</p>${tuneChips(TN.less, "less")}`; foot = `<button class="btn pri wide" data-tact="next">${TN.less.size ? `Next · ${TN.less.size} picked` : "Skip"}</button>`; }
@@ -2915,14 +2924,14 @@ const tuneHtml = () => { const st = TN.step, n = tuneN(), L = tuneLists(), tom =
     ${TN.less.size ? `<p class="tsec">Less of</p><div class="tchips">${[...TN.less].map(f => `<span class="tchip less" aria-pressed="true">${esc(tuneLabel(f))}</span>`).join("")}</div>` : ""}`;
     foot = `${TN.had || n ? `<button class="btn wide" data-tact="clear">${TN.had ? "Clear tuning" : "Start over"}</button>` : ""}<button class="btn pri wide" data-tact="save">${n ? "Save" : "Done"}</button>`; }
   return `<div class="tcard">${head}<div class="tbody ts${st}">${body}</div><div class="tfoot">${foot}</div></div>`; };
-const tuneGo = (to, dir) => { const el = $("tunex"), b0 = el.querySelector(".tbody"); TN.step = to; const st = to === 2 ? TN.more : to === 3 ? TN.less : null; TN.open = new Set(st ? GENRES.map(([k]) => k).filter(k => tuneSubs(k).some(f => st.has(f))) : []);
+const tuneGo = (to, dir) => { const el = $("tunex"), b0 = el.querySelector(".tbody"); TN.step = to; TN.y = 0; const st = to === 2 ? TN.more : to === 3 ? TN.less : null; TN.open = new Set(st ? GENRES.map(([k]) => k).filter(k => tuneSubs(k).some(f => st.has(f))) : []);
   const swap = () => { el.innerHTML = tuneHtml(); const b1 = el.querySelector(".tbody"); if (!still.matches) b1.animate([{ opacity: 0, transform: `translateX(${dir * 28}px)` }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.22,.9,.28,1)" }); };
   if (still.matches || !b0?.animate) return swap(); b0.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-dir * 22}px)` }], { duration: 160, easing: "ease-in", fill: "forwards" }).finished.then(swap, swap); };
 const tuneClick = e => { const el = e.target.closest("button"); if (!el) return; const ft = $("tunex").querySelector(".tfoot .btn.pri");
   if (el.dataset.ta) { const k = el.dataset.ta, on = TN.albums.has(k); if (!on && TN.albums.size >= 5) return nudge(el); on ? TN.albums.delete(k) : TN.albums.add(k); el.setAttribute("aria-pressed", String(!on)); tick(); if (ft) ft.textContent = tuneNext(); return; }
   if (el.dataset.tl) { const id = el.dataset.tl, on = TN.list === id; TN.list = on ? null : id; for (const b of $("tunex").querySelectorAll(".tl")) b.setAttribute("aria-pressed", String(b.dataset.tl === TN.list)); tick(); if (ft) ft.textContent = tuneNext(); return; }
   if (el.dataset.tf) { const f = el.dataset.tf, set = TN.step === 2 ? TN.more : TN.less, other = TN.step === 2 ? TN.less : TN.more, on = set.has(f); on ? set.delete(f) : (set.add(f), other.delete(f)); tick(); if (ft) ft.textContent = set.size ? `Next · ${set.size} picked` : "Skip";
-    const box = $("tunex").querySelectorAll(`[data-tf="${CSS.escape(f)}"]`); box.forEach(b => b.setAttribute("aria-pressed", String(!on)));
+    const box = $("tunex").querySelectorAll(`[data-tf="${CSS.escape(f)}"]`); box.forEach(b => b.setAttribute("aria-pressed", String(!on))); if (!still.matches) clickFx(el.closest(".tgc") ?? el, !on);
     return; }
   if (el.dataset.tgo) { const k = el.dataset.tgo, gen = $("tunex").querySelector(".tgen"), cls = TN.step === 2 ? "more" : "less", set = TN.step === 2 ? TN.more : TN.less, old = gen.querySelector(`.tsubs[data-tsk="${k}"]`), wrap = el.parentElement;
     if (TN.open.has(k)) { TN.open.delete(k); el.setAttribute("aria-expanded", "false"); el.setAttribute("aria-label", el.getAttribute("aria-label").replace(/^Hide/, "Show")); wrap.classList.remove("open"); if (!old) return; if (still.matches) return old.remove();
@@ -2939,7 +2948,7 @@ const tuneClick = e => { const el = e.target.closest("button"); if (!el) return;
   if (act === "clear") { TN.albums.clear(); TN.more.clear(); TN.less.clear(); TN.list = null; if (S.tune?.d === today() + 1) { delete S.tune; RANKS.clear(); saveMeta(); } TN.had = false;
     const tb = $("tunebtn"); if (tb) { tb.classList.remove("on"); tb.setAttribute("aria-label", "Tune tomorrow's picks"); const tl = tb.querySelector("b"); if (tl) tl.textContent = "Tune tomorrow"; const ic = tb.querySelector(".tpl svg"); if (ic) ic.innerHTML = '<path d="M12 5v14M5 12h14"/>'; }
     return tuneGo(1, -1); }
-  if (act === "save") { const n = tuneN(); if (!n && S.tune?.d === today() + 1) { delete S.tune; RANKS.clear(); saveMeta(); } if (n) { S.tune = { d: today() + 1, albums: [...TN.albums], more: [...TN.more], less: [...TN.less], ...(TN.list ? { list: TN.list } : {}), at: Date.now() }; RANKS.clear(); saveMeta(); } tuneClose(); if (tabOf() === "home") { const y = scrollY; render(); quietView(); scrollTo(0, y); if (n && !still.matches) { const tb = document.getElementById("tunebtn"); if (tb?.classList.contains("on")) { tb.classList.add("thunk"); navigator.vibrate?.(12); setTimeout(() => tb.classList.remove("thunk"), 600); } } } } };
+  if (act === "save") { TN.sv = 1; tdClear(); const n = tuneN(); if (!n && S.tune?.d === today() + 1) { delete S.tune; RANKS.clear(); saveMeta(); } if (n) { S.tune = { d: today() + 1, albums: [...TN.albums], more: [...TN.more], less: [...TN.less], ...(TN.list ? { list: TN.list } : {}), at: Date.now() }; RANKS.clear(); saveMeta(); } tuneClose(); if (tabOf() === "home") { const y = scrollY; render(); quietView(); scrollTo(0, y); if (n && !still.matches) { const tb = document.getElementById("tunebtn"); if (tb?.classList.contains("on")) { tb.classList.add("thunk"); navigator.vibrate?.(12); setTimeout(() => tb.classList.remove("thunk"), 600); } } } } };
 addEventListener("keydown", e => { if (e.key === "Escape" && TN && !$("tunex")?.hidden) tuneClose(); });
 
 // ---------- Your taste: all-time stats, with a gentle way to influence it ----------
@@ -4087,6 +4096,8 @@ const tick = () => { try { if (navigator.vibrate && !/iP(hone|ad|od)/.test(navig
 // the artist page button is a real press: it goes down, the words change at the bottom, and it springs back a touch past full size. A tap mid-spring carries on from wherever it is
 const clickFx = (b, on) => { const s0 = parseFloat(getComputedStyle(b).scale) || 1; b._clk?.cancel(); const lo = on ? .885 : .915, dn = 85, D = on ? 760 : 560, c = on ? 6.2 : 9, W = 2 * Math.PI * 2.7, K = []; for (let i = 0; i <= 40; i++) { const t = D * i / 40; let x, l; if (t <= dn) { const u = t / dn, e = 1 - (1 - u) ** 2; x = s0 + (lo - s0) * e; l = 1 - .16 * e; } else { const u = (t - dn) / 1e3, m = Math.exp(-c * u) * Math.min(1, (D - t) / 120), k = m * Math.cos(W * u); x = 1 + (lo - 1) * k; l = 1 - .16 * k * (k < 0 ? 2.4 : 1); } K.push({ scale: x.toFixed(4), filter: `brightness(${l.toFixed(3)})`, offset: i / 40 }); }
   b._clk = b.animate(K, { duration: D, easing: "linear" }); };
+const ringFx = b => { const r = b.getBoundingClientRect(); const fx = document.createElement("div"); fx.className = "ffx"; fx.style.left = r.left + r.width / 2 + "px"; fx.style.top = r.top + r.height / 2 + "px"; fx.style.setProperty("--w", r.width + "px"); fx.style.setProperty("--h", r.height + "px"); fx.style.setProperty("--rr", getComputedStyle(b).borderTopLeftRadius);
+    fx.innerHTML = `<i class="ring"></i>` + Array.from({ length: 6 }, (_, k) => `<i class="spk" style="--a:${k * 60 + 30}deg"></i>`).join(""); document.body.append(fx); setTimeout(() => fx.remove(), 1200); };
 const followFx = (id, name, on) => { if (still.matches) return; const sel = [`[data-fname="${CSS.escape(name)}"]`, `[data-follow="${CSS.escape(String(id))}"]`, artistOf && String(artistOf.id) === String(id) ? "#afollow" : null].filter(Boolean).join(",");
   const top = $("scrim").hidden ? $("view") : $("sheet");
   const olds = FWID; FWID = null; let bi = -1;
@@ -4094,8 +4105,7 @@ const followFx = (id, name, on) => { if (still.matches) return; const sel = [`[d
     // Build 205: gentler, and the button eases to its new width instead of jumping
     const ow = olds?.[bi]; if (ow && Math.abs(ow - r.width) > 2 && !b.classList.contains("mplus")) b.animate([{ width: ow + "px", overflow: "hidden", whiteSpace: "nowrap" }, { width: r.width + "px", overflow: "hidden", whiteSpace: "nowrap" }], { duration: 460, easing: "cubic-bezier(.25,.8,.3,1)" });
     if (b.id === "afollow") clickFx(b, on); else b.animate(on ? [{ transform: "scale(1)" }, { transform: "scale(.95)", offset: .25 }, { transform: "scale(1.04)", offset: .6 }, { transform: "scale(1)" }] : [{ transform: "scale(1)" }, { transform: "scale(.96)", offset: .4 }, { transform: "scale(1)" }], { duration: on ? 900 : 460, easing: "cubic-bezier(.3,1.1,.5,1)" });
-    if (!on) continue; const fx = document.createElement("div"); fx.className = "ffx"; fx.style.left = r.left + r.width / 2 + "px"; fx.style.top = r.top + r.height / 2 + "px"; fx.style.setProperty("--w", r.width + "px"); fx.style.setProperty("--h", r.height + "px"); fx.style.setProperty("--rr", getComputedStyle(b).borderTopLeftRadius);
-    fx.innerHTML = `<i class="ring"></i>` + Array.from({ length: 6 }, (_, k) => `<i class="spk" style="--a:${k * 60 + 30}deg"></i>`).join(""); document.body.append(fx); setTimeout(() => fx.remove(), 1200); } };
+    if (on) ringFx(b); } };
 // New releases from the artists you follow: checked when the app opens, kept on this phone
 const RELK = "thatgood-releases"; let REL = {}; try { REL = JSON.parse(localStorage.getItem(RELK) || "{}"); } catch {}
 const keepRel = () => { try { localStorage.setItem(RELK, JSON.stringify(REL)); } catch {} };
@@ -4198,8 +4208,8 @@ let NSNAP = null; const wasNew = x => NSNAP?.has(x.cid) || isNew(x);
 let NHOT = new Set();
 addEventListener("hashchange", () => { if (tabOf() !== "new") { if (NSNAP && NHOT.has(newKind)) newKind = "all"; NSNAP = null; } }); document.addEventListener("visibilitychange", () => { if (document.hidden) NSNAP = null; });
 const nOrder = list => list.slice().sort(nSort === "fit" ? (x, y) => (fitPct(y.a) ?? 0) - (fitPct(x.a) ?? 0) || y.date.localeCompare(x.date) : (x, y) => (wasNew(y) - wasNew(x)) || y.date.localeCompare(x.date));
-const heroPick = past => { const cut = ymd(new Date(Date.now() - 14 * DAY)), big = past.filter(x => x.kind !== "Single"), pool = big.filter(x => wasNew(x) || x.date >= cut), seen = new Set();
-  return (pool.length ? pool : big).slice().sort((x, y) => (wasNew(y) - wasNew(x)) || y.date.localeCompare(x.date)).filter(x => { const k = norm(x.a.artist); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6); };
+/* Build 357: the newest releases of any kind, singles included, newest first; one per artist */
+const heroPick = past => { const seen = new Set(), kr = x => x.kind === "Single" ? 1 : 0; return past.slice().sort((x, y) => y.date.localeCompare(x.date) || kr(x) - kr(y)).filter(x => { const k = norm(x.a.artist); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6); };
 const nHero = x => { const a = x.a, nw = isNew(x), p = fitPct(a);
   return `<button class="nhero${nw ? " unseen" : ""}" data-a="${a.i}">${a.art ? `<img class="nhbg" src="${esc(src(a))}" alt="" aria-hidden="true" decoding="async">` : ""}<div class="nhcv">${a.art ? `<img src="${esc(srcHi(a))}" alt="Cover of ${esc(a.title)}" decoding="async">` : nImg(a)}</div><div class="nhtx">${nw ? `<span class="nhnew">New</span>` : ""}<b>${esc(a.title)}</b><span>${esc(a.artist)}</span><small>${esc(x.kind)} · ${esc(sayDate(x.date))}</small>${p != null ? `<em>${p}% match</em>` : ""}</div></button>`; };
 const feedHtml = () => { const fl = follows(); if (!fl.length) return "";
@@ -4216,7 +4226,7 @@ const feedHtml = () => { const fl = follows(); if (!fl.length) return "";
   if (newKind === "all") { const hero = heroPick(past), main = nOrder(past.filter(x => x.kind !== "Single")), singles = nOrder(past.filter(x => x.kind === "Single"));
     const sFirst = singles.length && hot.has("Single") && !main.some(wasNew), heroH = () => hero.length ? `<h2 class="nh2">Fresh drops</h2><div class="nheros">${hero.map(nHero).join("")}</div>` : "";
     const mainH = h => head("Albums &amp; EPs", main.length) + `<div class="ngrid">${stackUp(main)}</div>`, sing = first => (first ? head("Singles", singles.length) : `<h2 class="nh2">Singles <small>${singles.length}</small></h2>`) + `<div class="nshelf">${singles.map(x => nTile(x, "sm")).join("")}</div>`;
-    if (sFirst) body += sing(true) + heroH() + (main.length ? mainH() : ""); else { body += heroH(); if (main.length) body += mainH(); if (singles.length) body += sing(!main.length); }
+    if (sFirst) body += heroH() + sing(true) + (main.length ? mainH() : ""); else { body += heroH(); if (main.length) body += mainH(); if (singles.length) body += sing(!main.length); }
   } else { const list = nOrder(past.filter(x => kindMatch(x.kind, newKind)));
     body += list.length ? head(KTAB.find(k => k[0] === newKind)[1], list.length) + `<div class="ngrid">${stackUp(list)}</div>` : `<div class="empty" style="margin-top:14px">Nothing of this kind in the last four months.</div>`; }
   if (soon.length) body += `<h2 class="nh2">Coming soon <small>${soon.length}</small></h2><div class="nshelf">${soon.map(x => nTile(x, "sm")).join("")}</div>`;
@@ -4471,11 +4481,13 @@ const pplSave = () => { if (!AU || !PPL.following) return; try { const p = {}; f
 try { const c = JSON.parse(localStorage.getItem(PPLK) || "null"); if (c && AU && c.u === AU.uid) { PPL.following = new Set(c.f); PPL.followers = new Set(c.r); for (const i in c.p) PPL.prof[i] = { ...c.p[i], _c: 1 }; } } catch {}
 setTimeout(() => { if (AU) notifLoad(); }, 250);
 const pplAv = p => `<span class="pav">${p?.photo ? `<img src="${esc(p.photo)}" alt="">` : esc((p?.name || p?.username || "?").charAt(0).toUpperCase())}</span>`;
-const pplBtn = id => { if (!AU || id === AU.uid) return ""; const on = PPL.following?.has(id); return `<button class="pfol${on ? " on" : ""}" data-fol="${esc(id)}" aria-pressed="${!!on}">${on ? "Following" : "Follow"}</button>`; };
+const pplBtn = id => { if (!AU || id === AU.uid) return ""; const on = PPL.following?.has(id); return `<button class="pfol${on ? " on" : ""}" data-fol="${esc(id)}" aria-label="${on ? "Following" : "Follow"}" aria-pressed="${!!on}"><span>Follow</span><span>Following</span></button>`; };
+const pfSet = (id, on) => document.querySelectorAll(`[data-fol="${CSS.escape(id)}"]`).forEach(x => { x.classList.toggle("on", on); x.setAttribute("aria-label", on ? "Following" : "Follow"); x.setAttribute("aria-pressed", String(on)); });
 const pplRow = p => !p?.username ? "" : `<div class="prow"><button class="pmain" data-user="${esc(p.username)}">${pplAv(p)}<span class="ptx"><b>${esc(p.name || p.username)}</b><small>@${esc(p.username)}${p.rank ? " · " + esc(p.rank) : ""}</small></span></button>${pplBtn(p.id)}</div>`;
 const pplProfiles = async ids => { const need = [...new Set(ids)].filter(i => !PPL.prof[i] || PPL.prof[i]._c); if (!need.length) return;
   const r = await sbf(`/rest/v1/profiles?id=in.(${need.join(",")})&select=id,username,name,photo,rank`); for (const p of r ?? []) PPL.prof[p.id] = p; };
-const pplLoad = async () => { if (!AU) return; try { const r = await sbf(`/rest/v1/follows?or=(follower.eq.${AU.uid},followee.eq.${AU.uid})&select=follower,followee`);
+const pplLoad = async () => { if (!AU) return; try { const r = await sbf(`/rest/v1/follows?or=(follower.eq.${AU.uid},followee.eq.${AU.uid})&select=follower,followee,created_at`);
+    PPL.at = {}; for (const f of r) if (f.followee === AU.uid) PPL.at[f.follower] = Date.parse(f.created_at) || 0;
     PPL.following = new Set(r.filter(f => f.follower === AU.uid).map(f => f.followee)); PPL.followers = new Set(r.filter(f => f.followee === AU.uid).map(f => f.follower)); PPL.ok = true; pfcPaint();
     await pplProfiles([...PPL.following, ...PPL.followers]); pplSave(); } catch { PPL.following ??= new Set(); PPL.followers ??= new Set(); } pplPaint(); try { pbPaint(); pfcPaint(); sugPaint(); } catch {} };
 /* Build 251: Friends is two side-by-side columns (followers, following) showing a few each, with a username search pinned at the bottom */
@@ -4521,11 +4533,11 @@ addEventListener("focusin", e => { if (e.target.id === "pplq") { psEnter(); setT
 addEventListener("focusout", e => { if (e.target.id === "pplq") setTimeout(() => { if (document.activeElement?.id !== "pplq" && !PPL.q.trim()) psExit(); else pfPos(); }, 160); });
 addEventListener("hashchange", () => { if (psOn()) { document.documentElement.classList.remove("psmode"); PPL.q = ""; PPL.res = null; } });
 const pplPaint = () => { const l = $("ppllists"); if (l) l.innerHTML = pplLists(); pplResPaint(); if ((pView?.startsWith("u:") || pView?.startsWith("uf:") || pView?.startsWith("ul:")) && tabOf() === "profile") { const y = scrollY; render(); scrollTo(0, y); } };
-const pplFollow = async (id, b) => { if (!AU || !id) return; if (!PPL.ok) await pplLoad(); const on = PPL.following.has(id);
-  on ? PPL.following.delete(id) : PPL.following.add(id); document.querySelectorAll(`[data-fol="${CSS.escape(id)}"]`).forEach(x => { x.classList.toggle("on", !on); x.textContent = on ? "Follow" : "Following"; x.setAttribute("aria-pressed", String(!on)); });
-  if (!on) ripple?.(b, "var(--acc)"); const u = Object.values(PPL.users).find(x => x?.p?.id === id); if (u) u.followers += on ? -1 : 1;
+const pplFollow = async (id, b) => { if (!AU || !id) return; tick(); if (!PPL.following) await pplLoad(); const on = PPL.following.has(id);
+  on ? PPL.following.delete(id) : PPL.following.add(id); pfSet(id, !on);
+  if (b && !still.matches) { clickFx(b, !on); if (!on) ringFx(b); } const u = Object.values(PPL.users).find(x => x?.p?.id === id); if (u) u.followers += on ? -1 : 1;
   try { on ? await sbf(`/rest/v1/follows?follower=eq.${AU.uid}&followee=eq.${id}`, { method: "DELETE" }) : await sbf("/rest/v1/follows", { method: "POST", prefer: "return=minimal", body: { follower: AU.uid, followee: id } }); }
-  catch { on ? PPL.following.add(id) : PPL.following.delete(id); if (u) u.followers += on ? 1 : -1; document.querySelectorAll(`[data-fol="${CSS.escape(id)}"]`).forEach(x => { x.classList.toggle("on", on); x.textContent = on ? "Following" : "Follow"; x.setAttribute("aria-pressed", String(on)); }); nudge(b); }
+  catch { on ? PPL.following.add(id) : PPL.following.delete(id); if (u) u.followers += on ? 1 : -1; pfSet(id, on); nudge(b); pplLoad(); }
   const l = $("ppllists"); if (l && pView === "people") l.innerHTML = pplLists(); const c = $("ufc"); if (c && u) c.textContent = u.followers; pplSave(); };
 const userLoad = async name => { const U = PPL.users[name] = { loading: true }; try {
     const p = (await sbf(`/rest/v1/profiles?username=eq.${encodeURIComponent(name)}&select=*`))?.[0]; if (!p) { PPL.users[name] = { missing: true }; return pplPaint(); }
@@ -4694,7 +4706,9 @@ document.addEventListener("click", e => { const t = e.target; if (!t.closest?.("
 /* Build 254: notifications on the profile: new followers and new releases, with a count in the theme color; opens as a popup you can swipe away */
 const NS = (() => { try { return JSON.parse(localStorage.getItem("thatgood-notif") || "{}"); } catch { return {}; } })(); NS.fol ??= {};
 const saveNS = () => { try { localStorage.setItem("thatgood-notif", JSON.stringify(NS)); } catch {} };
-const notifFol = () => AU && PPL.followers ? [...PPL.followers].filter(id => !NS.fol[id] && PPL.prof[id]?.username) : [];
+/* Build 357: each follow carries its own time, so someone who unfollows and follows again shows up as a new follower */
+const folNew = id => !NS.fol[id] || (PPL.at?.[id] ?? 0) > NS.fol[id], folSeen = id => { NS.fol[id] = Math.max(Date.now(), (PPL.at?.[id] ?? 0) + 1); };
+const notifFol = () => AU && PPL.followers ? [...PPL.followers].filter(id => folNew(id) && PPL.prof[id]?.username) : [];
 const notifRel = () => { try { return feedItems().filter(isNew); } catch { return []; } };
 /* Build 354: a color you unlock is announced once and then stays yours. S.unl keeps when each one opened (0 = already open when this began), so it follows the account to other phones */
 const unlHas = v => S.unl?.[v] != null, unlOpen = v => { const q = lookNeed(v); return q.have >= q.n; }, notifUnl = () => S.unl ? Object.keys(S.unl).filter(v => lookX(v) && S.unl[v] > (S.unlAt ?? 0)).sort((a, b) => S.unl[b] - S.unl[a]) : [];
@@ -4718,7 +4732,7 @@ let notifT = 0; const notifLoad = () => { fbLoad(); if (!AU || Date.now() - noti
 let NTAB = "new";
 const histLog = () => { NS.hist ??= []; const have = new Set(NS.hist.map(h => h.ty + ":" + h.id)), now = Date.now(); let ch = false;
   const add = h => { if (have.has(h.ty + ":" + h.id)) return; have.add(h.ty + ":" + h.id); NS.hist.push(h); ch = true; };
-  if (AU && PPL.followers) for (const id of PPL.followers) { const p = PPL.prof[id]; if (p?.username) add({ ty: "fol", id, at: NS.fol[id] || now, u: p.username, n: p.name || "" }); }
+  if (AU && PPL.followers) for (const id of PPL.followers) { const p = PPL.prof[id]; if (!p?.username) continue; const h = { ty: "fol", id, at: NS.fol[id] || now, u: p.username, n: p.name || "" }, at = PPL.at?.[id] ?? 0; if (have.has("fol:" + id) && folNew(id) && !NS.hist.some(x => x.ty === "fol" && x.id === id && x.at >= at)) { NS.hist.push({ ...h, at }); ch = true; } else add(h); }
   for (const x of notifRel()) add({ ty: "rel", id: x.cid ?? x.a.k, at: now, k: x.a.k, ti: x.a.title, ar: x.a.artist, art: x.a.art ? src(x.a) : "", kind: String(x.kind || "release").toLowerCase(), d: x.date });
   for (const v in S.unl ?? {}) if (S.unl[v] && lookX(v)) add({ ty: "unl", id: v, at: S.unl[v] });
   for (const f of FB.list ?? []) add({ ty: "fb", id: f.id, at: Date.parse(f.created_at) || now, kind: f.kind, msg: String(f.message).slice(0, 160), u: f.username || "" });
@@ -4735,13 +4749,13 @@ const histBody = () => { histLog(); const H = NS.hist ?? [];
     else if (h.ty === "fb") out += `<div class="nrow nhist fbrow"><span class="fbk fbk-${esc(h.kind)}">${h.kind === "bug" ? "Glitch" : h.kind === "idea" ? "Idea" : "Opinion"}</span><span class="ntx"><b class="fbmsg">${esc(h.msg)}</b><small>${h.u ? "@" + esc(h.u) + " · " : ""}${esc(when)}</small></span></div>`; }
   return out; };
 const notifAny = () => notifUnl().length || unlOld().length || notifRel().length || notifFol().length || fbVis().some(f => !NS.fbPin[f.id]) || (AU && PPL.followers ? [...PPL.followers].some(id => NS.fol[id] > (NS.clrAt ?? 0) && PPL.prof[id]?.username) : false);
-const notifBody = () => { if (NTAB === "hist") return histBody(); histLog(); const f = notifFol(), r = notifRel(), seenF = AU && PPL.followers ? [...PPL.followers].filter(id => NS.fol[id] && NS.fol[id] > (NS.clrAt ?? 0) && PPL.prof[id]?.username).sort((a, b) => NS.fol[b] - NS.fol[a]).slice(0, 3) : [];
+const notifBody = () => { if (NTAB === "hist") return histBody(); histLog(); const f = notifFol(), r = notifRel(), seenF = AU && PPL.followers ? [...PPL.followers].filter(id => !folNew(id) && NS.fol[id] > (NS.clrAt ?? 0) && PPL.prof[id]?.username).sort((a, b) => NS.fol[b] - NS.fol[a]).slice(0, 3) : [];
   const fRow = (id, nw) => { const p = PPL.prof[id]; return `<div class="nrow${nw ? " nw" : ""}"><button class="nmain" data-nuser="${esc(p.username)}">${pplAv(p)}<span class="ntx"><b>${esc(p.name || p.username)}</b><small>@${esc(p.username)} followed you</small></span></button>${pplBtn(id).replace("Follow<", "Follow back<")}</div>`; };
   const rRow = x => `<button class="nrow nw nrel" data-nalb="${x.a.i}">${x.a.art ? `<img src="${esc(src(x.a))}" alt="" loading="lazy">` : `<span class="cv none">${esc(x.a.title)}</span>`}<span class="ntx"><b>${esc(x.a.title)}</b><small>New ${esc(String(x.kind).toLowerCase())} · ${esc(x.a.artist)} · ${esc(sayDate(x.date))}</small></span></button>`;
   const uN = notifUnl(), uO = unlOld(); if (!f.length && !r.length && !seenF.length && !fbVis().length && !uN.length && !uO.length) return `<div class="nempty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b>You're all caught up</b><span>New followers and new releases from artists you follow show up here. Past ones are in History.</span></div>`;
   return fbSection() + (uN.length || uO.length ? `<h3 class="nh">Unlocked${uN.length ? ` <i>${uN.length} new</i>` : ""}</h3>${uN.map(v => unlRow(v, true)).join("")}${uO.map(v => unlRow(v, false)).join("")}` : "") + (f.length || seenF.length ? `<h3 class="nh">Followers${f.length ? ` <i>${f.length} new</i>` : ""}</h3>${f.map(id => fRow(id, true)).join("")}${seenF.map(id => fRow(id, false)).join("")}` : "")
     + (r.length ? `<h3 class="nh">New releases <i>${r.length}</i></h3>${r.slice(0, 30).map(rRow).join("")}${r.length > 30 ? `<p class="muted" style="text-align:center;font-size:13px">and ${r.length - 30} more in the New tab</p>` : ""}` : ""); };
-const notifClose = () => { const np = document.getElementById("npop"); if (!np || np.dataset.closing) return; np.dataset.closing = 1; unlSeen(); for (const id of notifFol()) NS.fol[id] = Date.now(); if (FB.list?.length) NS.fb = Math.max(NS.fb ?? 0, ...FB.list.map(f => f.id)); FBO.clear(); saveNS();
+const notifClose = () => { const np = document.getElementById("npop"); if (!np || np.dataset.closing) return; np.dataset.closing = 1; unlSeen(); for (const id of notifFol()) folSeen(id); if (FB.list?.length) NS.fb = Math.max(NS.fb ?? 0, ...FB.list.map(f => f.id)); FBO.clear(); saveNS();
   const c = np.querySelector(".ncard"); c.animate?.([{ transform: getComputedStyle(c).transform === "none" ? "none" : getComputedStyle(c).transform, opacity: 1 }, { transform: `translateY(${np._dy > 0 ? 120 : 40}px) scale(.96)`, opacity: 0 }], { duration: 220, easing: "ease-in", fill: "forwards" });
   np.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: "forwards" }); setTimeout(() => { np.remove(); pbPaint(); }, 230); };
 const notifOpen = () => { if (document.getElementById("npop")) return; notifT = 0; FB.at = 0; notifLoad(); tick();
@@ -4749,7 +4763,7 @@ const notifOpen = () => { if (document.getElementById("npop")) return; notifT = 
   np.innerHTML = `<div class="ncard" role="dialog" aria-label="Notifications"><div class="ngrab"></div><div class="nhd"><b>Notifications</b><span class="spacer"></span><button class="nclear" id="nclearall"${notifAny() ? "" : " hidden"}>Clear all</button><button class="nx" id="nx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="ntabs nsort" role="tablist"><button role="tab" data-ntab="new" aria-pressed="true">New</button><button role="tab" data-ntab="hist" aria-pressed="false">History</button></div><div class="nbody">${notifBody()}</div></div>`;
   document.body.appendChild(np);
   np.addEventListener("click", e => { const t = e.target; if (t === np || t.closest("#nx")) return notifClose();
-    if (t.closest("#nclearall")) { histLog(); unlSeen(); markSeen(); try { paintFeed(); } catch {} for (const id of notifFol()) NS.fol[id] = Date.now(); NS.clrAt = Date.now() + 9; NS.fbClr ??= {}; NS.fbPin ??= {}; for (const f of FB.list ?? []) if (!NS.fbPin[f.id]) NS.fbClr[f.id] = 1; if (FB.list?.length) NS.fb = Math.max(NS.fb ?? 0, ...FB.list.map(f => f.id)); saveNS(); badge(); try { pbPaint(); } catch {} np.querySelector(".nbody").innerHTML = notifBody(); t.closest("#nclearall").hidden = true; tick?.(); return; }
+    if (t.closest("#nclearall")) { histLog(); unlSeen(); markSeen(); try { paintFeed(); } catch {} for (const id of notifFol()) folSeen(id); NS.clrAt = Date.now() + 9; NS.fbClr ??= {}; NS.fbPin ??= {}; for (const f of FB.list ?? []) if (!NS.fbPin[f.id]) NS.fbClr[f.id] = 1; if (FB.list?.length) NS.fb = Math.max(NS.fb ?? 0, ...FB.list.map(f => f.id)); saveNS(); badge(); try { pbPaint(); } catch {} np.querySelector(".nbody").innerHTML = notifBody(); t.closest("#nclearall").hidden = true; tick?.(); return; }
     const tb = t.closest("[data-ntab]"); if (tb) { NTAB = tb.dataset.ntab; np.querySelectorAll("[data-ntab]").forEach(b => b.setAttribute("aria-pressed", b === tb)); const nb = np.querySelector(".nbody"); nb.innerHTML = notifBody(); nb.scrollTop = 0; np.querySelector("#nclearall").hidden = NTAB === "hist" || !notifAny(); tick?.(); return; }
     const us = t.closest("[data-nuse]"); if (us) { if (us.classList.contains("on")) return; tick?.(); setLook("acc", us.dataset.nuse); viewAcc(); np.querySelectorAll("[data-nuse]").forEach(b => { b.classList.toggle("on", b === us); b.textContent = b === us ? "In use" : "Use"; }); return; }
     const hk = t.closest("[data-nhk]"); if (hk) { const k = hk.dataset.nhk, a = feedItems().find(x => x.a.k === k)?.a ?? BYK.get(k); if (!a) return nudge(hk); notifClose(); setTimeout(() => { pushSheet?.(); openSheet(a, true); }, 240); return; }
@@ -5892,7 +5906,7 @@ const obIcon = () => '<img class="wzimg" alt="" src="data:image/webp;base64,UklG
 const obArts = () => obArts.m ??= new Map(artists().map(v => [norm(v.name), v]));
 const obFeats = f => f.startsWith("f:") ? [f.slice(2)] : tuneSubs(f.slice(2)).map(x => x.slice(2));
 const obLikedBroad = () => { const b = new Set(); for (const f of ONB.like) { if (f.startsWith("b:")) b.add(f.slice(2)); else for (const [k] of GENRES) if (tuneSubs(k).includes(f)) b.add(k); } return b; };
-const obGenreScore = a => { const bs = homeKeys(homeAl(a)), fs = featOf(a), lb = ONB._lb ??= obLikedBroad(); let s = 0;
+const obGenreScore = a => { const bs = broadsOf(a), fs = featOf(a), lb = ONB._lb ??= obLikedBroad(); let s = 0;
   for (const f of ONB.like) if (f.startsWith("f:") ? fs.includes(f.slice(2)) : bs.includes(f.slice(2))) s += f.startsWith("f:") ? 1.4 : 1;
   for (const k of bs) if (lb.has(k)) s += .2; if (bs.length && bs.every(k => ONB.hate.has("b:" + k))) s -= 3; return s; };
 // artists to choose from: for a genre tab, the most-followed artists in it; "For you" mixes every genre you liked
@@ -5914,7 +5928,8 @@ const obGrid = () => { const list = obArtistList(), show = list.slice(0, ONB.aLi
 // albums: the best of the artists you followed, albums that sound like them, then the top of your genres
 /* the albums step has tabs: picks from the artists you followed, each genre you love, and the highest rated overall */
 const obAlTabs = () => [["all", "For you"], ...[...ONB.like].filter(f => f.startsWith("b:")).map(f => [f.slice(2), tuneLabel(f)]), ...[...ONB.like].filter(f => f.startsWith("f:")).map(f => [f, tuneLabel(f)]), ["top", "Top rated"]];
-const obAlFor = tab => tab === "all" ? obAlbumList() : (ONB._at ??= {})[tab] ??= A.filter(a => a.art && obGenreScore(a) > -1 && obCnt(a) >= (tab === "top" ? 4000 : 400) && (tab === "top" || (tab.startsWith("f:") ? featOf(a).includes(tab.slice(2)) : homeIn(homeAl(a), tab)))).sort((x, y) => y.q - x.q || parseFloat(y.n) * (/K/.test(y.n) ? 1000 : 1) - parseFloat(x.n) * (/K/.test(x.n) ? 1000 : 1)).slice(0, 120);
+const obAlFor = tab => tab === "all" ? obAlbumList() : (ONB._at ??= {})[tab] ??= (tab === "top" ? A.filter(a => a.art && obGenreScore(a) > -1 && obCnt(a) >= 4000).sort((x, y) => y.q - x.q || obCnt(y) - obCnt(x))
+  : sgOrder(A.filter(a => a.art && pickable(a) && obGenreScore(a) > -1 && (tab.startsWith("f:") ? featOf(a).includes(tab.slice(2)) : broadsOf(a).includes(tab))), "mp").sort((x, y) => tab === "electronic" ? broadsOf(x).includes("dance") - broadsOf(y).includes("dance") : 0)).slice(0, 120);
 const obAlGrid = () => { const list = obAlFor(ONB.btab ?? "all"), show = list.slice(0, ONB.bLim);
   return show.map(a => { const on = ONB.al.has(a.k); return `<button class="wzal${on ? " on" : ""}" data-obal="${esc(a.k)}" aria-pressed="${on}"><span class="wzac"><img src="${esc(src(a))}" alt="" loading="lazy" decoding="async"><i>${obIc(OBI.check)}</i></span><b>${esc(a.title)}</b><small>${esc(a.artist)}</small></button>`; }).join("") + (list.length > ONB.bLim ? `<button class="wzmore" data-obmore="b">Show more albums</button>` : ""); };
 const obAlbumList = () => { const key = [...ONB.ar].join("|") + "#" + [...ONB.like].join("|") + "#" + [...ONB.hate].join("|"); if (ONB._alk === key) return ONB._al; ONB._alk = key; return ONB._al = obAlbumList0(); };
@@ -5922,7 +5937,7 @@ const obAlbumList0 = () => { const seen = new Set(), out = [], add = a => { if (
   const fol = [...ONB.ar].map(n => obArts().get(norm(n))).filter(Boolean);
   for (const v of fol) v.albums.filter(a => a.art).slice(0, 2).forEach(add);
   for (const v of fol) similarTo(v.best, 3).forEach(add);
-  A.filter(a => a.art && obGenreScore(a) > 0).sort((x, y) => obGenreScore(y) - obGenreScore(x) || y.q - x.q).slice(0, 80).forEach(add);
+  sgOrder(A.filter(a => a.art && pickable(a) && obGenreScore(a) > 0), "mp").map((a, i) => [a, obGenreScore(a) - i / 400]).sort((x, y) => y[1] - x[1]).slice(0, 80).forEach(x => add(x[0]));
   return out; };
 const obStepHtml = () => { const st = ONB.step;
   if (st === 0 && ONB.signin) return `<div class="wzsi"><div class="wzicon">${obIcon()}</div><h2 class="wzh wzc">Welcome back</h2><p class="wzp wzc">${ONB.code ? `Enter the code we sent to <b>${esc(ONB.email)}</b>.` : "Sign in with your email. We'll send you a code, no password."}</p>
