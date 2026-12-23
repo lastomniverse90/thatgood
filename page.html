@@ -2447,7 +2447,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 366;
+const BUILD = 367;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2710,11 +2710,19 @@ const qkSwap = () => { const w = document.getElementById("qkw"); if (!w) return;
   const c = n.firstElementChild, H = n.getBoundingClientRect().height, m = parseFloat(getComputedStyle(c).marginTop) || 0, o = { duration: 320, easing: "cubic-bezier(.3,0,.1,1)" }; c.style.animation = "none"; n.animate([{ height: h + "px" }, { height: H + "px" }], o); c.animate([{ height: h - m + "px", overflow: "hidden" }, { height: H - m + "px", overflow: "hidden" }], o);
   for (const x of c.children) x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 80, fill: "backwards" }); };
 const pickable = a => !a.un || (a.kd !== "S" && a.pp >= 3);
-const rankOn = (d, gk = null) => { const key = d + "|" + gk + "|" + Object.keys(S.albums).length + "|" + Object.keys(S.nope ?? {}).length; if (RANKS.has(key)) return RANKS.get(key); if (RANKS.size > 30) RANKS.clear();
-  const t = tasteOf(d),  ok = a => { const v = before(mine(a), d); return a.art && pickable(a) && !v.stars && !v.logged && !mine(a).classic && !S.nope?.[a.k] && !S.seed?.al?.includes(a.k) && (!gk || (gk.startsWith("n:") ? featOf(a).includes(gk.slice(2)) : broadsOf(a).includes(gk))); };
+/* Build 367: how well each album fits is worked out once per taste and kept; rating something today doesn't change today's list, so nothing is redone */
+const WMEM = new Map();
+const myOwnL = f => Object.keys(S.albums).map(k => BYK.get(k)).filter(a => a && A[a.i] === a && f(a)).sort((x, y) => x.i - y.i);
+const wMem = t0 => { const k = JSON.stringify([t0.mass, t0.g, t0.b, t0.w, t0.fam, t0.ar, t0.dec]); let m = WMEM.get(k); if (!m) { if (WMEM.size > 2) WMEM.delete(WMEM.keys().next().value); WMEM.set(k, m = { t: t0, w: new Map() }); } const { t, w } = m; return a => { let v = w.get(a); if (v === undefined) w.set(a, v = weightOf(t, a)); return v; }; };
+let fzT = 0; // written once the page has settled
+let RCORE = { sig: null, base: null, m: new Map() };
+const rankCore = (d, gk = null) => {
+  const t = tasteOf(d),  out = new Set([...Object.keys(S.nope ?? {}).filter(k => S.nope[k]), ...(S.seed?.al ?? []), ...Object.entries(S.albums).filter(([, m]) => { const v = before(m, d); return v.stars || v.logged || m.classic; }).map(x => x[0])].map(k => BYK.get(k)?.k)), ok = a => { return a.art && pickable(a) && !out.has(a.k) && inGk(a); }, inGk = a => (!gk || (gk.startsWith("n:") ? featOf(a).includes(gk.slice(2)) : broadsOf(a).includes(gk)));
+  const sig = JSON.stringify([d, t.mass, t.g, t.b, t.w, t.fam, t.ar, t.dec, qMul(d), [...out]]), key = JSON.stringify([gk, qkOn(d), S.tune?.d === d ? S.tune : 0, arNoL(d), Object.entries(S.days ?? {}).filter(([k, f]) => +k < d && +k >= d - 45 && Array.isArray(f)).map(([k, f]) => f.slice(0, 3))]);
+  if (RCORE.sig !== sig) RCORE = { sig, base: null, m: new Map() }; const hit = RCORE.m.get(key); if (hit) return { list: hit, ok };
   let list, W = null;
   if (t.mass) { // your taste decides; AOTY score only breaks near-ties
-    list = A.filter(ok).map(a => ({ a, w: weightOf(t, a) + .04 * qMul(d) * ((a.un ? 74 : a.q) - 80) / 10 })).sort((x, y) => y.w - x.w); const qa = qkOn(d); if (qa && list.length) { const span = list[0].w - list[Math.min(199, list.length - 1)].w; list = list.map(x => ({ a: x.a, w: x.w + .6 * span * qkFit(qa, x.a, t) })).sort((x, y) => y.w - x.w); } W = new Map(list.map(x => [x.a, x.w])); list = list.map(x => x.a);
+    const fit = wMem(t); list = RCORE.base ??= A.filter(a => a.art && pickable(a) && !out.has(a.k)).map(a => ({ a, w: fit(a) + .04 * qMul(d) * ((a.un ? 74 : a.q) - 80) / 10 })).sort((x, y) => y.w - x.w); if (gk) list = list.filter(x => inGk(x.a)); const qa = qkOn(d); if (qa && list.length) { const span = list[0].w - list[Math.min(199, list.length - 1)].w; list = list.map(x => ({ a: x.a, w: x.w + .6 * span * qkFit(qa, x.a, t) })).sort((x, y) => y.w - x.w); } W = new Map(list.map(x => [x.a, x.w])); list = list.map(x => x.a);
     // keep it varied: at most 2 per artist and 8 per primary genre near the top
     const per = {}, gen = {}, top = [], rest = []; for (const a of list) { if (top.length < 60 && ((per[a.artist] ?? 0) >= 2 || (gen[a.genre] ?? 0) >= 8)) { rest.push(a); continue; } per[a.artist] = (per[a.artist] ?? 0) + 1; gen[a.genre] = (gen[a.genre] ?? 0) + 1; top.push(a); }
     list = top.concat(rest);
@@ -2725,10 +2733,13 @@ const rankOn = (d, gk = null) => { const key = d + "|" + gk + "|" + Object.keys(
   { const past = new Set(); for (const [k, f] of Object.entries(S.days ?? {})) if (+k < d && +k >= d - 45 && Array.isArray(f)) f.slice(0, 3).forEach(x => past.add(x));
     if (S.tune?.d === d) { const no = new Set(arNoL(d)); list = tuned(list, S.tune, W, a => past.has(a.k) || no.has(a._an ??= norm(a.artist))); } list = arSink(list, d);
     if (past.size) { const head = []; for (const a of list) { if (head.length >= 3) break; if (!past.has(a.k)) head.push(a); } const hs = new Set(head); list = head.concat(list.filter(a => !hs.has(a))); } }
+  RCORE.m.set(key, list); return { list, ok }; };
+const rankOn = (d, gk = null) => { const key = d + "|" + gk + "|" + Object.keys(S.albums).length + "|" + Object.keys(S.nope ?? {}).length; if (RANKS.has(key)) return RANKS.get(key); if (RANKS.size > 30) RANKS.clear();
+  const { list: l0, ok } = rankCore(d, gk); let list = l0;
   // today's order is written down the first time it's worked out, so nothing you do during the day reshuffles it; a fresh one comes at midnight with Home's
   if (d === today()) { const fz = S.fyFreeze?.d === d ? S.fyFreeze : (S.fyFreeze = { d, l: {} }), fk = String(gk);
     if (fz.l[fk]) { const head = fz.l[fk].map(k => BYK.get(k)).filter(a => a && ok(a)), hs = new Set(head); list = head.concat(list.filter(a => !hs.has(a))); }
-    else { fz.l[fk] = list.slice(0, 80).map(a => a.k); saveMeta(); } }
+    else { fz.l[fk] = list.slice(0, 80).map(a => a.k); clearTimeout(fzT); fzT = setTimeout(saveMeta, 700); } }
   RANKS.set(key, list); return list; };
 const topRated = (d, gk = null) => A.filter(a => a.art && (!gk || broadsOf(a).includes(gk))).sort((x, y) => y.q - x.q || parseFloat(y.n) * (/K/.test(y.n) ? 1000 : 1) - parseFloat(x.n) * (/K/.test(x.n) ? 1000 : 1));
 // A day's Big 3 is kept once seen, so a later star never rewrites a past day
@@ -2766,7 +2777,7 @@ const roll = () => { const d = today(), top = new Set(rankOn(d).slice(0, 50).map
   rolls.push(out.map(a => a.k)); keepRolls(); S.seen = [...S.seen, ...out.map(a => a.k)].slice(-90); saveMeta(); paintDice(); };
 const MEDAL = ["gold", "silver", "bronze"];
 // The three side by side, overlapping like a fanned hand: No. 1 in front and center
-const stack3 = list => { const d = look ?? today(), liked = A.filter(a => before(mine(a), d).stars >= 4 && !S.nope?.[a.k]);
+const stack3 = list => { const d = look ?? today(), liked = myOwnL(a => before(mine(a), d).stars >= 4 && !S.nope?.[a.k]);
   return `<div class="car" id="car" aria-roledescription="carousel" aria-label="Your Big 3">${list.slice(0, 3).map((a, i) => { const m = mine(a), why = tuneWhy(a, d) || qkWhy(a, d) || explainOf(a, d);
     return `<article class="cs ${MEDAL[i]}" aria-label="No. ${i + 1} of 3">
     <button class="csc" data-a="${a.i}" aria-label="Open ${esc(a.title)} by ${esc(a.artist)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="${i ? "lazy" : "eager"}" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}${doneMark(a)}</span><span class="s3n">${i + 1}</span></button>
@@ -3222,7 +3233,7 @@ const top50On = d => { const r = rankOn(d), b3 = big3On(d), key = d + "|" + b3.m
   const deep = head.slice(30, 180).filter(a => !has.has(a.k)).map((a, i) => [a, dayRand(d, "t50" + a.k) * (1 + i / 50)]).sort((x, y) => x[1] - y[1]);
   for (const [a] of deep) { if (out.length >= 50) break; out.push(a); has.add(a.k); }
   T50 = { k: key, v: out }; return out; };
-const forYou = () => { if (fyGenre === "top") fyGenre = "all"; const d = today(); BIG = bigOn(d); const t = tasteOf(d), liked = A.filter(a => before(mine(a), d).stars >= 4 && !S.nope?.[a.k]), g = GENRES.find(x => x[0] === fyGenre);
+const forYou = () => { if (fyGenre === "top") fyGenre = "all"; const d = today(); BIG = bigOn(d); const t = tasteOf(d), liked = myOwnL(a => before(mine(a), d).stars >= 4 && !S.nope?.[a.k]), g = GENRES.find(x => x[0] === fyGenre);
   const isTop = fyGenre === "top", niche = fyGenre.startsWith("n:") ? fyGenre.slice(2) : null, niches = nichesOf(), nOpen = fyNiche || !!niche;
   const tg = isTop ? GENRES.find(x => x[0] === fyTopG) : null;
   // Every tab but Your sounds works inside today's 50: genres filter it, Top rated ranks it by AOTY score
@@ -3296,15 +3307,16 @@ const SG_LEAD = { electronic: ["electropop", "indietronica", "trip hop", "downte
 const clubby = f => (DANCEW.find(([re]) => re.test(f))?.[1] ?? 0) >= .6;
 const SG_PIN = { hiphop: ["memphis rap"] }; // subgenres that always get a tile
 let SGC = null; // genres sorted by size, each with its subgenres
-const sgList = () => SGC ??= SGL.map(([k, l, re]) => { const as = A.filter(a => inSG(a, k)), c = {};
+const SGE = new Map(), sgList = () => SGC ??= SGL.map(g => SGE.get(g[0]) ?? sgOne(g))
+  .filter(g => g.n >= 3).sort((x, y) => y.n - x.n);
+const sgOne = ([k, l, re]) => { const as = A.filter(a => inSG(a, k)), c = {};
     const own = isBroad(k) ? f => (homeTag(f)?.[k] ?? 0) >= (k === "experimental" ? .4 : .5) : f => re.test(f);
     for (const a of as) for (const f of featOf(a)) if (own(f)) c[f] = (c[f] ?? 0) + 1;
     const every = Object.entries(c).filter(([f, n]) => n >= 4 && f !== l.toLowerCase() && !/^(music|electronic|pop|rock|jazz|metal|folk|soul|funk|hip.?hop|rap|r&b|dance)$/.test(f)).sort((x, y) => y[1] - x[1]), subs = Object.entries(c).filter(([f, n]) => n >= 4 && f !== l.toLowerCase()).sort((x, y) => y[1] - x[1]).slice(0, 28);
     for (const f of SG_PIN[k] ?? []) { const j = subs.findIndex(x => x[0] === f); if (j > 5) subs.splice(5, 0, subs.splice(j, 1)[0]); else if (j < 0 && c[f]) subs.splice(5, 0, [f, c[f]]); }
     if (SG_LEAD[k]) { const n = f => as.reduce((t, a) => t + featOf(a).includes(f), 0), lead = SG_LEAD[k].map(f => [f, n(f)]).filter(x => x[1] >= 4), has = new Set(lead.map(x => x[0])); subs.splice(0, subs.length, ...lead, ...subs.filter(([f]) => !has.has(f) && !clubby(f))); }
     if (k === "pop") { const j = subs.findIndex(x => x[0] === "electropop"); if (j >= 0 && j < 6 && subs.length > 6) subs.splice(6, 0, subs.splice(j, 1)[0]); } // sign-up and tuning show it under Electronic
-    return { k, l, has: new Set(as), n: as.length, subs, every }; })
-  .filter(g => g.n >= 3).sort((x, y) => y.n - x.n);
+    return { k, l, has: new Set(as), n: as.length, subs, every }; };
 // Build 339: browse by mood. Mood words grouped into a few feelings; each group has the same shape as a genre
 // (its smaller moods stand where the subgenres do). Keys start with "m:". Albums with no mood words are simply not here.
 const MOODG = [["happy", "Happy", "#f0b429", "happy uplifting playful optimistic triumphant"], ["chill", "Chill", "#2fae9a", "mellow calm soothing soft peaceful meditative lethargic"],
@@ -3338,8 +3350,9 @@ const MOODR = {}; for (const k in MOODW) { const m = MOODR[k] = new Map(), [p, n
 const MOODV = new Set(MOODG.flatMap(g => g[3].split(" ")));
 const moodFit = (a, k, set) => { if (!a.words.some(w => set.has(w))) return false; let x = 0, n = 0; for (const w of a.words) { x += MOODR[k].get(w) ?? 0; if (MOODV.has(w)) n++; } return x >= (n <= 2 ? .6 : n === 3 ? .8 : 1) - 1e-6; };
 let MDC = null;
-const moodList = () => MDC ??= MOODG.map(([k, l, c, ws]) => { const W = ws.split(" "), set = new Set(W), n = {}; let all = 0; const has = new Set(); for (const a of A) { if (!a.words.length || !moodFit(a, k, set)) continue; has.add(a); all++; for (const w of a.words) if (set.has(w)) n[w] = (n[w] ?? 0) + 1; }
-    const subs = W.map(w => [w, n[w] ?? 0]).filter(x => x[1] >= 8).sort((x, y) => y[1] - x[1]); return { k: "m:" + k, l, c, n: all, subs, every: subs, set, has }; }).filter(g => g.n >= 8).sort((x, y) => y.n - x.n);
+const MDE = new Map(), moodList = () => MDC ??= MOODG.map(g => MDE.get(g[0]) ?? mdOne(g)).filter(g => g.n >= 8).sort((x, y) => y.n - x.n);
+const mdOne = ([k, l, c, ws]) => { const W = ws.split(" "), set = new Set(W), n = {}; let all = 0; const has = new Set(); for (const a of A) { if (!a.words.length || !moodFit(a, k, set)) continue; has.add(a); all++; for (const w of a.words) if (set.has(w)) n[w] = (n[w] ?? 0) + 1; }
+    const subs = W.map(w => [w, n[w] ?? 0]).filter(x => x[1] >= 8).sort((x, y) => y[1] - x[1]); return { k: "m:" + k, l, c, n: all, subs, every: subs, set, has }; };
 const isMd = k => String(k ?? "").startsWith("m:");
 const sgOf = k => isMd(k) ? moodList() : sgList(), sgFind = k => sgOf(k).find(g => g.k === k);
 const inMd = (a, G, w) => G.has.has(a) && (!w || a.words.includes(w));
@@ -3358,10 +3371,11 @@ let SGPICK = null;
 // An artist fits a genre tile only if every album's main genre is in it (and rock/metal acts stay on the Rock and Metal tiles)
 const sgMain = (v, k) => { const re = SGL.find(x => x[0] === k)?.[2]; if (!re) return false; if (isBroad(k)) { const o = homeAr(v); return o.top >= .55 && o.h[k] === o.top; } const gs = v.albums.map(a => String(a.genre).toLowerCase());
   return gs.every(x => re.test(x)) && (k === "rock" || k === "metal" || !gs.some(x => /rock|metal|punk|grunge/.test(x))) && (k !== "electronic" || !gs.some(x => /garage rock|pop\b/.test(x))); };
-const sgPicks = () => { const d = today(); if (SGPICK?.d === d) return SGPICK.m; const m = {}, used = new Set();
-  for (const [gi, g] of sgList().entries()) { const pool = artists().filter(v => v.fans > 0 && !used.has(norm(v.name)) && sgMain(v, g.k)).sort((x, y) => y.fans - x.fans).slice(0, 14);
+const sgPicks = () => { for (const _ of sgPickG()); return SGPICK.m; };
+const sgPickG = function* () { const d = today(); if (SGPICK?.d === d) return; const m = {}, used = new Set();
+  for (const [gi, g] of sgList().entries()) { yield; const pool = artists().filter(v => v.fans > 0 && !used.has(norm(v.name)) && sgMain(v, g.k)).sort((x, y) => y.fans - x.fans).slice(0, 14);
     if (!pool.length) continue; const v = pool[(d + gi * 3) % pool.length]; used.add(norm(v.name)); m[g.k] = v.name; }
-  SGPICK = { d, m }; return m; };
+  SGPICK = { d, m }; };
 // Subgenre tiles: shades around the genre's color, each with an artist that lives in that subgenre (changes daily)
 const SUBPICK = new Map();
 /* Build 323: every subgenre photo changes each day too; where few artists live in a sound, anyone with an album in it can stand in */
@@ -3384,7 +3398,7 @@ const sgDecode = el => Promise.all([...el.querySelectorAll("img.dz")].slice(0, 1
 // the switch: its pill glides over while the tiles fade across; a tap mid-way simply turns round
 let sgSwA = null;
 // both lists are worked out while Search sits idle, so the first tap on By mood is instant
-let sgWarm = 0; const warmMood = () => { if (sgWarm++) return; const idle = window.requestIdleCallback ?? (f => setTimeout(f, 300)); idle(() => { moodList(); idle(() => { try { const m = mdPicks(); for (const n of Object.values(m)) if (!picFresh(n) && !PTRY.has(n)) PICQ.add(n); else if (picOf(n)) { const im = new Image(); im.src = picUrl(picOf(n), false); } pumpPics(); setTimeout(() => sgDecode(sgPan(!sMood).el), 2500); } catch {} }); }); };
+let sgWarm = 0; const warmMood = () => { if (sgWarm++) return; const idle = window.requestIdleCallback ?? (f => setTimeout(f, 300)); preGo(500); preDone(() => { idle(() => { try { const m = mdPicks(); for (const n of Object.values(m)) if (!picFresh(n) && !PTRY.has(n)) PICQ.add(n); else if (picOf(n)) { const im = new Image(); im.src = picUrl(picOf(n), false); } pumpPics(); setTimeout(() => sgDecode(sgPan(!sMood).el), 2500); } catch {} }); }); };
 const sgSwitch = to => { if (to === sMood) return; sMood = to; const w = document.querySelector(".sgsw"), root = $("sgroot"); if (!w || !root) return render(); w.dataset.on = to ? 1 : 0; for (const b of w.querySelectorAll("button")) b.setAttribute("aria-pressed", String((b.dataset.sgm === "1") === to));
   const root0 = root, dir = to ? 1 : -1, cur = root.firstElementChild, same = cur?.dataset.side === (to ? "1" : "0"), pan = same ? { el: cur } : sgPan(to), swap = () => { if (same) return; if (cur) sgPans[+cur.dataset.side] = { d: today(), el: cur }; root0.replaceChildren(pan.el); };
   if (still.matches) return swap();
@@ -5313,7 +5327,7 @@ const reasonsOf = (a, d = today()) => { const t = tasteOf(d), fa = featOf(a); if
   const rated = Object.entries(S.albums).map(([k, v]) => [BYK.get(k), v]).filter(([b, v]) => b && v.stars && b !== a);
   const cnt = f => { const r = rated.filter(([b]) => f(b)); return r.length ? `You rated ${r.length} like this · ★${(r.reduce((x, [, v]) => x + v.stars, 0) / r.length).toFixed(1)} avg` : "From albums you saved or listed"; };
   // albums that pushed it up, the same math the reason line uses; the one the reason line names always comes first
-  const named = reasonAlbum(a, A.filter(b => b !== a && mine(b).stars >= 4 && !S.nope?.[b.k])), seen = new Set(), albs = [];
+  const named = reasonAlbum(a, myOwnL(b => b !== a && mine(b).stars >= 4 && !S.nope?.[b.k])), seen = new Set(), albs = [];
   const infl = (t.sig ?? []).filter(([b, , , kind]) => b.k && b !== a && kind === "rated").map(([b, w, , kind]) => ({ b, kind, c: w * (fa.reduce((x, f) => x + featW(b, f) * featW(a, f), 0) + (b.fam === a.fam && a.fam >= 0 ? .55 : 0) + (b.artist === a.artist ? .8 : 0)) / t.mass })).filter(x => x.c > 0).sort((x, y) => y.c - x.c);
   if (named) { const m = infl.find(x => x.b === named); albs.push(m ?? { b: named, kind: "rated", c: infl[0]?.c ?? .1 }); seen.add(named.k); }
   for (const x of infl) { if (albs.length >= 3) break; if (!seen.has(x.b.k)) { albs.push(x); seen.add(x.b.k); } }
@@ -5353,6 +5367,21 @@ document.addEventListener("click", e => { const wb = e.target.closest?.(".whyb")
     else { c.style.transform = ""; setTimeout(() => { c.style.transition = ""; }, 280); } };
   document.addEventListener("touchend", end); document.addEventListener("touchcancel", end); }
 
+// ---------- getting the other tabs ready ----------
+/* Build 367: For You and Search used to do all their sums the first time you tapped them, which froze the bar for about half a second.
+   They're now done ahead in tiny pieces while nothing is touched or moving, and pick up again where they stopped */
+let preIt = null, preT = 0, lastTouch = 0; const preCb = [];
+for (const ev of ["touchstart", "touchmove", "touchend", "scroll", "pointerdown"]) addEventListener(ev, () => { lastTouch = performance.now(); }, { passive: true, capture: true });
+const preG = function* () { const d = today();
+  for (const a of A) { tagW(a); yield; }
+  const t = tasteOf(d); yield; if (t.mass) { const by = {}; for (const a of A) if (a.words?.length) { by[a.i] = 1; } yield; const fit = wMem(t), n = [...WMEM.values()].pop().t; moodAvg(n); yield; for (const a of A) if (a.art && pickable(a)) { fit(a); yield; } }
+  rankCore(d); yield; for (const g of GENRES) { rankCore(d, g[0]); yield; }
+  if (!SGC) for (const g of SGL) { if (!SGE.has(g[0])) SGE.set(g[0], sgOne(g)); yield; } sgList(); yield; artists(); yield; yield* sgPickG();
+  if (!MDC) for (const g of MOODG) { if (!MDE.has(g[0])) MDE.set(g[0], mdOne(g)); yield; } moodList(); yield; mdPicks(); };
+const preStep = () => { if (!preIt) return; if (document.hidden) return; if (barDown || performance.now() - lastTouch < 420) { preT = setTimeout(preStep, 140); return; }
+  const end = performance.now() + 6; try { do { if (preIt.next().done) { preIt = null; preCb.splice(0).forEach(f => f()); return; } } while (performance.now() < end); } catch { preIt = null; return; } preT = setTimeout(preStep, 12); };
+const preGo = (ms = 700) => { clearTimeout(preT); preIt ??= preG(); preT = setTimeout(preStep, ms); }, preDone = f => { if (preIt) preCb.push(f); else f(); };
+
 // ---------- routing and taps ----------
 const TABS = { home, "for-you": forYou, new: newTab, search, activity: actTab, profile };
 const tabOf = () => { const h = location.hash.slice(1).split("/")[0]; return TABS[h] ? h : "home"; };
@@ -5363,22 +5392,32 @@ let tdrag = null, skipTab = false;
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const TBTN = [...document.querySelectorAll(".tab")], LENS = document.querySelector(".lens"), NB = { on: false, L: [], W: 0, x: 0, w: 0, f: 0, s: 0, vx: 0, vw: 0, vf: 0, vs: 0, tx: 0, tw: 0, tf: 0, ts: 0 }; let nbRaf = 0, nbLast = 0;
 const nbSize = () => { NB.W = bar.offsetWidth; NB.L = TBTN.map((b, i) => ({ b, l: b.offsetLeft, w: b.offsetWidth, k: NB.L[i]?.k ?? "" })); };
-const nbMap = () => { const p = NB.s; if (Math.abs(p) < .002 || !NB.L.length) return null; const h = NB.L[0].w / 2, H = h * (1 + .5 * p), f = Math.max(h + 1, Math.min(NB.W - h - 1, NB.f)), n = f / NB.W, A = -9 * p * Math.max(0, 1 - n * 3.5), Z = NB.W + 9 * p * Math.max(0, 1 - (1 - n) * 3.5), F = Math.max(A + H + 1, Math.min(Z - H - 1, f)); return x => x < f - h ? A + x * (F - H - A) / (f - h) : x > f + h ? F + H + (x - f - h) * (Z - F - H) / (NB.W - f - h) : F + (x - f) * H / h; };
-const nbPut = () => { const M = nbMap(), p = Math.max(0, NB.s), e = Math.min(.16, Math.abs(NB.vx) * .00009); let x = NB.x, w = NB.w; if (M) { const z = M(x + w); x = M(x); w = z - x; }
-  LENS.style.width = w.toFixed(2) + "px"; LENS.style.setProperty("--p", p.toFixed(3)); LENS.style.transform = `translate3d(${x.toFixed(2)}px,0,0) scale(${(1 + e).toFixed(4)},${(1 - e * .6).toFixed(4)})`; if (tdrag) bar.style.setProperty("--fx", (x + w / 2).toFixed(1) + "px");
-  for (const t of NB.L) { let k = ""; if (M) { const l = M(t.l), r = M(t.l + t.w), q0 = (r - l) / t.w, q = q0 < 1 ? 1 - (1 - q0) * 1.7 : q0, dx = (l + r) / 2 - t.l - t.w / 2; if (Math.abs(q - 1) > .002 || Math.abs(dx) > .05) k = `translate3d(${dx.toFixed(2)}px,${(-17 * Math.max(0, q - 1)).toFixed(2)}px,0) scale(${q.toFixed(4)})`; } if (t.k !== k) { t.k = k; t.b.style.transform = k; } } };
-const nbStep = now => { nbRaf = 0; const N = NB, held = !!tdrag, k = held ? 900 : 330, c = held ? 45 : 25; for (let dt = Math.min(34, nbLast ? now - nbLast : 16); dt > 0; dt -= 4) { const h = Math.min(4, dt) / 1000; N.vx += ((N.tx - N.x) * k - N.vx * c) * h; N.x += N.vx * h; N.vw += ((N.tw - N.w) * 400 - N.vw * 36) * h; N.w += N.vw * h; N.vf += ((N.tf - N.f) * k - N.vf * c) * h; N.f += N.vf * h; N.vs += ((N.ts - N.s) * 300 - N.vs * 27) * h; N.s += N.vs * h; } nbLast = now;
-  if (Math.abs(N.tx - N.x) < .1 && Math.abs(N.tw - N.w) < .1 && Math.abs(N.tf - N.f) < .1 && Math.abs(N.ts - N.s) < .002 && Math.abs(N.vx) < 3 && Math.abs(N.vf) < 3 && Math.abs(N.vs) < .04) return nbSnap(); nbPut(); nbRaf = requestAnimationFrame(nbStep); };
+const nbMap = (NB_ = NB) => { const p = NB_.s; if (Math.abs(p) < .002 || !NB.L.length) return null; const h = NB.L[0].w / 2, H = h * (1 + .5 * p), f = Math.max(h + 1, Math.min(NB.W - h - 1, NB_.f)), n = f / NB.W, A = -9 * p * Math.max(0, 1 - n * 3.5), Z = NB.W + 9 * p * Math.max(0, 1 - (1 - n) * 3.5), F = Math.max(A + H + 1, Math.min(Z - H - 1, f)); return x => x < f - h ? A + x * (F - H - A) / (f - h) : x > f + h ? F + H + (x - f - h) * (Z - F - H) / (NB.W - f - h) : F + (x - f) * H / h; };
+const nbCalc = N => { const M = nbMap(N), p = Math.max(0, N.s), e = Math.min(.16, Math.abs(N.vx) * .00009); let x = N.x, w = N.w; if (M) { const z = M(x + w); x = M(x); w = z - x; }
+  return { x, w, p, t: `translate3d(${x.toFixed(2)}px,0,0) scale(${(1 + e).toFixed(4)},${(1 - e * .6).toFixed(4)})`, ks: NB.L.map(t => { if (!M) return ""; const l = M(t.l), r = M(t.l + t.w), q0 = (r - l) / t.w, q = q0 < 1 ? 1 - (1 - q0) * 1.7 : q0, dx = (l + r) / 2 - t.l - t.w / 2; return Math.abs(q - 1) > .002 || Math.abs(dx) > .05 ? `translate3d(${dx.toFixed(2)}px,${(-17 * Math.max(0, q - 1)).toFixed(2)}px,0) scale(${q.toFixed(4)})` : ""; }) }; };
+const nbPut = () => { const c = nbCalc(NB); LENS.style.width = c.w.toFixed(2) + "px"; LENS.style.setProperty("--p", c.p.toFixed(3)); LENS.style.transform = c.t; if (tdrag) bar.style.setProperty("--fx", (c.x + c.w / 2).toFixed(1) + "px");
+  NB.L.forEach((t, i) => { const k = c.ks[i]; if (t.k !== k) { t.k = k; t.b.style.transform = k; } }); };
+const nbMove = (N, dt, k, c) => { for (; dt > 0; dt -= 4) { const h = Math.min(4, dt) / 1000; N.vx += ((N.tx - N.x) * k - N.vx * c) * h; N.x += N.vx * h; N.vw += ((N.tw - N.w) * 400 - N.vw * 36) * h; N.w += N.vw * h; N.vf += ((N.tf - N.f) * k - N.vf * c) * h; N.f += N.vf * h; N.vs += ((N.ts - N.s) * 300 - N.vs * 27) * h; N.s += N.vs * h; } };
+const nbRest = N => Math.abs(N.tx - N.x) < .1 && Math.abs(N.tw - N.w) < .1 && Math.abs(N.tf - N.f) < .1 && Math.abs(N.ts - N.s) < .002 && Math.abs(N.vx) < 3 && Math.abs(N.vf) < 3 && Math.abs(N.vs) < .04;
+/* Build 367: once you let go, the rest of the spring is worked out ahead and handed to the phone's animator, so the lens keeps gliding even while the page behind it is being built */
+let FLY = null; const NBS = ["x", "w", "f", "s", "vx", "vw", "vf", "vs"], FMS = 1000 / 60;
+const nbSync = () => { const i = Math.min(FLY.fr.length - 1, Math.max(0, (FLY.as[0].currentTime ?? 0) / FMS)), a = FLY.fr[Math.floor(i)], b = FLY.fr[Math.ceil(i)], q = i % 1; for (const k of NBS) NB[k] = a.n[k] + (b.n[k] - a.n[k]) * q; return i >= FLY.fr.length - 1; };
+const nbHalt = () => { if (!FLY) return; nbSync(); const as = FLY.as; FLY = null; nbPut(); as.forEach(a => a.cancel()); };
+const nbFly = b => { cancelAnimationFrame(nbRaf); nbRaf = 0; if (FLY) nbHalt(); const N = { ...NB }, fr = []; for (let i = 0; i < 110; i++) { fr.push({ n: { ...N }, c: nbCalc(N) }); if (nbRest(N)) break; nbMove(N, FMS, 330, 25); }
+  Object.assign(N, { x: NB.tx, w: NB.tw, f: NB.tf, s: NB.ts, vx: 0, vw: 0, vf: 0, vs: 0 }); fr.push({ n: N, c: nbCalc(N) }); const o = { duration: (fr.length - 1) * FMS, fill: "forwards" }, as = [LENS.animate(fr.map(f => ({ transform: f.c.t })), o)];
+  if (fr.some(f => Math.abs(f.c.w - fr[0].c.w) > .05)) as.push(LENS.animate(fr.map(f => ({ width: f.c.w.toFixed(2) + "px" })), o)); NB.L.forEach((t, i) => { if (fr.some(f => f.c.ks[i])) as.push(t.b.animate(fr.map(f => ({ transform: f.c.ks[i] || "translate3d(0px,0px,0px) scale(1)" })), o)); });
+  const me = FLY = { b, fr, as }, step = () => { if (FLY !== me) return; const end = nbSync(); LENS.style.setProperty("--p", Math.max(0, NB.s).toFixed(3)); if (end) { FLY = null; nbSnap(); as.forEach(a => a.cancel()); } else requestAnimationFrame(step); }; requestAnimationFrame(step); };
+const nbStep = now => { nbRaf = 0; const held = !!tdrag; nbMove(NB, Math.min(34, nbLast ? now - nbLast : 16), held ? 900 : 330, held ? 45 : 25); nbLast = now; if (nbRest(NB)) return nbSnap(); nbPut(); nbRaf = requestAnimationFrame(nbStep); };
 const nbSnap = () => { const N = NB; N.x = N.tx; N.w = N.tw; N.f = N.tf; N.s = N.ts; N.vx = N.vw = N.vf = N.vs = 0; nbPut(); };
 const nbGo = () => { if (still.matches) return nbSnap(); if (!nbRaf) { nbLast = 0; nbRaf = requestAnimationFrame(nbStep); } };
 // Put the lens in a tab's notch. The finger only pulls it a few pixels, which is the resistance you feel before it clicks over
 const nbAim = (b, pull = 0) => { const t = NB.L.find(t => t.b === b); if (!t || !t.w) return; NB.tw = t.w; NB.tx = t.l + pull * .5; NB.tf = t.l + t.w / 2 + pull; NB.ts = tdrag && !still.matches ? 1 : 0; };
-const moveLens = snap => { nbSize(); const b = document.querySelector(".tab[aria-current=page]"); if (!b || !b.offsetWidth) return; nbAim(b); if (!NB.on || snap === true) { NB.on = true; cancelAnimationFrame(nbRaf); nbRaf = 0; nbSnap(); } else nbGo(); };
+const moveLens = snap => { const b = document.querySelector(".tab[aria-current=page]"); if (FLY && FLY.b === b && snap !== true) return; nbSize(); if (!b || !b.offsetWidth) return; nbAim(b); if (!NB.on || snap === true) { NB.on = true; cancelAnimationFrame(nbRaf); nbRaf = 0; if (FLY) { const as = FLY.as; FLY = null; as.forEach(a => a.cancel()); } nbSnap(); } else if (still.matches || !LENS.animate) nbGo(); else if (!nbRest(NB) || nbRaf) nbFly(b); else nbSnap(); };
 const bar = document.querySelector(".tabs>div");
 let BX = 0; // where the bar starts on screen: measured once per drag, not on every finger move
 const tabAt = (x, cur) => { const p = x - BX, L = NB.L; if (p < 0 || p > NB.W) return null; const c = cur && L.find(t => t.b === cur); if (c && p > c.l - 6 && p < c.l + c.w + 6) return cur; return L.reduce((a, t) => Math.abs(p - t.l - t.w / 2) < Math.abs(p - a.l - a.w / 2) ? t : a).b; };
 const nbPull = (x, b) => { const t = NB.L.find(t => t.b === b); return t ? Math.max(-1, Math.min(1, (x - BX - t.l - t.w / 2) / (t.w / 2))) * 6 : 0; };
-bar.addEventListener("pointerdown", e => { if (tdrag) return; nbSize(); const r = bar.getBoundingClientRect(); BX = r.left + (r.width - NB.W) / 2; const b = tabAt(e.clientX); if (!b) return; if (document.activeElement?.matches?.("input,textarea")) document.activeElement.blur(); tdrag = { x0: e.clientX, lx: e.clientX, id: e.pointerId, moved: false, over: b }; bar.classList.add("press"); b.classList.add("over");
+bar.addEventListener("pointerdown", e => { if (tdrag) return; nbHalt(); nbSize(); const r = bar.getBoundingClientRect(); BX = r.left + (r.width - NB.W) / 2; const b = tabAt(e.clientX); if (!b) return; if (document.activeElement?.matches?.("input,textarea")) document.activeElement.blur(); tdrag = { x0: e.clientX, lx: e.clientX, id: e.pointerId, moved: false, over: b }; bar.classList.add("press"); b.classList.add("over");
   if (Math.abs(NB.s) < .05) { NB.f = NB.L.find(t => t.b === b).l + b.offsetWidth / 2; NB.vf = 0; } nbAim(b, nbPull(e.clientX, b)); nbGo(); try { bar.setPointerCapture(e.pointerId); } catch {} });
 let moveRaf = 0, moveX = 0;
 bar.addEventListener("pointermove", e => { if (!tdrag || e.pointerId !== tdrag.id) return; if (Math.abs(e.clientX - tdrag.x0) > 6) tdrag.moved = true; moveX = e.clientX; if (!moveRaf) moveRaf = requestAnimationFrame(dragStep); });
@@ -5406,12 +5445,15 @@ const memOpen = s => { if (s.artist) openArtist(s.artist); else if (s.open) open
 const goTab = t => tabGo(t);
 const bounceTab = b => { const i = b.querySelector("svg"); if (!i?.animate || still.matches) return;
   i.animate([{ transform: "scale(1)" }, { transform: "scale(.78,.86)", offset: .18 }, { transform: "translateY(-4px) scale(1.22)", offset: .48 }, { transform: "translateY(0) scale(.94,1.04)", offset: .74 }, { transform: "scale(1)" }], { duration: 620, easing: "cubic-bezier(.3,1.25,.4,1)" }); };
+// the tab lights up and the lens sets off first; the page follows a frame later
+let NAVQ = null;
+const tabSoon = b => { const t = NAVQ = b.dataset.tab; TBTN.forEach(x => x === b ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current")); moveLens(); requestAnimationFrame(() => setTimeout(() => { if (NAVQ !== t) return; NAVQ = null; tabGo(t); }, 0)); };
 const dropLens = e => { if (!tdrag || e.pointerId !== tdrag.id) return; clearTimeout(navT); cancelAnimationFrame(moveRaf); moveRaf = 0; const moved = tdrag.moved; const last = tdrag.over; tdrag = null; bar.classList.remove("press"); document.querySelectorAll(".tab.over").forEach(t => t.classList.remove("over"));
   const b = e.type === "pointerup" ? last : null;
   if (b) { skipTab = true; setTimeout(() => skipTab = false, 400); if (!moved) bounceTab(b);
-    if (b.dataset.tab !== tabOf()) { tabGo(b.dataset.tab); return; }
-    if (!moved) retap(); }
-  moveLens(); };
+    if (b.dataset.tab !== tabOf()) return tabSoon(b);
+    NAVQ = null; if (!moved) retap(); }
+  TBTN.forEach(x => x.dataset.tab === tabOf() ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current")); moveLens(); };
 bar.addEventListener("touchend", () => tick(), { passive: true }); bar.addEventListener("pointerup", dropLens); bar.addEventListener("pointercancel", dropLens);
 addEventListener("resize", () => { moveLens(true); });
 // Tapping the tab you're on starts it over: any open album or artist page closes, New and Search clear their searches, and the page goes back to the top
@@ -5473,7 +5515,7 @@ const render = () => { if (drag?.moved) { renderLater = true; return; } const t 
   vw.classList.remove("enter", "sl", "sr"); if (t === "new" && shownTab !== "new") { aDock = "suggested"; aBig = false; } if (t !== shownTab) { void vw.offsetWidth; vw.classList.add("enter", shownTab && di ? (di > 0 ? "sr" : "sl") : "up"); } shownTab = t; document.documentElement.dataset.tab = t; viewPut(vw, TABS[t]()); viewAcc(); const car = $("car"); if (car) { car.scrollLeft = cx; carSync(car); }
   document.querySelectorAll(".tab").forEach(b => b.dataset.tab === t ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")); if (!tdrag) moveLens();
   const hs = $("hs"); if (hs) hs.scrollLeft = hx ?? hs.scrollWidth; armArtMore(); dnGo();
-  if (t === "new") { if (!Object.keys(REL).length || Object.values(REL).some(v => v.t < feedSlot())) refreshFeed(); } badge();
+  if (t === "new") { if (!Object.keys(REL).length || Object.values(REL).some(v => v.t < feedSlot())) setTimeout(refreshFeed, 480); } // once the page has settled badge();
   const img = document.querySelector("#hero img"); if (img) { const tint = () => { try { const c = document.createElement("canvas"); c.width = c.height = 8; const x = c.getContext("2d"); x.drawImage(img, 0, 0, 8, 8);
       const p = x.getImageData(0, 0, 8, 8).data; let r = 0, g = 0, b = 0; for (let i = 0; i < p.length; i += 4) { r += p[i]; g += p[i + 1]; b += p[i + 2]; }
       $("hero").style.setProperty("--hero", `rgb(${r / 64 | 0},${g / 64 | 0},${b / 64 | 0})`); } catch {} }; img.complete ? tint() : img.addEventListener("load", tint, { once: true }); } };
@@ -5556,7 +5598,7 @@ $("view").addEventListener("click", e => {
     return runRecent(RECENT[+rb.dataset.rq]); }
   if (q.trim().length >= 2 && e.target.closest("#results button, #results a")) addRecent(q);
   if (noClick) { noClick = false; e.preventDefault(); return; }
-  { const mz = e.target.closest(".me .avr .av"), mi = mz?.querySelector("img"); if (mi && !editing) return openZoom({ art: 1, round: 1, title: S.profile?.name || "Your crate", artist: "Profile picture", _src: mi.currentSrc || mi.src, _hi: mi.src }, mz); }
+  { const mz = e.target.closest(".me .avr .av"), mi = mz?.querySelector("img"); if (mi && !editing) { const u = mz.closest(".uv") ? PPL.users[/^u:([^/]+)/.exec(pView ?? "")?.[1]]?.p : null, sm = mi.getAttribute("src"); return openZoom({ art: 1, round: 1, title: u ? u.name || u.username : S.profile?.name || "Your crate", artist: "Profile picture", _src: mi.currentSrc || mi.src, _hi: mi.src, _hd: /^data:/.test(sm) ? () => hdOf(u ? u.id : AU?.uid, sm) : null }, mz); } }
   { const hc = e.target.closest(".hcard.tap[data-hgo]"); if (hc) { tick?.(); return homeGo(hc.dataset.hgo); } }
   const el = e.target.closest("button"); if (!el) return;
   if (el.id === "tunebtn") return tuneOpen();
@@ -5606,7 +5648,7 @@ $("view").addEventListener("click", e => {
     if (!IN_CLAUDE) { try { const f = new File([text], name, { type: "application/json" }); if (navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f], title: "Rekko backup" }); return done(); } } catch (err) { if (err?.name === "AbortError") return; }
       try { const u = URL.createObjectURL(new Blob([text], { type: "application/json" })), a2 = document.createElement("a"); a2.href = u; a2.download = name; document.body.append(a2); a2.click(); a2.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); return done(); } catch {} }
     try { await navigator.clipboard.writeText(text); done(); } catch { bkPaste = false; } })(); return; }
-  if (el.id === "nophoto") { S.profile = { ...S.profile, photo: null, local: null }; saveMeta(); return render(); }
+  if (el.id === "nophoto") { if (AU) { hdSet({ del: AU.uid }); hdPush(); } else try { localStorage.removeItem(HDK); } catch {} S.profile = { ...S.profile, photo: null, local: null }; saveMeta(); return render(); }
   if (el.dataset.follow) { const y = scrollY; toggleFollow(el.dataset.follow, el.dataset.name, ""); render(); scrollTo(0, y); return; }
   if (el.dataset.artist) return openArtist({ name: el.dataset.name, id: el.dataset.artist, from: null, more: {} });
   if (el.dataset.fname) return followByName(el.dataset.fname, el.dataset.fa != null ? albumAt(el.dataset.fa) : null, el);
@@ -5635,7 +5677,7 @@ $("view").addEventListener("click", e => {
   if (el.dataset.fyg) { if (el.dataset.fyg === fyGenre) return; fySwap(el, () => { fyGenre = el.dataset.fyg; fyNiche = fyGenre.startsWith("n:"); render(); }, true); return; }
   if (el.id === "frefresh") { refreshFeed(true); return; }
   if (el.dataset.a != null) { const a0 = albumAt(el.dataset.a); sheetWhy = tabOf() === "for-you" && a0 && FYWHY.has(a0.k) ? { k: a0.k, t: FYWHY.get(a0.k) } : null;
-    if (!sheetWhy && a0 && tabOf() === "home" && el.closest?.("#car")) { const t0 = reasonOf(a0, A.filter(b => b !== a0 && mine(b).stars >= 4 && !S.nope?.[b.k])); if (t0) sheetWhy = { k: a0.k, t: t0 }; } return openSheet(a0); }
+    if (!sheetWhy && a0 && tabOf() === "home" && el.closest?.("#car")) { const t0 = reasonOf(a0, myOwnL(b => b !== a0 && mine(b).stars >= 4 && !S.nope?.[b.k])); if (t0) sheetWhy = { k: a0.k, t: t0 }; } return openSheet(a0); }
   if (el.dataset.sgo) { const k = el.dataset.sgo, on = !sOpen.has(k), card = el.closest(".sg"); on ? sOpen.add(k) : sOpen.delete(k);
     card.classList.toggle("open", on); el.setAttribute("aria-expanded", on); el.setAttribute("aria-label", `${on ? "Hide" : "Show"} subgenres`); card.querySelectorAll(".sgsub").forEach(b => b.tabIndex = on ? 0 : -1);
     if (on) setTimeout(() => { const r = card.getBoundingClientRect(), lim = innerHeight - 110; if (r.bottom > lim) scrollBy({ top: Math.min(r.bottom - lim, r.top - 90), behavior: "smooth" }); }, 200); return; }
@@ -5715,11 +5757,21 @@ $("view").addEventListener("pointerdown", e => { if (e.target.closest("#recent")
 $("view").addEventListener("keydown", e => { if (e.target.id === "q" && e.key === "Enter") { e.preventDefault(); addRecent(e.target.value); e.target.blur(); } });
 $("ccancel").addEventListener("click", closeCrop);
 $("cropper").addEventListener("click", e => { if (e.target === $("cropper")) closeCrop(); });
+/* Build 367: a profile picture is kept twice: a small one that travels with your profile, and a sharp one (up to 1080 across) that only loads when someone opens it.
+   The sharp one is tied to the small one it belongs to, so an old picture can never show up behind a new one */
+const HDK = "thatgood-photohd", hdSig = p => { let h = 5381; for (let i = 0; i < p.length; i++) h = (h * 33 + p.charCodeAt(i)) | 0; return h + ":" + p.length; };
+const hdGet = () => { try { return JSON.parse(localStorage.getItem(HDK)) ?? null; } catch { return null; } }, hdSet = v => { try { localStorage.setItem(HDK, JSON.stringify(v)); return true; } catch { return false; } }, HDC = new Map(); let hdBusy = false;
+const hdPush = async () => { const v = hdGet(); if (!AU || hdBusy || !v || v.up) return; hdBusy = true;
+  try { if (v.del) { if (v.del === AU.uid) await sbf(`/rest/v1/profile_photos?id=eq.${AU.uid}`, { method: "DELETE" }); localStorage.removeItem(HDK); }
+    else if (S.profile?.local && hdSig(S.profile.local) === v.sig) { await sbf("/rest/v1/profile_photos", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal", body: { id: AU.uid, hd: v.d, sig: v.sig, updated_at: new Date().toISOString() } }); if (hdGet()?.sig === v.sig) hdSet({ ...v, up: AU.uid }); } } catch {} finally { hdBusy = false; } };
+const hdOf = async (id, small) => { const sig = hdSig(small), v = hdGet(); if (v?.d && v.sig === sig) return v.d; if (HDC.has(sig)) return HDC.get(sig); if (!AU || !id) return null;
+  try { const r = (await sbf(`/rest/v1/profile_photos?id=eq.${id}&select=hd,sig`))?.[0], d = r?.sig === sig && /^data:image\/jpeg;base64,/.test(r.hd) ? r.hd : null; if (d) HDC.set(sig, d); return d; } catch { return null; } };
+const hdCut = (c0, n) => { const c = document.createElement("canvas"); c.width = c.height = n; const x = c.getContext("2d"); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high"; x.fillStyle = "#000"; x.fillRect(0, 0, n, n); x.drawImage(c0.img, -c0.ox / c0.s * (n / (c0.V / c0.s)), -c0.oy / c0.s * (n / (c0.V / c0.s)), c0.img.naturalWidth * n * c0.s / c0.V, c0.img.naturalHeight * n * c0.s / c0.V); return c; };
+setTimeout(hdPush, 9e3);
 $("csave").addEventListener("click", async () => { if (!crop) return; const c0 = crop;
-  try { const c = document.createElement("canvas"); c.width = c.height = 400; c.getContext("2d").drawImage(c0.img, -c0.ox / c0.s, -c0.oy / c0.s, c0.V / c0.s, c0.V / c0.s, 0, 0, 400, 400); closeCrop();
-    const blob = await new Promise(r => c.toBlob(r, "image/jpeg", 0.86)), assets = await window.claude?.use?.("assets");
-    if (assets) { const up = await assets.upload(blob), old = S.profile.photo; S.profile = { ...S.profile, photo: up.id, local: null }; saveMeta(); if (old) assets.delete(old).catch(() => {}); }
-    else { const s2 = document.createElement("canvas"); s2.width = s2.height = 160; s2.getContext("2d").drawImage(c, 0, 0, 160, 160); S.profile = { ...S.profile, local: s2.toDataURL("image/jpeg", 0.8) }; keep(); }
+  try { const big = hdCut(c0, Math.round(Math.max(320, Math.min(1080, c0.V / c0.s)))), assets = await window.claude?.use?.("assets");
+    if (assets) { const blob = await new Promise(r => big.toBlob(r, "image/jpeg", .9)); closeCrop(); const up = await assets.upload(blob), old = S.profile.photo; S.profile = { ...S.profile, photo: up.id, local: null }; saveMeta(); if (old) assets.delete(old).catch(() => {}); }
+    else { const local = hdCut(c0, 320).toDataURL("image/jpeg", .84); let d = ""; for (const q of [.9, .82, .72, .6]) { d = big.toDataURL("image/jpeg", q); if (d.length < 1.1e6) break; } closeCrop(); S.profile = { ...S.profile, local }; keep(); const sig = hdSig(local); HDC.set(sig, d); hdSet({ d, sig }); hdPush(); }
     render(); window.__obPhoto?.(); } catch { nudge(); } });
 // Ratings chart: hold and slide to read each bar, let go on one to list those albums
 let hold = null;
@@ -5952,7 +6004,7 @@ const openZoom = (a, from) => { if (zoomEl || !a.art) return; const rr = a.round
   <p class="zcap"><b>${esc(a.title)}</b><span>${esc(a.artist)}${a.year ? " · " + esc(a.year) : ""}</span><small>Pinch or double-tap to zoom</small></p>`;
   document.body.append(z); zoomEl = z;
   const img = z.querySelector("img"), bg = z.querySelector(".zbg"), cap = z.querySelector(".zcap"), xb = z.querySelector(".zx");
-  const hi = new Image(); hi.onload = () => { if (zoomEl === z) img.src = hi.src; }; hi.src = a._hi ?? bigArt(a);
+  const hi = new Image(); hi.onload = () => { if (zoomEl === z) img.src = hi.src; }; hi.src = a._hi ?? bigArt(a); a._hd?.().then(async d => { if (!d) return; const n = new Image(); n.src = d; await n.decode().catch(() => {}); hi.onload = null; if (zoomEl === z) img.src = d; });
   const E = "cubic-bezier(.32,.72,0,1)", flip = el => { const r0 = el.getBoundingClientRect(), r1 = img.getBoundingClientRect(); return `translate(${r0.left + r0.width / 2 - r1.left - r1.width / 2}px,${r0.top + r0.height / 2 - r1.top - r1.height / 2}px) scale(${r0.width / r1.width})`; };
   img.animate([{ transform: flip(from), borderRadius: rr }, { transform: "none", borderRadius: rr1 }], { duration: 460, easing: E });
   bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: "ease-out" }); [cap, xb].forEach(el => el.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 360, delay: 120, easing: E, fill: "backwards" }));
@@ -6322,7 +6374,7 @@ render();
 if (RESUME) { const r = RESUME; requestAnimationFrame(() => { scrollTo(0, r.y || 0); const s2 = r.sheet; if (!s2) return;
   if (s2.a?.name) openArtist({ name: s2.a.name, id: s2.a.id ?? AID[s2.a.name] ?? null, from: null, more: {} }); else if (s2.o && BYK.get(s2.o)) openSheet(BYK.get(s2.o), s2.full); else return;
   [350, 900].forEach(t => setTimeout(() => { const sh = $("sheet"); if (!sh || $("scrim").hidden) return; if (s2.full) sh.classList.add("full"); if (s2.top) sh.scrollTop = s2.top; }, t)); }); }
-markOpen(); refreshFeed(); feedArm(); setTimeout(() => (window.requestIdleCallback ?? setTimeout)(warmPics), 1500); addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { markOpen(); refreshFeed(); feedArm(); setTimeout(cloudTick, 2500); setTimeout(acCheck, 1200); } else if (AU && localStorage.getItem(DIRTY)) acPush(true); });
+preGo(1100); markOpen(); refreshFeed(); feedArm(); setTimeout(() => (window.requestIdleCallback ?? setTimeout)(warmPics), 1500); addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { preGo(1500); markOpen(); refreshFeed(); feedArm(); setTimeout(cloudTick, 2500); setTimeout(acCheck, 1200); } else if (AU && localStorage.getItem(DIRTY)) acPush(true); });
 setTimeout(acCheck, 2500);
 setTimeout(cloudTick, 4000); setInterval(cloudTick, 20 * 60e3);
 }

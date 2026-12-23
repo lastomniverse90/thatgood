@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 367 · Dec 23, 2026
+- Faster tabs, HD profile pictures
+
 ## Build 366 · Dec 23, 2026
 - Visible tick on the tuned button
 
