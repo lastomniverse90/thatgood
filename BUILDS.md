@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 376 · Dec 23, 2026
+- Genre pages keep their place, load instantly and move smoothly; nav bar never sticks
+
 ## Build 375 · Dec 23, 2026
 - Every subgenre checked, missing scenes added, more subgenres in setup
 
