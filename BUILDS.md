@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 366 · Dec 23, 2026
+- Visible tick on the tuned button
+
 ## Build 365 · Dec 23, 2026
 - Review switch beside the heading
 
