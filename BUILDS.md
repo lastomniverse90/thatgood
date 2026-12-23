@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 349 · Dec 23, 2026
+- Rank and theme accents behind the Accent arrow, main only
+
 ## Build 348 · Dec 22, 2026
 - Glass rows fixed and magnify like the Dock, For You on genre and mood pages
 
