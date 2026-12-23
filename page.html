@@ -2501,7 +2501,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 394;
+const BUILD = 395;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3440,7 +3440,7 @@ const forYou = () => { if (fyGenre === "top") fyGenre = "all"; const d = today()
   ${nOpen ? nicheRow(niches, niche) : ""}
   <div class="fymeta"><span class="fytal">${tally}</span>${n ? `<label class="fysel"><span>Sort</span><select id="fysel" aria-label="Sort">${FY_SORTS.map(([v, l]) => `<option value="${v}"${fySort === v ? " selected" : ""}>${v === "match" && isTop ? "Rank" : l}</option>`).join("")}</select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>` : ""}</div>
   ${n ? `<div class="top3">${show.slice(0, 3).map(({ a }, i) => `<button class="t3 ${MEDAL[i]}" data-a="${a.i}" aria-label="No. ${i + 1}: ${esc(a.title)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}<span class="t3n">${i + 1}</span>${sc(a)}${gTag(a)}${doneMark(a)}</span><span class="t3t">${esc(a.title)}</span><span class="t3a">${esc(a.artist)}</span></button>`).join("")}</div>
-  ${fyGenre === "all" ? ouRow(d) : ""}
+  ${fyGenre === "all" && fySort === "match" ? ouRow(d) : ""}
   ${(() => { const rest = fySort === "match" ? fyDaily(d, show.slice(3)) : show.slice(3), plan = fyPlan(d, rest.length); return `<div class="grid bento mosaic">${rest.map(({ a, i }, j) => fyTile(a, capWhy(a), plan[j].cls, rank(i) + sc(a), plan[j].st)).join("")}</div>`; })()}`
     : `<div class="empty">You've rated everything in ${g ? esc(g[1]) : "the crate"}. Nice digging.</div>`}
   ${g && n < 50 ? `<p class="muted" style="text-align:center;margin-top:16px">That's every ${esc(g[1])} album in your crate you haven't rated yet.</p>` : ""}
