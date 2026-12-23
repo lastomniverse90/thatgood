@@ -1705,6 +1705,12 @@ html[data-base=light] .wi-bg,html[data-base=white] .wi-bg{fill:#f5f6f8}html[data
 .nopen{grid-column:1/-1;padding:12px 0 4px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .nopenh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.nopenh span{display:flex;align-items:baseline;gap:8px}.nopenh b{font-size:16px}.nopenh small{color:var(--dim);font-size:12.5px}
 .nfold{min-height:28px;padding:0 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:650;color:var(--soft)}
+.ousec{margin:0 0 22px}.ouh{margin:2px 0 10px!important;font-size:18px}
+.oushelf{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:2px 18px 4px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:18px;touch-action:pan-x pan-y;overscroll-behavior-x:contain}.oushelf::-webkit-scrollbar{display:none}
+.ouc{flex:none;width:min(306px,82vw);display:flex;gap:12px;align-items:center;text-align:left;padding:10px;border-radius:16px;background:var(--card);border:1px solid var(--line);scroll-snap-align:start;color:inherit}
+.ouc .cv{flex:none;width:104px;height:104px;border-radius:10px;overflow:hidden;position:relative}.ouc .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.oux{min-width:0;flex:1;display:block}.oux em,.oux b,.oux i{display:block;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.oux em{color:var(--acc);font-size:11.5px;font-weight:700;margin-bottom:2px}.oux b{font-size:14.5px;line-height:1.25}.oux i{font-size:12.5px;color:var(--dim);margin-top:1px}
+.oux small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.32;margin-top:5px;color:var(--ink);opacity:.86}
 .nshelf{display:flex;gap:12px;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none;touch-action:pan-x pan-y;overscroll-behavior-x:contain}.nshelf::-webkit-scrollbar{display:none}
 .nshelf .ntile{flex:none;width:122px}.ntile.sm .t{font-size:13px}.ntile.sm .a{font-size:12px}.ntile.sm .ndot{width:9px;height:9px;top:6px;left:6px}.ntile.sm .nfit{font-size:10px;padding:1px 6px;left:5px;bottom:5px}
 .nopen .nshelf{margin:0;padding:2px 0 6px}
@@ -2475,7 +2481,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 385;
+const BUILD = 386;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2616,6 +2622,8 @@ const tasteOf = before => { const t = { g: {}, b: {}, w: {}, fam: {}, ar: {}, de
   const sd = S.seed, sfade = sd ? 1 / (1 + t.n / 20) : 0;
   if (sd) { for (const k of sd.al ?? []) { const a = BYK.get(k); if (a && !t.rated.has(k)) sig.push([a, .9 * sfade, 99, "seed"]); }
     for (const n of sd.ar ?? []) { const v = obArts().get(norm(n)); if (v?.best) sig.push([v.best, .5 * sfade, 99, "seedart"]); } }
+  /* Build 386: an album that was really on your screen on three days or more and never got a tap counts a hair against its sound: together never more than 3% of what you like */
+  { const p = Object.entries(S.fyP ?? {}).filter(([k, x]) => x < before && x > before - 45 && (!tf || x > tfd) && BYK.has(k) && !t.rated.has(k)); if (p.length) { const m = sig.reduce((x, y) => x + Math.max(0, y[1]), 0), w = -Math.min(.03, .03 * m / p.length); if (w) for (const [k, x] of p) sig.push([BYK.get(k), w, before - x, "pass"]); } }
   for (const x of sig) { const r = S.rv?.["s:" + x[0].k]; if (r && r.d < before) x[1] *= RVM[r.v]; }
   for (const [a, w] of sig) { const gs = featOf(a), k = 1 / Math.sqrt(gs.length || 1), tw = tagW(a); t.mass += Math.abs(w); broadsOf(a).forEach((b, i) => t.b[b] = (t.b[b] ?? 0) + w * (i ? .5 : 1));
     gs.forEach((g, i) => t.g[g] = (t.g[g] ?? 0) + w * k * (i ? 1 : 1.6) * tw[g]); const [ws, kw] = moodW(a); for (const x of ws) t.w[x] = (t.w[x] ?? 0) + w * kw; t.fam[a.fam] = (t.fam[a.fam] ?? 0) + w; t.ar[a.artist] = (t.ar[a.artist] ?? 0) + w; const d = decOf(a); t.dec[d] = (t.dec[d] ?? 0) + w; }
@@ -2781,28 +2789,39 @@ const knSink = (list, kn) => { if (!kn.on) return list; const lo = [], hi = list
    At most 2 per artist and 8 per main style, as before */
 const MIXG = .8, MIXD = .8;
 const mixT = t => { const b = {}, d = {}; let m = 0; for (const [a, w] of t.sig) { if (!(w > 0)) continue; const bs = broadsOf(a), y = decOf(a); if (!bs.length) continue; m += w; const q = 1 + .5 * (bs.length - 1); bs.forEach((k, i) => b[k] = (b[k] ?? 0) + w * (i ? .5 : 1) / q); if (y > 0) d[y] = (d[y] ?? 0) + w; } const nz = o => { const z = Object.values(o).reduce((x, y) => x + y, 0); for (const k in o) o[k] /= z || 1; return o; }; return m ? { b: nz(b), d: nz(d) } : null; };
-const mixG = function* (list, W, t, gk, N = 60) { const T = mixT(t), per = {}, gen = {}, out = [], used = new Set(); if (!T || list.length < 2) return list; const top = W.get(list[0]), span = Math.max(1e-9, top - W.get(list[Math.min(199, list.length - 1)])), nb = {}, nd = {}, C = []; let n = 0;
+const mixG = function* (list, W, t, gk, N = 60, on = []) { const T = mixT(t), per = {}, gen = {}, out = [], used = new Set(); if (!T || list.length < 2) return list; const top = W.get(list[0]), span = Math.max(1e-9, top - W.get(list[Math.min(199, list.length - 1)])), nb = {}, nd = {}, C = []; let n = 0;
   for (let i = 0; i < list.length; i++) { const a = list[i], bs = broadsOf(a), y = decOf(a); let ok = i < 700; if (!ok) for (const k of bs) if (T.b[k] && (nb[k] ?? 0) < 90) ok = true; if (!ok && T.d[y] && (nd[y] ?? 0) < 90) ok = true; if (ok) { bs.forEach((k, j) => { if (!j) nb[k] = (nb[k] ?? 0) + 1; }); nd[y] = (nd[y] ?? 0) + 1; const q = 1 + .5 * Math.max(0, bs.length - 1); C.push({ a, v: (W.get(a) - top) / span, b: bs.map((k, j) => [k, (j ? .5 : 1) / q]), y }); } if (!(++n % 3000)) yield; }
-  const cb = {}, cd = {}; while (out.length < N) { let best = null, bv = -Infinity; const m = out.length + 1; for (const c of C) { if (c.x || (per[c.a.artist] ?? 0) >= 2 || (gen[c.a.genre] ?? 0) >= 8) continue; let v = c.v; if (!gk) for (const [k, s] of c.b) v += MIXG * s * ((T.b[k] ?? 0) * m - (cb[k] ?? 0)); v += MIXD * ((T.d[c.y] ?? 0) * m - (cd[c.y] ?? 0)); if (v > bv) { bv = v; best = c; } }
+  const cb = {}, cd = {}, OW = .3; for (const a of on) { const bs = broadsOf(a), q = 1 + .5 * Math.max(0, bs.length - 1), y = decOf(a); bs.forEach((k, j) => cb[k] = (cb[k] ?? 0) + OW * (j ? .5 : 1) / q); cd[y] = (cd[y] ?? 0) + OW; } /* Build 386: what is already on the list counts, so the new ones even it out */
+  while (out.length < N) { let best = null, bv = -Infinity; const m = out.length + 1 + OW * on.length; for (const c of C) { if (c.x || (per[c.a.artist] ?? 0) >= 2 || (gen[c.a.genre] ?? 0) >= 8) continue; let v = c.v; if (!gk) for (const [k, s] of c.b) v += MIXG * s * ((T.b[k] ?? 0) * m - (cb[k] ?? 0)); v += MIXD * ((T.d[c.y] ?? 0) * m - (cd[c.y] ?? 0)); if (v > bv) { bv = v; best = c; } }
     if (!best) break; best.x = true; out.push(best.a); used.add(best.a); per[best.a.artist] = (per[best.a.artist] ?? 0) + 1; gen[best.a.genre] = (gen[best.a.genre] ?? 0) + 1; for (const [k, s] of best.b) cb[k] = (cb[k] ?? 0) + s; cd[best.y] = (cd[best.y] ?? 0) + 1; if (!(out.length % 12)) yield; }
   return out.concat(list.filter(a => !used.has(a))); };
+/* Build 386: the top 50 moves. Each day new picks come in at the top and everything else slides down; what falls off the end rests for 45 days.
+   S.fyT = the list: { d: its day, b: what was on it before today's picks came in, l: today's list, s: you looked at it today, bs: you looked at the one before }
+   S.fyH = when each album fell off, S.fyV = days an album was really on your screen, S.fyP = albums that came and went without a tap */
+const RESTD = 45, beltAt = d => { const T = S.fyT; return !T ? [] : T.d === d ? T.b ?? [] : T.d < d ? T.l ?? [] : []; }, beltN = d => { const T = S.fyT; return !T || (T.d === d ? T.bs : T.s) ? 10 : 3; };
+const restOf = (d, gk = null) => { const off = new Set(), ar = new Set(), nic = String(gk).startsWith("n:"), tn = S.tune?.d === d; for (const [k, x] of Object.entries(S.fyH ?? {})) if (x < d && x > d - RESTD) { off.add(k); if (!nic && !tn && x > d - 10) ar.add(BYK.get(k)?.artist); }
+  if (!nic && !tn) { for (const k of beltAt(d)) { off.add(k); ar.add(BYK.get(k)?.artist); } for (let i = 1; i <= 14; i++) for (const k of Array.isArray(S.days?.[d - i]) ? S.days[d - i].slice(0, 3) : []) ar.add(BYK.get(k)?.artist); } ar.delete(undefined); return { off, ar }; };
+const beltSave = (d, b, l) => { const T = S.fyT, H = S.fyH ??= {}, V = S.fyV ??= {}, P = S.fyP ??= {}, same = T?.d === d, was = JSON.stringify(T ?? 0); S.fyT = { d, b, l, s: same ? T.s ?? 0 : 0, bs: same ? T.bs : T ? T.s ?? 0 : 1 }; const on = new Set(l);
+  for (const k of b) if (!on.has(k) && H[k] !== d) { H[k] = d; const v = V[k], m = S.albums[k] ?? {}; if (v && v.n >= 3 && !v.o && !m.stars && !m.logged && !m.later && !m.classic && !S.nope?.[k]) P[k] = d; delete V[k]; }
+  for (const k of l) if (H[k] === d) { delete H[k]; delete P[k]; } for (const o of [H, P]) for (const k in o) if (o[k] <= d - RESTD) delete o[k]; for (const k in V) if (V[k].d < d - 20) delete V[k];
+  if (JSON.stringify(S.fyT) !== was) { clearTimeout(fzT); fzT = setTimeout(saveMeta, 700); keep(); } };
 let RCORE = { sig: null, base: null, m: new Map() };
 /* Build 378: the ranking is worked out in steps, so warming it up after opening never holds the screen */
 const rankCoreG = function* (d, gk = null) {
   const t = tasteOf(d),  out = new Set([...Object.keys(S.nope ?? {}).filter(k => S.nope[k]), ...(S.seed?.al ?? []), ...Object.entries(S.albums).filter(([, m]) => { const v = before(m, d); return v.stars || v.logged || clsBefore(m, d); }).map(x => x[0])].map(k => BYK.get(k)?.k)), ok = a => { return a.art && pickable(a) && !out.has(a.k) && inGk(a); }, inGk = a => (!gk || (gk.startsWith("n:") ? featOf(a).includes(gk.slice(2)) : broadsOf(a).includes(gk)));
-  const kn = knOf(d), sig = JSON.stringify([kn.lv, [...kn.big], kn.on, d, t.mass, t.g, t.b, t.w, t.fam, t.ar, t.dec, qMul(d), [...out]]), key = JSON.stringify([gk, qkOn(d), S.tune?.d === d ? S.tune : 0, arNoL(d), Object.entries(S.days ?? {}).filter(([k, f]) => +k < d && +k >= d - 45 && Array.isArray(f)).map(([k, f]) => f.slice(0, 3))]);
+  const kn = knOf(d), sig = JSON.stringify([kn.lv, [...kn.big], kn.on, d, t.mass, t.g, t.b, t.w, t.fam, t.ar, t.dec, qMul(d), [...out]]), key = JSON.stringify([gk, qkOn(d), S.tune?.d === d ? S.tune : 0, arNoL(d), Object.entries(S.days ?? {}).filter(([k, f]) => +k < d && +k >= d - 45 && Array.isArray(f)).map(([k, f]) => f.slice(0, 3)), beltAt(d), Object.keys(S.fyH ?? {}).filter(k => S.fyH[k] < d && S.fyH[k] > d - RESTD)]);
   if (RCORE.sig !== sig) RCORE = { sig, base: null, m: new Map() }; const C = RCORE, hit = C.m.get(key); if (hit) return { list: hit, ok }; C.g ??= new Map(); let run = C.g.get(key); if (!run) C.g.set(key, run = (function* () {
-  let list, W = null;
+  let list, W = null, rested = []; const rs = restOf(d, gk), split = l => { if (!rs.off.size && !rs.ar.size) return l; const hi = [], mid = [], lo = []; for (const a of l) (rs.off.has(a.k) ? lo : rs.ar.has(a.artist) ? mid : hi).push(a); rested = mid.concat(lo); return hi; };
   if (t.mass) { // your taste decides; AOTY score only breaks near-ties
     const fit = wMem(t); if (!C.base) { const l = []; let n = 0; for (const a of A) { if (a.art && pickable(a) && !out.has(a.k)) l.push({ a, w: fit(a) + .04 * qMul(d) * ((a.un ? 74 : a.q) - 80) / 10 }); if (!(++n % 600)) yield; } C.base = l.sort((x, y) => y.w - x.w); yield; } list = C.base;  if (list.length && Object.values(kn.lv).some(v => v)) { const span = list[0].w - list[Math.min(199, list.length - 1)].w; list = list.map(x => { const j = knAdj(kn, x.a); return j ? { a: x.a, w: x.w + j * span } : x; }).sort((x, y) => y.w - x.w); } if (gk) list = list.filter(x => inGk(x.a)); yield; const qa = qkOn(d); if (qa && list.length) { const span = list[0].w - list[Math.min(199, list.length - 1)].w; list = list.map(x => ({ a: x.a, w: x.w + .6 * span * qkFit(qa, x.a, t) })).sort((x, y) => y.w - x.w); } yield; W = new Map(list.map(x => [x.a, x.w])); list = list.map(x => x.a);
     yield; // keep it varied: at most 2 per artist and 8 per primary genre near the top
-    list = yield* mixG(list, W, t, gk);
+    list = yield* mixG(split(list), W, t, gk, 60, gk || S.tune?.d === d ? [] : beltAt(d).slice(0, 40).map(k => BYK.get(k)).filter(Boolean));
   } else { // nothing rated yet: a spread of starter picks across every sound, so your first ratings teach it something
     const by = {}; for (const a of A.filter(ok).sort((x, y) => y.q - x.q)) (by[a.fam] ??= []).push(a);
-    const fams = Object.values(by); list = []; for (let r = 0; fams.some(f => f.length > r); r++) for (const f of fams) if (f[r]) list.push(f[r]); }
+    const fams = Object.values(by); list = []; for (let r = 0; fams.some(f => f.length > r); r++) for (const f of fams) if (f[r]) list.push(f[r]); list = split(list); }
   // the Big 3 stays fresh: anything that was in a Big 3 in the last 45 days can't take a top 3 spot again (it can still sit lower down)
   { const past = new Set(); for (const [k, f] of Object.entries(S.days ?? {})) if (+k < d && +k >= d - 45 && Array.isArray(f)) f.slice(0, 3).forEach(x => past.add(x));
-    if (S.tune?.d === d) { const no = new Set(arNoL(d)); yield; list = yield* tunedG(list, S.tune, W, a => past.has(a.k) || no.has(a._an ??= norm(a.artist)) || kn.on && (kn.lv[a.artist] === 2 || kn.big.has(a.k))); } yield; list = arSink(knSink(list, kn), d);
+    if (S.tune?.d === d) { const no = new Set(arNoL(d)); yield; list = yield* tunedG(list, S.tune, W, a => past.has(a.k) || no.has(a._an ??= norm(a.artist)) || kn.on && (kn.lv[a.artist] === 2 || kn.big.has(a.k))); } yield; list = arSink(knSink(list, kn), d).concat(rested);
     { const head = [], one = new Set(); for (const a of list) { if (head.length >= 3) break; if (!past.has(a.k) && !one.has(a.artist)) { head.push(a); one.add(a.artist); } } const hs = new Set(head); list = head.concat(list.filter(a => !hs.has(a))); } }
   C.m.set(key, list); })());
   try { while (!run.next().done) yield; } finally { if (C.m.has(key)) C.g.delete(key); } if (!C.m.has(key)) { C.g.delete(key); return yield* rankCoreG(d, gk); } return { list: C.m.get(key), ok }; };
@@ -2841,7 +2860,7 @@ const diceCard = () => { const roll3 = rolls.length ? rolls[rolls.length - 1].ma
   ${roll3.length ? `<div class="grid g3">${roll3.map(a => tile(a, a.genre)).join("")}</div>` : ""}</div>`; };
 // Rolling only repaints the dice card, so the Big 3 above it stays perfectly still
 const paintDice = () => { const c = tabOf() === "home" && $("view").querySelector(".dicecard"); if (!c) return render(); c.outerHTML = diceCard(); };
-const roll = () => { const d = today(), top = new Set(rankOn(d).slice(0, 50).map(a => a.k)), avoid = new Set([...top, ...S.seen]);
+const roll = () => { const d = today(), top = new Set(top50On(d).map(a => a.k)), avoid = new Set([...top, ...S.seen]);
   for (const [k, v] of Object.entries(S.albums)) if (v.stars || v.logged || v.classic) avoid.add(k);
   for (const k of Object.keys(S.nope ?? {})) avoid.add(k);
   { const kn = knOf(d + 1); for (const [n, v] of Object.entries(kn.lv)) if (v === 2) for (const a of ARALB.get(n) ?? []) avoid.add(a.k); for (const k of kn.big) avoid.add(k); }
@@ -3239,7 +3258,7 @@ const fyPlan = (d, n) => { let r = (d * 2654435761 + 97) >>> 0; const rnd = () =
     sinceBig = k === "B" || k === "F" ? 0 : sinceBig + 1; sinceL = k === "L" ? 0 : sinceL + 1; last = k; }
   return out.slice(0, n); };
 // Daily order: the top 10 keep their rank, the rest reshuffle each day
-const fyDaily = (d, list) => [...list.slice(0, 2), ...list.slice(2).map(x => [x, dayRand(d, "fyo" + x.a.k)]).sort((x, y) => x[1] - y[1]).map(x => x[0])];
+const fyDaily = (d, list) => S.tune?.d !== d ? list : [...list.slice(0, 2), ...list.slice(2).map(x => [x, dayRand(d, "fyo" + x.a.k)]).sort((x, y) => x[1] - y[1]).map(x => x[0])];
 const bigOn = d => { let r = (d * 2654435761) >>> 0; const rnd = () => (r = (r * 1103515245 + 12345) >>> 0) / 2 ** 32, out = new Map(); let i = 3, side = rnd() < .5 ? 0 : 1, n = 0, last = "";
   while (i < 50) { const k = n === 1 || (n > 1 && last !== "full" && rnd() < .42) ? "full" : "big"; out.set(i, k === "full" ? "big full" : `big ${side ? "right" : "left"}`); if (k === "big" && rnd() < .7) side = 1 - side;
     last = k; n++; i += (k === "full" ? 2 : 3) + Math.floor(rnd() * 3); } return out; };
@@ -3334,12 +3353,20 @@ const FYWHY = new Map(); let sheetWhy = null;
 // Today's 50: the best matches first, then the last stretch kept varied: every genre gets at least its best match for you,
 // and the rest come from deeper in your ranking, shuffled a little differently each day
 let T50 = { k: "", v: [] };
-const top50On = d => { if (d === today() && !RANKS.size) { const f = fastGet().t50; if (f && f.s === t50Sig(d)) { if (T50.k === f.s) return T50.v; const v = f.l.map(k => BYK.get(k)).filter(Boolean); if (v.length === f.l.length && v.length >= 50) { T50 = { k: f.s, v }; return v; } } } const r = rankOn(d), b3 = big3On(d), key = d + "|" + b3.map(a => a.k).join() + "|" + r.length + "|" + r[0]?.k + "|" + Object.keys(S.nope ?? {}).length; if (T50.k === key) return T50.v;
-  const head = [...b3, ...r.filter(a => !b3.includes(a))], out = head.slice(0, 30), has = new Set(out.map(a => a.k));
+const top50On = d => { if (d === today() && !RANKS.size && S.fyT?.d === d) { const f = fastGet().t50; if (f && f.s === t50Sig(d)) { if (T50.k === f.s) return T50.v; const v = f.l.map(k => BYK.get(k)).filter(Boolean); if (v.length === f.l.length && v.length >= 50) { T50 = { k: f.s, v }; return v; } } } const r = rankOn(d), b3 = big3On(d), key = d + "|" + beltAt(d).length + (beltAt(d)[0] ?? "") + beltN(d) + "|" + (S.tune?.d === d) + "|" + b3.map(a => a.k).join() + "|" + r.length + "|" + r[0]?.k + "|" + Object.keys(S.nope ?? {}).length; if (T50.k === key) return T50.v;
+  const t = tasteOf(d), tn = S.tune?.d === d, b0 = beltAt(d), stay = a => { if (!a?.art || S.nope?.[a.k] || b3.includes(a)) return false; const m = S.albums[a.k], v = m && before(m, d); return !(v && (v.stars || v.logged || clsBefore(m, d))) && !((t.ar[a.artist] ?? 0) < 0) && !arNoL(d).includes(norm(a.artist)); }, B = b0.map(k => BYK.get(k)).filter(stay); let out;
+  if (!tn && B.length >= 20) { // new ones first, then the rest one step further down
+    const n = Math.max(beltN(d), 50 - B.length), nv = Math.floor(n * .3), has = new Set([...b3, ...B].map(a => a.k)), ars = new Set([...b3, ...B].map(a => a.artist)), nw = [...b3], put = a => { nw.push(a); has.add(a.k); ars.add(a.artist); };
+    for (const a of r) { if (nw.length >= n - nv) break; if (!has.has(a.k) && !ars.has(a.artist)) put(a); }
+    const seenG = new Set([...nw, ...B].flatMap(a => broadsOf(a).slice(0, 1))); for (const gk of GENRES.map(x => x[0]).sort((x, y) => dayRand(d, x) - dayRand(d, y))) { if (nw.length >= n) break; if (seenG.has(gk)) continue; const a = rankOn(d, gk).slice(0, 40).find(a => !has.has(a.k) && !ars.has(a.artist) && broadsOf(a)[0] === gk); if (a) put(a); }
+    for (const a of r) { if (nw.length >= n) break; if (!has.has(a.k) && !ars.has(a.artist)) put(a); }
+    out = nw.concat(B).slice(0, 50); }
+  else { const head = [...b3, ...r.filter(a => !b3.includes(a))]; out = head.slice(0, 30); const has = new Set(out.map(a => a.k));
   for (const gk of GENRES.map(x => x[0]).sort((x, y) => dayRand(d, x) - dayRand(d, y))) { if (out.length >= 44) break; if (out.some(a => broadsOf(a).includes(gk))) continue;
     const pick = rankOn(d, gk).find(a => !has.has(a.k)); if (pick) { out.push(pick); has.add(pick.k); } }
   const deep = head.slice(30, 180).filter(a => !has.has(a.k)).map((a, i) => [a, dayRand(d, "t50" + a.k) * (1 + i / 50)]).sort((x, y) => x[1] - y[1]);
-  for (const [a] of deep) { if (out.length >= 50) break; out.push(a); has.add(a.k); }
+  for (const [a] of deep) { if (out.length >= 50) break; out.push(a); has.add(a.k); } }
+  if (d === today()) beltSave(d, b0, tn ? b0 : out.map(a => a.k));
   T50 = { k: key, v: out }; if (d === today()) { const s = t50Sig(d); if (fastGet().t50?.s !== s) fastSet({ t50: { s, l: out.map(a => a.k) } }); } return out; };
 const nicheRow = (niches, niche) => `<div class="fams nichetabs" aria-label="Your sounds">${niches.length ? niches.map(f => `<button class="fam nfam" data-fyg="n:${esc(f)}" aria-pressed="${niche === f}">${esc(titleCase(f))}</button>`).join("") : `<p class="nichenone">Rate a few albums and your own niche sounds show up here, like French house or jazz rap.</p>`}</div>`;
 /* Build 369: Your sounds folds open and shut in place. The list only changes once a sound is picked, so nothing on the page is redrawn before that */
@@ -3349,6 +3376,24 @@ const nicheFold = () => { RTAP?.mo.disconnect(); RTAP = null; const v = $("view"
   r.style.animation = c.style.animation = "none"; nicheFold.a?.cancel(); if (still.matches) { if (!on) c.remove(); return; }
   const full = c.offsetHeight, g = getComputedStyle(c), z = ["marginTop", "marginBottom", "paddingTop", "paddingBottom"].map(k => [k, parseFloat(g[k]) || 0]), kf = h => ({ height: h + "px", opacity: Math.min(1, h / full), ...Object.fromEntries(z.map(([k, m]) => [k, m * h / full + "px"])) });
   c.style.overflow = "hidden"; c.style.pointerEvents = on ? "" : "none"; const a = nicheFold.a = c.animate([kf(h0), kf(on ? full : 0)], { duration: on ? 420 : 340, easing: "cubic-bezier(.4,.1,.2,1)", fill: "forwards" }); a.onfinish = () => { if (!on) return c.remove(); c.style.overflow = ""; a.cancel(); }; };
+/* Build 386: Outside your usual. Five well-rated albums a day whose sound you haven't touched, picked because they carry the moods of the albums you love */
+const OUW = "energetic,warm,melancholic,atmospheric,playful,introspective,dark,passionate,romantic,mellow,heavy,raw,psychedelic,aggressive,uplifting,lush,nocturnal,bittersweet,hypnotic,noisy,poetic,epic,anxious,sensual,quirky,futuristic,ethereal,anthemic,soft,surreal,spiritual,angry,rebellious,lonely,sombre,chaotic,mysterious,calm,mechanical,sentimental,cold,ominous,soothing,happy,manic,peaceful,triumphant,meditative,dense,abstract,eclectic,rhythmic,melodic".split(","), OUS = new Set(OUW);
+const OUG = new Set("alternative,pop,rock,electronic,hip hop,rap,dance,indie,experimental,world,soundtrack,comedy,holiday,children's music,spoken word,various".split(",")); let OUC = null; const ouIdf = () => { if (OUC) return OUC; const c = {}; let n = 0; for (const a of A) if (a.words?.length) { n++; for (const w of a.words) if (OUS.has(w)) c[w] = (c[w] ?? 0) + 1; } return OUC = { c, n, idf: w => Math.log(n / Math.max(20, c[w] ?? 20)) }; };
+const ouPicks = d => { const D = S.fyD, live = k => { const a = BYK.get(k); return a?.art && !S.nope?.[k] && !arNo(a.artist) ? a : null; }; if (D?.d === d) { const l = D.l.filter(x => live(x[0])); if (l.length) return l; }
+  const own = a => { const m = S.albums[a.k], v = m && before(m, d); return v && (v.stars || v.logged || clsBefore(m, d)) || m?.later; }; if (D && !D.s && D.d < d && D.l.length === 5 && D.l.every(x => live(x[0]) && !own(BYK.get(x[0])))) { S.fyD = { d, s: 0, l: D.l, h: D.h }; return D.l; } // not looked at yet: they wait for you
+  const t = tasteOf(d), I = ouIdf(), love = t.sig.filter(([b, w, , k]) => k === "rated" && mine(b).stars >= 4 && b.words?.length || (k === "seed" || k === "seedart") && b.words?.length).map(x => x[0]); if (love.length < 3) return [];
+  const cnt = {}; let tot = 0; for (const [b, w] of t.sig) if (w > 0 && b.words?.length) { tot += w; for (const x of b.words) if (OUS.has(x)) cnt[x] = (cnt[x] ?? 0) + w; } if (!tot) return [];
+  const u = {}; for (const x in cnt) { const lift = cnt[x] / tot / ((I.c[x] ?? 1) / I.n); if (lift > 1) u[x] = Math.min(2, Math.log(lift) + .3) * Math.sqrt(cnt[x] / tot); }
+  const gm = Math.max(.001, ...Object.values(t.g)), T = mixT(t)?.b ?? {}, hist = D?.h ?? {}, rs = restOf(d), belt = new Set(T50.v.map(a => a.k)), C = [];
+  for (const a of A) { if (!a.art || a.un || !(a.q >= 78) || !a.words?.length || a.kd === "S" || !pickable(a) || hist[a.k] > d - 90 || belt.has(a.k) || rs.off.has(a.k) || (t.ar[a.artist] ?? 0) !== 0 || S.nope?.[a.k] || own(a) || arNo(a.artist)) continue; const fs = featOf(a), bs = broadsOf(a); if (!bs.length || (T[bs[0]] ?? 0) > .4 || fs.some(f => (t.g[f] ?? 0) > .06 * gm || (t.g[f] ?? 0) < -.06 * gm) || OUG.has(fs[0])) continue;
+    const ws = a.words.filter(x => OUS.has(x)); let m = 0, k = 0; for (const x of ws) if (u[x]) { m += u[x] * Math.sqrt(I.idf(x)); k++; } if (k < 2) continue; C.push([a, m / Math.sqrt(ws.length) + .03 * (a.q - 80) / 5 - 1.6 * (T[bs[0]] ?? 0) + .25 * dayRand(d, "ou" + a.k)]); }
+  C.sort((x, y) => y[1] - x[1]); const out = [], gs = new Set(), bb = new Set(), usedL = new Set(), ar = new Set(), uw = {};
+  for (const strict of [2, 1, 0]) for (const [a] of C) { if (out.length >= 5) break; const b = broadsOf(a)[0]; if (gs.has(a.genre) || ar.has(a.artist) || strict > 1 && bb.has(b)) continue;
+    let best = null, bv = 0, bw = []; for (const l of love) { if (strict && usedL.has(l.k)) continue; const sh = a.words.filter(x => OUS.has(x) && l.words.includes(x) && (u[x] || l.words.length < 6) && (uw[x] ?? 0) < 4 - strict).sort((x, y) => I.idf(y) - I.idf(x)); if (sh.length < 2) continue; const v = sh.slice(0, 3).reduce((x, y) => x + I.idf(y), 0) + .15 * (mine(l).stars ?? 4); if (v > bv) { bv = v; best = l; bw = sh.slice(0, 2); } }
+    if (!best) continue; out.push([a.k, best.k, bw]); gs.add(a.genre); bb.add(b); ar.add(a.artist); usedL.add(best.k); for (const x of bw) uw[x] = (uw[x] ?? 0) + 1; }
+  if (d === today()) { const h = { ...hist }; for (const x of out) h[x[0]] = d; for (const k in h) if (h[k] <= d - 90) delete h[k]; S.fyD = { d, s: 0, l: out, h }; saveMeta(); } return out; };
+const ouWhy = (a, [, lk, w]) => { const b = BYK.get(lk), st = b && mine(b).stars; return b ? `${titleCase(w[0])} and ${w[1]}, like ${b.title}${st ? `, which you gave ${st} star${st === 1 ? "" : "s"}` : (S.seed?.al ?? []).includes(lk) ? ", which you picked at sign-up" : ` by ${b.artist}, who you picked at sign-up`}.` : ""; };
+const ouRow = d => { let l = []; try { l = ouPicks(d); } catch { return ""; } if (l.length < 3) return ""; return `<section class="ousec" aria-label="Outside your usual"><h2 class="ouh">Outside your usual</h2><div class="oushelf">${l.map(x => { const a = BYK.get(x[0]), y = ouWhy(a, x); FYWHY.set(a.k, y); return `<button class="ouc" data-a="${a.i}" aria-label="${esc(a.title)} by ${esc(a.artist)}"><span class="cv"><img src="${esc(src(a))}" alt="" decoding="async">${doneMark(a)}</span><span class="oux"><em>New sound: ${esc(titleCase(a.genre))}</em><b>${esc(a.title)}</b><i>${esc(a.artist)}</i><small>${esc(y)}</small></span></button>`; }).join("")}</div></section>`; };
 const forYou = () => { if (fyGenre === "top") fyGenre = "all"; const d = today(); BIG = bigOn(d); const t = tasteOf(d), liked = myOwnL(a => before(mine(a), d).stars >= 4 && !S.nope?.[a.k]), g = PICKG().find(x => x[0] === fyGenre);
   const isTop = fyGenre === "top", niche = fyGenre.startsWith("n:") ? fyGenre.slice(2) : null, niches = nichesOf(), nOpen = fyNiche || !!niche;
   const tg = isTop ? GENRES.find(x => x[0] === fyTopG) : null;
@@ -3369,6 +3414,7 @@ const forYou = () => { if (fyGenre === "top") fyGenre = "all"; const d = today()
   <div class="fymeta"><span class="fytal">${tally}</span>${n ? `<label class="fysel"><span>Sort</span><select id="fysel" aria-label="Sort">${FY_SORTS.map(([v, l]) => `<option value="${v}"${fySort === v ? " selected" : ""}>${v === "match" && isTop ? "Rank" : l}</option>`).join("")}</select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></label>` : ""}</div>
   ${n && fySort !== "match" ? `<div class="grid">${fySorted(pool).map(({ a, i }) => fyTile(a, capWhy(a), "", rank(i) + sc(a))).join("")}</div>`
     : n ? `<div class="top3">${pool.slice(0, 3).map(({ a }, i) => `<button class="t3 ${MEDAL[i]}" data-a="${a.i}" aria-label="No. ${i + 1}: ${esc(a.title)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}<span class="t3n">${i + 1}</span>${sc(a)}${gTag(a)}${doneMark(a)}</span><span class="t3t">${esc(a.title)}</span><span class="t3a">${esc(a.artist)}</span></button>`).join("")}</div>
+  ${fyGenre === "all" ? ouRow(d) : ""}
   ${(() => { const rest = fyDaily(d, pool.slice(3)), plan = fyPlan(d, rest.length); return `<div class="grid bento mosaic">${rest.map(({ a, i }, j) => fyTile(a, capWhy(a), plan[j].cls, rank(i) + sc(a), plan[j].st)).join("")}</div>`; })()}`
     : `<div class="empty">You've rated everything in ${g ? esc(g[1]) : "the crate"}. Nice digging.</div>`}
   ${g && n < 50 ? `<p class="muted" style="text-align:center;margin-top:16px">That's every ${esc(g[1])} album in your crate you haven't rated yet.</p>` : ""}
@@ -3436,7 +3482,7 @@ const subIx = () => { if (!SUBIX) for (const _ of subIxG()); return SUBIX; }; le
 /* Build 378: today's 50 and the genre tiles are kept on the phone, so opening the app and tapping For you or Search shows them at once. A new day, a new build or anything that changes them makes a fresh one */
 const FASTK = "thatgood-fast"; let FAST = null; const fastGet = () => { if (!FAST) { try { FAST = JSON.parse(localStorage.getItem(FASTK) || "{}"); } catch { FAST = {}; } } if (FAST.v !== BUILD || FAST.d !== today() || FAST.u !== (AU?.uid ?? "")) FAST = { v: BUILD, d: today(), u: AU?.uid ?? "", ...(FAST.u === (AU?.uid ?? "") && (FAST.sg ?? FAST.sgy) ? { sgy: FAST.sg ?? FAST.sgy } : {}) }; return FAST; };
 const fastSet = o => { Object.assign(fastGet(), o); try { localStorage.setItem(FASTK, JSON.stringify(FAST)); } catch {} };
-const t50Sig = d => { const t = JSON.stringify([S.fyFreeze?.d === d ? Object.values(S.fyFreeze.l).map(l => [l[0], l.length]) : 0, S.days?.[d] ?? 0, Object.keys(S.nope ?? {}).filter(k => S.nope[k]), arNoL(d), qkOn(d), S.tune?.d === d ? S.tune : 0, Object.keys(S.albums).length, sgaSig(), S.tadj ?? 0, S.seed ?? 0]); let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return h + "." + t.length; };
+const t50Sig = d => { const t = JSON.stringify([S.fyFreeze?.d === d ? Object.values(S.fyFreeze.l).map(l => [l[0], l.length]) : 0, S.days?.[d] ?? 0, Object.keys(S.nope ?? {}).filter(k => S.nope[k]), arNoL(d), qkOn(d), S.tune?.d === d ? S.tune : 0, beltAt(d).length, beltAt(d)[0] ?? 0, beltN(d), Object.keys(S.albums).length, sgaSig(), S.tadj ?? 0, S.seed ?? 0]); let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return h + "." + t.length; };
 let SGC = null; // genres sorted by size, each with its subgenres
 const SGE = new Map(), sgFirst = l => { const i = l.findIndex(g => g.k === "indie"); if (i > 0) { const [g] = l.splice(i, 1); l.splice(Math.min(i, l.findIndex(x => x.k === "pop") + 1), 0, g); } return l; }, // Indie sits up front, right after Pop
   sgList = () => SGC ??= sgFirst(SGL.map(g => SGE.get(g[0]) ?? (SGE.set(g[0], sgOne(g)), SGE.get(g[0]))).filter(g => g.n >= 3).sort((x, y) => y.n - x.n));
@@ -4277,7 +4323,12 @@ const glSync = (o, n) => { const B = glBtns(n); glBtns(o).forEach((b, i) => { co
 /* Build 361: when a page is redrawn, every cover that was already loaded is carried over as is, so nothing blinks */
 const picsOf = v => { const m = new Map(); for (const i of v.getElementsByTagName("img")) if (i.complete && i.naturalWidth) { const k = i.outerHTML, l = m.get(k); l ? l.push(i) : m.set(k, [i]); } return m; };
 const picsIn = (v, m, copy) => { if (m?.size) for (const i of [...v.getElementsByTagName("img")]) { const l = m.get(i.outerHTML); let o; while (l?.length && (o = l.shift()).isConnected) o = null; if (!o || o === i) continue; if (copy && o.parentNode) o.replaceWith(o.cloneNode()); i.replaceWith(o); } };
-const viewPut = (v, html, pics) => { const m = pics ?? picsOf(v); viewPut0(v, html); inkMe(v); picsIn(v, m, !!RTAP); slideOn(); };
+const fyIO = "IntersectionObserver" in window ? new IntersectionObserver(es => { for (const e of es) { const el = e.target; clearTimeout(el._ft); if (e.isIntersecting) el._ft = setTimeout(() => { if (!el.isConnected || document.hidden || tabOf() !== "for-you") return; fyIO.unobserve(el); fySeen(albumAt(el.dataset.a)); }, 700); } }, { threshold: .6 }) : null; let fySv = 0;
+const fySave = () => { clearTimeout(fySv); fySv = setTimeout(() => calm(saveMeta), 2500); };
+const fySeen = a => { const T = S.fyT, d = today(); if (!a || T?.d !== d) return; if (!T.s) { T.s = 1; fySave(); } if (S.fyD?.d === d && !S.fyD.s && S.fyD.l.some(x => x[0] === a.k)) { S.fyD.s = 1; fySave(); } if (!T.l.includes(a.k)) return; const v = (S.fyV ??= {})[a.k] ??= { n: 0, d: 0 }; if (v.d !== d) { v.d = d; v.n++; fySave(); } };
+const fyOpen = a => { if (a && S.fyT?.l?.includes(a.k)) { const v = (S.fyV ??= {})[a.k] ??= { n: 0, d: today() }; if (!v.o) { v.o = 1; fySave(); } } };
+const fyWatch = v => { if (!fyIO || tabOf() !== "for-you") return; fyIO.disconnect(); for (const el of v.querySelectorAll(".top3 [data-a],.bento [data-a],.oushelf [data-a]")) fyIO.observe(el); };
+const viewPut = (v, html, pics) => { const m = pics ?? picsOf(v); viewPut0(v, html); inkMe(v); picsIn(v, m, !!RTAP); slideOn(); fyWatch(v); };
 const viewPut0 = (v, html) => { const olds = [...v.children].map(c => c.classList.contains("glw") ? [c, c.firstElementChild] : c.matches(GLR) ? [c, c] : null).filter(x => x?.[1]?._gl); if (!olds.length) { v.innerHTML = html; return; }
   const t = document.createElement("template"); t.innerHTML = html; const keep = new Map(); let j = 0; for (const n of t.content.children) { if (!n.matches(GLR)) continue; const sg = glSig(n), k = olds.findIndex((o, i) => i >= j && glSig(o[1]) === sg); if (k >= 0) { keep.set(n, olds[k]); j = k + 1; } }
   if (!keep.size) { v.innerHTML = html; return; } const K = new Set([...keep.values()].map(o => o[0])); for (const c of [...v.childNodes]) if (!K.has(c)) c.remove();
@@ -5322,7 +5373,7 @@ const sheetRise = f => { if (!f) return; riseStop(); const sh = $("sheet"), sc =
   a.finished.then(() => { me.a = null; }, () => {}); Promise.all([a.finished.catch(() => {}), da.finished]).then(() => { if (RISE === me) riseStop(); }, () => {}); };
 // something that arrives late and makes the half card taller eases in instead of jumping
 const growSheet = fn => { const sh = $("sheet"), on = !$("scrim").hidden && !sh.dataset.closing && !still.matches && sh.animate && !/\b(full|dragging|morph)\b/.test(sh.className), h0 = on ? sh.offsetHeight : 0; fn(); const g = on ? sh.offsetHeight - h0 : 0; if (g) sh.animate([{ transform: `translateY(${g}px)` }, { transform: "translateY(0px)" }], { duration: 420, easing: "cubic-bezier(.3,.7,.2,1)", composite: "add" }); return g; };
-const openSheet = (a, full) => { const rise = riseFrom(); try { seenOne(a); } catch {} sheetAt = Date.now(); if ($("scrim").hidden) { SHSTACK.length = 0; armHist(); } open = a; artistOf = null; const sh = $("sheet"); if (!full) sh.classList.remove("full"); sh.innerHTML = sheet(a); $("scrim").hidden = false; lockPage(); sh.scrollTop = 0; sh.style.transform = ""; sheetRise(rise); sh.querySelector(".star")?.focus({ preventScroll: true }); };
+const openSheet = (a, full) => { const rise = riseFrom(); try { fyOpen(a); seenOne(a); } catch {} sheetAt = Date.now(); if ($("scrim").hidden) { SHSTACK.length = 0; armHist(); } open = a; artistOf = null; const sh = $("sheet"); if (!full) sh.classList.remove("full"); sh.innerHTML = sheet(a); $("scrim").hidden = false; lockPage(); sh.scrollTop = 0; sh.style.transform = ""; sheetRise(rise); sh.querySelector(".star")?.focus({ preventScroll: true }); };
 // Swipe-down, tapping outside and Escape glide the sheet off the bottom while the dim fades, then close
 let closeTok = 0;
 const dismissSheet = (fromY = 0) => { const sh = $("sheet"), sc = $("scrim"); if (sc.hidden || sh.dataset.closing) return; if (still.matches || !sh.animate) return SHSTACK.length ? popSheet(0) : closeSheet();
@@ -5415,7 +5466,7 @@ $("scrim").addEventListener("touchstart", () => pushFin?.(), { passive: true, ca
 sheetEl.addEventListener("touchend", swEnd); sheetEl.addEventListener("touchcancel", swEnd);
 // Mouse and keyboard: the handle toggles the full page
 $("scrim").addEventListener("keydown", e => { if (e.target.id === "grab" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setFull(!sheetEl.classList.contains("full")); } });
-$("scrim").addEventListener("touchmove", e => { if (!e.target.closest("#sheet")) return e.preventDefault(); if (!sw && !e.target.closest(".shelf,.hs,.fams,.kpills,.relrow,.car,.ashelf,.mrow,.follows,.adseg,.nheros,.nshelf,textarea")) e.preventDefault(); }, { passive: false });
+$("scrim").addEventListener("touchmove", e => { if (!e.target.closest("#sheet")) return e.preventDefault(); if (!sw && !e.target.closest(".shelf,.hs,.fams,.kpills,.relrow,.car,.ashelf,.mrow,.follows,.adseg,.nheros,.nshelf,.oushelf,textarea")) e.preventDefault(); }, { passive: false });
 const setMine = (a, patch) => { if ("stars" in patch) setTimeout(rkPaint, 0); setTimeout(() => cmPaint(a), 0); const v = { ...mine(a), ...patch }, dn0 = hrdM(mine(a)); if (hrdM(v)) { if (!dn0) DNNEW.add(a.k); } else DNNEW.delete(a.k); if (patch.stars) v.rt = Date.now(); if (!v.saved && (patch.stars || patch.later || patch.logged)) v.saved = Date.now();
   // rating an album takes it off your listen list (it keeps the XP it earned there)
   if (patch.stars && v.later) { v.laterXp = v.later; v.later = null; } for (const k of Object.keys(v)) if (v[k] == null || v[k] === false || v[k] === 0) delete v[k];
@@ -5580,7 +5631,7 @@ const preG = function* () { const d = today();
   const t = tasteOf(d); yield; if (t.mass) { const by = {}; for (const a of A) if (a.words?.length) { by[a.i] = 1; } yield; const fit = wMem(t), n = [...WMEM.values()].pop().t; moodAvg(n); yield; for (const a of A) if (a.art && pickable(a)) { fit(a); yield; } }
   { let n = 0; for (const a of A) { broadsOf(a); for (const f of S.tune?.d === d ? [...(S.tune.more ?? []), ...(S.tune.less ?? [])] : []) tuneHit(a, f); if (!(++n % 60)) yield; } } yield* rankCoreG(d); yield; for (const g of GENRES) { yield* rankCoreG(d, g[0]); yield; }
   if (!SGC) for (const g of SGL) { if (!SGE.has(g[0])) SGE.set(g[0], sgOne(g)); yield; } sgList(); yield; artists(); yield; yield* sgPickG();
-  if (!MDC) for (const g of MOODG) { if (!MDE.has(g[0])) MDE.set(g[0], mdOne(g)); yield; } moodList(); yield; mdPicks(); yield; if (!fastGet().sg) { sgList(); yield; sgPicks(); yield; sgRoot(false); } yield; top50On(d); };
+  if (!MDC) for (const g of MOODG) { if (!MDE.has(g[0])) MDE.set(g[0], mdOne(g)); yield; } moodList(); yield; mdPicks(); yield; if (!fastGet().sg) { sgList(); yield; sgPicks(); yield; sgRoot(false); } yield; top50On(d); yield; try { ouPicks(d); } catch {} };
 const preStep = () => { if (!preIt) return; if (document.hidden) return; if (barDown || performance.now() - lastTouch < 420) { preT = setTimeout(preStep, 140); return; }
   const end = performance.now() + 6; try { do { if (preIt.next().done) { preIt = null; preCb.splice(0).forEach(f => f()); return; } } while (performance.now() < end); } catch { preIt = null; return; } preT = setTimeout(preStep, 12); };
 const preGo = (ms = 700) => { clearTimeout(preT); preIt ??= preG(); preT = setTimeout(preStep, ms); }, preDone = f => { if (preIt) preCb.push(f); else f(); };
@@ -5969,7 +6020,7 @@ $("view").addEventListener("click", e => {
     case "hmprev": case "hmnext": { const [y, mo] = homeMonth, t2 = new Date(y, mo + (el.id === "hmprev" ? -1 : 1), 1); homeMonth = [t2.getFullYear(), t2.getMonth()]; return calMonth(el.id === "hmprev" ? -1 : 1); }
     case "now": look = null; calOpen = false; render(); return window.scrollTo({ top: 0, behavior: "smooth" });
     case "reset": $("confirm").innerHTML = `<div class="empty" style="text-align:left;margin-top:8px">Start the day count again at Day 1? Your ratings and lists stay.<div class="confirm"><button class="btn acc" id="yes">Reset to Day 1</button><button class="btn" id="no">Cancel</button></div></div>`; return;
-    case "yes": S.start = d; S.days = {}; look = null; rolls = []; keepRolls(); saveMeta(); return render();
+    case "yes": S.start = d; S.days = {}; S.fyFreeze = null; fyClear(); RANKS.clear(); look = null; rolls = []; keepRolls(); saveMeta(); return render();
     case "no": $("confirm").innerHTML = ""; return;
   } });
 $("view").addEventListener("input", e => { if (e.target.id === "q") { q = e.target.value; showRecent(); sLim = 90; clearTimeout(sT); const term = q.trim(); sRes = null; sBusy = term.length >= 2; SX = { al: 0, ar: 0, us: 0 }; sFull = null; findUsers(term); $("results").innerHTML = results();
@@ -6532,12 +6583,13 @@ const obFinish = async () => { const btn = $("obnext"); if (btn) { btn.disabled 
   S.follow = { ...(S.follow ?? {}) }; const ids = [];
   for (const n of names) { const id = ONB.ids[n]; if (id && !S.follow[id]) { const v = obArts().get(norm(n)); S.follow[String(id)] = { name: n, at: Date.now(), art: v?.best ? abs(src(v.best)) : "" }; ids.push(String(id)); } }
   S.seed = { like: [...ONB.like], hate: [...ONB.hate], ar: names, al: [...ONB.al], at: Date.now() }; S.onb = { done: S.onb?.done ?? Date.now(), ...(ONB.reset ? { resetAt: Date.now() } : {}) };
-  delete S.days?.[today()]; S.fyFreeze = null; RANKS.clear(); saveMeta(); try { localStorage.removeItem(OBKEY); } catch {}
+  delete S.days?.[today()]; S.fyFreeze = null; fyClear(); RANKS.clear(); saveMeta(); try { localStorage.removeItem(OBKEY); } catch {}
   const el = $("onb"); ONB = null; location.hash = "#home"; render(); if (ids.length) refreshFeed(true, ids).catch?.(() => {});
   obLeave(el); };
+const fyClear = () => { S.fyT = null; S.fyH = {}; S.fyV = {}; S.fyP = {}; S.fyD = null; };
 /* Build 260: Reset taste profile (in settings): two taps. Keeps your profile, friends, followed artists, albums, ratings and XP;
    clears Top 5, obsession and everything steering your picks, then asks for genres, artists and albums again */
-const tasteReset = () => { S.tasteFrom = Date.now(); S.top = []; S.obs = null; S.tadj = {}; S.rv = {}; S.tune = null; S.ask = null; S.seed = null;
+const tasteReset = () => { S.tasteFrom = Date.now(); S.top = []; S.obs = null; S.tadj = {}; S.rv = {}; S.tune = null; S.ask = null; S.seed = null; fyClear();
   S.onb = { ...(S.onb ?? {}), reset: Date.now() }; if (S.days) delete S.days[today()]; S.fyFreeze = null; RANKS.clear(); saveMeta();
   try { localStorage.setItem(OBKEY, JSON.stringify({ step: 3, mus: true })); } catch {} editing = false; location.hash = "#home"; render(); obStart(); };
 // Build 286: returning users sign in from the welcome screen: email, code, then their account comes back as it was

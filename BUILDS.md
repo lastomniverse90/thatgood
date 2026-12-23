@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 386 · Dec 23, 2026
+- Moving top 50 and picks outside your usual
+
 ## Build 385 · Dec 23, 2026
 - Profile photos save exactly what you framed
 
