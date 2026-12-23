@@ -50,6 +50,9 @@ html.lkfade,html.lkfade *{transition:background-color .45s ease,color .45s ease,
 #sart>h2{margin-top:30px}
 .vghost{position:fixed;margin:0;pointer-events:none;z-index:1;opacity:1;transform:none;filter:none;transition:opacity .34s ease,transform .42s cubic-bezier(.3,.6,.3,1),filter .34s ease;will-change:opacity,transform}
 .vghost.go{opacity:0;transform:translateX(var(--gx,0)) scale(.985)}.vghost *{animation:none!important;transition:none!important}.rghost{position:absolute;margin:0;pointer-events:none;overflow:hidden;display:flow-root;z-index:0}.rghost *{animation:none!important;transition:none!important}
+.tagfly{position:fixed;z-index:10;margin:0;pointer-events:none;transform-origin:0 0;will-change:transform;color:var(--ink)}
+.tagpill{position:fixed;z-index:10;box-sizing:border-box;margin:0;pointer-events:none;will-change:transform,opacity}
+.tagsg{position:fixed;inset:0;z-index:10;pointer-events:none;overflow:hidden}
 .vghost{filter:none!important;transition:opacity .3s ease,transform .38s cubic-bezier(.3,.6,.3,1)!important}
 .hgo{flex:none;display:inline-flex;align-items:center;gap:1px;width:auto!important;height:auto!important;margin-left:auto;padding:4px 0 4px 6px;border-radius:0;background:none!important;box-shadow:none!important;color:var(--acc);font-size:13px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;transition:transform .35s var(--ease),opacity .2s}
 .hgo svg{width:14px;height:14px;margin-right:-3px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -338,7 +341,7 @@ html.locked,html.locked body{overscroll-behavior:none}
 .sheet[data-capk]:not(.full){max-height:var(--shcap)!important}
 .sheet.full{max-height:100%;height:100%;max-width:760px;border-radius:0;padding-top:max(10px,env(safe-area-inset-top));background:var(--bg)}
 .sheet.under{position:fixed;left:0;right:0;bottom:0;margin:0 auto;animation:none;pointer-events:none;overflow:hidden;transition:none}
-.sheet.under::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none}.sheet.under.fade::after{transition:opacity .42s ease}
+.sheet.under::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--ud,0);pointer-events:none}.sheet.under.fade::after{transition:opacity .42s ease}
 .sheet.dragging{transition:none}
 .grab{cursor:grab;touch-action:none;padding:8px 0;margin:-8px auto 2px;background-clip:content-box!important;height:5px;box-sizing:content-box}
 .sheet .more{display:none}.sheet.full .more{display:block}
@@ -967,7 +970,7 @@ h2.t5h{margin-top:16px}
 .cs .chip{background:#ffffff14;color:#d6d6d3}
 button.chip{border:0;font-family:inherit;line-height:inherit;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button.chip::after{content:"";position:absolute;inset:-5px -3px}
-button.chip:active{color:var(--acc)}
+button.chip{transition:transform .22s cubic-bezier(.3,1.4,.5,1),color .2s}button.chip:active{color:var(--acc);transform:scale(.93)}
 .hgh{display:flex;align-items:center;justify-content:space-between;gap:12px}.hgh>span{min-width:0}
 .csw{margin:10px 0 0;color:#a7a7a4;font-size:13px;line-height:1.4;text-wrap:pretty}
 .cdots{display:flex;justify-content:center;gap:7px;margin-top:14px}
@@ -1845,7 +1848,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 .whyb svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;overflow:visible}
 .whyb svg .dot{fill:currentColor;stroke:none}
 .whyb:active{transform:scale(.88)}
-.stags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.stag{position:relative;padding:4px 10px;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:999px;background:transparent;color:var(--soft);font:inherit;font-size:12px;font-weight:600;line-height:1.3;white-space:nowrap;-webkit-tap-highlight-color:transparent}button.stag{cursor:pointer}button.stag::after{content:"";position:absolute;inset:-6px -3px}button.stag:active{color:var(--acc);transform:scale(.96)}
+.stags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.stag{position:relative;padding:4px 10px;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:999px;background:transparent;color:var(--soft);font:inherit;font-size:12px;font-weight:600;line-height:1.3;white-space:nowrap;-webkit-tap-highlight-color:transparent}button.stag{cursor:pointer}button.stag::after{content:"";position:absolute;inset:-6px -3px}button.stag{transition:transform .22s cubic-bezier(.3,1.4,.5,1),color .2s}button.stag:active{color:var(--acc);transform:scale(.93)}
 .shwhyw{display:flex;align-items:flex-start;gap:2px;margin:6px 0 0}
 .shwhyw .shwhy{margin:0}
 .shwhyw .whyb{flex:none;margin:-1px 0 0 4px;vertical-align:0}
@@ -2435,10 +2438,8 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 362;
+const BUILD = 363;
 const RAW = __DATA__;
-/* Build 332, main only while it is being tried out (LAB): stars read against your own average, and the quick question */
-const LAB = !/\/demo\//.test(location.pathname);
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
 const A = RAW.map(([title, artist, year, r, n, genre, sound, fam, link, tags, art, fans, sp, q, ds, ry, kd, hm, pp], i) => ({ i, hm: hm ?? "", pp: pp || 0, kd: kd || "", un: !q && !r, title, artist, year, r, n, genre, sound, fam: Math.min(fam, 19), link: link || null, art, fans: fans || 0, sp: !!sp, q: q || (+r || 60), ds: !!ds, ry: ry || 0, g: String(genre).toLowerCase(), words: String(tags).split(",").map(s => s.trim().toLowerCase()).filter(Boolean), k: artist + "|" + title }));
@@ -2556,7 +2557,7 @@ const qMul = d => { const r = S.rv?.["q:"]; return r && r.d < d ? RVQ[r.v] : 1; 
 const starW = s => s >= 3 ? .15 + (s - 3) * .925 : -(3 - s) * 1.1;
 // from 20 ratings on, a star is read against your own average (3.5 is the middle): a tough rater's 3 counts like an easy rater's 4.
 // The shift is at most one star, and 3 stars or more never counts against an album
-const RELN = 20, starRel = (s, mean, n) => { if (!LAB || n < RELN) return s; const v = s + Math.max(-1, Math.min(1, 3.5 - mean)); return Math.min(5, Math.max(s >= 3 ? 3 : .5, v)); };
+const RELN = 20, starRel = (s, mean, n) => { if (n < RELN) return s; const v = s + Math.max(-1, Math.min(1, 3.5 - mean)); return Math.min(5, Math.max(s >= 3 ? 3 : .5, v)); };
 const moodW = a => a.words?.length ? [a.words, 1 / Math.sqrt(a.words.length)] : [[], 1]; // from RateYourMusic lists, or tagged by hand for albums it had nothing on (Build 341); never guessed from genre
 const recW = age => age <= 21 ? 3 - 1.2 * Math.max(0, age - 1) / 20 : 1;
 const tasteOf = before => { const t = { g: {}, b: {}, w: {}, fam: {}, ar: {}, dec: {}, n: 0, recent: 0, soft: 0, mass: 0, rated: new Set() }, sig = [];
@@ -2675,13 +2676,13 @@ const QKS = [
   { id: "tone", q: "How should this week sound?", o: ["Darker", "Brighter"], w: [["dark", "melancholic", "sombre", "nocturnal", "cold", "ominous", "lonely"], ["uplifting", "happy", "warm", "playful", "optimistic", "summer", "romantic"]] },
   { id: "who", q: "Who should we lean on this week?", o: ["Artists I know", "Someone new"], f: (a, t) => (t.ar[a.artist] ?? 0) > 0 ? -1 : t.ar[a.artist] ? 0 : 1 },
   { id: "edge", q: "Rough or smooth this week?", o: ["Raw and loud", "Smooth"], w: [["raw", "noisy", "aggressive", "heavy", "rebellious", "angry"], ["lush", "warm", "mellow", "romantic", "sensual", "soothing", "melodic"]] }];
-const qkOn = d => { const a = LAB && S.ask; return a && a.v && d > a.d && d <= a.d + 7 && QKS.some(q => q.id === a.id) ? a : null; };
+const qkOn = d => { const a = S.ask; return a && a.v && d > a.d && d <= a.d + 7 && QKS.some(q => q.id === a.id) ? a : null; };
 // from -1 to 1: how far an album leans to the side you chose
 const qkFit = (an, a, t) => { const q = QKS.find(x => x.id === an.id); if (q.f) return q.f(a, t) * an.v; const [ws] = moodW(a); if (!ws.length) return 0;
   const n = side => ws.reduce((x, w) => x + (q.w[side].includes(w) ? 1 : 0), 0), v = (n(1) - n(0)) * an.v; return Math.max(-1, Math.min(1, v / 2)); };
 const qkWhy = (a, d) => { const an = qkOn(d); return an && qkFit(an, a, tasteOf(d)) >= .35 ? `You asked for “${QKS.find(q => q.id === an.id).o[an.v < 0 ? 0 : 1].toLowerCase()}” this week.` : ""; };
 const QKM = 2600; let qkT = 0;
-const qkCard = () => { if (!LAB) return ""; const d = today(), an = S.ask; if (an && d < an.d + 7) { if (an.d !== d || an.v == null || !(Date.now() - an.at < QKM)) return ""; const q = QKS.find(x => x.id === an.id); return `<div class="qkw" id="qkw"><div class="qkc done" id="qkc" role="status"><p class="qkq">${an.v ? `Got it: ${esc(q.o[an.v < 0 ? 0 : 1].toLowerCase())}` : "Got it: keeping it mixed"}</p><p class="qks">${an.v ? `Your picks lean that way from tomorrow through ${esc(sayDay(d + 7, { weekday: "long" }))}.` : "Your picks carry on as they are."}</p><button class="qkx" data-qk="undo">Change</button></div></div>`; }
+const qkCard = () => { const d = today(), an = S.ask; if (an && d < an.d + 7) { if (an.d !== d || an.v == null || !(Date.now() - an.at < QKM)) return ""; const q = QKS.find(x => x.id === an.id); return `<div class="qkw" id="qkw"><div class="qkc done" id="qkc" role="status"><p class="qkq">${an.v ? `Got it: ${esc(q.o[an.v < 0 ? 0 : 1].toLowerCase())}` : "Got it: keeping it mixed"}</p><p class="qks">${an.v ? `Your picks lean that way from tomorrow through ${esc(sayDay(d + 7, { weekday: "long" }))}.` : "Your picks carry on as they are."}</p><button class="qkx" data-qk="undo">Change</button></div></div>`; }
   if (Object.values(S.albums).filter(v => v.stars).length < 5) return ""; const q = QKS[((an?.i ?? -1) + 1) % QKS.length];
   return `<div class="qkw" id="qkw"><div class="qkc" id="qkc" role="group" aria-label="Quick question"><button class="qkcl" data-qk="skip" aria-label="Close question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><p class="qkk">Quick question</p><p class="qkq">${esc(q.q)}</p><div class="qko"><button data-qk="-1">${esc(q.o[0])}</button><button data-qk="1">${esc(q.o[1])}</button></div><div class="qkf"><button class="qkx" data-qk="0">Keep it mixed</button></div></div></div>`; };
 document.addEventListener("click", e => { const b = e.target.closest?.("[data-qk]"); if (!b) return; const v = b.dataset.qk, d = today(), prev = S.ask, i = ((prev?.i ?? -1) + 1) % QKS.length;
@@ -2762,7 +2763,7 @@ const stack3 = list => { const d = look ?? today(), liked = A.filter(a => before
     <button class="csc" data-a="${a.i}" aria-label="Open ${esc(a.title)} by ${esc(a.artist)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="${i ? "lazy" : "eager"}" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}${doneMark(a)}</span><span class="s3n">${i + 1}</span></button>
     <div class="csi"><b class="cst">${esc(a.title)}</b><p class="csa">${esc(a.artist)} · ${esc(a.year)}</p>
     <div class="csm">${a.r ? `<span class="csx"><b>${esc(a.r)}</b><small>AOTY${a.n ? ` · ${esc(a.n)} ratings` : ""}</small></span>` : (k => k ? `<span class="csx"><b>${k.v.toFixed(1)}</b><small>Rekko · ${k.n} ratings</small></span>` : "")(rkOf(a))}${m.stars ? `<span class="csx"><b class="ms">${starIcons(m.stars)}</b><small>Your rating</small></span>` : ""}</div>
-    <div class="chips">${[a.genre, ...String(a.sound || "").split(",").map(x => x.trim())].filter((x, j, all) => x && all.findIndex(y => y.toLowerCase() === x.toLowerCase()) === j).slice(0, 4).map(x => DEMO ? `<span class="chip">${esc(titleCase(x))}</span>` : `<button class="chip" data-hg="${esc(x.toLowerCase())}" aria-label="See all ${esc(titleCase(x))} albums">${esc(titleCase(x))}</button>`).join("")}</div>
+    <div class="chips">${[a.genre, ...String(a.sound || "").split(",").map(x => x.trim())].filter((x, j, all) => x && all.findIndex(y => y.toLowerCase() === x.toLowerCase()) === j).slice(0, 4).map(x => `<button class="chip" data-hg="${esc(x.toLowerCase())}" aria-label="See all ${esc(titleCase(x))} albums">${esc(titleCase(x))}</button>`).join("")}</div>
     ${why ? `<p class="csw">${whyTxt(why, a)}</p>` : ""}<button class="csno ${S.nope?.[a.k] ? "on" : ""}" data-nope="${a.k}" aria-pressed="${!!S.nope?.[a.k]}">${TDN}<span>${S.nope?.[a.k] ? "Less like this tomorrow" : "Not for me"}</span></button></div></article>`; }).join("")}</div>
   <div class="cdots" aria-hidden="true" title="Hold and slide">${list.slice(0, 3).map((_, i) => `<i class="${MEDAL[i]} ${i ? "" : "on"}"></i>`).join("")}</div>
 `; };
@@ -2820,7 +2821,7 @@ const calFold = () => { const btn = $("cal"), row = btn?.closest(".hdrow"); if (
 const calMonth = dir => { const c = $("hcal"); if (!c) return render(); const h0 = c.offsetHeight, t = document.createElement("div"); t.innerHTML = homeCal(); const n = t.firstElementChild; n.style.animation = "none"; calFold.a?.cancel(); c.replaceWith(n); if (still.matches) return;
   const h1 = n.offsetHeight; n.querySelector(".hg3").animate([{ opacity: 0, transform: `translateX(${dir * 22}px)` }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.22,.9,.28,1)" }); if (h1 === h0) return; n.style.overflow = "hidden"; const a = calFold.a = n.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: 320, easing: "cubic-bezier(.25,.8,.3,1)" }); a.onfinish = () => { n.style.overflow = ""; }; };
 /* Build 302: a genre on a Big 3 card opens its own page (#home/g/<genre>) with every album in it; back returns to the same card */
-const homeG = () => { const [t, v, g] = location.hash.slice(1).split("/"); if (DEMO || t !== "home" || v !== "g" || !g) return null; try { return decodeURIComponent(g); } catch { return null; } };
+const homeG = () => { const [t, v, g] = location.hash.slice(1).split("/"); if (t !== "home" || v !== "g" || !g) return null; try { return decodeURIComponent(g); } catch { return null; } };
 let hgPushed = false;
 const hgOpen = f => { memSave(); homeRet = { y: scrollY, c: $("car")?.scrollLeft ?? 0 }; hgPushed = true; sLim = 90; tick?.(); location.hash = "home/g/" + encodeURIComponent(f); };
 const hgBack = () => { if ((hgPushed || hxUnder()) && history.length > 1) { hgPushed = false; history.back(); } else hashRep("#home"); };
@@ -4430,7 +4431,7 @@ const snapSheet = sh => { const c = sh.cloneNode(true), o = sh.querySelectorAll(
 let pushFin = null;
 const pushIn = () => { pushFin?.(); const sh = sheetEl, v = SHSTACK[SHSTACK.length - 1]; if (still.matches || !v || !sh.animate) return; const m = v.pics; v.pics = null;
   if (!v.full) { for (const c of [...sh.children]) if (c.id !== "grab") c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: "ease-out" }); return; }
-  const u = underOn(), W = innerWidth, T = { duration: 440, easing: "cubic-bezier(.22,.8,.25,1)", fill: "both" }; picsIn(u, m); u.scrollTop = v.top; u.classList.add("fade"); void u.offsetWidth; u.style.setProperty("--dim", ".28"); sh.style.boxShadow = "-12px 0 30px -10px #000";
+  const u = underOn(), W = innerWidth, T = { duration: 440, easing: "cubic-bezier(.22,.8,.25,1)", fill: "both" }; picsIn(u, m); u.scrollTop = v.top; u.classList.add("fade"); void u.offsetWidth; u.style.setProperty("--ud", ".28"); sh.style.boxShadow = "-12px 0 30px -10px #000";
   const A = [sh.animate([{ transform: `translateX(${W}px)` }, { transform: "translateX(0)" }], T), u.animate([{ transform: "translateX(0)" }, { transform: "translateX(-26%)" }], T)], fin = pushFin = () => { if (pushFin !== fin) return; pushFin = null; A.forEach(a => a.cancel()); sh.style.boxShadow = ""; if (UNDER === u && sh.classList.contains("full")) underOff(); }; A[0].finished.then(fin, () => {}); };
 const pushSheet = () => { pushFin?.(); underOff(); const sh = $("sheet"), full = sh.classList.contains("full"); SHSTACK.push({ open, artist: artistOf, top: sh.scrollTop, full, h: full ? 0 : sh.getBoundingClientRect().height, html: snapSheet(sh), pics: picsOf(sh) }); };
 // The page underneath: while you swipe the top page away, the previous one is already there behind it, exactly as you left it
@@ -4439,7 +4440,7 @@ const underOn = () => { if (UNDER || !SHSTACK.length) return UNDER; const v = SH
   u.innerHTML = v.html; u.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); if (v.h) u.style.height = u.style.maxHeight = v.h + "px"; $("scrim").insertBefore(u, $("sheet")); u.scrollTop = v.top; UNDER = u; return u; };
 const underOff = () => { UNDER?.remove(); UNDER = null; };
 // The half card and a pull-down both uncover the page this one was opened from, so show it there, softly dimmed
-const underPeek = () => { const u = underOn(); if (u) { u.classList.remove("fade"); u.style.transform = ""; u.style.setProperty("--dim", ".42"); } return u; };
+const underPeek = () => { const u = underOn(); if (u) { u.classList.remove("fade"); u.style.transform = ""; u.style.setProperty("--ud", ".42"); } return u; };
 const discTile = x => { const a = x.a, m = mine(a); return `<button class="tile" data-a="${a.i}"><div class="cv"><img src="${esc(src(a))}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">${aotyB(a)}${clsMark(a)}${m.stars ? `<span class="badge">${starIcons(m.stars)}</span>` : ""}</div><p class="t">${esc(a.title)}</p><p class="a">${esc(x.date.slice(0, 4))}${x.kind === "Appears on" ? " · " + esc(a.artist) : x.a.tracks > 1 && x.kind !== "Single" ? ` · ${x.a.tracks} tracks` : ""}${x.eds ? ` · +${x.eds} edition${x.eds === 1 ? "" : "s"}` : ""}</p></button>`; };
 /* Build 244: Rekko accounts (Supabase). Sign in with a 6-digit email code; your whole crate saves to your account and comes back on a new phone */
 const SB = "https://hcbxtmrtfjhyozlbrfyv.supabase.co", SBK = "sb_publishable_oMnufl4uuFJ17wrMzkY0Aw_kX3t-5Ab", AUK = "thatgood-auth", DIRTY = "thatgood-dirty", SYNCX = ["thatgood-look"];
@@ -4458,8 +4459,8 @@ const sbf = async (path, { method = "GET", body, auth = true, prefer, keepalive 
 const abs = u => !u ? null : /^https?:/.test(u) ? u : "https://lastomniverse90.github.io/thatgood/" + u;
 const pubProfile = () => { const P = S.profile ?? {}, card = (k, a) => ({ k, t: a?.title ?? k.split("|")[1] ?? k, a: a?.artist ?? k.split("|")[0], art: a ? abs(src(a)) : null, y: a?.year ?? null });
   const top = (S.top ?? []).map(k => card(k, BYK.get(k)));
-  const recent = Object.entries(S.albums ?? {}).filter(([, v]) => v.stars || (!DEMO && v.review && v.rp)).sort((x, y) => (y[1].rt ?? (y[1].on ?? 0) * 864e5) - (x[1].rt ?? (x[1].on ?? 0) * 864e5)).slice(0, 300)
-    .map(([k, v], i) => { const c = card(k, BYK.get(k)); if (i >= 30) { delete c.art; delete c.y; } return { ...c, s: v.stars ?? null, r: DEMO ? (i < 30 ? v.review ?? null : null) : v.rp ? v.review ?? null : null, ...(!DEMO && v.rp && v.review ? { rp: 1 } : {}), d: v.rt ?? (v.on ? v.on * 864e5 : v.reviewed ?? null) }; });
+  const recent = Object.entries(S.albums ?? {}).filter(([, v]) => v.stars || (v.review && v.rp)).sort((x, y) => (y[1].rt ?? (y[1].on ?? 0) * 864e5) - (x[1].rt ?? (x[1].on ?? 0) * 864e5)).slice(0, 300)
+    .map(([k, v], i) => { const c = card(k, BYK.get(k)); if (i >= 30) { delete c.art; delete c.y; } return { ...c, s: v.stars ?? null, r: v.rp ? v.review ?? null : null, ...(v.rp && v.review ? { rp: 1 } : {}), d: v.rt ?? (v.on ? v.on * 864e5 : v.reviewed ?? null) }; });
   let rank = null, xp = 0; try { const R = xpOf(); rank = tierName(R.t); xp = Math.round(R.earned ?? 0); } catch {}
   return { ...(P.username ? { username: P.username } : {}), name: P.name || null, bio: P.bio || null, photo: P.local && P.local.length < 15e4 ? P.local : null, top, obs: S.obs ?? null, rank, xp, recent }; };
 const snap = () => { const x = {}; for (const k of SYNCX) { const v = localStorage.getItem(k); if (v != null) x[k] = v; } return { v: 1, S, x }; };
@@ -4476,7 +4477,7 @@ const acPush = async (bg) => { if (!AU || acBusy) return; acBusy = true; clearTi
     AU.sync = Date.parse(now); auSave(); try { localStorage.removeItem(DIRTY); localStorage.setItem(SYNH, hashS(S)); } catch {} AC.err = "";
   } catch (e) { AC.err = navigator.onLine === false ? "" : "Couldn't save to your account. Trying again soon."; acT = setTimeout(acPush, 60e3); }
   finally { acBusy = false; acPaint(); } };
-setTimeout(async () => { try { if (DEMO || !AU || localStorage.getItem("thatgood-pub302") === AU.uid || localStorage.getItem(DIRTY)) return; await sbf("/rest/v1/profiles", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal", body: { id: AU.uid, recent: pubProfile().recent } }); localStorage.setItem("thatgood-pub302", AU.uid); } catch {} }, 12e3);
+setTimeout(async () => { try { if (!AU || localStorage.getItem("thatgood-pub302") === AU.uid || localStorage.getItem(DIRTY)) return; await sbf("/rest/v1/profiles", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal", body: { id: AU.uid, recent: pubProfile().recent } }); localStorage.setItem("thatgood-pub302", AU.uid); } catch {} }, 12e3);
 const acGet = async () => (await sbf(`/rest/v1/user_state?id=eq.${AU.uid}&select=state,updated_at`))?.[0] ?? null;
 const acApply = r => { try { localStorage.setItem(LS, JSON.stringify(r.state.S)); for (const [k, v] of Object.entries(r.state.x ?? {})) localStorage.setItem(k, v); localStorage.removeItem(DIRTY); localStorage.setItem(SYNH, hashS(r.state.S)); } catch {}
   AU.sync = Date.parse(r.updated_at) || Date.now(); auSave(); location.reload(); };
@@ -4559,11 +4560,12 @@ const pplLoad = async () => { if (!AU) return; try { const r = await sbf(`/rest/
 const PEXP = { followers: false, following: false };
 /* Build 261 (main only): Suggested shows everyone who has joined, 3 at a time, with a +/- to show more or fewer */
 const SUG = { list: null, busy: false, n: 3 };
-const sugLoad = async () => { if (DEMO || !AU || SUG.busy) return; SUG.busy = true;
+const sugMine = () => !DEMO && AU?.uid === FB_ADMIN; // Build 363: only the owner sees suggested people
+const sugLoad = async () => { if (!sugMine() || SUG.busy) return; SUG.busy = true;
   try { const r = await sbf("/rest/v1/profiles?username=not.is.null&select=id,username,name,photo,rank,updated_at&order=updated_at.desc.nullslast&limit=300"); SUG.list = r ?? []; for (const x of SUG.list) if (!PPL.prof[x.id] || PPL.prof[x.id]._c) PPL.prof[x.id] = x; } catch { SUG.list ??= []; }
   SUG.busy = false; sugPaint(); };
 const sugIds = () => (SUG.list ?? []).filter(x => x.id !== AU?.uid && !PPL.following?.has(x.id)).map(x => x.id);
-const sugHtml = () => { if (DEMO || !AU) return ""; if (SUG.list == null) { queueMicrotask(sugLoad); return `<section class="psug"><div class="pcolh"><b>Suggested</b></div><p class="pempty">Loading…</p></section>`; }
+const sugHtml = () => { if (!sugMine()) return ""; if (SUG.list == null) { queueMicrotask(sugLoad); return `<section class="psug"><div class="pcolh"><b>Suggested</b></div><p class="pempty">Loading…</p></section>`; }
   const ids = sugIds(), shown = ids.slice(0, SUG.n), more = ids.length > SUG.n, less = SUG.n > 3;
   return `<section class="psug"><div class="pcolh"><b>Suggested</b><span>${ids.length}</span></div>${ids.length ? `<div class="plist">${shown.map(i => pplRow(PPL.prof[i])).join("")}</div>` : `<p class="pempty">You're following everyone so far.</p>`}${more || less ? `<div class="psugbtns">${less ? `<button class="psugb" data-psugg="-" aria-label="Show fewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>` : ""}${more ? `<button class="psugb" data-psugg="+" aria-label="Show more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>` : ""}</div>` : ""}</section>`; };
 const sugPaint = () => { const e = $("pplsugg"); if (e) e.innerHTML = sugHtml(); };
@@ -4606,7 +4608,7 @@ const pplFollow = async (id, b) => { if (!AU || !id) return; tick(); if (!PPL.fo
   const l = $("ppllists"); if (l && pView === "people") l.innerHTML = pplLists(); const c = $("ufc"); if (c && u) c.textContent = u.followers; pplSave(); };
 const userLoad = async name => { const U = PPL.users[name] = { loading: true }; try {
     const p = (await sbf(`/rest/v1/profiles?username=eq.${encodeURIComponent(name)}&select=*`))?.[0]; if (!p) { PPL.users[name] = { missing: true }; return pplPaint(); }
-    p.recent = (Array.isArray(p.recent) ? p.recent : []).slice(0, 30).map(x => ({ ...x, s: cmStar(x.s), r: DEMO || x.rp ? x.r : null }));
+    p.recent = (Array.isArray(p.recent) ? p.recent : []).slice(0, 30).map(x => ({ ...x, s: cmStar(x.s), r: x.rp ? x.r : null }));
     const f = await sbf(`/rest/v1/follows?or=(follower.eq.${p.id},followee.eq.${p.id})&select=follower,followee`); if (!PPL.ok) await pplLoad();
     const fs = new Set(f.filter(x => x.followee === p.id).map(x => x.follower)), fg = new Set(f.filter(x => x.follower === p.id).map(x => x.followee)); PPL.users[name] = { p, fs, fg, followers: fs.size, following: fg.size };
     const ob = p.obs ? [p.obs.kind === "album" ? p.obs.k : p.obs.ak].filter(Boolean).map(k => ({ k })) : [];
@@ -5025,7 +5027,7 @@ const topBadge = (html, a) => { const i = S.top.indexOf(a.k); if (i < 0) return 
    A review is public only if its writer picked that (rp); ones written while the app said "only you can see it" stay private */
 const RPUB = new Map(), CMT = new Map(), CMOPEN = new Set();
 const cmStar = v => { v = Math.round((+v || 0) * 2) / 2; return v > 0 && v <= 5 ? v : 0; };
-const revPub = a => { const m = mine(a); return !DEMO && (RPUB.get(a.k) ?? (m.review ? !!m.rp : true)); };
+const revPub = a => { const m = mine(a); return (RPUB.get(a.k) ?? (m.review ? !!m.rp : true)); };
 const revTxt = (a, st) => st === "dirty" ? "Unsaved changes" : (st === "saved" ? "Saved · " : "") + (revPub(a) ? (st === "saved" ? "everyone on Rekko can see it" : "Everyone on Rekko can see it") : st === "saved" ? "only you can see it" : "Only you can see it");
 const revPubTxt = a => revPub(a) ? "Make private" : "Make public";
 const revPubGo = a => { const on = !revPub(a), m = mine(a); RPUB.set(a.k, on); if (m.review) setMine(a, { rp: on ? 1 : 0 }); const st = $("review") && $("review").value.trim() !== (m.review ?? "") ? "dirty" : m.review ? "saved" : "empty"; revUi(st); const b = $("revpub"); if (b) b.textContent = revPubTxt(a); tick?.(); };
@@ -5042,7 +5044,7 @@ const cmHtml = (a, painted) => { if (!AU) return ""; const c = CMT.get(a.k); if 
   const my = cmStar(mine(a).stars), ss = [...c.list.map(x => x.s), my].filter(Boolean), avg = ss.length ? ss.reduce((x, y) => x + y, 0) / ss.length : 0, l = c.list, more = l.length > 3, on = more && CMOPEN.has(a.k);
   return head(ss.length) + (avg && l.length ? `<div class="cmavg"><b>${avg.toFixed(1)}</b><span>${starIcons(Math.round(avg * 2) / 2)}<small>Average${my ? ", yours included" : ""}</small></span></div>` : "")
     + (l.length ? `<div class="cml">${l.slice(0, 3).map(cmRow).join("")}</div>${more ? `<div class="urmore${on ? " on" : ""}"><div><div class="cml" style="margin-top:8px">${l.slice(3).map(cmRow).join("")}</div></div></div><div class="psugbtns urbtns"><button class="psugb urpm${on ? " on" : ""}" data-cmpm aria-expanded="${on}" aria-label="${on ? "Show fewer" : `Show ${l.length - 3} more`}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="v" d="M12 6v12"/><path d="M6 12h12"/></svg></button></div>` : ""}` : `<p class="muted cmn">No one else has rated this yet.</p>`); };
-const styleTags = a => { const l = featOf(a).slice(0, 3); return l.length ? `<div class="stags">${l.map(f => DEMO || a.x ? `<span class="stag">${esc(titleCase(f))}</span>` : `<button class="stag" data-stag="${esc(f)}" aria-label="See all ${esc(titleCase(f))} albums">${esc(titleCase(f))}</button>`).join("")}</div>` : ""; };
+const styleTags = a => { const l = featOf(a).slice(0, 3); return l.length ? `<div class="stags">${l.map(f => a.x ? `<span class="stag">${esc(titleCase(f))}</span>` : `<button class="stag" data-stag="${esc(f)}" aria-label="See all ${esc(titleCase(f))} albums">${esc(titleCase(f))}</button>`).join("")}</div>` : ""; };
 const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queueMicrotask(() => loadTracks(a));
   return `<div class="grab" id="grab" role="button" tabindex="0" aria-label="${$("sheet").classList.contains("full") ? "Shrink to half page" : "Expand to full page"}"></div><button class="upcue" id="upcue" aria-label="Open the full page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button><span class="swipehint">Swipe up for the full page</span><div class="sh">${topBadge(frameOf(a, cover(a, frameCls(a), true)), a)}<div class="shx"><p class="ht" style="font-size:24px">${esc(a.title)}</p><button class="artistlink" id="artist" aria-label="More by ${esc(a.artist)}"><span class="av xs" data-pic="${esc(a.artist)}"></span>${esc(a.artist)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>${styleTags(a)}${sheetWhy?.k === a.k ? `<p class="shwhy shwhyi">${whyTxt(sheetWhy.t, a)}</p>` : ""}</div></div>
   <div class="stars" id="rate" role="slider" tabindex="0" aria-label="Your rating" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${m.stars ?? 0}" aria-valuetext="${m.stars ? m.stars + " stars" : "Not rated"}">${starsRow(m.stars ?? 0)}</div>
@@ -5061,8 +5063,8 @@ const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queue
   <dl class="facts">${a.x ? `<dt>Released</dt><dd>${esc(a.date ? sayDate(a.date) : a.year)}</dd><dt>Type</dt><dd>${esc(a.kind)}${a.tracks ? ` · ${a.tracks} track${a.tracks === 1 ? "" : "s"}` : ""}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd>` : `<dt>Released</dt><dd id="relon">${esc(relOn(a))}</dd><dt>Type</dt><dd>${esc(catKind(a))}${TRK.get(a.k)?.length ? ` · ${TRK.get(a.k).length} tracks` : ""}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd><dt>Sound</dt><dd>${esc(a.sound)}</dd>${a.words.length ? `<dt>Vibe</dt><dd>${esc(a.words.join(", "))}</dd>` : ""}<dt>Family</dt><dd>${FAM[a.fam]}</dd>`}</dl>
   <h2 class="revh" style="margin-top:26px">Your review <small>${m.review ? (m.reviewed ? esc(sayDay(dayOf(new Date(m.reviewed)), { month: "short", day: "numeric" })) : "") : "optional"}</small></h2>
   <textarea class="review" id="review" maxlength="2000" placeholder="Thoughts on ${esc(a.title)}? What stuck, what didn't, favorite tracks…">${esc(m.review ?? "")}</textarea>
-  <div class="revbar"><div class="revl"><p class="revsaved" id="revsaved">${revTxt(a, m.review ? "saved" : "empty")}</p>${DEMO ? "" : `<button class="revpub" id="revpub">${revPubTxt(a)}</button>`}</div><button class="revsave${m.review ? " done" : ""}" id="revsave" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>${m.review ? "Saved" : "Save"}</span></button></div>
-  ${DEMO ? "" : `<div class="cmty" data-cmk="${esc(a.k)}">${cmHtml(a)}</div>`}
+  <div class="revbar"><div class="revl"><p class="revsaved" id="revsaved">${revTxt(a, m.review ? "saved" : "empty")}</p><button class="revpub" id="revpub">${revPubTxt(a)}</button></div><button class="revsave${m.review ? " done" : ""}" id="revsave" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>${m.review ? "Saved" : "Save"}</span></button></div>
+  <div class="cmty" data-cmk="${esc(a.k)}">${cmHtml(a)}</div>
   <div class="more">${cidOf(a) || !a.x ? `<h2>Tracks</h2><ol class="tracks" id="tracks">${trackHtml(a)}</ol>` : ""}${(() => { const same = A.filter(b => b !== a && b.artist === a.artist).slice(0, 6), like = similarTo(a, 6);
     return `<button class="btn wide" id="artistall" style="width:100%;margin-top:22px">Full discography · ${esc(a.artist)}</button>` + `<div class="moreby" data-mbk="${esc(a.k)}">${moreByHtml(a)}</div>` + relHtml(a.artist) + (like.length ? `<h2>Sounds like this</h2><div class="grid">${like.map(b => tile(b)).join("")}</div>` : ""); })()}</div>`; };
 // More by this artist: every album, EP and mixtape from Apple Music (newest first), the catalog's own albums included
@@ -5112,7 +5114,7 @@ const dismissSheet = (fromY = 0) => { const sh = $("sheet"), sc = $("scrim"); if
   sh.style.transition = "none"; sh.style.transform = `translateY(${from}px)`;
   const go = sh.animate([{ transform: `translateY(${from}px)` }, { transform: `translateY(${h}px)` }], T);
   sc.animate([{ backgroundColor: getComputedStyle(sc).backgroundColor }, { backgroundColor: "rgba(0,0,0,0)" }], T);
-  if (SHSTACK.length) { sc.getAnimations().forEach(a => a.cancel()); const u = underOn(); if (u) { u.classList.add("fade"); void u.offsetWidth; u.style.setProperty("--dim", "0"); } }
+  if (SHSTACK.length) { sc.getAnimations().forEach(a => a.cancel()); const u = underOn(); if (u) { u.classList.add("fade"); void u.offsetWidth; u.style.setProperty("--ud", "0"); } }
   go.finished.catch(() => {}).then(() => { if (tok !== closeTok) return; if (SHSTACK.length) { delete sh.dataset.closing; sh.getAnimations().forEach(a => a.cancel()); sh.style.transform = ""; return popSheet(0); } closeSheet(); sh.getAnimations().forEach(a => a.cancel()); sc.getAnimations().forEach(a => a.cancel()); sh.style.transition = ""; sh.style.transform = ""; delete sh.dataset.closing; }); };
 // Back one step: the previous page rises back into place where you left it
 const popSheet = h => { const v = SHSTACK.pop(), sh = $("sheet"); if (!v) return closeSheet(); flushReview(); swapOpen = false; open = v.open; artistOf = v.artist;
@@ -5151,7 +5153,7 @@ const setFull = (on, fromDy = 0) => { const sh = $("sheet"), was = sh.classList.
 // Reviews save as you type
 let revT = 0, revFor = null;
 const flushReview = () => { if (!revFor) return; clearTimeout(revT); const { a, text } = revFor; revFor = null; const t = text.trim(), m = mine(a);
-  if ((m.review ?? "") !== t) { const pub = revPub(a); setMine(a, { review: t || null, reviewed: t ? Date.now() : null, ...(DEMO ? {} : { rp: t && pub ? 1 : 0 }) }); } revUi(t ? "saved" : "empty"); };
+  if ((m.review ?? "") !== t) { const pub = revPub(a); setMine(a, { review: t || null, reviewed: t ? Date.now() : null, rp: t && pub ? 1 : 0 }); } revUi(t ? "saved" : "empty"); };
 // The Save button lights up while there are changes; tapping it saves (closing the album or tapping away saves too, so nothing is lost)
 const revUi = st => { const el = $("revsaved"), b = $("revsave"); if (!el || !b) return;
   el.textContent = revTxt(open, st); el.classList.toggle("dirty", st === "dirty");
@@ -5167,9 +5169,9 @@ const sheetEl = $("sheet");
 sheetEl.addEventListener("touchstart", e => { if (e.touches.length !== 1 || e.target.closest("textarea")) { sw = null; return; } sw = { x0: e.touches[0].clientX, y0: e.touches[0].clientY, t0: Date.now(), dy: 0, top: sheetEl.scrollTop <= 0, mode: null }; }, { passive: true });
 sheetEl.addEventListener("touchmove", e => { if (!sw) return; const dy = e.touches[0].clientY - sw.y0; sw.dy = dy; const full = sheetEl.classList.contains("full");
   if (sw.mode === "back") { e.preventDefault(); const dx = Math.max(0, e.touches[0].clientX - sw.x0), f = Math.min(1, dx / innerWidth); sw.dx = dx; sheetEl.style.transform = `translateX(${dx}px)`;
-    if (UNDER) { UNDER.style.transform = `translateX(${(-26 * (1 - f)).toFixed(2)}%)`; UNDER.style.setProperty("--dim", (.28 * (1 - f)).toFixed(3)); } else $("scrim").style.opacity = String(1 - f); return; }
+    if (UNDER) { UNDER.style.transform = `translateX(${(-26 * (1 - f)).toFixed(2)}%)`; UNDER.style.setProperty("--ud", (.28 * (1 - f)).toFixed(3)); } else $("scrim").style.opacity = String(1 - f); return; }
   if (!sw.mode) { const dx = e.touches[0].clientX - sw.x0; if (Math.abs(dy) < 6 && Math.abs(dx) < 6) return;
-    if (dx > 0 && dx > Math.abs(dy) * 1.2 && !rating && !e.target.closest?.("#rate, .trate, .tracks li.trk.open") && sheetEl.classList.contains("full") && (sw.x0 < 40 || !hScroller(e.target))) { sw.mode = "back"; sheetEl.classList.add("dragging"); sheetEl.style.boxShadow = "-12px 0 30px -10px #000"; if (underOn()) { UNDER.style.transform = "translateX(-26%)"; UNDER.style.setProperty("--dim", ".28"); } e.preventDefault(); return; }
+    if (dx > 0 && dx > Math.abs(dy) * 1.2 && !rating && !e.target.closest?.("#rate, .trate, .tracks li.trk.open") && sheetEl.classList.contains("full") && (sw.x0 < 40 || !hScroller(e.target))) { sw.mode = "back"; sheetEl.classList.add("dragging"); sheetEl.style.boxShadow = "-12px 0 30px -10px #000"; if (underOn()) { UNDER.style.transform = "translateX(-26%)"; UNDER.style.setProperty("--ud", ".28"); } e.preventDefault(); return; }
     if (Math.abs(dx) >= Math.abs(dy)) { sw = null; return; } if (rating?.live) { sw = null; return; } sw.mode = dy < 0 && !full && sw.top ? "up" : dy > 0 && sw.top && sheetEl.scrollTop <= 0 ? "down" : "scroll"; if (sw.mode === "down") underPeek(); }
   if (sw.mode === "scroll") { const y = e.touches[0].clientY, d = y - (sw.ly ?? sw.y0), st = sheetEl.scrollTop, max = sheetEl.scrollHeight - sheetEl.clientHeight; sw.ly = y;
     if (max <= 1 || (d > 0 && st <= 0) || (d < 0 && st >= max - 1)) e.preventDefault(); return; }
@@ -5187,7 +5189,7 @@ const backEnd = g => { sw = null; sheetEl.classList.remove("dragging"); const dx
   const T = { duration: 340, easing: "cubic-bezier(.25,.8,.3,1)" }, done = () => { sheetEl.style.boxShadow = ""; sc.style.opacity = ""; };
   if (dx > W * .33 || (fast && dx > 40) || g.nat) { swPopAt = Date.now();
     const go = sheetEl.animate([{ transform: `translateX(${dx}px)` }, { transform: `translateX(${W}px)` }], T); sheetEl.style.transform = `translateX(${W}px)`;
-    if (u) { u.animate([{ transform: `translateX(${-26 * (1 - f)}%)` }, { transform: "translateX(0)" }], T); u.style.transform = "translateX(0)"; u.style.setProperty("--dim", "0"); }
+    if (u) { u.animate([{ transform: `translateX(${-26 * (1 - f)}%)` }, { transform: "translateX(0)" }], T); u.style.transform = "translateX(0)"; u.style.setProperty("--ud", "0"); }
     else sc.animate([{ opacity: 1 - f }, { opacity: 0 }], T);
     go.finished.catch(() => {}).then(() => { done(); if (SHSTACK.length) { sheetEl.style.transform = ""; popSheet(0); } else { sheetEl.style.transform = ""; closeSheet(); } }); }
   else { const back = { duration: 300, easing: "cubic-bezier(.3,1.2,.5,1)" }; sheetEl.animate([{ transform: `translateX(${dx}px)` }, { transform: "translateX(0)" }], back); sheetEl.style.transform = "";
@@ -5197,7 +5199,7 @@ sheetEl.addEventListener("touchend", swEnd); sheetEl.addEventListener("touchcanc
 // Mouse and keyboard: the handle toggles the full page
 $("scrim").addEventListener("keydown", e => { if (e.target.id === "grab" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setFull(!sheetEl.classList.contains("full")); } });
 $("scrim").addEventListener("touchmove", e => { if (!e.target.closest("#sheet")) return e.preventDefault(); if (!sw && !e.target.closest(".shelf,.hs,.fams,.kpills,.relrow,.car,.ashelf,.mrow,.follows,.adseg,.nheros,.nshelf,textarea")) e.preventDefault(); }, { passive: false });
-const setMine = (a, patch) => { if ("stars" in patch) setTimeout(rkPaint, 0); if (!DEMO) setTimeout(() => cmPaint(a), 0); const v = { ...mine(a), ...patch }, dn0 = mine(a).stars || (mine(a).review ?? "").trim(); if (v.stars || (v.review ?? "").trim()) { if (!dn0) DNNEW.add(a.k); } else DNNEW.delete(a.k); if (patch.stars) v.rt = Date.now(); if (!v.saved && (patch.stars || patch.later || patch.logged)) v.saved = Date.now();
+const setMine = (a, patch) => { if ("stars" in patch) setTimeout(rkPaint, 0); setTimeout(() => cmPaint(a), 0); const v = { ...mine(a), ...patch }, dn0 = mine(a).stars || (mine(a).review ?? "").trim(); if (v.stars || (v.review ?? "").trim()) { if (!dn0) DNNEW.add(a.k); } else DNNEW.delete(a.k); if (patch.stars) v.rt = Date.now(); if (!v.saved && (patch.stars || patch.later || patch.logged)) v.saved = Date.now();
   // rating an album takes it off your listen list (it keeps the XP it earned there)
   if (patch.stars && v.later) { v.laterXp = v.later; v.later = null; } for (const k of Object.keys(v)) if (v[k] == null || v[k] === false || v[k] === 0) delete v[k];
   if (Object.keys(v).length) S.albums[a.k] = v; else delete S.albums[a.k]; saveAlbum(a); };
@@ -5491,23 +5493,52 @@ const rtRun = (rt, hit) => { rt.mo.disconnect(); if (RTAP === rt) RTAP = null; c
     const a = g.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-rt.dir * 30}px)` }], { duration: 200, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" }); a.finished.then(() => g.remove(), () => g.remove()); }
   fresh.forEach(n => glideEl(n, rt.dir, 460, gone.length ? 50 : 0)); };
 // Tab change: keep a fading copy of the page you're leaving, so tabs crossfade instead of cutting
+let seenY = scrollY, GOFF = 0; addEventListener("scroll", () => { if (location.hash === hashWas) seenY = scrollY; }, { passive: true });
 // only what's on screen is copied: things below are left out, things above become blanks of the same height
 let visPin = null;
-const visCopy = (n, deep = 0) => { const c = n.cloneNode(false); for (const k of n.childNodes) { if (k.nodeType !== 1) { c.append(k.cloneNode()); continue; } const r = k.getBoundingClientRect(); if (r.top >= innerHeight && r.height) continue; if (r.bottom <= 0 && r.height) { const e = k.cloneNode(false); e.style.height = r.height + "px"; e.style.boxSizing = "border-box"; c.append(e); continue; } const big = deep < 2 && k.children.length > 12 && !k.closest("svg"), e = big ? visCopy(k, deep + 1) : k.cloneNode(true); if (!big && !visPin && r.height) visPin = [e, r.top]; c.append(e); } return c; };
+const visCopy = (n, deep = 0) => { const c = n.cloneNode(false); for (const k of n.childNodes) { if (k.nodeType !== 1) { c.append(k.cloneNode()); continue; } const r0 = k.getBoundingClientRect(), r = GOFF ? new DOMRect(r0.x, r0.y + GOFF, r0.width, r0.height) : r0; if (r.top >= innerHeight && r.height) continue; if (r.bottom <= 0 && r.height) { const e = k.cloneNode(false); e.style.height = r.height + "px"; e.style.boxSizing = "border-box"; c.append(e); continue; } const big = deep < 2 && k.children.length > 12 && !k.closest("svg"), e = big ? visCopy(k, deep + 1) : k.cloneNode(true); if (!big && !visPin && r.height) visPin = [e, r.top]; c.append(e); } return c; };
 const ghostView = dir => { document.querySelectorAll(".vghost").forEach(g => g.remove()); if (matchMedia("(prefers-reduced-motion: reduce)").matches || !shownTab) return;
-  const vw = $("view"), r = vw.getBoundingClientRect(), cs = getComputedStyle(vw), di = dir ?? TAB_ORDER.indexOf(tabOf()) - TAB_ORDER.indexOf(shownTab), g = (visPin = null, visCopy(vw));
+  const vw = $("view"), r0 = vw.getBoundingClientRect(), r = GOFF ? new DOMRect(r0.x, r0.y + GOFF, r0.width, r0.height) : r0, cs = getComputedStyle(vw), di = dir ?? TAB_ORDER.indexOf(tabOf()) - TAB_ORDER.indexOf(shownTab), g = (visPin = null, visCopy(vw));
   g.removeAttribute("id"); g.removeAttribute("aria-live"); g.className = "vghost"; g.setAttribute("aria-hidden", "true"); { const c = getComputedStyle(document.documentElement); if (!g.dataset.acc) g.style.setProperty("--acc", c.getPropertyValue("--acc")); } g.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
   const h = Math.min(r.height, innerHeight - Math.max(0, r.top));
   Object.assign(g.style, { left: r.left + "px", top: Math.max(r.top, 0) + "px", width: r.width + "px", height: h + "px", overflow: "hidden", padding: cs.padding, paddingBottom: "50vh", boxSizing: cs.boxSizing });
   if (r.top < 0) g.scrollTop = -r.top; g.style.setProperty("--gx", (di > 0 ? -26 : di < 0 ? 26 : 0) + "px"); document.body.appendChild(g); if (r.top < 0) { g.scrollTop = -r.top; if (visPin) g.scrollTop += visPin[0].getBoundingClientRect().top - visPin[1]; } visPin = null;
   requestAnimationFrame(() => requestAnimationFrame(() => g.classList.add("go"))); setTimeout(() => g.remove(), 480); };
+const txtBox = n => { const g = document.createRange(); g.selectNodeContents(n); return g.getClientRects()[0] ?? g.getBoundingClientRect(); };
+const TFC = ["fontFamily", "fontSize", "fontWeight", "letterSpacing", "lineHeight"];
+const pillOf = el => { const c = getComputedStyle(el); return { r: el.getBoundingClientRect(), t: txtBox(el), fs: parseFloat(c.fontSize), css: { border: c.border, background: c.backgroundColor, borderRadius: c.borderRadius } }; };
+const titleOf = h => { const n = h?.firstChild; if (!n) return null; const c = getComputedStyle(h), g = document.createRange(); g.selectNodeContents(n); return { text: n.textContent.trim(), t: g.getClientRects()[0], w: h.getBoundingClientRect().width, css: Object.fromEntries(TFC.map(k => [k, c[k]])) }; };
+const tagClear = () => document.querySelectorAll(".tagfly,.tagpill,.tagsg").forEach(x => x.remove());
+// way 1: tag to title, -1: title to tag. One moving piece of text, scaled, so nothing is laid out while it moves
+const tagFly = (ti, pi, way) => { const f = document.createElement("div"); f.className = "tagfly"; f.setAttribute("aria-hidden", "true"); f.textContent = ti.text; Object.assign(f.style, ti.css, { left: ti.t.left + "px", top: ti.t.top + "px", width: Math.ceil(ti.w) + 2 + "px" }); $("scrim").parentNode.append(f);
+  const b = txtBox(f), dx = b.left - ti.t.left, dy = b.top - ti.t.top; f.style.left = ti.t.left - dx + "px"; f.style.top = ti.t.top - dy + "px"; const k = pi.fs / parseFloat(ti.css.fontSize), at = `translate(${pi.t.left - (ti.t.left - dx) - dx * k}px,${pi.t.top + pi.t.height / 2 - (ti.t.top - dy) - (dy + b.height / 2) * k}px) scale(${k})`;
+  const p = document.createElement("div"); p.className = "tagpill"; p.setAttribute("aria-hidden", "true"); Object.assign(p.style, pi.css, { left: pi.r.left + "px", top: pi.r.top + "px", width: pi.r.width + "px", height: pi.r.height + "px" }); f.before(p); const vx = (ti.t.left - pi.t.left) * .5, vy = (ti.t.top - pi.t.top) * .5, far = { transform: `translate(${vx}px,${vy}px) scale(1.5)`, opacity: 0 }, near = { transform: "none", opacity: 1 };
+  p.animate(way > 0 ? [near, far] : [far, near], { duration: way > 0 ? 260 : 240, delay: way > 0 ? 0 : 200, easing: way > 0 ? "cubic-bezier(.3,.5,.3,1)" : MVE, fill: "both" });
+  const a = f.animate(way > 0 ? [{ transform: at, opacity: .8 }, { transform: "none", opacity: 1 }] : [{ transform: "none", opacity: 1 }, { transform: at, opacity: .8 }], { duration: way > 0 ? 520 : 440, easing: way > 0 ? "cubic-bezier(.3,.85,.2,1)" : "cubic-bezier(.35,.75,.2,1)", fill: "both" }); return a.finished.then(() => { f.remove(); p.remove(); }, () => {}); };
+let TAGO = null, tagT = null;
+// the tag is tapped: note where it is, and keep a picture of the album page on top so it can settle away instead of vanishing
+const tagLeave = (el, f) => { if (still.matches || !el.animate) return; tagClear(); const pi = pillOf(el); let g = null; if (!$("scrim").hidden) { const sh = sheetEl, pics = picsOf(sh), i = [...sh.querySelectorAll("[data-stag]")].indexOf(el), y = sh.scrollTop, h = sh.offsetHeight, bg = getComputedStyle($("scrim")).backgroundColor; g = document.createElement("div"); g.className = "tagsg"; g.setAttribute("aria-hidden", "true"); g.style.background = sh.classList.contains("full") ? "transparent" : bg;
+    const u = document.createElement("div"); u.className = "sheet under" + (sh.classList.contains("full") ? " full" : ""); u.innerHTML = snapSheet(sh); u.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); u.style.height = u.style.maxHeight = h + "px"; const t = u.querySelectorAll("[data-stag]")[i]; if (t) t.style.visibility = "hidden"; g.append(u); $("scrim").after(g); picsIn(u, pics); u.scrollTop = y; }
+  TAGO = { f, pi, g, at: Date.now() }; setTimeout(() => { if (TAGO?.g === g) { g?.remove(); TAGO = null; } }, 1200); };
+// worked out before the page changes: is this a tag opening its genre page, or that page going back to where the tag is?
+const tagPlan = () => { const t = TAGO; TAGO = null; tagT = null; if (still.matches || HX.tap) { t?.g?.remove(); return false; } if (t) { if (homeG() === t.f && Date.now() - t.at < 1100) { tagT = { way: 1, ...t }; return true; } t.g?.remove(); }
+  const m = /^#home\/g\/(.+)/.exec(hashWas); if (!m || homeG() || HX.i >= ixWas || Date.now() - natAt < 600 || !$("scrim").hidden) return false; const ti = titleOf(document.querySelector(".hgpage .hgh>span")); if (!ti || !(memBack?.sheet?.open || location.hash === "#home" || !location.hash)) return false; let f; try { f = decodeURIComponent(m[1]); } catch { return false; } ti.t = new DOMRect(ti.t.x, ti.t.y + GOFF, ti.t.width, ti.t.height); tagClear(); tagT = { way: -1, f, ti }; return true; };
+const tagRun = () => { const t = tagT; tagT = null; if (!t) return; const v = $("view"); v.classList.remove("enter", "sl", "sr", "up");
+  if (t.way > 0) { const h = v.querySelector(".hgpage .hgh>span"), ti = titleOf(h); const u = t.g?.firstElementChild; if (u) { u.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(34px) scale(.985)", opacity: 0 }], { duration: 300, easing: "cubic-bezier(.4,0,.5,1)", fill: "forwards" }); t.g.animate([{ backgroundColor: t.g.style.background }, { backgroundColor: "transparent" }], { duration: 300, fill: "forwards" }).finished.then(() => t.g.remove(), () => {}); }
+    if (!ti) return; const sm = h.querySelector("small"), hid = h.animate([{ opacity: 0 }, { opacity: 0 }], { duration: 2000 }); tagFly(ti, t.pi, 1).then(() => { hid.cancel(); sm?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" }); });
+    for (const n of v.querySelectorAll(".hgpage>.backlink,.hgpage .sgtools")) n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: 160, easing: "ease-out", fill: "backwards" }); let i = 0;
+    for (const n of v.querySelectorAll(".hgpage .grid>*,.hgpage>.empty")) { if (n.getBoundingClientRect().top > innerHeight) break; n.animate([{ opacity: 0, transform: "translateY(26px)" }, { opacity: 1, transform: "none" }], { duration: 480, delay: 90 + Math.min(i++, 9) * 26, easing: MVE, fill: "backwards" }); } return; }
+  const sh = !$("scrim").hidden && sheetEl, el = sh ? sh.querySelector(`[data-stag="${CSS.escape(t.f)}"]`) : [...v.querySelectorAll(`[data-hg="${CSS.escape(t.f)}"]`)].find(x => { const r = x.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth; });
+  if (!sh) for (const n of v.children) { const r = n.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 340, easing: "ease-out" }); }
+  if (!el || t.ti.t.bottom < 0) return; const pi = pillOf(el), dy = sh ? new DOMMatrix(getComputedStyle(sh).transform).m42 : 0; if (dy) for (const k of ["r", "t"]) pi[k] = new DOMRect(pi[k].x, pi[k].y - dy, pi[k].width, pi[k].height); if (pi.r.top < 0 || pi.r.bottom > innerHeight) return;
+  const hid = el.animate([{ opacity: 0 }, { opacity: 0 }], { duration: 2000 }); tagFly(t.ti, pi, -1).then(() => hid.cancel()); };
 let hashWas = location.hash, ixWas = HX.i;
-addEventListener("hashchange", () => { const n1 = location.hash.split("/").length, n0 = hashWas.split("/").length, mv = tabOf() === shownTab && location.hash !== hashWas && !HX.tap && !still.matches && $("scrim").hidden && Date.now() - natAt > 600 ? (n1 !== n0 ? Math.sign(n1 - n0) : HX.i < ixWas ? -1 : 1) : 0; hashWas = location.hash; ixWas = HX.i; if (mv) requestAnimationFrame(() => slideView(mv));
-  if (tabOf() !== shownTab) ghostView(); else if (mv) ghostView(mv); artKeep.clear(); artList = null; histArmed = false; if (!$("scrim").hidden) closeSheet(); pView = viewOf(); if (!pView) { pPushed = false; pSorts = PSORTS; } window.scrollTo(0, 0); render(); if (tabOf() === "profile" && !pView && pScroll != null) { window.scrollTo(0, pScroll); pScroll = null; } else if (tabOf() !== "profile") pScroll = null;
+addEventListener("hashchange", () => { GOFF = scrollY - seenY; const tg = tagPlan(), n1 = location.hash.split("/").length, n0 = hashWas.split("/").length, mv = !tg && tabOf() === shownTab && location.hash !== hashWas && !HX.tap && !still.matches && $("scrim").hidden && Date.now() - natAt > 600 ? (n1 !== n0 ? Math.sign(n1 - n0) : HX.i < ixWas ? -1 : 1) : 0; hashWas = location.hash; ixWas = HX.i; if (mv) requestAnimationFrame(() => slideView(mv));
+  if (tg) ghostView(0); else if (tabOf() !== shownTab) ghostView(); else if (mv) ghostView(mv); GOFF = 0; artKeep.clear(); artList = null; histArmed = false; if (!$("scrim").hidden) closeSheet(); pView = viewOf(); if (!pView) { pPushed = false; pSorts = PSORTS; } window.scrollTo(0, 0); render(); if (tabOf() === "profile" && !pView && pScroll != null) { window.scrollTo(0, pScroll); pScroll = null; } else if (tabOf() !== "profile") pScroll = null;
   if (HX.tap && tabOf() === "search") for (let j = 1, d = sgDepth(); j <= d; j++) history.pushState({ sgnav: j, sgk: sG }, "");
   if (memBack && memBack.tab === tabOf() && location.hash.slice(1) === memBack.hash) { const m = memBack; memBack = null; pScroll = m.pScroll; window.scrollTo(0, m.y); requestAnimationFrame(() => window.scrollTo(0, m.y)); if (m.sheet) memOpen(m.sheet); } else memBack = null;
   if (tabOf() !== "home") hgPushed = false;
-  if (tabOf() === "home" && !homeG()) { hgPushed = false; if (homeRet) { const y = homeRet.y, c = $("car"); if (c && homeRet.c) { c.style.scrollBehavior = "auto"; c.scrollLeft = homeRet.c; c.style.scrollBehavior = ""; carSync(c); } homeRet = null; window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y)); } } const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; });
+  if (tabOf() === "home" && !homeG()) { hgPushed = false; if (homeRet) { const y = homeRet.y, c = $("car"); if (c && homeRet.c) { c.style.scrollBehavior = "auto"; c.scrollLeft = homeRet.c; c.style.scrollBehavior = ""; carSync(c); } homeRet = null; window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y)); } } const hs = $("hs"); if (hs) hs.scrollLeft = hs.scrollWidth; seenY = scrollY; tagRun(); });
 document.querySelector(".tabs").addEventListener("click", e => { if (skipTab) return; const b = e.target.closest(".tab"); if (b) { if (tabOf() === b.dataset.tab) retap(); else tabGo(b.dataset.tab); } });
 let editing = false, noClick = false, drag = null, typeT = 0;
 $("view").addEventListener("click", e => {
@@ -5600,7 +5631,7 @@ $("view").addEventListener("click", e => {
   if (el.dataset.sgo) { const k = el.dataset.sgo, on = !sOpen.has(k), card = el.closest(".sg"); on ? sOpen.add(k) : sOpen.delete(k);
     card.classList.toggle("open", on); el.setAttribute("aria-expanded", on); el.setAttribute("aria-label", `${on ? "Hide" : "Show"} subgenres`); card.querySelectorAll(".sgsub").forEach(b => b.tabIndex = on ? 0 : -1);
     if (on) setTimeout(() => { const r = card.getBoundingClientRect(), lim = innerHeight - 110; if (r.bottom > lim) scrollBy({ top: Math.min(r.bottom - lim, r.top - 90), behavior: "smooth" }); }, 200); return; }
-  if (el.dataset.hg) return hgOpen(el.dataset.hg);
+  if (el.dataset.hg) { tagLeave(el, el.dataset.hg); return hgOpen(el.dataset.hg); }
   if (el.dataset.hgback) return hgBack();
   if (el.dataset.sgm) { sgSwitch(el.dataset.sgm === "1"); return; }
   if (el.dataset.sgall) { const d0 = sgDepth(); mvIn(1, () => { sAll = true; sLim = 90; render(); scrollTo(0, 0); }); sgPush(d0); return; }
@@ -5862,7 +5893,7 @@ $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return 
   const tl = e.target.closest(".tile[data-a], .srow[data-a], .edb[data-a]"); if (tl) { flushReview(); pushSheet(); openSheet(albumAt(tl.dataset.a), true); pushIn(); return; }
   const el = e.target.closest("button"); if (!el) return;
   if (el.id === "revpub") return revPubGo(open);
-  if (el.dataset.stag) { const f = el.dataset.stag, h = "home/g/" + encodeURIComponent(f); flushReview(); if (homeG() === f) return dismissSheet(); memSave(); cmRet = { ...TABMEM[tabOf()], hash: location.hash.slice(1), ix: HX.i }; if (tabOf() === "home" && !homeG()) homeRet = { y: scrollY, c: $("car")?.scrollLeft ?? 0 }; hgPushed = true; sLim = 90; tick?.();
+  if (el.dataset.stag) { const f = el.dataset.stag, h = "home/g/" + encodeURIComponent(f); flushReview(); if (homeG() === f) return dismissSheet(); tagLeave(el, f); memSave(); cmRet = { ...TABMEM[tabOf()], hash: location.hash.slice(1), ix: HX.i }; if (tabOf() === "home" && !homeG()) homeRet = { y: scrollY, c: $("car")?.scrollLeft ?? 0 }; hgPushed = true; sLim = 90; tick?.();
     if (!history.state?.tgSheet) { location.hash = h; return; } HX.i++; return hashRep("#" + h); }
   if (el.dataset.cu) { const u = el.dataset.cu; flushReview(); if (location.hash === "#profile/u/" + encodeURIComponent(u)) return dismissSheet(); memSave(); cmRet = { ...TABMEM[tabOf()], hash: location.hash.slice(1), ix: HX.i }; pSorts = PSORTS; pPushed = true; pScroll = scrollY;
     if (!history.state?.tgSheet) { location.hash = "profile/u/" + encodeURIComponent(u); return; } HX.i++; return hashRep("#profile/u/" + encodeURIComponent(u)); }
