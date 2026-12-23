@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 410 · Dec 23, 2026
+- No text under the wheel
+
 ## Build 409 · Dec 23, 2026
 - Top 5 badge fits small phones
 

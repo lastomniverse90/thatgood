@@ -40,7 +40,7 @@ R('id="t5fan">${its.map(','id="t5fan" style="--n:${n}"><i class="rl l"></i><i cl
 R('<span class="fnum f${Math.min(i + 1, 4)}">${i + 1}</span>','<span class="fnum f${Math.min(i + 1, 4)}">0${i + 1}</span>')
 R('`<b>#${i + 1} ${esc(a.title)}</b><span> · ${esc(a.artist)}</span>`','`<em>0${i + 1}</em><b>${esc(a.title)}</b><u>/</u><span>${esc(a.artist)}</span>`')
 # album card: title and scores on one line, artist / year, rating read-out above the lamps
-i=s.index('<p class="muted" id="ratehint">'); j=s.index('</p>\n',i)+5; assert s.count('<p class="muted" id="ratehint">')==1; s=s[:i]+s[j:]
+i=s.index('<p class="rwt" id="ratehint">'); j=s.index('</p>\n',i)+5; assert s.count('<p class="rwt" id="ratehint">')==1; s=s[:i]+s[j:]
 HINT='''<p class="rdo" id="ratehint">${dkHint(m.stars)}</p>
   '''
 R('  <div class="stars" id="rate" role="slider"','  '+HINT+'<div class="stars" id="rate" role="slider"')
