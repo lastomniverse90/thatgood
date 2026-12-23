@@ -2475,7 +2475,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 384;
+const BUILD = 385;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -6024,7 +6024,7 @@ const hdPush = async () => { const v = hdGet(); if (!AU || hdBusy || !v || v.up)
     else if (S.profile?.local && hdSig(S.profile.local) === v.sig) { await sbf("/rest/v1/profile_photos", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal", body: { id: AU.uid, hd: v.d, sig: v.sig, updated_at: new Date().toISOString() } }); if (hdGet()?.sig === v.sig) hdSet({ ...v, up: AU.uid }); } } catch {} finally { hdBusy = false; } };
 const hdOf = async (id, small) => { const sig = hdSig(small), v = hdGet(); if (v?.d && v.sig === sig) return v.d; if (HDC.has(sig)) return HDC.get(sig); if (!AU || !id) return null;
   try { const r = (await sbf(`/rest/v1/profile_photos?id=eq.${id}&select=hd,sig`))?.[0], d = r?.sig === sig && /^data:image\/jpeg;base64,/.test(r.hd) ? r.hd : null; if (d) HDC.set(sig, d); return d; } catch { return null; } };
-const hdCut = (c0, n) => { const c = document.createElement("canvas"); c.width = c.height = n; const x = c.getContext("2d"); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high"; x.fillStyle = "#000"; x.fillRect(0, 0, n, n); x.drawImage(c0.img, -c0.ox / c0.s * (n / (c0.V / c0.s)), -c0.oy / c0.s * (n / (c0.V / c0.s)), c0.img.naturalWidth * n * c0.s / c0.V, c0.img.naturalHeight * n * c0.s / c0.V); return c; };
+const hdCut = (c0, n) => { const c = document.createElement("canvas"); c.width = c.height = n; const x = c.getContext("2d"); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high"; x.fillStyle = "#000"; x.fillRect(0, 0, n, n); x.drawImage(c0.img, c0.ox * n / c0.V, c0.oy * n / c0.V, c0.img.naturalWidth * n * c0.s / c0.V, c0.img.naturalHeight * n * c0.s / c0.V); return c; };
 setTimeout(hdPush, 9e3);
 $("csave").addEventListener("click", async () => { if (!crop) return; const c0 = crop;
   try { const big = hdCut(c0, Math.round(Math.max(320, Math.min(1080, c0.V / c0.s)))), assets = await window.claude?.use?.("assets");
