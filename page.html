@@ -2457,7 +2457,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 370;
+const BUILD = 371;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2732,14 +2732,31 @@ const WMEM = new Map();
 const myOwnL = f => Object.keys(S.albums).map(k => BYK.get(k)).filter(a => a && A[a.i] === a && f(a)).sort((x, y) => x.i - y.i);
 const wMem = t0 => { const k = JSON.stringify([t0.mass, t0.g, t0.b, t0.w, t0.fam, t0.ar, t0.dec]); let m = WMEM.get(k); if (!m) { if (WMEM.size > 2) WMEM.delete(WMEM.keys().next().value); WMEM.set(k, m = { t: t0, w: new Map() }); } const { t, w } = m; return a => { let v = w.get(a); if (v === undefined) w.set(a, v = weightOf(t, a)); return v; }; };
 let fzT = 0; // written once the page has settled
+/* Build 371: how well you already know an artist, kept quietly from what you do. It never shows anywhere.
+   Each album of theirs you've rated, reviewed or logged counts 1, a classic counts 2.5 (you knew it long before the app), one you only rated songs from counts half,
+   and that is held against how many albums they have.
+     half or more: you know them, so the rest of their albums go to the bottom
+     30 to 50%:   a step down, more the closer it gets
+     under 30%:   nothing held back, and a small lift if something of theirs is on your listen list
+   One rated album is never enough on its own. If you've marked a classic by them, their three biggest albums are taken as heard whatever the share. */
+let ARALB = null;
+const knOf = d => { ARALB ??= A.reduce((m, a) => (pickable(a) && (m.get(a.artist)?.push(a) ?? m.set(a.artist, [a])), m), new Map()); const ar = {}, put = (a, p, o = {}) => { const x = ar[a.artist] ??= { p: 0, n: 0, c: 0, l: 0, h: new Set() }; if (p && !x.h.has(a.k)) { x.h.add(a.k); x.p += p; x.n++; } if (o.c) x.c++; if (o.l) x.l++; };
+  for (const [k, m] of Object.entries(S.albums)) { const a = BYK.get(k); if (!a) continue; const v = before(m, d), c = clsBefore(m, d), rev = (m.review ?? "").trim() && m.on < d; if (c || v.stars || v.logged || rev) put(a, c ? 2.5 : 1, { c }); else if (m.later && (m.later === true || dayTs(m.later) < d)) put(a, 0, { l: 1 }); }
+  for (const k of S.seed?.al ?? []) { const a = BYK.get(k); if (a) put(a, 1); }
+  for (const s of Object.values(S.songs ?? {})) { const a = BYK.get(s.ak); if (a && dayTs(s.ts) < d) put(a, .5); }
+  const lv = {}, big = new Set(); for (const [n, x] of Object.entries(ar)) { const l = ARALB.get(n) ?? [], c = Math.max(x.h.size, new Set([...l.map(a => a.k), ...x.h]).size); let k = x.p / Math.max(1, c); if (x.n < 2 && !x.c) k = Math.min(k, .3);
+    lv[n] = k >= .5 ? 2 : k > .3 ? (k - .3) / .2 : x.l ? -1 : 0; if (x.c) l.slice().sort((a, b) => popOf(b) - popOf(a)).slice(0, 3).forEach(a => big.add(a.k)); }
+  const q = qkOn(d); return { lv, big, on: !(q?.id === "who" && q.v < 0) }; }; // a week you asked for artists you know, nothing is held back
+const knAdj = (kn, a) => { const v = kn.lv[a.artist]; return !v || !kn.on && v > 0 ? 0 : v < 0 ? .08 : -.35 * Math.min(1, v); };
+const knSink = (list, kn) => { if (!kn.on) return list; const lo = [], hi = list.filter(a => !(kn.lv[a.artist] === 2 || kn.big.has(a.k)) || (lo.push(a), false)); return lo.length ? hi.concat(lo) : list; };
 let RCORE = { sig: null, base: null, m: new Map() };
 const rankCore = (d, gk = null) => {
   const t = tasteOf(d),  out = new Set([...Object.keys(S.nope ?? {}).filter(k => S.nope[k]), ...(S.seed?.al ?? []), ...Object.entries(S.albums).filter(([, m]) => { const v = before(m, d); return v.stars || v.logged || clsBefore(m, d); }).map(x => x[0])].map(k => BYK.get(k)?.k)), ok = a => { return a.art && pickable(a) && !out.has(a.k) && inGk(a); }, inGk = a => (!gk || (gk.startsWith("n:") ? featOf(a).includes(gk.slice(2)) : broadsOf(a).includes(gk)));
-  const sig = JSON.stringify([d, t.mass, t.g, t.b, t.w, t.fam, t.ar, t.dec, qMul(d), [...out]]), key = JSON.stringify([gk, qkOn(d), S.tune?.d === d ? S.tune : 0, arNoL(d), Object.entries(S.days ?? {}).filter(([k, f]) => +k < d && +k >= d - 45 && Array.isArray(f)).map(([k, f]) => f.slice(0, 3))]);
+  const kn = knOf(d), sig = JSON.stringify([kn.lv, [...kn.big], kn.on, d, t.mass, t.g, t.b, t.w, t.fam, t.ar, t.dec, qMul(d), [...out]]), key = JSON.stringify([gk, qkOn(d), S.tune?.d === d ? S.tune : 0, arNoL(d), Object.entries(S.days ?? {}).filter(([k, f]) => +k < d && +k >= d - 45 && Array.isArray(f)).map(([k, f]) => f.slice(0, 3))]);
   if (RCORE.sig !== sig) RCORE = { sig, base: null, m: new Map() }; const hit = RCORE.m.get(key); if (hit) return { list: hit, ok };
   let list, W = null;
   if (t.mass) { // your taste decides; AOTY score only breaks near-ties
-    const fit = wMem(t); list = RCORE.base ??= A.filter(a => a.art && pickable(a) && !out.has(a.k)).map(a => ({ a, w: fit(a) + .04 * qMul(d) * ((a.un ? 74 : a.q) - 80) / 10 })).sort((x, y) => y.w - x.w); if (gk) list = list.filter(x => inGk(x.a)); const qa = qkOn(d); if (qa && list.length) { const span = list[0].w - list[Math.min(199, list.length - 1)].w; list = list.map(x => ({ a: x.a, w: x.w + .6 * span * qkFit(qa, x.a, t) })).sort((x, y) => y.w - x.w); } W = new Map(list.map(x => [x.a, x.w])); list = list.map(x => x.a);
+    const fit = wMem(t); list = RCORE.base ??= A.filter(a => a.art && pickable(a) && !out.has(a.k)).map(a => ({ a, w: fit(a) + .04 * qMul(d) * ((a.un ? 74 : a.q) - 80) / 10 })).sort((x, y) => y.w - x.w); if (list.length && Object.values(kn.lv).some(v => v)) { const span = list[0].w - list[Math.min(199, list.length - 1)].w; list = list.map(x => { const j = knAdj(kn, x.a); return j ? { a: x.a, w: x.w + j * span } : x; }).sort((x, y) => y.w - x.w); } if (gk) list = list.filter(x => inGk(x.a)); const qa = qkOn(d); if (qa && list.length) { const span = list[0].w - list[Math.min(199, list.length - 1)].w; list = list.map(x => ({ a: x.a, w: x.w + .6 * span * qkFit(qa, x.a, t) })).sort((x, y) => y.w - x.w); } W = new Map(list.map(x => [x.a, x.w])); list = list.map(x => x.a);
     // keep it varied: at most 2 per artist and 8 per primary genre near the top
     const per = {}, gen = {}, top = [], rest = []; for (const a of list) { if (top.length < 60 && ((per[a.artist] ?? 0) >= 2 || (gen[a.genre] ?? 0) >= 8)) { rest.push(a); continue; } per[a.artist] = (per[a.artist] ?? 0) + 1; gen[a.genre] = (gen[a.genre] ?? 0) + 1; top.push(a); }
     list = top.concat(rest);
@@ -2748,8 +2765,8 @@ const rankCore = (d, gk = null) => {
     const fams = Object.values(by); list = []; for (let r = 0; fams.some(f => f.length > r); r++) for (const f of fams) if (f[r]) list.push(f[r]); }
   // the Big 3 stays fresh: anything that was in a Big 3 in the last 45 days can't take a top 3 spot again (it can still sit lower down)
   { const past = new Set(); for (const [k, f] of Object.entries(S.days ?? {})) if (+k < d && +k >= d - 45 && Array.isArray(f)) f.slice(0, 3).forEach(x => past.add(x));
-    if (S.tune?.d === d) { const no = new Set(arNoL(d)); list = tuned(list, S.tune, W, a => past.has(a.k) || no.has(a._an ??= norm(a.artist))); } list = arSink(list, d);
-    if (past.size) { const head = []; for (const a of list) { if (head.length >= 3) break; if (!past.has(a.k)) head.push(a); } const hs = new Set(head); list = head.concat(list.filter(a => !hs.has(a))); } }
+    if (S.tune?.d === d) { const no = new Set(arNoL(d)); list = tuned(list, S.tune, W, a => past.has(a.k) || no.has(a._an ??= norm(a.artist)) || kn.on && (kn.lv[a.artist] === 2 || kn.big.has(a.k))); } list = arSink(knSink(list, kn), d);
+    { const head = [], one = new Set(); for (const a of list) { if (head.length >= 3) break; if (!past.has(a.k) && !one.has(a.artist)) { head.push(a); one.add(a.artist); } } const hs = new Set(head); list = head.concat(list.filter(a => !hs.has(a))); } }
   RCORE.m.set(key, list); return { list, ok }; };
 const rankOn = (d, gk = null) => { const key = d + "|" + gk + "|" + Object.keys(S.albums).length + "|" + Object.keys(S.nope ?? {}).length; if (RANKS.has(key)) return RANKS.get(key); if (RANKS.size > 30) RANKS.clear();
   const { list: l0, ok } = rankCore(d, gk); let list = l0;
@@ -2788,6 +2805,7 @@ const paintDice = () => { const c = tabOf() === "home" && $("view").querySelecto
 const roll = () => { const d = today(), top = new Set(rankOn(d).slice(0, 50).map(a => a.k)), avoid = new Set([...top, ...S.seen]);
   for (const [k, v] of Object.entries(S.albums)) if (v.stars || v.logged || v.classic) avoid.add(k);
   for (const k of Object.keys(S.nope ?? {})) avoid.add(k);
+  { const kn = knOf(d + 1); for (const [n, v] of Object.entries(kn.lv)) if (v === 2) for (const a of ARALB.get(n) ?? []) avoid.add(a.k); for (const k of kn.big) avoid.add(k); }
   const noar = new Set(arNoL()); if (noar.size) for (const a of A) if (noar.has(a._an ??= norm(a.artist))) avoid.add(a.k);
   let pool = A.filter(a => a.art && pickable(a) && !avoid.has(a.k)); if (pool.length < 6) pool = A.filter(a => !top.has(a.k) && !S.albums[a.k]?.stars);
   const out = draw3(pool, pool.map(() => 1), Math.random, 3);
@@ -3305,7 +3323,7 @@ const sgOrder = (list, by) => { if (by !== "mp") return list.sort(sgCmp[by]); co
 /* Build 348: For You on a genre or mood page: the same albums, ordered by your taste, minus what you've already rated, logged or passed on */
 let sgYou = false, SGY = null;
 const sgMine = (list, at, mix) => { const d = today(), t = tasteOf(d), key = [d, at, list.length, Object.keys(S.albums).length, Object.keys(S.nope ?? {}).length, t.n].join("|"); if (SGY?.k === key) return SGY.v; const own = a => { const m = mine(a); return m.stars || m.logged || m.classic; };
-  let L = list.filter(a => a.art && !own(a) && !S.nope?.[a.k]); if (!t.mass) L = sgOrder(L, "mp"); else { L = L.map(a => [a, weightOf(t, a) + .04 * qMul(d) * ((a.un || !a.q ? 74 : a.q) - 80) / 10 - (pickable(a) ? 0 : 1e3)]).sort((x, y) => y[1] - x[1]).map(x => x[0]); const per = {}, gen = {}, top = [], rest = []; for (const a of L) { const k = norm(a.artist); if (top.length < 60 && ((per[k] ?? 0) >= 2 || a.un && a.kd === "E" || mix && (gen[a.genre] ?? 0) >= 8)) { rest.push(a); continue; } per[k] = (per[k] ?? 0) + 1; gen[a.genre] = (gen[a.genre] ?? 0) + 1; top.push(a); } L = arSink(top.concat(rest), d); }
+  let L = list.filter(a => a.art && !own(a) && !S.nope?.[a.k]); if (!t.mass) L = sgOrder(L, "mp"); else { L = L.map(a => [a, weightOf(t, a) + .04 * qMul(d) * ((a.un || !a.q ? 74 : a.q) - 80) / 10 - (pickable(a) ? 0 : 1e3)]).sort((x, y) => y[1] - x[1]).map(x => x[0]); const per = {}, gen = {}, top = [], rest = []; for (const a of L) { const k = norm(a.artist); if (top.length < 60 && ((per[k] ?? 0) >= 2 || a.un && a.kd === "E" || mix && (gen[a.genre] ?? 0) >= 8)) { rest.push(a); continue; } per[k] = (per[k] ?? 0) + 1; gen[a.genre] = (gen[a.genre] ?? 0) + 1; top.push(a); } L = arSink(knSink(top.concat(rest), knOf(d)), d); }
   SGY = { k: key, v: L }; return L; };
 /* Build 355: inside a mood you can narrow to a main genre, inside a genre to a mood. It stays while you're in that mood or genre and works with For You on or off */
 let sFil = null; const filHas = k => sgFind(k)?.has, filV = at => sFil?.at === at ? sFil.v : "", filCut = (list, at) => { const v = filV(at), h = v && filHas(v); return h ? list.filter(a => h.has(a)) : list; };

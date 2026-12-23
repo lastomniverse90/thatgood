@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 371 · Dec 23, 2026
+- Fewer picks from artists you already know
+
 ## Build 370 · Dec 23, 2026
 - Instant covers, faster tabs, smooth swipe back from the listen list
 
