@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 354 · Dec 23, 2026
+- Unlock notifications, latest notification pill, clickier follow button
+
 ## Build 353 · Dec 23, 2026
 - One accent list, new colors unlock by albums rated
 
