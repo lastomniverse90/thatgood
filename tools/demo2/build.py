@@ -6,7 +6,8 @@ H=os.path.dirname(os.path.abspath(__file__)); s=open(sys.argv[1],encoding='utf-8
 def R(a,b,n=1):
     global s; assert s.count(a)==n,(s.count(a),a[:100]); s=s.replace(a,b)
 # saves under its own keys, so it never touches the main app or the first demo
-R('if(!/\\/demo\\//.test(location.pathname))return;','if(!/\\/demo2\\//.test(location.pathname)&&!window.D2T)return;'); R('?"demo:"+x:x','?"demo2:"+x:x')
+i=s.index('<script>/* shared-save.'); j=s.index('</script>',i)+9; s=s[:i]+'''<script>(()=>{if(!/\\/demo2\\//.test(location.pathname)&&!window.D2T)return;const S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem,k=x=>/^(thatgood-|crate-digger)/.test(x)?"demo2:"+x:x;S.getItem=function(x){return g.call(this,k(x))};S.setItem=function(x,v){return s.call(this,k(x),v)};S.removeItem=function(x){return r.call(this,k(x))}})();</script>'''+s[j:]
+R('SYNCX = ["thatgood-look"]','SYNCX = []'); R('e.key === LS || e.key === AUK','e.key === "demo2:" + LS || e.key === "demo2:" + AUK')
 R('<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">','<link rel="preload" href="a/mm.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="a/navs_n.webp" as="image"><link rel="preload" href="a/dial_n.webp" as="image">')
 s=re.sub(r'(<meta name="apple-mobile-web-app-title" content=")[^"]*',r'\1Rekko 2',s)
 # css: no blur anywhere, square-shouldered corners
