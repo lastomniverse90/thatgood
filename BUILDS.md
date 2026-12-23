@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 412 · Dec 23, 2026
+- Rating wheel takes the colors of the album cover
+
 ## Build 411 · Dec 23, 2026
 - Main and demo share one account copy; safe merging
 
