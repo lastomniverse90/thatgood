@@ -41,7 +41,6 @@ html.lkfade,html.lkfade *{transition:background-color .45s ease,color .45s ease,
 :is(html[data-base=light],html[data-base=white]) .ll{color:var(--acc);background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 18%,transparent),color-mix(in srgb,var(--acc) 10%,transparent));border-color:var(--acc)}
 :is(html[data-base=light],html[data-base=white]) .rkmax b{color:var(--ink)}
 :is(html[data-base=light],html[data-base=white]) .fam.gold:not([aria-pressed=true]){color:#a87300;background:color-mix(in srgb,#f0b72a 20%,var(--card));border-color:#e0a826}
-:is(html[data-base=light],html[data-base=white]) .revsaved.dirty{color:#e0600a}
 :is(html[data-base=light],html[data-base=white]) .xpmaxn{color:var(--dim)}
 :is(html[data-base=light],html[data-base=white]) .sg{background:linear-gradient(120deg,color-mix(in srgb,var(--c1) 24%,var(--card)),var(--card) 78%) padding-box,linear-gradient(120deg,var(--c1),var(--c2)) border-box;box-shadow:0 10px 24px -18px var(--c1)}
 :is(html[data-base=light],html[data-base=white]) .sg::after{background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 22%,var(--card)),var(--card) 85%)}
@@ -357,7 +356,16 @@ html.locked,html.locked body{overscroll-behavior:none}
 .bkt{margin:0;color:var(--soft);font-size:15px}.bkt b{color:var(--ink)}
 .bka{display:flex;gap:10px;margin-top:12px}.bka .btn{flex:1}
 .linkb{color:var(--acc);font-weight:600;font-size:13px;padding:0;text-decoration:underline;text-underline-offset:2px}
-.revl{min-width:0}.revpub{padding:6px 0;font-size:13px;font-weight:650;color:var(--acc)}
+.revl{min-width:0}
+.revpub{display:flex;align-items:center;gap:11px;min-height:44px;padding:0 8px 0 0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.revpub i{position:relative;flex:none;width:51px;height:31px;border-radius:999px;background:#7f7f7f55}
+.revpub i::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--acc);opacity:0;transition:opacity .28s ease}
+.revpub i::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0005,0 0 1px #0004;transition:transform .36s cubic-bezier(.3,1.25,.45,1)}
+.revpub[aria-checked="true"] i::before{opacity:1}.revpub[aria-checked="true"] i::after{transform:translateX(20px)}
+.revpub:active i::after{transform:scale(1.1,.96)}.revpub[aria-checked="true"]:active i::after{transform:translateX(20px) scale(1.1,.96)}
+.revpub span{display:grid;font-size:15px;font-weight:650}.revpub b{grid-area:1/1;font-weight:inherit;transition:opacity .24s ease,transform .36s cubic-bezier(.22,.9,.28,1)}
+.revpub b:first-child{opacity:0;transform:translateY(7px)}.revpub[aria-checked="true"] b:first-child{opacity:1;transform:none}.revpub[aria-checked="true"] b:last-child{opacity:0;transform:translateY(-7px)}
+@media(prefers-reduced-motion:reduce){.revpub i::before,.revpub i::after,.revpub b{transition:none}}
 .sheet:not(.full) .cmty{display:none}
 .cmn{margin:0;font-size:14px}
 .cmavg{display:flex;align-items:center;gap:12px;margin:0 0 12px}.cmavg>b{font-size:34px;font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.cmavg>span{display:flex;flex-direction:column;gap:3px}.cmavg .ms{font-size:15px}.cmavg small{color:var(--soft);font-size:12.5px}
@@ -366,7 +374,7 @@ html.locked,html.locked body{overscroll-behavior:none}
 .cmh{display:flex;align-items:center;gap:10px}.cmu{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;color:inherit}.cmu .pav{flex:none}.cmh .ustar{font-size:14px}
 .cmq{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;width:100%;margin-top:9px;text-align:left;color:var(--ink);font-size:14.5px;line-height:1.45;font-weight:450;white-space:pre-wrap;overflow-wrap:anywhere}.cmq.on{display:block}
 .revbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
-.revbar .revsaved{margin:0}.revsaved.dirty{color:#ffb36b}
+.revbar .revsaved{position:absolute;width:1px;height:1px;min-height:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .revsave{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 16px 0 12px;border-radius:999px;font-size:14px;font-weight:700;background:var(--ink);color:var(--bg);transition:background .2s,color .2s,opacity .2s}
 .revsave svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .revsave:disabled{background:var(--tint);color:var(--dim)}.revsave.done:disabled{color:#7fe3a6;background:#7fe3a614;box-shadow:inset 0 0 0 1px #7fe3a633}
@@ -2438,7 +2446,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 363;
+const BUILD = 364;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -5028,9 +5036,8 @@ const topBadge = (html, a) => { const i = S.top.indexOf(a.k); if (i < 0) return 
 const RPUB = new Map(), CMT = new Map(), CMOPEN = new Set();
 const cmStar = v => { v = Math.round((+v || 0) * 2) / 2; return v > 0 && v <= 5 ? v : 0; };
 const revPub = a => { const m = mine(a); return (RPUB.get(a.k) ?? (m.review ? !!m.rp : true)); };
-const revTxt = (a, st) => st === "dirty" ? "Unsaved changes" : (st === "saved" ? "Saved · " : "") + (revPub(a) ? (st === "saved" ? "everyone on Rekko can see it" : "Everyone on Rekko can see it") : st === "saved" ? "only you can see it" : "Only you can see it");
-const revPubTxt = a => revPub(a) ? "Make private" : "Make public";
-const revPubGo = a => { const on = !revPub(a), m = mine(a); RPUB.set(a.k, on); if (m.review) setMine(a, { rp: on ? 1 : 0 }); const st = $("review") && $("review").value.trim() !== (m.review ?? "") ? "dirty" : m.review ? "saved" : "empty"; revUi(st); const b = $("revpub"); if (b) b.textContent = revPubTxt(a); tick?.(); };
+const revTxt = (a, st) => st === "dirty" ? "Unsaved changes" : st === "saved" ? "Saved" : ""; // read out only: the Save button shows it
+const revPubGo = a => { const on = !revPub(a), m = mine(a); RPUB.set(a.k, on); if (m.review) setMine(a, { rp: on ? 1 : 0 }); const st = $("review") && $("review").value.trim() !== (m.review ?? "") ? "dirty" : m.review ? "saved" : "empty"; revUi(st); $("revpub")?.setAttribute("aria-checked", on); tick?.(); };
 const cmLoad = async a => { const c = CMT.get(a.k); if (!AU || c?.busy || (c && Date.now() - c.t < 6e4)) return; CMT.set(a.k, { ...c, busy: true, t: Date.now() });
   try { const r = await sbf(`/rest/v1/profiles?recent=cs.${encodeURIComponent(JSON.stringify([{ k: a.k }]))}&username=not.is.null&select=id,username,name,photo,recent&limit=200`);
     const list = r.filter(p => p.id !== AU.uid).map(p => { const x = p.recent.find(y => y.k === a.k) ?? {}; return { p: { id: p.id, username: p.username, name: p.name, photo: p.photo }, s: cmStar(x.s), r: x.rp && typeof x.r === "string" ? x.r.trim() : "", d: +x.d || 0 }; }).filter(x => x.s || x.r);
@@ -5063,7 +5070,7 @@ const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queue
   <dl class="facts">${a.x ? `<dt>Released</dt><dd>${esc(a.date ? sayDate(a.date) : a.year)}</dd><dt>Type</dt><dd>${esc(a.kind)}${a.tracks ? ` · ${a.tracks} track${a.tracks === 1 ? "" : "s"}` : ""}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd>` : `<dt>Released</dt><dd id="relon">${esc(relOn(a))}</dd><dt>Type</dt><dd>${esc(catKind(a))}${TRK.get(a.k)?.length ? ` · ${TRK.get(a.k).length} tracks` : ""}</dd><dt>Genre</dt><dd>${esc(a.genre)}</dd><dt>Sound</dt><dd>${esc(a.sound)}</dd>${a.words.length ? `<dt>Vibe</dt><dd>${esc(a.words.join(", "))}</dd>` : ""}<dt>Family</dt><dd>${FAM[a.fam]}</dd>`}</dl>
   <h2 class="revh" style="margin-top:26px">Your review <small>${m.review ? (m.reviewed ? esc(sayDay(dayOf(new Date(m.reviewed)), { month: "short", day: "numeric" })) : "") : "optional"}</small></h2>
   <textarea class="review" id="review" maxlength="2000" placeholder="Thoughts on ${esc(a.title)}? What stuck, what didn't, favorite tracks…">${esc(m.review ?? "")}</textarea>
-  <div class="revbar"><div class="revl"><p class="revsaved" id="revsaved">${revTxt(a, m.review ? "saved" : "empty")}</p><button class="revpub" id="revpub">${revPubTxt(a)}</button></div><button class="revsave${m.review ? " done" : ""}" id="revsave" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>${m.review ? "Saved" : "Save"}</span></button></div>
+  <div class="revbar"><div class="revl"><p class="revsaved" id="revsaved" role="status">${revTxt(a, m.review ? "saved" : "empty")}</p><button class="revpub" id="revpub" role="switch" aria-checked="${revPub(a)}" aria-label="Public review"><i aria-hidden="true"></i><span aria-hidden="true"><b>Public</b><b>Private</b></span></button></div><button class="revsave${m.review ? " done" : ""}" id="revsave" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>${m.review ? "Saved" : "Save"}</span></button></div>
   <div class="cmty" data-cmk="${esc(a.k)}">${cmHtml(a)}</div>
   <div class="more">${cidOf(a) || !a.x ? `<h2>Tracks</h2><ol class="tracks" id="tracks">${trackHtml(a)}</ol>` : ""}${(() => { const same = A.filter(b => b !== a && b.artist === a.artist).slice(0, 6), like = similarTo(a, 6);
     return `<button class="btn wide" id="artistall" style="width:100%;margin-top:22px">Full discography · ${esc(a.artist)}</button>` + `<div class="moreby" data-mbk="${esc(a.k)}">${moreByHtml(a)}</div>` + relHtml(a.artist) + (like.length ? `<h2>Sounds like this</h2><div class="grid">${like.map(b => tile(b)).join("")}</div>` : ""); })()}</div>`; };

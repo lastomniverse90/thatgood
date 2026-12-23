@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 364 · Dec 23, 2026
+- Public/private switch on reviews
+
 ## Build 363 · Dec 23, 2026
 - Style tags grow into their page; main-only features on demo
 
