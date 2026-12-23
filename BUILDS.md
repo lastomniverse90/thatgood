@@ -2,8 +2,12 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 388 · Dec 23, 2026
+- Sign-up shows your own picks
+
 ## Build 387 · Dec 23, 2026
 - Outside your usual snaps card by card
+- New releases 2026-12-23
 
 ## Build 386 · Dec 23, 2026
 - Moving top 50 and picks outside your usual
