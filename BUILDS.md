@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 359 · Dec 23, 2026
+- Swipe back in Tune tomorrow, calendar in place, smoother panels
+
 ## Build 358 · Dec 23, 2026
 - Gray default profile picture
 

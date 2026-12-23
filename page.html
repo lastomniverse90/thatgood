@@ -774,7 +774,8 @@ html{min-height:100%;overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adju
 .tunex.out .tcard{animation:tDown .4s cubic-bezier(.4,0,.2,1) both}
 @keyframes tIn{to{opacity:1}}@keyframes tOut{from{opacity:1}to{opacity:0}}
 @keyframes tUp{from{transform:translateY(60px)}}@keyframes tDown{to{transform:translateY(60px)}}
-.tcard{display:flex;flex-direction:column;width:100%;max-width:560px;height:min(92%,760px);background:var(--bg);border-radius:26px 26px 0 0;box-shadow:inset 0 1px 0 var(--line),0 -20px 60px #0008;padding:14px 18px calc(16px + env(safe-area-inset-bottom))}
+.tcard.drag{overflow:hidden}.tcard>.tprev{position:absolute;margin:0;flex:none}
+.tcard{position:relative;display:flex;flex-direction:column;width:100%;max-width:560px;height:min(92%,760px);background:var(--bg);border-radius:26px 26px 0 0;box-shadow:inset 0 1px 0 var(--line),0 -20px 60px #0008;padding:14px 18px calc(16px + env(safe-area-inset-bottom))}
 .thead{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .tib{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:0;padding:0;background:#ffffff0d;color:var(--ink);cursor:pointer}
 .tib svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -2432,7 +2433,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 358;
+const BUILD = 359;
 const RAW = __DATA__;
 /* Build 332, main only while it is being tried out (LAB): stars read against your own average, and the quick question */
 const LAB = !/\/demo\//.test(location.pathname);
@@ -2795,6 +2796,13 @@ const homeCal = () => { const m = activity(), d = today(), now = dateOf(d), begi
   <div class="cal"><div class="wd3" aria-hidden="true">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(x => `<span>${x}</span>`).join("")}</div><div class="hg3">${cells}</div></div>
   <div class="hcalf"><div class="legend" style="margin:0">Less <span class="c"></span><span class="c l1"></span><span class="c l2"></span><span class="c l3"></span><span class="c l4"></span> More</div></div>
   <div id="confirm"></div></div>`; };
+/* Build 359: the calendar folds open and shut in place, so the Big 3 and Tune tomorrow above it are never redrawn. A second tap carries on from wherever it is */
+const calFold = () => { const btn = $("cal"), row = btn?.closest(".hdrow"); if (!row) return render(); let c = $("hcal"); const h0 = c ? c.getBoundingClientRect().height : 0, on = calOpen; btn.classList.toggle("on", on); btn.setAttribute("aria-expanded", on);
+  if (!c) { if (!on) return; const t = document.createElement("div"); t.innerHTML = homeCal(); c = t.firstElementChild; row.after(c); } c.style.animation = "none"; calFold.a?.cancel(); if (still.matches) { if (!on) c.remove(); return; }
+  const full = c.offsetHeight, g = getComputedStyle(c), z = ["marginTop", "paddingTop", "paddingBottom"].map(k => [k, parseFloat(g[k])]), kf = h => ({ height: h + "px", opacity: Math.min(1, h / full), ...Object.fromEntries(z.map(([k, v]) => [k, v * h / full + "px"])) });
+  c.style.overflow = "hidden"; const a = calFold.a = c.animate([kf(h0), kf(on ? full : 0)], { duration: on ? 460 : 380, easing: "cubic-bezier(.4,.1,.2,1)", fill: "forwards" }); a.onfinish = () => { if (!on) return c.remove(); c.style.overflow = ""; a.cancel(); }; };
+const calMonth = dir => { const c = $("hcal"); if (!c) return render(); const h0 = c.offsetHeight, t = document.createElement("div"); t.innerHTML = homeCal(); const n = t.firstElementChild; n.style.animation = "none"; calFold.a?.cancel(); c.replaceWith(n); if (still.matches) return;
+  const h1 = n.offsetHeight; n.querySelector(".hg3").animate([{ opacity: 0, transform: `translateX(${dir * 22}px)` }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.22,.9,.28,1)" }); if (h1 === h0) return; n.style.overflow = "hidden"; const a = calFold.a = n.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: 320, easing: "cubic-bezier(.25,.8,.3,1)" }); a.onfinish = () => { n.style.overflow = ""; }; };
 /* Build 302: a genre on a Big 3 card opens its own page (#home/g/<genre>) with every album in it; back returns to the same card */
 const homeG = () => { const [t, v, g] = location.hash.slice(1).split("/"); if (DEMO || t !== "home" || v !== "g" || !g) return null; try { return decodeURIComponent(g); } catch { return null; } };
 let hgPushed = false;
@@ -2811,7 +2819,7 @@ const warmHtml = (d, n) => { const one = d <= S.start; if (look != null || (n >=
 document.addEventListener("click", e => { if (!e.target.closest?.("[data-warmx]")) return; try { localStorage.setItem("thatgood-warm", String(S.start)); } catch {} const w = document.getElementById("warm"); if (!w) return; w.classList.add("off"); setTimeout(() => w.remove(), still.matches ? 0 : 380); });
 const home = () => { if (sFil?.at.startsWith("h|") && !homeG()) sFil = null; const hg = homeG(); if (hg) return homeGenre(hg); const d = today(), on = look ?? d, b3 = big3On(on), long = { weekday: "long", month: "long", day: "numeric" };
   const m = activity(), dayE = m.get(on), dayList = dayE ? [...new Set([...dayE.rated, ...dayE.logged])] : [];
-  const later = MYA(v => v.later), rated = MYA(v => v.stars).sort(byRated).slice(0, 30);
+  const later = MYA(v => v.later).sort((x, y) => laterAt(y) - laterAt(x)), rated = MYA(v => v.stars).sort(byRated).slice(0, 30);
   const wk = ALL().filter(a => mine(a).stars && mine(a).on > d - 7).length, all = MYA(v => v.stars), avg = all.length ? (all.reduce((s, a) => s + mine(a).stars, 0) / all.length).toFixed(1) : "–";
   let streak = 0; for (let x = countOf(m.get(d)) ? d : d - 1; countOf(m.get(x)); x--) streak++;
   const roll3 = rolls.length ? rolls[rolls.length - 1].map(k => BYK.get(k)).filter(Boolean) : [], fresh = look == null && follows().length ? feedItems().slice(0, 40) : [];
@@ -2856,7 +2864,7 @@ const laterBento = list => { const n = list.length >= 9 ? 9 : list.length >= 5 ?
 const hExpHtml = k => { const d = today();
   if (k === "fresh") { const f = follows().length ? feedItems().slice(0, 40) : []; return f.length ? hExpand("New releases", f.length, f.map(x => tile(x.a, `${x.kind} · ${sayDate(x.date)}`)), k) : ""; }
   if (k === "rated") { const r = MYA(v => v.stars).sort(byRated).slice(0, 30); return r.length ? hExpand("Recently rated", r.length, r.map(a => tile(a)), k) : ""; }
-  const l = MYA(v => v.later); return l.length ? hExpand("Listen list", l.length, l.map(a => tile(a)), k) : ""; };
+  const l = MYA(v => v.later).sort((x, y) => laterAt(y) - laterAt(x)); return l.length ? hExpand("Listen list", l.length, l.map(a => tile(a)), k) : ""; };
 const HEASE = "cubic-bezier(.22,.9,.28,1)";
 const hCollapse = x => { if (still.matches || !x.animate) return x.remove(); x.classList.add("closing"); const h = x.getBoundingClientRect().height;
   x.animate([{ height: h + "px", opacity: 1 }, { height: "0px", opacity: 0, marginTop: "0px" }], { duration: 460, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" }).finished.catch(() => {}).then(() => x.remove()); };
@@ -2888,6 +2896,34 @@ const toggleSnd = btn => { const box = $("sndbars"); if (!box) return; sndOpen =
 // ---------- Tune tomorrow: a few quick screens ----------
 let TN = null;
 const TSTEPS = 5;
+/* Build 359: swiping back while a panel is open belongs to that panel, never to the page under it. The three tall panels (Tune tomorrow, Your taste, Obsession)
+   also hold a history entry while open, so the phone's own back gesture steps through them as well */
+let pnArmed = false, pnIn = false, pnPopAt = 0, pnFin = null, pg = null;
+const pnPush = () => { if (!pnArmed || pnIn) return; if (ignorePop) return setTimeout(pnPush, 50); pnIn = true; history.pushState({ pnl: 1 }, ""); };
+const pnArm = () => { pnArmed = true; pnPush(); };
+const pnDisarm = () => { pnArmed = false; if (!pnIn) return; pnIn = false; ignorePop++; history.back(); };
+const pnShut = (el, slid) => { if (!el || el.hidden || el.classList.contains("out")) return; el.classList.remove("in"); document.documentElement.classList.remove("locked"); pnDisarm(); if (slid) { el.hidden = true; return; } const c = el.querySelector(".tcard"); if (c) c.style.animation = ""; el.classList.add("out"); setTimeout(() => { if (!el.classList.contains("out")) return; el.hidden = true; el.classList.remove("out"); }, still.matches ? 0 : 420); };
+const pnTop = () => { for (const [id, close] of [["lookpop", lookClose], ["npop", notifClose], ["gpop", () => document.querySelector("#gpop .nx")?.click()], ["fbpop", () => document.querySelector("#fbpop .nx")?.click()], ["clx", clClose], ["xpdlg", xpClose], ["whypop", whyClose], ["obsx", obsClose], ["tastex", tasteClose], ["tunex", tuneClose]]) { const el = document.getElementById(id); if (el && !el.hidden && el.open !== false && !el.classList.contains("out") && !el.dataset.closing) return { id, el, close, card: el.classList.contains("tunex") ? el.querySelector(".tcard") : null }; } return null; };
+addEventListener("popstate", () => { if (ignorePop || !pnIn) return; pnIn = false; const t = pnTop(); if (!t?.card) { pnArmed = false; return; }
+  if (pg?.on) { pg.nat = 1; return pnPush(); } if (Date.now() - pnPopAt < 1200) return pnPush();
+  if (t.id === "tunex" && TN.step > 0) { pnPush(); tuneGo(TN.step - 1, -1); } else t.close(); });
+const pnEase = { duration: 320, easing: "cubic-bezier(.25,.8,.3,1)" };
+{ const side = el => { for (let n = el; n && n !== document.body; n = n.parentElement) if (n.scrollWidth > n.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return true; return false; };
+  const start = e => { pg = null; if (e.touches.length !== 1) return; const t = pnTop(); if (!t) return; const x = e.touches[0].clientX, edge = x < 26; if (edge && e.cancelable) e.preventDefault(); if (!edge && (!t.card || TN?.busy && t.id === "tunex" || e.target.closest("input,textarea,.t5drag") || side(e.target))) return; pnFin?.(); pg = { t, x, y: e.touches[0].clientY, t0: Date.now(), dx: 0, on: false, W: innerWidth }; };
+  // the step before is laid out beside this one, so both move with the finger
+  const begin = g => { g.on = true; const c = g.t.card; if (!c) return; c.style.animation = "none"; g.t.el.style.opacity = "1"; if (g.t.id !== "tunex" || !TN.step || TN.busy) return;
+    const b = c.querySelector(".tbody"), o = TN.open, k = TN.step; tuneStep(k - 1); const d = document.createElement("div"); d.innerHTML = tuneHtml(); g.open = TN.open; TN.step = k; TN.open = o; g.nx = d; g.cur = b; const p = g.prev = d.querySelector(".tbody"); p.classList.add("tprev"); Object.assign(p.style, { left: b.offsetLeft + "px", top: b.offsetTop + "px", width: b.offsetWidth + "px", height: b.offsetHeight + "px", transform: `translateX(${-g.W}px)` }); c.classList.add("drag"); c.appendChild(p); };
+  const put = g => { if (g.prev) { g.cur.style.transform = `translateX(${g.dx}px)`; g.prev.style.transform = `translateX(${g.dx - g.W}px)`; } else if (g.t.card) { g.t.card.style.transform = `translateX(${g.dx}px)`; g.t.el.style.opacity = String(1 - .55 * g.dx / g.W); } };
+  const move = e => { const g = pg; if (!g || e.touches.length !== 1) return; const dx = e.touches[0].clientX - g.x, dy = e.touches[0].clientY - g.y; if (!g.on) { if (Math.abs(dy) > 9 && Math.abs(dy) >= Math.abs(dx) || dx < -9) { pg = null; return; } if (dx < 9 || dx <= Math.abs(dy)) return; g.x += 9; begin(g); } if (e.cancelable) e.preventDefault(); g.dx = Math.max(0, e.touches[0].clientX - g.x); put(g); };
+  const end = e => { const g = pg; pg = null; if (!g?.on) return; const { dx, W, t } = g, go = g.nat || e.type !== "touchcancel" && (dx > W * .3 || dx > 36 && dx / Math.max(1, Date.now() - g.t0) > .4); if (go) { pnPopAt = Date.now(); tick(); }
+    if (!t.card) { if (go) t.close(); return; } const T = still.matches ? { duration: 0 } : pnEase, A = [], an = (el, f, to) => { A.push(el.animate([f, to], { ...T, fill: "forwards" })); }, X = v => ({ transform: `translateX(${v}px)` });
+    let done;
+    if (g.prev) { const { cur, prev } = g; an(cur, X(dx), X(go ? W : 0)); an(prev, X(dx - W), X(go ? 0 : -W)); const c = t.card;
+      if (go) { TN.step--; TN.open = g.open; TN.y = 0; tdSave(); c.querySelectorAll(".tdots i").forEach((d, i) => { d.className = i === TN.step ? "on" : i < TN.step ? "past" : ""; }); c.querySelector(".tfoot").innerHTML = g.nx.querySelector(".tfoot").innerHTML; }
+      done = () => { c.classList.remove("drag"); if (go) { prev.classList.remove("tprev"); prev.removeAttribute("style"); cur.replaceWith(prev); const h = c.querySelector(".thead"), n = g.nx.querySelector(".thead"); [...h.querySelectorAll(".tib")].forEach((b, i) => b.replaceWith(n.querySelectorAll(".tib")[0])); } else { prev.remove(); cur.style.transform = ""; } }; }
+    else { an(t.card, X(dx), X(go ? W : 0)); an(t.el, { opacity: 1 - .55 * dx / W }, { opacity: go ? 0 : 1 }); done = () => { if (go) pnShut(t.el, true); t.card.style.transform = ""; t.el.style.opacity = ""; t.card.style.animation = go ? "" : "none"; }; }
+    const fin = pnFin = () => { if (pnFin !== fin) return; pnFin = null; done(); A.forEach(a => a.cancel()); }; A[0].finished.then(fin, () => {}); };
+  document.addEventListener("touchstart", start, { passive: false, capture: true }); document.addEventListener("touchmove", move, { passive: false }); document.addEventListener("touchend", end); document.addEventListener("touchcancel", end); }
 const TDK = "thatgood-tunedraft", tdClear = () => { try { localStorage.removeItem(TDK); } catch {} };
 const tdSave = () => { if (!TN || TN.sv) return; try { if (!TN.step && !tuneN()) return tdClear(); localStorage.setItem(TDK, JSON.stringify({ d: today() + 1, at: Date.now(), step: TN.step, al: [...TN.albums], mo: [...TN.more], le: [...TN.less], list: TN.list, op: [...TN.open], y: Math.round(TN.y || 0) })); } catch {} };
 const tdLoad = tn => { try { const o = JSON.parse(localStorage.getItem(TDK) || "null"); return o && o.d === today() + 1 && !((tn?.at ?? 0) > o.at) ? o : null; } catch { return null; } };
@@ -2895,8 +2931,8 @@ const tuneOpen = () => { const tn = S.tune?.d === today() + 1 ? S.tune : null; T
   const o = tdLoad(tn); if (o) Object.assign(TN, { step: Math.min(TSTEPS - 1, o.step), albums: new Set(o.al.filter(k => BYK.has(k))), more: new Set(o.mo), less: new Set(o.le), list: o.list && clAlbums(clGet(o.list)).length ? o.list : null, open: new Set(o.op), y: o.y });
   let el = $("tunex"); if (!el) { el = document.createElement("div"); el.id = "tunex"; el.className = "tunex"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Tune tomorrow"); document.body.appendChild(el);
     el.addEventListener("click", e => { tuneClick(e); tdSave(); }); let st = 0; el.addEventListener("scroll", e => { if (!e.target.classList?.contains("tbody") || !TN) return; TN.y = e.target.scrollTop; clearTimeout(st); st = setTimeout(tdSave, 200); }, true); el.addEventListener("touchmove", e => { if (!e.target.closest(".tbody")) e.preventDefault(); }, { passive: false }); }
-  el.hidden = false; document.documentElement.classList.add("locked"); el.innerHTML = tuneHtml(); if (TN.y) el.querySelector(".tbody").scrollTop = TN.y; el.classList.remove("out"); void el.offsetWidth; el.classList.add("in"); tick(); };
-const tuneClose = () => { const el = $("tunex"); if (!el) return; el.classList.remove("in"); el.classList.add("out"); document.documentElement.classList.remove("locked"); setTimeout(() => { el.hidden = true; el.classList.remove("out"); }, still.matches ? 0 : 420); };
+  el.hidden = false; document.documentElement.classList.add("locked"); el.innerHTML = tuneHtml(); if (TN.y) el.querySelector(".tbody").scrollTop = TN.y; el.classList.remove("out"); void el.offsetWidth; el.classList.add("in"); pnArm(); tick(); };
+const tuneClose = () => pnShut($("tunex"));
 const recentFeats = () => { const d = today(), sc = {}; let pool = ALL().filter(a => mine(a).stars && mine(a).on >= d - 21 && !S.nope?.[a.k]); if (pool.length < 3) pool = ALL().filter(a => mine(a).stars >= 3.5 && !S.nope?.[a.k]);
   for (const a of pool) featOf(a).forEach((f, i) => sc[f] = (sc[f] ?? 0) + mine(a).stars * (i ? 1 : 1.4)); return Object.entries(sc).sort((x, y) => y[1] - x[1]).slice(0, 12).map(([f]) => f); };
 const tuneRecent = () => ALL().filter(a => mine(a).stars && !S.nope?.[a.k]).sort((a, b) => (mine(b).on ?? 0) - (mine(a).on ?? 0) || (mine(b).logged ?? 0) - (mine(a).logged ?? 0)).slice(0, 18);
@@ -2927,10 +2963,11 @@ const tuneHtml = () => { const st = TN.step, n = tuneN(), L = tuneLists(), tom =
     ${TN.less.size ? `<p class="tsec">Less of</p><div class="tchips">${[...TN.less].map(f => `<span class="tchip less" aria-pressed="true">${esc(tuneLabel(f))}</span>`).join("")}</div>` : ""}`;
     foot = `${TN.had || n ? `<button class="btn wide" data-tact="clear">${TN.had ? "Clear tuning" : "Start over"}</button>` : ""}<button class="btn pri wide" data-tact="save">${n ? "Save" : "Done"}</button>`; }
   return `<div class="tcard">${head}<div class="tbody ts${st}">${body}</div><div class="tfoot">${foot}</div></div>`; };
-const tuneGo = (to, dir) => { const el = $("tunex"), b0 = el.querySelector(".tbody"); TN.step = to; TN.y = 0; const st = to === 2 ? TN.more : to === 3 ? TN.less : null; TN.open = new Set(st ? GENRES.map(([k]) => k).filter(k => tuneSubs(k).some(f => st.has(f))) : []);
-  const swap = () => { el.innerHTML = tuneHtml(); const b1 = el.querySelector(".tbody"); if (!still.matches) b1.animate([{ opacity: 0, transform: `translateX(${dir * 28}px)` }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.22,.9,.28,1)" }); };
+const tuneStep = to => { TN.step = to; const st = to === 2 ? TN.more : to === 3 ? TN.less : null; TN.open = new Set(st ? GENRES.map(([k]) => k).filter(k => tuneSubs(k).some(f => st.has(f))) : []); };
+const tuneGo = (to, dir) => { pnFin?.(); if (TN.busy) return; const el = $("tunex"), b0 = el.querySelector(".tbody"); tuneStep(to); TN.y = 0; TN.busy = 1;
+  const swap = () => { TN.busy = 0; el.innerHTML = tuneHtml(); el.querySelector(".tcard").style.animation = "none"; const b1 = el.querySelector(".tbody"); if (!still.matches) b1.animate([{ opacity: 0, transform: `translateX(${dir * 28}px)` }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.22,.9,.28,1)" }); };
   if (still.matches || !b0?.animate) return swap(); b0.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-dir * 22}px)` }], { duration: 160, easing: "ease-in", fill: "forwards" }).finished.then(swap, swap); };
-const tuneClick = e => { const el = e.target.closest("button"); if (!el) return; const ft = $("tunex").querySelector(".tfoot .btn.pri");
+const tuneClick = e => { const el = e.target.closest("button"); if (!el || TN.busy) return; pnFin?.(); if (!el.isConnected) return; const ft = $("tunex").querySelector(".tfoot .btn.pri");
   if (el.dataset.ta) { const k = el.dataset.ta, on = TN.albums.has(k); if (!on && TN.albums.size >= 5) return nudge(el); on ? TN.albums.delete(k) : TN.albums.add(k); el.setAttribute("aria-pressed", String(!on)); tick(); if (ft) ft.textContent = tuneNext(); return; }
   if (el.dataset.tl) { const id = el.dataset.tl, on = TN.list === id; TN.list = on ? null : id; for (const b of $("tunex").querySelectorAll(".tl")) b.setAttribute("aria-pressed", String(b.dataset.tl === TN.list)); tick(); if (ft) ft.textContent = tuneNext(); return; }
   if (el.dataset.tf) { const f = el.dataset.tf, set = TN.step === 2 ? TN.more : TN.less, other = TN.step === 2 ? TN.less : TN.more, on = set.has(f); on ? set.delete(f) : (set.add(f), other.delete(f)); tick(); if (ft) ft.textContent = set.size ? `Next · ${set.size} picked` : "Skip";
@@ -2993,8 +3030,8 @@ const tasteHtml = () => { TXN = (() => { const sv = S.tadj; S.tadj = undefined; 
 const tastePaint = () => { const el = $("tastex"), b = el.querySelector(".tbody"), y = b?.scrollTop ?? 0; el.innerHTML = tasteHtml(); el.querySelector(".tbody").scrollTop = y; };
 const tasteOpen = () => { TX.edit = false; TX.ord = null; let el = $("tastex"); if (!el) { el = document.createElement("div"); el.id = "tastex"; el.className = "tunex"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Your taste"); document.body.appendChild(el);
     el.addEventListener("click", tasteClick); el.addEventListener("touchmove", e => { if (!e.target.closest(".tbody")) e.preventDefault(); }, { passive: false }); }
-  el.hidden = false; document.documentElement.classList.add("locked"); el.innerHTML = tasteHtml(); el.classList.remove("out"); void el.offsetWidth; el.classList.add("in"); tick(); };
-const tasteClose = () => { const el = $("tastex"); if (!el) return; el.classList.remove("in"); el.classList.add("out"); document.documentElement.classList.remove("locked"); setTimeout(() => { el.hidden = true; el.classList.remove("out"); }, still.matches ? 0 : 420); };
+  el.hidden = false; document.documentElement.classList.add("locked"); el.innerHTML = tasteHtml(); el.classList.remove("out"); void el.offsetWidth; el.classList.add("in"); pnArm(); tick(); };
+const tasteClose = () => pnShut($("tastex"));
 const tSaveQuiet = () => { if (S.tadj && !Object.keys(S.tadj).length) delete S.tadj; RANKS.clear(); saveMeta(); };
 const tasteSave = () => { if (S.tadj && !Object.keys(S.tadj).length) delete S.tadj; RANKS.clear(); saveMeta(); tick(); tastePaint(); };
 const tasteClick = e => { const el = e.target.closest("button"); if (!el) return;
@@ -4099,7 +4136,7 @@ const tick = () => { try { if (navigator.vibrate && !/iP(hone|ad|od)/.test(navig
 // the artist page button is a real press: it goes down, the words change at the bottom, and it springs back a touch past full size. A tap mid-spring carries on from wherever it is
 const clickFx = (b, on) => { const s0 = parseFloat(getComputedStyle(b).scale) || 1; b._clk?.cancel(); const lo = on ? .885 : .915, dn = 85, D = on ? 760 : 560, c = on ? 6.2 : 9, W = 2 * Math.PI * 2.7, K = []; for (let i = 0; i <= 40; i++) { const t = D * i / 40; let x, l; if (t <= dn) { const u = t / dn, e = 1 - (1 - u) ** 2; x = s0 + (lo - s0) * e; l = 1 - .16 * e; } else { const u = (t - dn) / 1e3, m = Math.exp(-c * u) * Math.min(1, (D - t) / 120), k = m * Math.cos(W * u); x = 1 + (lo - 1) * k; l = 1 - .16 * k * (k < 0 ? 2.4 : 1); } K.push({ scale: x.toFixed(4), filter: `brightness(${l.toFixed(3)})`, offset: i / 40 }); }
   b._clk = b.animate(K, { duration: D, easing: "linear" }); };
-const ringFx = b => { const r = b.getBoundingClientRect(); const fx = document.createElement("div"); fx.className = "ffx"; fx.style.left = r.left + r.width / 2 + "px"; fx.style.top = r.top + r.height / 2 + "px"; fx.style.setProperty("--w", r.width + "px"); fx.style.setProperty("--h", r.height + "px"); fx.style.setProperty("--rr", getComputedStyle(b).borderTopLeftRadius);
+const ringFx = b => { const r = b.getBoundingClientRect(); const fx = document.createElement("div"); fx.className = "ffx"; fx.style.setProperty("--acc", getComputedStyle(b).getPropertyValue("--acc")); fx.style.left = r.left + r.width / 2 + "px"; fx.style.top = r.top + r.height / 2 + "px"; fx.style.setProperty("--w", r.width + "px"); fx.style.setProperty("--h", r.height + "px"); fx.style.setProperty("--rr", getComputedStyle(b).borderTopLeftRadius);
     fx.innerHTML = `<i class="ring"></i>` + Array.from({ length: 6 }, (_, k) => `<i class="spk" style="--a:${k * 60 + 30}deg"></i>`).join(""); document.body.append(fx); setTimeout(() => fx.remove(), 1200); };
 const followFx = (id, name, on) => { if (still.matches) return; const sel = [`[data-fname="${CSS.escape(name)}"]`, `[data-follow="${CSS.escape(String(id))}"]`, artistOf && String(artistOf.id) === String(id) ? "#afollow" : null].filter(Boolean).join(",");
   const top = $("scrim").hidden ? $("view") : $("sheet");
@@ -4653,7 +4690,7 @@ const genPick = () => { if (document.getElementById("gpop")) return; tick?.(); c
   np.innerHTML = `<div class="ncard gcard" role="dialog" aria-label="Sort by genre"><div class="ngrab"></div><div class="nhd"><b>Genre</b><span class="spacer"></span><button class="nx" id="gx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="nbody gbody"><div class="gopts"><button class="gopt" data-gpick="" aria-pressed="${cur === ""}"><b>All genres</b><span>${L.length}</span></button>${opts.map(([k, l]) => `<button class="gopt" data-gpick="${k}" aria-pressed="${cur === k}"><b>${esc(l)}</b><span>${cnt[k]}</span></button>`).join("")}</div></div></div>`;
   document.body.appendChild(np); const card = np.querySelector(".ncard"); let closing = false;
   if (!still.matches) np.querySelectorAll(".gopt").forEach((b, i) => b.animate([{ opacity: 0, transform: "translateY(8px) scale(.97)" }, { opacity: 1, transform: "none" }], { duration: 360, delay: 80 + Math.min(i, 12) * 28, easing: "cubic-bezier(.22,.9,.28,1)", fill: "backwards" }));
-  const close = () => { if (closing) return; closing = true; card.animate?.([{ transform: getComputedStyle(card).transform === "none" ? "none" : getComputedStyle(card).transform, opacity: 1 }, { transform: `translateY(${np._dy > 0 ? 120 : 30}px) scale(.97)`, opacity: 0 }], { duration: 220, easing: "ease-in", fill: "forwards" }); np.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: 230, fill: "forwards" }); setTimeout(() => np.remove(), 220); };
+  const close = () => { if (closing) return; closing = true; popOut(np, card, () => np.remove()); };
   swipeAway(np, card, np.querySelector(".gbody"), close);
   np.addEventListener("click", e => { const t = e.target; if (t === np || t.closest("#gx")) return close(); const g = t.closest("[data-gpick]"); if (!g) return;
     pSorts.albums = "gen"; pSorts.albumsG = g.dataset.gpick; try { localStorage.setItem("thatgood-sorts", JSON.stringify(pSorts)); } catch {}
@@ -4675,7 +4712,7 @@ const fbOpen = () => { if (document.getElementById("fbpop")) return; tick(); con
     : `<div class="fbbody"><div class="nempty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><b>Sign in to send feedback</b><span>So the developer can follow up with you. It only takes your email.</span></div><button class="esave" id="fbsignin">Sign in</button></div>`;
   np.innerHTML = `<div class="ncard fbcard" role="dialog" aria-label="Send feedback">${head}${body}</div>`; document.body.appendChild(np);
   const card = np.querySelector(".ncard"); let closing = false;
-  const close = () => { if (closing) return; closing = true; card.animate?.([{ transform: getComputedStyle(card).transform === "none" ? "none" : getComputedStyle(card).transform, opacity: 1 }, { transform: `translateY(${np._dy > 0 ? 120 : 30}px) scale(.97)`, opacity: 0 }], { duration: 220, easing: "ease-in", fill: "forwards" }); np.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: 230, fill: "forwards" }); document.activeElement?.blur?.(); const back = () => { if (Math.abs(scrollY - fbY) > 1) scrollTo(0, fbY); }; setTimeout(() => { np.remove(); back(); }, 220); setTimeout(back, 450); setTimeout(back, 800); };
+  const close = () => { if (closing) return; closing = true; document.activeElement?.blur?.(); const back = () => { if (Math.abs(scrollY - fbY) > 1) scrollTo(0, fbY); }; popOut(np, card, () => { np.remove(); back(); }); setTimeout(back, 450); setTimeout(back, 800); };
   swipeAway(np, card, np.querySelector(".fbbody"), close);
   np.addEventListener("click", async e => { const t = e.target; if (t === np || t.closest("#fbx")) return close();
     if (t.closest("#fbsignin")) { close(); location.hash = "#profile"; setTimeout(() => { editing = true; render(); setTimeout(() => $("acbox")?.scrollIntoView({ block: "center", behavior: "smooth" }), 80); }, 80); return; }
@@ -4758,9 +4795,13 @@ const notifBody = () => { if (NTAB === "hist") return histBody(); histLog(); con
   const uN = notifUnl(), uO = unlOld(); if (!f.length && !r.length && !seenF.length && !fbVis().length && !uN.length && !uO.length) return `<div class="nempty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b>You're all caught up</b><span>New followers and new releases from artists you follow show up here. Past ones are in History.</span></div>`;
   return fbSection() + (uN.length || uO.length ? `<h3 class="nh">Unlocked${uN.length ? ` <i>${uN.length} new</i>` : ""}</h3>${uN.map(v => unlRow(v, true)).join("")}${uO.map(v => unlRow(v, false)).join("")}` : "") + (f.length || seenF.length ? `<h3 class="nh">Followers${f.length ? ` <i>${f.length} new</i>` : ""}</h3>${f.map(id => fRow(id, true)).join("")}${seenF.map(id => fRow(id, false)).join("")}` : "")
     + (r.length ? `<h3 class="nh">New releases <i>${r.length}</i></h3>${r.slice(0, 30).map(rRow).join("")}${r.length > 30 ? `<p class="muted" style="text-align:center;font-size:13px">and ${r.length - 30} more in the New tab</p>` : ""}` : ""); };
-const notifClose = () => { const np = document.getElementById("npop"); if (!np || np.dataset.closing) return; np.dataset.closing = 1; unlSeen(); for (const id of notifFol()) folSeen(id); if (FB.list?.length) NS.fb = Math.max(NS.fb ?? 0, ...FB.list.map(f => f.id)); FBO.clear(); saveNS();
-  const c = np.querySelector(".ncard"); c.animate?.([{ transform: getComputedStyle(c).transform === "none" ? "none" : getComputedStyle(c).transform, opacity: 1 }, { transform: `translateY(${np._dy > 0 ? 120 : 40}px) scale(.96)`, opacity: 0 }], { duration: 220, easing: "ease-in", fill: "forwards" });
-  np.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: 240, fill: "forwards" }); setTimeout(() => { np.remove(); pbPaint(); }, 230); };
+const popOut = (np, c, done) => { np.style.pointerEvents = "none"; if (still.matches || !c.animate) return done(); const g = getComputedStyle(c), t = g.transform === "none" ? "translateY(0px) scale(1)" : g.transform, E = "cubic-bezier(.4,0,.2,1)", y = np._dy > 0 ? np._dy + 150 : 56, o = +getComputedStyle(np).opacity;
+  c.style.animation = "none"; c.style.transition = "none"; c.animate([{ transform: t }, { transform: `translateY(${y}px) scale(.95)` }], { duration: 360, easing: E, fill: "forwards" }); c.animate([{ opacity: g.opacity }, { opacity: 0 }], { duration: 260, easing: E, fill: "forwards" });
+  np.style.animation = "none"; np.animate([{ opacity: o }, { opacity: 0 }], { duration: 360, easing: E, fill: "forwards" }).finished.then(done, done); };
+// open what was tapped once the panel is already on its way out, so the two cross instead of taking turns
+const popThen = (fn, ms = 0) => still.matches ? fn() : requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(fn, ms)));
+const notifClose = () => { const np = document.getElementById("npop"); if (!np || np.dataset.closing) return; np.dataset.closing = 1; const newFol = notifFol(), done = () => { np.remove(); unlSeen(); for (const id of newFol) folSeen(id); if (FB.list?.length) NS.fb = Math.max(NS.fb ?? 0, ...FB.list.map(f => f.id)); FBO.clear(); saveNS(); pbPaint(); };
+  popOut(np, np.querySelector(".ncard"), done); };
 const notifOpen = () => { if (document.getElementById("npop")) return; notifT = 0; FB.at = 0; notifLoad(); tick();
   NTAB = "new"; const np = document.createElement("div"); np.id = "npop"; np.className = "npop"; const any = notifN();
   np.innerHTML = `<div class="ncard" role="dialog" aria-label="Notifications"><div class="ngrab"></div><div class="nhd"><b>Notifications</b><span class="spacer"></span><button class="nclear" id="nclearall"${notifAny() ? "" : " hidden"}>Clear all</button><button class="nx" id="nx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="ntabs nsort" role="tablist"><button role="tab" data-ntab="new" aria-pressed="true">New</button><button role="tab" data-ntab="hist" aria-pressed="false">History</button></div><div class="nbody">${notifBody()}</div></div>`;
@@ -4769,10 +4810,10 @@ const notifOpen = () => { if (document.getElementById("npop")) return; notifT = 
     if (t.closest("#nclearall")) { histLog(); unlSeen(); markSeen(); try { paintFeed(); } catch {} for (const id of notifFol()) folSeen(id); NS.clrAt = Date.now() + 9; NS.fbClr ??= {}; NS.fbPin ??= {}; for (const f of FB.list ?? []) if (!NS.fbPin[f.id]) NS.fbClr[f.id] = 1; if (FB.list?.length) NS.fb = Math.max(NS.fb ?? 0, ...FB.list.map(f => f.id)); saveNS(); badge(); try { pbPaint(); } catch {} np.querySelector(".nbody").innerHTML = notifBody(); t.closest("#nclearall").hidden = true; tick?.(); return; }
     const tb = t.closest("[data-ntab]"); if (tb) { NTAB = tb.dataset.ntab; np.querySelectorAll("[data-ntab]").forEach(b => b.setAttribute("aria-pressed", b === tb)); const nb = np.querySelector(".nbody"); nb.innerHTML = notifBody(); nb.scrollTop = 0; np.querySelector("#nclearall").hidden = NTAB === "hist" || !notifAny(); tick?.(); return; }
     const us = t.closest("[data-nuse]"); if (us) { if (us.classList.contains("on")) return; tick?.(); setLook("acc", us.dataset.nuse); viewAcc(); np.querySelectorAll("[data-nuse]").forEach(b => { b.classList.toggle("on", b === us); b.textContent = b === us ? "In use" : "Use"; }); return; }
-    const hk = t.closest("[data-nhk]"); if (hk) { const k = hk.dataset.nhk, a = feedItems().find(x => x.a.k === k)?.a ?? BYK.get(k); if (!a) return nudge(hk); notifClose(); setTimeout(() => { pushSheet?.(); openSheet(a, true); }, 240); return; }
+    const hk = t.closest("[data-nhk]"); if (hk) { const k = hk.dataset.nhk, a = feedItems().find(x => x.a.k === k)?.a ?? BYK.get(k); if (!a) return nudge(hk); notifClose(); popThen(() => { pushSheet?.(); openSheet(a, true); }, 60); return; }
     const fb = t.closest("[data-fol]"); if (fb) return pplFollow(fb.dataset.fol, fb);
-    const u = t.closest("[data-nuser]"); if (u) { notifClose(); return openView("u/" + encodeURIComponent(u.dataset.nuser)); }
-    const al = t.closest("[data-nalb]"); if (al) { const a = feedItems().find(x => x.a.i === al.dataset.nalb)?.a; notifClose(); if (a) setTimeout(() => { pushSheet?.(); openSheet(a, true); }, 240); } });
+    const u = t.closest("[data-nuser]"); if (u) { notifClose(); return popThen(() => openView("u/" + encodeURIComponent(u.dataset.nuser))); }
+    const al = t.closest("[data-nalb]"); if (al) { const a = feedItems().find(x => x.a.i === al.dataset.nalb)?.a; notifClose(); if (a) popThen(() => { pushSheet?.(); openSheet(a, true); }, 60); } });
   const c = np.querySelector(".ncard"), body = np.querySelector(".nbody"); let d = null;
   c.addEventListener("pointerdown", e => { if (e.target.closest("button") && !e.target.closest(".ngrab")) { d = { y0: e.clientY, x0: e.clientX, id: e.pointerId, soft: true }; return; } d = { y0: e.clientY, x0: e.clientX, id: e.pointerId }; });
   c.addEventListener("pointermove", e => { if (!d || e.pointerId !== d.id) return; const dy = e.clientY - d.y0, dx = e.clientX - d.x0;
@@ -4833,6 +4874,18 @@ const discList = () => { const v = artistOf, d = v.id ? DISC.get(String(v.id)) :
     : KINDS.map(([k, l]) => { const g = items.filter(x => x.kind === k); if (!g.length) return ""; const lim = k === "Album" ? 24 : 9, all = v.more?.[k];
       return `<h2>${l} <small>${g.length}</small></h2><div class="grid">${(all ? g : g.slice(0, lim)).map(discTile).join("")}</div>${g.length > lim ? `<button class="btn wide more" data-more="${k}" style="width:100%;margin-top:14px">${all ? "Show fewer" : `Show all ${g.length}`}</button>` : ""}`; }).join("") || fallback || `<div class="empty" style="margin-top:22px">Apple Music has no releases listed for ${esc(name)}.</div>`}`; };
 const paintArtist = v => { if (artistOf !== v || $("scrim").hidden) return; const y = sheetEl.scrollTop; $("sheet").innerHTML = artistPage(); sheetEl.scrollTop = y; };
+/* Build 359: switching tabs on an artist page leaves the page alone and swaps the list only. The spot you're at is held, and a tap mid-way carries on from there */
+const ATABS = ["all", "off", "mine"]; let atabTok = 0;
+const atabSwap = v => { if (artistOf !== v || $("scrim").hidden) return; const sh = sheetEl, old = sh.querySelector(".atabp:not(.gone)"), sg = sh.querySelector(".aseg"); if (!old || !sg) return paintArtist(v);
+  const tok = ++atabTok; requestAnimationFrame(() => { if (tok !== atabTok || artistOf !== v || !old.isConnected) return; const t = document.createElement("div"); t.innerHTML = artistPage(); const nw = t.querySelector(".atabp"), ns = t.querySelector(".aseg"), y = sh.scrollTop, dir = v.dir ?? 0; if (!nw) return paintArtist(v);
+    for (const k of ATABS) { const a = sg.querySelector(`[data-atab=${k}]`), b = ns.querySelector(`[data-atab=${k}]`), ax = a?.querySelector("small"), bx = b?.querySelector("small"); if ((ax?.textContent ?? "") !== (bx?.textContent ?? "")) { if (ax && bx) ax.textContent = bx.textContent; else if (bx) a.append(" ", bx); else ax.remove(); } }
+    sh.querySelectorAll(".atabp.gone").forEach(x => x.remove()); nw.style.animation = "none"; if (still.matches) { old.replaceWith(nw); sh.scrollTop = y; return; }
+    const g = getComputedStyle(old), o0 = +g.opacity, x0 = g.transform === "none" ? 0 : new DOMMatrix(g.transform).m41, top = old.offsetTop, left = old.offsetLeft, w = old.offsetWidth, h = Math.min(old.offsetHeight, y + sh.clientHeight - top + 40); old.getAnimations().forEach(a => a.cancel());
+    old.classList.add("gone"); Object.assign(old.style, { position: "absolute", top: top + "px", left: left + "px", width: w + "px", height: Math.max(0, h) + "px", overflow: "hidden", pointerEvents: "none", margin: "0", animation: "none", minHeight: "0" }); old.before(nw);
+    const own = nw.offsetHeight, big = own + y + sh.clientHeight; nw.style.minHeight = big + "px"; const need = Math.ceil(y + sh.clientHeight - (sh.scrollHeight - big)); nw.style.minHeight = need > own ? need + "px" : ""; sh.scrollTop = y;
+    old.animate([{ opacity: o0, transform: `translateX(${x0}px)` }, { opacity: 0, transform: `translateX(${x0 - dir * 34}px)` }], { duration: 200, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" }).finished.then(() => old.remove(), () => old.remove());
+    nw.animate([{ opacity: 0, transform: dir ? `translateX(${dir * 44}px)` : "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 460, delay: 70, easing: "cubic-bezier(.22,.9,.28,1)", fill: "backwards" });
+    for (let n = old.nextElementSibling; n; n = n.nextElementSibling) n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 460, delay: 90, easing: "ease-out", fill: "backwards" }); }); };
 const showArtist = async v => { try { if (!v.id) { v.id = await artistIdFor(v.name, v.from ?? v.hint); paintArtist(v); } if (!v.id) throw new Error("no artist"); await loadDisc(v.id); v.err = false; } catch { v.err = true; } paintArtist(v); };
 const openArtist = v => { if ($("scrim").hidden) { SHSTACK.length = 0; armHist(); } flushReview(); open = null; artistOf = v; swapOpen = false; const sh = $("sheet"); sh.classList.add("full"); sh.innerHTML = artistPage(); $("scrim").hidden = false; lockPage(); sh.scrollTop = 0; sh.style.transform = ""; showArtist(v); };
 // ---------- Off streaming: mixtapes and projects that aren't on Apple Music, from MusicBrainz; covers from the Cover Art Archive
@@ -4852,7 +4905,7 @@ const loadOff = async v => { const key = String(v.id || norm(v.name)), c = OFF[k
       .map(g => [g.id, g.title, g["first-release-date"] ?? "", g["primary-type"], (g["secondary-types"] ?? []).includes("Mixtape/Street") ? 1 : 0]);
     OFF[key] = { t: Date.now(), mbid, list };
   } catch (e) { if (!OFF[key]) OFF[key] = { t: Date.now(), list: [], err: true }; }
-  OFFP.delete(key); try { localStorage.setItem("thatgood-off", JSON.stringify(OFF)); } catch {} if (artistOf === v) paintArtist(v); };
+  OFFP.delete(key); try { localStorage.setItem("thatgood-off", JSON.stringify(OFF)); } catch {} if (artistOf === v) { v.dir = 0; atabSwap(v); } };
 // What's left once anything Apple Music has (by title) is taken out; one entry per title
 const offList = v => { const c = OFF[String(v.id || norm(v.name))]; if (!c) return null; const d = v.id ? DISC.get(String(v.id)) : null, amBy = new Map((d?.items ?? []).filter(x => x.kind !== "Appears on").map(x => [ntitle(x.a.title), x.a]));
   const genre = d?.items.find(x => x.kind === "Album")?.a.genre || "Hip-Hop/Rap", seen = new Map();
@@ -5171,7 +5224,7 @@ const obsHtml = () => { const o = obsInfo();
   <div class="obseg" role="tablist"><button role="tab" data-obk="album" aria-selected="${OB.kind === "album"}">Album</button><button role="tab" data-obk="song" aria-selected="${OB.kind === "song"}">Song</button></div>
   <label class="search obsq"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="obq" type="search" placeholder="${OB.kind === "album" ? "Search albums" : "Search your rated songs"}" value="${esc(OB.q)}" autocomplete="off" enterkeyhint="search"></label>
   <div class="oblist" id="oblist">${obsRows()}</div></div></div>`; };
-const obsClose = () => { const el = $("obsx"); if (!el) return; el.classList.remove("in"); el.classList.add("out"); document.documentElement.classList.remove("locked"); setTimeout(() => { el.hidden = true; el.classList.remove("out"); }, still.matches ? 0 : 420); };
+const obsClose = () => pnShut($("obsx"));
 const obsOpen = () => { OB.q = ""; OB.kind = S.obs?.kind ?? "album"; let el = $("obsx");
   if (!el) { el = document.createElement("div"); el.id = "obsx"; el.className = "tunex"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Current obsession"); document.body.appendChild(el);
     el.addEventListener("touchmove", e => { if (!e.target.closest(".tbody")) e.preventDefault(); }, { passive: false });
@@ -5184,7 +5237,7 @@ const obsOpen = () => { OB.q = ""; OB.kind = S.obs?.kind ?? "album"; let el = $(
       if (b.dataset.obset) { const [t, id] = [b.dataset.obset[0], b.dataset.obset.slice(2)];
         if (t === "a") obsSet({ kind: "album", k: id }); else { const v = S.songs?.[id]; if (v) obsSet({ kind: "song", id, t: v.t, ar: v.ar, ak: v.ak, at: v.at, art: v.art }); }
         return obsClose(); } }); }
-  el.hidden = false; document.documentElement.classList.add("locked"); el.innerHTML = obsHtml(); el.classList.remove("out"); void el.offsetWidth; el.classList.add("in"); tick?.(); };
+  el.hidden = false; document.documentElement.classList.add("locked"); el.innerHTML = obsHtml(); el.classList.remove("out"); void el.offsetWidth; el.classList.add("in"); pnArm(); tick?.(); };
 document.addEventListener("click", e => {
   if (e.target.closest("#obs")) { e.stopPropagation(); return obsOpen(); }
   const ob = e.target.closest("#obsb"); if (ob && open) { e.stopPropagation(); const on = S.obs?.kind === "album" && S.obs.k === open.k; obsSet(on ? null : { kind: "album", k: open.k });
@@ -5323,7 +5376,7 @@ const addRecent = t => { t = (t || "").trim(); if (t.length < 2) return; RECENT 
 const recentHtml = () => RECENT.length ? `<div class="rech"><span>Recent searches</span><button data-rqc>Clear all</button></div>${RECENT.map((t, i) => `<div class="recr"><button class="rq" data-rq="${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(t)}</button><button class="rqx" data-rqx="${i}" aria-label="Remove ${esc(t)}">×</button></div>`).join("")}` : `<div class="recn">No recent searches yet</div>`;
 const showRecent = () => { const r = $("recent"), qi = $("q"); if (!r || !qi) return; const on = document.activeElement === qi && !qi.value.trim() && RECENT.length > 0; if (on) { if (r.hidden || r.dataset.n !== String(RECENT.length)) r.innerHTML = recentHtml(); r.dataset.n = RECENT.length; } r.hidden = !on; };
 const runRecent = t => { const qi = $("q"); if (!qi) return; addRecent(t); qi.value = t; qi.dispatchEvent(new Event("input", { bubbles: true })); showRecent(); };
-const retap = () => { const t = tabOf(), deep = t === "search" && !!sG; if (!$("scrim").hidden) closeSheet();
+const retap = () => { const t = tabOf(), deep = t === "search" && !!sG, had = t === "search" ? !!(q || sG || sRes || sFull || uRes) : t === "new" ? !!(fq || fRes || newKind !== "all" || aGen || aBig) : false; if (!$("scrim").hidden) closeSheet();
   if (t === "search") { q = ""; sG = null; sSub = null; sAll = false; sOpen.clear(); sLim = 90; sRes = null; sBusy = false; clearTimeout(sT); SX = { al: 0, ar: 0, us: 0 }; sFull = null; uRes = null; }
   if (t === "new") { fq = ""; fRes = null; fBusy = false; clearTimeout(fT); newKind = "all"; aGen = null; aBig = false; if (newView()) { artList = null; hxUp("#new"); return; } }
   if (t === "activity" && actDayView() != null) { actScroll = null; hxUp("#activity"); return; }
@@ -5331,7 +5384,7 @@ const retap = () => { const t = tabOf(), deep = t === "search" && !!sG; if (!$("
   if (t === "home") { const need = look != null || calOpen; look = null; calOpen = false; if (need) render(); const ic = document.querySelector(".wmrow .wmicon"), go = () => window.__land?.(ic); if (scrollY > 4) { glideTop(); setTimeout(go, 520); } else go(); return; }
   if (t === "profile" && pView) { if (!$("scrim").hidden) closeSheet(); pScroll = null; return leaveView(); }
   if (t === "for-you") return glideTop(); // stay on the genre you were in, just back to the top
-  render(); glideTop(); if (t === "search" && !deep) { const qi = $("q"); qi?.focus({ preventScroll: true }); showRecent(); } };
+  if (had) render(); glideTop(); if (t === "search" && !deep) { const qi = $("q"); qi?.focus({ preventScroll: true }); showRecent(); } };
 // Back to the top with a glide instead of a jump: quick to get going, easing in to land, a touch stops it where it is
 let glideTok = 0;
 const glideTop = () => { const y0 = scrollY, tok = ++glideTok; if (y0 <= 1) return; if (still.matches) return scrollTo(0, 0);
@@ -5510,8 +5563,8 @@ $("view").addEventListener("click", e => {
     case "roll": return roll();
     case "back": rolls.pop(); keepRolls(); return paintDice();
     case "fresh": rolls = []; keepRolls(); return paintDice();
-    case "cal": calOpen = !calOpen; homeMonth = null; return render();
-    case "hmprev": case "hmnext": { const [y, mo] = homeMonth, t2 = new Date(y, mo + (el.id === "hmprev" ? -1 : 1), 1); homeMonth = [t2.getFullYear(), t2.getMonth()]; const x = scrollY; render(); scrollTo(0, x); return; }
+    case "cal": calOpen = !calOpen; if (calOpen && !$("hcal")) homeMonth = null; tick(); return calFold();
+    case "hmprev": case "hmnext": { const [y, mo] = homeMonth, t2 = new Date(y, mo + (el.id === "hmprev" ? -1 : 1), 1); homeMonth = [t2.getFullYear(), t2.getMonth()]; return calMonth(el.id === "hmprev" ? -1 : 1); }
     case "now": look = null; calOpen = false; render(); return window.scrollTo({ top: 0, behavior: "smooth" });
     case "reset": $("confirm").innerHTML = `<div class="empty" style="text-align:left;margin-top:8px">Start the day count again at Day 1? Your ratings and lists stay.<div class="confirm"><button class="btn acc" id="yes">Reset to Day 1</button><button class="btn" id="no">Cancel</button></div></div>`; return;
     case "yes": S.start = d; S.days = {}; look = null; rolls = []; keepRolls(); saveMeta(); return render();
@@ -5761,7 +5814,7 @@ $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return 
   if (el.id === "aretry" && artistOf) { artistOf.err = false; paintArtist(artistOf); return showArtist(artistOf); }
   if (el.dataset.relt != null) { const w = el.closest(".relwrap"), k = el.dataset.relt, on = !w.classList.contains("on"); w.classList.toggle("on", on); el.setAttribute("aria-expanded", String(on)); on ? RELOPEN.add(k) : RELOPEN.delete(k); return; }
   if (el.dataset.rel) { pushSheet(); const nm = el.dataset.rel; artistOf = { name: nm, id: AID[nm] ?? null, from: null, more: {} }; swapOpen = false; setFull(true); $("sheet").innerHTML = artistPage(); sheetEl.scrollTop = 0; showArtist(artistOf); return; }
-  if (el.dataset.atab && artistOf) { if ((artistOf.tab ?? "all") === el.dataset.atab) return; artistOf.tab = el.dataset.atab; const sg = sheetEl.querySelector(".aseg"); sg?.querySelectorAll("[data-atab]").forEach(b => { b.setAttribute("aria-selected", String(b === el)); b.setAttribute("aria-pressed", String(b === el)); }); if (artistOf.tab === "off") loadOff(artistOf); const y = sheetEl.scrollTop; setTimeout(() => { paintArtist(artistOf); sheetEl.scrollTop = Math.min(y, sheetEl.scrollTop + 9999); }, still.matches ? 0 : 160); return; }
+  if (el.dataset.atab && artistOf) { if ((artistOf.tab ?? "all") === el.dataset.atab) return; artistOf.dir = Math.sign(ATABS.indexOf(el.dataset.atab) - ATABS.indexOf(artistOf.tab ?? "all")); artistOf.tab = el.dataset.atab; const sg = sheetEl.querySelector(".aseg"); sg?.querySelectorAll("[data-atab]").forEach(b => { b.setAttribute("aria-selected", String(b === el)); b.setAttribute("aria-pressed", String(b === el)); }); if (artistOf.tab === "off") loadOff(artistOf); atabSwap(artistOf); return; }
   if (el.dataset.more && artistOf) { artistOf.more = { ...artistOf.more, [el.dataset.more]: !artistOf.more?.[el.dataset.more] }; return paintArtist(artistOf); }
   if (el.id === "backalb" && artistOf?.from) { const b = artistOf.from; artistOf = null; open = b; $("sheet").innerHTML = sheet(b); sheetEl.scrollTop = 0; return; }
   if (!open) return; flushReview(); const a = open, m = mine(a), d = today();
