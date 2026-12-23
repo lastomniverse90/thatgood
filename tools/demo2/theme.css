@@ -34,8 +34,8 @@ html[data-base=white]{color-scheme:light;--bg:#e6e1d8;--card:#efebe4;--tint:#e9e
 #plate{height:100lvh}
 /* boxes are recessed trays, buttons are key caps */
 html[data-base] :is(.hcard,.hstats>div,.stat,.txstats>div,.lib,.libc,.acard,.heat,.heat2,.hcal,.recent,.review,.edit,.rtb,.dicecard,.sa,.nfold,.alist,.cs,.hq0,.empty){background:color-mix(in srgb,var(--well) 46%,transparent)!important;border-color:transparent!important;outline:0!important;box-shadow:var(--wellsh)!important}
-html[data-base] :is(.btn,.gear,.seeall,.datebtn,.tastebtn,.sgback,.nsort,.freshbtn,.csno,.mdb,.stag,.chip,.lbt,.obnow,.swap,.fbtn.on,.addlib):not(.on):not(.pri):not([aria-pressed=true]){background:var(--capbg)!important;border-color:transparent!important;outline:0!important;box-shadow:var(--capsh)!important;color:var(--ink)}
-html[data-base] :is(.btn,.gear,.seeall,.datebtn,.tastebtn,.sgback,.nsort,.freshbtn,.csno,.mdb,.stag,.chip,.kpill,.lbt):active{transform:translateY(1px);filter:brightness(.86)}
+html[data-base] :is(.btn,.gear,.seeall,.datebtn,.tastebtn,.sgback,.nsort,.freshbtn,.csno,.lbt,.obnow,.swap,.fbtn.on,.addlib):not(.on):not(.pri):not([aria-pressed=true]){background:var(--capbg)!important;border-color:transparent!important;outline:0!important;box-shadow:var(--capsh)!important;color:var(--ink)}
+html[data-base] :is(.btn,.gear,.seeall,.datebtn,.tastebtn,.sgback,.nsort,.freshbtn,.csno,.kpill,.lbt):active{transform:translateY(1px);filter:brightness(.86)}
 .gear,.dayn,.hnav{border-radius:var(--rm)!important}
 .search,label.search{background:color-mix(in srgb,var(--well) 88%,var(--bg))!important;border-color:transparent!important;outline:0!important;box-shadow:var(--wellsh)!important}
 /* logo: engraved steel with one lamp */
