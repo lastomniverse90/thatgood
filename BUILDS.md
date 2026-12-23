@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 355 · Dec 23, 2026
+- Tighter moods, genre and mood pickers, faster Ultra bar
+
 ## Build 354 · Dec 23, 2026
 - Unlock notifications, latest notification pill, clickier follow button
 
