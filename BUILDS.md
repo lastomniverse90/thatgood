@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 356 · Dec 23, 2026
+- MusicBrainz styles, buttons on the right, demo caught up
+
 ## Build 355 · Dec 23, 2026
 - Tighter moods, genre and mood pickers, faster Ultra bar
 

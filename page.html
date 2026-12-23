@@ -1235,10 +1235,10 @@ html[data-base] h1.wordmark span i{background-image:linear-gradient(180deg,var(-
 @media (prefers-reduced-motion:reduce){.lkn,.lkn u,.lkrow button.lk .lkw{transition:none}}
 .lkrow small{margin-top:-5px;line-height:1.1;font-size:10.5px;font-weight:600;color:var(--dim);font-variant-numeric:tabular-nums}
 /* Build 348: For You next to the sort on genre and mood pages */
-h2.sgh{flex-wrap:wrap;row-gap:10px;align-items:center;justify-content:space-between}h2.sgh>small{margin-right:auto}.sgtools{display:flex;align-items:center;gap:6px;flex:none;letter-spacing:0}.sgtools .sgsel{margin:0;transition:opacity .3s}
+h2.sgh{flex-wrap:wrap;row-gap:10px;align-items:center;justify-content:space-between}h2.sgh>small{margin-right:auto}.sgtools{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex:none;margin-left:auto;letter-spacing:0}.sgtools .sgsel{margin:0;transition:opacity .3s}
 .fysel.sgfl{padding:0 28px 0 12px;color:var(--ink);transition:color .3s,box-shadow .3s}.fysel.sgfl span{max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fysel.sgfl select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
 .fysel.sgfl.on{color:var(--acc);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 60%,transparent),inset 0 0 16px -4px color-mix(in srgb,var(--acc) 55%,transparent)}.sgfl:has(select:focus-visible){text-decoration:underline}
-.sgtop{margin:14px 0 2px}
+.sgtools{gap:5px;max-width:100%;min-width:0;flex:0 1 auto}.sgtools .fysel.sgfl{flex:0 1 auto;min-width:0;padding:0 25px 0 10px}.sgtools .fysel.sgfl span{min-width:0}.sgtools .fysel:not(.sgfl):not(.sgfy){padding:0 26px 0 10px}.sgtools button.fysel.sgfy{padding:0 10px 0 7px}.sgrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 12px}.sgrow .sgsubh{margin:0}
 button.fysel.sgfy{padding:0 11px 0 8px;gap:4px;color:var(--ink);transition:color .3s,box-shadow .3s,transform .25s var(--ease)}button.fysel.sgfy svg{position:static;margin:0;width:15px;height:15px;stroke:var(--acc);stroke-width:2}
 button.fysel.sgfy:active{transform:scale(.95)}button.fysel.sgfy[aria-pressed=true]{color:var(--acc);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 60%,transparent),inset 0 0 16px -4px color-mix(in srgb,var(--acc) 55%,transparent)}
 .sgtools:has(.sgfy[aria-pressed=true]) .sgsel{opacity:.55}
@@ -2424,7 +2424,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 <div class="acts"><button class="btn" id="ccancel">Cancel</button><button class="btn pri" id="csave">Save photo</button></div></div></div>
 <script>
 {
-const BUILD = 355;
+const BUILD = 356;
 const RAW = __DATA__;
 /* Build 332, main only while it is being tried out (LAB): stars read against your own average, and the quick question */
 const LAB = !/\/demo\//.test(location.pathname);
@@ -3326,7 +3326,7 @@ const results = () => { const s = q.trim().toLowerCase().replace(/[\u2018\u2019]
   if (G && !sSub && !sAll && !s && G.subs.length) { sFil = null; sgYou = false; const gi = gl.indexOf(G), hp = (md ? mdPicks() : sgPicks())[G.k], pk = md ? mdPicks(G) : subPicks(G);
     return `<div class="sghead sgpage" style="--c1:${tintAt(gi)}"><button class="sgback" data-sgback="1" aria-label="Back to ${allL.toLowerCase()}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${sQback ? "Results" : allL}</button></div>
     <button class="sgtile sgbig" data-sgall="1" style="--c1:${tintAt(gi)}" aria-label="Show all ${G.n.toLocaleString()} ${esc(G.l)} albums">${hp ? `<span class="sgph" data-pic="${esc(hp)}" aria-hidden="true"></span>` : ""}<span class="sgtl"><small class="sgk">${md ? "Mood" : "Genre"}</small><b>${esc(G.l)}</b><small>${G.n.toLocaleString()} albums</small></span><span class="sgall">Show all<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></button>
-    <div class="sgtools sgtop">${sgFy(false)}${filSel(sG, [...G.has])}</div><p class="sgsubh">${md ? "Moods" : "Subgenres"}</p><div class="sgt sgt2">${G.subs.slice(0, 12).map(([f, n], j) => `<button class="sgtile sm" data-sg="${G.k}" data-sub="${esc(f)}" style="--c1:${subAt(gi, j)}" aria-label="${esc(titleCase(f))}, ${n} albums">${pk[f] ? `<span class="sgph" data-pic="${esc(pk[f])}" aria-hidden="true"></span>` : ""}<span class="sgtl"><b>${esc(titleCase(f))}</b><small>${n + (!md && XTR?.[f] ? extraOf(f).length : 0)} albums</small></span></button>`).join("")}</div>`; }
+    <div class="sgrow"><p class="sgsubh">${md ? "Moods" : "Subgenres"}</p><div class="sgtools sgtop">${sgFy(false)}${filSel(sG, [...G.has])}</div></div><div class="sgt sgt2">${G.subs.slice(0, 12).map(([f, n], j) => `<button class="sgtile sm" data-sg="${G.k}" data-sub="${esc(f)}" style="--c1:${subAt(gi, j)}" aria-label="${esc(titleCase(f))}, ${n} albums">${pk[f] ? `<span class="sgph" data-pic="${esc(pk[f])}" aria-hidden="true"></span>` : ""}<span class="sgtl"><b>${esc(titleCase(f))}</b><small>${n + (!md && XTR?.[f] ? extraOf(f).length : 0)} albums</small></span></button>`).join("")}</div>`; }
   if (s && !G) return srchHtml(s);
   const by = sSub ? sgSort : sgSortM, seen = new Set(), fresh = (!G || s || md ? [] : sSub ? extraOf(sSub) : [...(by === "new" ? newRel(G.k) : [])]).filter(a => !seen.has(a.i) && seen.add(a.i));
   const list = [...fresh, ...A.filter(a => md && G ? inMd(a, G, sSub) && (!s || hay(a).includes(s)) : (!G || sSub || inSG(a, G.k)) && (!sSub || (featOf(a).includes(sSub) && (!isBroad(G.k) || broadsOf(a).includes(G.k)))) && (!s || hay(a).includes(s)))]; if (G) list.splice(0, list.length, ...sgOrder(list.slice(), by)); else list.sort((a, b) => b.r - a.r);
@@ -4697,10 +4697,10 @@ const saveNS = () => { try { localStorage.setItem("thatgood-notif", JSON.stringi
 const notifFol = () => AU && PPL.followers ? [...PPL.followers].filter(id => !NS.fol[id] && PPL.prof[id]?.username) : [];
 const notifRel = () => { try { return feedItems().filter(isNew); } catch { return []; } };
 /* Build 354: a color you unlock is announced once and then stays yours. S.unl keeps when each one opened (0 = already open when this began), so it follows the account to other phones */
-const unlHas = v => S.unl?.[v] != null, unlOpen = v => { const q = lookNeed(v); return q.have >= q.n; }, notifUnl = () => LAB && S.unl ? Object.keys(S.unl).filter(v => lookX(v) && S.unl[v] > (S.unlAt ?? 0)).sort((a, b) => S.unl[b] - S.unl[a]) : [];
-const unlOld = () => LAB && S.unl ? Object.keys(S.unl).filter(v => lookX(v) && S.unl[v] && S.unl[v] <= (S.unlAt ?? 0) && S.unl[v] > (NS.clrAt ?? 0)).sort((a, b) => S.unl[b] - S.unl[a]).slice(0, 3) : [];
-let unlT = 0; const unlSoon = () => { if (!LAB) return; clearTimeout(unlT); unlT = setTimeout(unlCheck, 500); };
-const unlCheck = () => { if (!LAB || window.__wiped) return; const all = [...LOOKR, ...LOOKT].map(x => x[0]), got = all.filter(v => !unlHas(v) && unlOpen(v)); if (!S.unl) { S.unl = Object.fromEntries(got.map(v => [v, 0])); if (got.length) keep(); return; } if (!got.length) return; const now = Date.now(); got.forEach((v, i) => S.unl[v] = now + i); keep(); pbPaint(); };
+const unlHas = v => S.unl?.[v] != null, unlOpen = v => { const q = lookNeed(v); return q.have >= q.n; }, notifUnl = () => S.unl ? Object.keys(S.unl).filter(v => lookX(v) && S.unl[v] > (S.unlAt ?? 0)).sort((a, b) => S.unl[b] - S.unl[a]) : [];
+const unlOld = () => S.unl ? Object.keys(S.unl).filter(v => lookX(v) && S.unl[v] && S.unl[v] <= (S.unlAt ?? 0) && S.unl[v] > (NS.clrAt ?? 0)).sort((a, b) => S.unl[b] - S.unl[a]).slice(0, 3) : [];
+let unlT = 0; const unlSoon = () => { clearTimeout(unlT); unlT = setTimeout(unlCheck, 500); };
+const unlCheck = () => { if (window.__wiped) return; const all = [...LOOKR, ...LOOKT].map(x => x[0]), got = all.filter(v => !unlHas(v) && unlOpen(v)); if (!S.unl) { S.unl = Object.fromEntries(got.map(v => [v, 0])); if (got.length) keep(); return; } if (!got.length) return; const now = Date.now(); got.forEach((v, i) => S.unl[v] = now + i); keep(); pbPaint(); };
 const unlSeen = () => { if (notifUnl().length) { S.unlAt = Date.now() + 9; keep(); } };
 const unlName = v => [...LOOKR, ...LOOKT].find(x => x[0] === v), unlDot = v => `<span class="nsw" style="background:${unlName(v)[2]}"></span>`, unlWhy = v => LOOKN[v] ? `${LOOKN[v]} albums rated` : `${lookNeed(v).n.toLocaleString()} XP reached`;
 const unlRow = (v, nw) => { const on = lookNow().acc === v; return `<div class="nrow${nw ? " nw" : ""}"><span class="nmain">${unlDot(v)}<span class="ntx"><b>${unlName(v)[1]} unlocked</b><small>${unlWhy(v)}</small></span></span><button class="pfol${on ? " on" : ""}" data-nuse="${v}">${on ? "In use" : "Use"}</button></div>`; };
@@ -4720,7 +4720,7 @@ const histLog = () => { NS.hist ??= []; const have = new Set(NS.hist.map(h => h.
   const add = h => { if (have.has(h.ty + ":" + h.id)) return; have.add(h.ty + ":" + h.id); NS.hist.push(h); ch = true; };
   if (AU && PPL.followers) for (const id of PPL.followers) { const p = PPL.prof[id]; if (p?.username) add({ ty: "fol", id, at: NS.fol[id] || now, u: p.username, n: p.name || "" }); }
   for (const x of notifRel()) add({ ty: "rel", id: x.cid ?? x.a.k, at: now, k: x.a.k, ti: x.a.title, ar: x.a.artist, art: x.a.art ? src(x.a) : "", kind: String(x.kind || "release").toLowerCase(), d: x.date });
-  if (LAB) for (const v in S.unl ?? {}) if (S.unl[v] && lookX(v)) add({ ty: "unl", id: v, at: S.unl[v] });
+  for (const v in S.unl ?? {}) if (S.unl[v] && lookX(v)) add({ ty: "unl", id: v, at: S.unl[v] });
   for (const f of FB.list ?? []) add({ ty: "fb", id: f.id, at: Date.parse(f.created_at) || now, kind: f.kind, msg: String(f.message).slice(0, 160), u: f.username || "" });
   if (ch) { NS.hist.sort((a, b) => b.at - a.at); NS.hist.length = Math.min(NS.hist.length, 600); saveNS(); } };
 const histBody = () => { histLog(); const H = NS.hist ?? [];
@@ -5113,11 +5113,11 @@ const lookFold = p => { const h = p.querySelector(".lkh"), m = p.querySelector("
   if (open && from < 4) m.querySelectorAll("h4,.lkrow button").forEach((b, i) => b.animate([{ opacity: 0, transform: "translateY(-8px) scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 380, delay: 40 + i * 22, easing: "cubic-bezier(.22,.9,.28,1)", fill: "backwards" })); };
 const lookNow = () => ({ base: document.documentElement.dataset.base || "black", acc: document.documentElement.dataset.acc || "blue" });
 const lookHtml = () => { const l = lookNow(), row = (set, k, cur) => set.map(([v, n, c]) => `<button data-${k}="${v}" class="${v === cur ? "on" : ""}" aria-pressed="${v === cur}"><i style="background:${c}"></i>${n}</button>`).join("");
-  return `<div class="lkp" role="dialog" aria-label="Colors"><h4>Base</h4><div class="lkrow">${row(LOOKB, "lkb", l.base)}</div>${LAB ? `<button class="lkh" aria-expanded="${lookX(l.acc)}">Accent<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>` : "<h4>Accent</h4>"}<div class="lkrow">${row(LOOKA, "lka", l.acc)}</div>${LAB ? `<div class="lkmore${lookX(l.acc) ? " open" : ""}">${lookMore(l.acc)}<div class="lkn" role="status"><div><p></p><span><u></u></span></div></div></div>` : ""}</div>`; };
+  return `<div class="lkp" role="dialog" aria-label="Colors"><h4>Base</h4><div class="lkrow">${row(LOOKB, "lkb", l.base)}</div>${`<button class="lkh" aria-expanded="${lookX(l.acc)}">Accent<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`}<div class="lkrow">${row(LOOKA, "lka", l.acc)}</div>${`<div class="lkmore${lookX(l.acc) ? " open" : ""}">${lookMore(l.acc)}<div class="lkn" role="status"><div><p></p><span><u></u></span></div></div></div>`}</div>`; };
 const setLook = (k, v) => { const h = document.documentElement, l = { ...lookNow(), [k]: v }; h.classList.remove("lkfade", "lkacc"); h.classList.add(k === "acc" ? "lkacc" : "lkfade"); void h.offsetWidth; h.dataset.base = l.base; h.dataset.acc = l.acc; if (k === "acc") h.dataset.led = "acc"; if (h.dataset.led !== "acc") delete l.acc;
   try { localStorage.setItem("thatgood-look", JSON.stringify(l)); } catch (e) {} clearTimeout(setLook.t); setLook.t = setTimeout(() => h.classList.remove("lkfade", "lkacc"), 560); if (k === "acc") { clearTimeout(setLook.p); setLook.p = setTimeout(accPub, 1500); } };
 // your accent goes on your public profile. One you never picked only fills in a blank, so it can't replace a real choice made elsewhere
-const accPub = async () => { if (!AU || !S.profile?.username || lookX(lookNow().acc)) return; const set = document.documentElement.dataset.led === "acc", acc = lookNow().acc, key = AU.uid + "|" + acc; try { if (localStorage.getItem("thatgood-accpub") === key) return;
+const accPub = async () => { if (!AU || !S.profile?.username) return; const set = document.documentElement.dataset.led === "acc", acc = lookNow().acc, key = AU.uid + "|" + acc; try { if (localStorage.getItem("thatgood-accpub") === key) return;
     const r = await sbf(`/rest/v1/profiles?id=eq.${AU.uid}${set ? "" : "&accent=is.null"}&select=id`, { method: "PATCH", prefer: "return=representation", body: { accent: acc } }); if (r?.length) localStorage.setItem("thatgood-accpub", key); } catch {} };
 setTimeout(accPub, 9e3);
 const lookClose = () => { const p = $("lookpop"); if (!p || p.classList.contains("out")) return; p.classList.add("out"); $("cwheel")?.classList.remove("on"); setTimeout(() => p.remove(), 260); };
