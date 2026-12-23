@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 414 · Dec 23, 2026
+- The rating wheel clicks through every half star
+
 ## Build 413 · Dec 23, 2026
 - Wheel colors ready the moment an album opens
 
