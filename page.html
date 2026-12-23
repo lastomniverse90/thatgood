@@ -2378,7 +2378,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 .hwl li{display:flex;align-items:center;gap:14px;padding:13px 16px}.hwl li+li{border-top:1px solid var(--line)}
 .hwi{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:color-mix(in srgb,currentColor 13%,transparent)}
 .hwi svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.hwi svg.tdn{fill:currentColor;stroke:none;width:22px;height:22px}.hwi svg.tdn path{fill:currentColor}
-.hwi .fp{fill:currentColor;stroke:none}.hwi.acc,.hwi.bll{color:var(--acc)}.hwi.gold,.hwi.cls{color:#f2c14e}.hwi.gold svg{fill:currentColor}.hwi.red{color:#ff6464}.hwi.fire{color:#ff8a3d}.hwi.pin{color:#c79bff}.hwi.lst{color:var(--ink)}
+.hwi .fp{fill:currentColor;stroke:none}.hwi.acc,.hwi.bll{color:var(--acc)}.hwi.cls{color:#f2c14e}.hwi.ink svg{fill:currentColor}.hwi.hrk{background:none}.hwi.hrk .rkb{width:100%;height:100%}.hwi.hrk .rkb svg{width:100%;height:100%;fill:revert-layer;stroke:revert-layer;stroke-width:revert-layer}.hwi.red{color:#ff6464}.hwi.fire{color:#ff8a3d}.hwi.pin{color:#c79bff}.hwi.lst{color:var(--ink)}
 .hwt,.hwout>span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}.hwt b,.hwout b,.hwc>b{font-size:16px;font-weight:750;line-height:1.25}.hwt small,.hwout small,.hwc>small{font-size:13.5px;line-height:1.38;color:var(--dim)}
 .hwout{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;background:color-mix(in srgb,var(--acc) 11%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 30%,transparent)}
 .hwout.tip>svg{flex:none;width:26px;height:26px;margin:0 8px;fill:none;stroke:var(--acc);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.hwout .wzduo{flex:none}
@@ -2386,6 +2386,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 .hwrk{display:flex;align-items:center;gap:13px;margin-bottom:9px}.hwrk .rkb{width:54px;height:54px;flex:none}.hwrk>span:last-child{flex:1;display:flex;flex-direction:column;gap:7px}.hwrk b{font-size:18px;color:#f2c14e}
 .hwrk i{height:7px;border-radius:9px;background:color-mix(in srgb,var(--ink) 13%,transparent);overflow:hidden}.hwrk em{display:block;height:100%;width:62%;border-radius:9px;background:linear-gradient(90deg,#c98f1e,#f7d774)}
 @media(min-height:760px){.hw{gap:18px}.hwl li{padding:18px 18px;gap:16px}.hwout{padding:19px 18px}.hwi{width:46px;height:46px}.hwi svg{width:23px;height:23px}.hwt b,.hwout b,.hwc>b{font-size:17px}.hwt small,.hwout small,.hwc>small{font-size:14.5px}.hwc{padding:20px 18px}.hw .wzh{font-size:31px!important}}
+@media(max-width:380px){.wznext{padding:0 14px!important;font-size:15.5px!important}}
 @media(max-height:620px){.hw{gap:9px}.hwl li{padding:7px 13px;gap:12px}.hwout{padding:8px 13px}.hwc{padding:11px 13px}.hwi{width:32px;height:32px}.hwi svg{width:18px;height:18px}.hw .wzh{font-size:24px!important}.hwt small,.hwout small,.hwc>small{font-size:12.5px}.hwt b,.hwout b,.hwc>b{font-size:15px}}
 @media(max-width:350px){#onb .wznext{padding-left:4px!important;padding-right:4px!important;font-size:12.5px!important}}
 </style>
@@ -2433,7 +2434,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 359;
+const BUILD = 360;
 const RAW = __DATA__;
 /* Build 332, main only while it is being tried out (LAB): stars read against your own average, and the quick question */
 const LAB = !/\/demo\//.test(location.pathname);
@@ -3796,10 +3797,10 @@ const xpHelpHtml = () => { const r = xpOf(), pl = (n, one, many = one + "s") => 
   <h3>Ranks</h3><ol class="xpr">${TIERS.map((t, i) => `<li class="t-${t[0].toLowerCase()} ${i === r.i ? "cur" : i < r.i ? "done" : ""}">${rankBadge(t)}<span>${tierName(t)}${t[1] === "I" || t[0] === "Ultra" ? `<small>${TIER_TIME[t[0]]}</small>` : ""}</span><b>${fmtXp(t[2])}</b></li>`).join("")}</ol></div>`; };
 // Build 189: what the album buttons do (same pop-up as XP help: tap ✕, tap outside, or swipe it down or sideways)
 const albumBtns = () => [["bll", '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>', "Listen list", "Save it for later. It shows up on your listen list and Home, and nudges your taste a little.", "Save it to hear later."],
-  ["fire", '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>', "Current obsession", "Shows this album on your profile as what you can't stop playing.", "Show it on your profile as what's on repeat."],
+  ["fire", '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>', "Current obsession", "Shows this album on your profile as what you can't stop playing.", "Show what you have on repeat."],
   ["pin", '<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>', "Top 5", "Pins it to the Top 5 on your profile. When all 5 are full, you pick which one it replaces.", "Pin it to the Top 5 on your profile."],
-  ["cls", '<circle cx="12" cy="8.5" r="5.5"/><path d="m8.6 13 -1.6 8 5-2.6 5 2.6-1.6-8"/>', "Classic", "For albums you already know inside out. Rate it like normal, but the rating barely moves your taste, so your picks keep following what you're discovering now.", "An old favorite. Barely changes your picks."],
-  ["lst", '<path d="M12 5v14M5 12h14"/>', "Add to list", "Puts it in a custom list. Make as many as you like, name them, and find them on your profile.", "Put it in a list you made, or start one."]];
+  ["cls", '<circle cx="12" cy="8.5" r="5.5"/><path d="m8.6 13 -1.6 8 5-2.6 5 2.6-1.6-8"/>', "Classic", "For albums you already know inside out. Rate it like normal, but the rating barely moves your taste, so your picks keep following what you're discovering now.", "Rate it without shifting picks."],
+  ["lst", '<path d="M12 5v14M5 12h14"/>', "Add to list", "Puts it in a custom list. Make as many as you like, name them, and find them on your profile.", "Save it to one of your lists."]];
 const btnHelpHtml = (first = false) => { const ic = (cls, svg) => `<span class="bhi ${cls}"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg></span>`;
   const it = albumBtns().map(([c, d, t, l]) => [ic(c, d), t, l]);
   return `<div class="xph"><span class="xpgrab" aria-hidden="true"></span><div class="xphh"><b>Album buttons</b><button class="xpx" data-xpx aria-label="Close">✕</button></div><ul class="bhl">${it.map(([i, t, d]) => `<li>${i}<span><b>${t}</b><small>${d}</small></span></li>`).join("")}</ul>
@@ -6044,16 +6045,15 @@ const obStepHtml = () => { const st = ONB.step;
   const pg = st - OBTOUR, row = ([cls, ic, t, d]) => `<li><span class="hwi ${cls}">${ic}</span><span class="hwt"><b>${t}</b><small>${d}</small></span></li>`, list = a => `<ul class="hwl">${a.map(row).join("")}</ul>`;
   const head = (t, d) => `<p class="wzk">How Rekko works · ${pg + 1} of 3</p><h2 class="wzh">${t}</h2><p class="wzp">${d}</p>`;
   if (pg === 0) return `<div class="hw">${head("Build your taste profile", "Rekko learns what you like. These shape it:")}
-    ${list([["gold", obIc(OBI.star), "Rate albums", "The biggest one. Recent ratings count extra."], ["acc", obIc(OBI.spark), "What you just picked", "Your genres, artists and albums get you started."],
-      ["acc", obIc(OBI.tune), "Tune tomorrow", "Ask for more or less of a sound."], ["red", TDN, "Thumbs down", "Shows you less of an album or artist."]])}
+    ${list([["ink", obIc(OBI.star), "Rate albums", "This teaches Rekko the most."],
+      ["acc", obIc(OBI.tune), "Tune tomorrow", "Ask for more or less of a sound."], ["red", TDN, "Thumbs down", "See less of an album or artist."]])}
     <div class="hwout"><span class="wzduo">${obIc(OBI.home)}<em>+</em>${obIc(OBI.fy)}</span><span><b>New picks every day</b><small>A Big 3 on Home and a top 50 in For You. They get sharper after day one.</small></span></div></div>`;
   if (pg === 1) return `<div class="hw">${head("The album buttons", "You'll see these on every album.")}
     ${list(albumBtns().map(([c, d, t, , sh]) => [c, obIc(d), t, sh]))}
-    <div class="hwout tip">${obIc(OBI.hand)}<span><b>Forgot what one does?</b><small>Hold it down and this guide comes back.</small></span></div></div>`;
+    <div class="hwout tip">${obIc(OBI.hand)}<span><b>Forgot what one does?</b><small>Hold it down to see this again.</small></span></div></div>`;
   let rk = ""; try { rk = rankBadge(TIERS.find(t => t[0] === "Gold" && t[1] === "II")); } catch {}
   return `<div class="hw">${head("A few last things", "Then you're in.")}
-    <div class="hwc"><div class="hwrk">${rk}<span><b>Gold II</b><i><em></em></i></span></div><b>XP and ranks</b><small>Rate, review and show up daily to climb from Bronze to Ultra.</small></div>
-    ${list([["acc", obIc(OBI.newt), "New releases", "See what artists you follow just put out."], ["red", obIc(OBI.chat), "Feedback", "Found a bug or have an idea? Tap the speech bubble on Home."]])}</div>`; };
+    ${list([["hrk", rk, "XP and ranks", "Rate and show up daily to climb."], ["acc", obIc(OBI.newt), "New releases", "The latest from who you follow."], ["red", obIc(OBI.chat), "Feedback", "Tap the speech bubble on Home."]])}</div>`; };
 // what's still needed before Continue unlocks
 const obBlock = () => { const st = ONB.step;
   if (st === 1) { if (!(S.profile?.name ?? "").trim()) return "Add your name"; if (!AU) return "Verify email"; if (ONB.unSt !== "ok") return "Pick a username"; return ""; }
