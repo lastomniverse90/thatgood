@@ -1159,7 +1159,7 @@ h2.shh{display:flex;align-items:center;gap:6px}
 .sa svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .sa:active{transform:scale(.9);color:var(--ink)}
 .sgs{display:flex;flex-direction:column;gap:10px;margin-top:6px}
-.sgt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;animation:sgIn .42s cubic-bezier(.2,.8,.2,1) both}
+.sgt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
 .sgtile{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1.62;padding:0;border:0;border-radius:14px;background:var(--c1);color:#fff;text-align:left;cursor:pointer;font:inherit;transition:transform .25s var(--ease);-webkit-tap-highlight-color:transparent}
 .sgtile:active{transform:scale(.965)}
 .sgph{position:absolute;inset:0;z-index:0;display:block}
@@ -2468,7 +2468,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 379;
+const BUILD = 380;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3408,7 +3408,7 @@ const sgBackTo = d => { if (d) { sSub = null; sAll = false; } else { sG = null; 
 const sgDepth = () => { if (!sG) return 0; const G0 = sgFind(sG); return (sSub || sAll) && G0?.subs.length ? 2 : 1; };
 const sgPush = d0 => { const d1 = sgDepth(); if (d1 > d0) try { history.scrollRestoration = "manual"; } catch {} if (d1 > d0) history.pushState({ sgnav: d1, sgk: sG }, ""); else if (d1 && d1 === d0) history.replaceState({ ...history.state, sgnav: d1, sgk: sG }, ""); };
 addEventListener("popstate", () => { if (ignorePop || !$("scrim").hidden || !/^#search/.test(location.hash) || !sG) return; const d = history.state?.sgnav ?? 0, cur = sgDepth(); if (d >= cur) return;
-  sgMove(-1, () => sgBackTo(d)); });
+  sgMove(-1, () => sgBackTo(d)); if (natNow()) quietView(); });
 // Build 324: Dance has the club styles (house, techno, dubstep...), so Electronic leads with its own side instead of repeating them
 const SG_LEAD = { indie: ["bedroom pop", "indie pop", "chillwave", "psychedelic pop", "neo-psychedelia", "dream pop", "indie soul", "hypnagogic pop", "indietronica", "jangle pop", "sophisti-pop", "indie rock"], electronic: ["electropop", "indietronica", "trip hop", "downtempo", "idm", "ambient", "hyperpop", "synthpop", "witch house", "synthwave", "chillwave", "electroclash", "electropunk", "indie sleaze", "digicore", "bubblegum bass", "breakcore", "vaporwave", "darkwave", "drift phonk", "glitch", "alternative dance", "electro-industrial", "digital hardcore"] };
 const clubby = f => (DANCEW.find(([re]) => re.test(f))?.[1] ?? 0) >= .6;

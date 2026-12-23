@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 380 · Dec 23, 2026
+- Swiping back to a genre page no longer goes black
+
 ## Build 379 · Dec 23, 2026
 - Setup glides between pages and fades straight into home
 
