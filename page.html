@@ -52,7 +52,7 @@ html.lkfade,html.lkfade *{transition:background-color .45s ease,color .45s ease,
 .tagfly{position:fixed;z-index:10;margin:0;pointer-events:none;transform-origin:0 0;will-change:transform;color:var(--ink)}
 .tagpill{position:fixed;z-index:10;box-sizing:border-box;margin:0;pointer-events:none;will-change:transform,opacity}
 .tagsg{position:fixed;inset:0;z-index:10;pointer-events:none;overflow:hidden}
-.vghost{filter:none!important;transition:opacity .3s ease,transform .38s cubic-bezier(.3,.6,.3,1)!important}.vghost.tbg{transition:opacity .15s ease-out,transform .3s cubic-bezier(.3,.6,.3,1)!important}
+.vghost{filter:none!important;transition:opacity .3s ease,transform .38s cubic-bezier(.3,.6,.3,1)!important}.vghost.tbg{transition:opacity .11s ease-out,transform .3s cubic-bezier(.3,.6,.3,1)!important}
 .hgo{flex:none;display:inline-flex;align-items:center;gap:1px;width:auto!important;height:auto!important;margin-left:auto;padding:4px 0 4px 6px;border-radius:0;background:none!important;box-shadow:none!important;color:var(--acc);font-size:13px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;transition:transform .35s var(--ease),opacity .2s}
 .hgo svg{width:14px;height:14px;margin-right:-3px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .hcard.tap:active .hgo{transform:translateX(3px);opacity:.7}
@@ -163,7 +163,7 @@ a{color:inherit}
 img{max-width:100%;display:block}
 #view{max-width:760px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
 h1{font-size:34px;line-height:1.05;letter-spacing:-.035em;margin:8px 0 2px;font-weight:800;background:linear-gradient(100deg,var(--ink) 30%,var(--acc) 130%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:2px}
-#view.enter>*{animation:rise .42s var(--ease) both,vfade .17s ease-out both}#view.enter.sr>*{animation:slr .44s cubic-bezier(.2,.75,.25,1) both,vfade .17s ease-out both}#view.enter.sl>*{animation:sll .44s cubic-bezier(.2,.75,.25,1) both,vfade .17s ease-out both}@keyframes slr{from{opacity:0;transform:translateX(26px)}}@keyframes sll{from{opacity:0;transform:translateX(-26px)}}#view.enter>*:nth-child(2){animation-delay:.012s}#view.enter>*:nth-child(3){animation-delay:.024s}#view.enter>*:nth-child(n+4){animation-delay:.036s}
+#view.enter>*{animation:vrise .36s var(--ease) both}#view.enter.sr>*{animation:slr .36s cubic-bezier(.2,.75,.25,1) both}#view.enter.sl>*{animation:sll .36s cubic-bezier(.2,.75,.25,1) both}@keyframes vrise{from{opacity:.25;transform:translateY(10px)}22%{opacity:1}}@keyframes slr{from{opacity:.25;transform:translateX(22px)}22%{opacity:1}}@keyframes sll{from{opacity:.25;transform:translateX(-22px)}22%{opacity:1}}
 h1.wordmark{font-size:36px;letter-spacing:-.045em;font-weight:900}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}@keyframes vfade{from{opacity:0}}
 .tile,.btn,.chip,.ib{transition:transform .3s var(--ease),background .2s}.tile:active,.btn:active,.chip:active{transform:scale(.96)}
@@ -2464,7 +2464,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 373;
+const BUILD = 374;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2665,7 +2665,11 @@ const tile = (a, why = "", ov = aotyB(a)) => `<button class="tile" data-a="${a.i
 // Your stars from before the day shape it, and albums you rated or logged before then drop out, so it holds steady all day and turns over at midnight
 // "Tune tomorrow": albums to get more like, sounds to lean into and sounds to skip, for one day only.
 // It nudges the ranking (your taste still leads): close matches climb, skipped sounds sink out of sight
-const tuneHit = (a, f) => f.startsWith("b:") ? broadsOf(a).includes(f.slice(2)) : featOf(a).includes(f.slice(2));
+// Build 374: does this album really belong to this subgenre? Its main sound counts; a lesser tag only counts when the artist mostly makes it
+let SUBAR = null; const subPw = (i, n) => i ? i > 1 ? i > 2 ? .15 : .3 : n === 2 ? .5 : .45 : 1, SUBKIN = { drill: /\bdrill$/ };
+const subAr = () => SUBAR ??= (() => { const m = new Map(); for (const a of A) { let r = m.get(a.artist); if (!r) m.set(a.artist, r = { n: 0, f: {} }); r.n++; const t = featOf(a); for (let i = 0; i < t.length; i++) r.f[t[i]] = (r.f[t[i]] ?? 0) + subPw(i, t.length); } return m; })();
+const inSub = (a, f) => { const t = featOf(a), i = t.indexOf(f); if (!i || SUBKIN[f]?.test(t[0] ?? "")) return true; if (i < 0) return false; const r = subAr().get(a.artist); return subPw(i, t.length) + .5 * (r ? r.f[f] / r.n || 0 : 0) >= .55; };
+const tuneHit = (a, f) => f.startsWith("b:") ? broadsOf(a).includes(f.slice(2)) : inSub(a, f.slice(2));
 const tuneSim = (a, b) => featOf(a).reduce((x, f) => x + featW(b, f) * featW(a, f), 0) + (b.fam === a.fam && a.fam >= 0 ? .3 : 0) + (b.artist === a.artist ? .4 : 0) + (b.x && broadsOf(b).some(k => broadsOf(a).includes(k)) ? .6 : 0);
 // Build 311: one of your lists can steer the day too. The whole list becomes one sound profile (0 to 1 per album), so a long list weighs the same as a short one,
 // and albums already on the list get no lift: it finds more like them instead of handing them back
@@ -2898,7 +2902,7 @@ const homeG = () => { const [t, v, g] = location.hash.slice(1).split("/"); if (t
 let hgPushed = false;
 const hgOpen = f => { memSave(); homeRet = { y: scrollY, c: $("car")?.scrollLeft ?? 0 }; hgPushed = true; sLim = 90; tick?.(); location.hash = "home/g/" + encodeURIComponent(f); };
 const hgBack = () => { if ((hgPushed || hxUnder()) && history.length > 1) { hgPushed = false; history.back(); } else hashRep("#home"); };
-const homeGenre = f => { if (!NRL) nrLoad(); const own = A.filter(a => featOf(a).includes(f)), has = new Set(own.map(a => a.k)), list = [...own, ...extraOf(f).filter(a => !has.has(a.k))]; const at = "h|" + f, whole = sgOrder(list, sgSort) ?? list; const cutL = filCut(whole, at); const shown = sgYou ? sgMine(cutL, at + "|" + filV(at)) : cutL;
+const homeGenre = f => { if (!NRL) nrLoad(); const own = A.filter(a => inSub(a, f)), has = new Set(own.map(a => a.k)), list = [...own, ...extraOf(f).filter(a => !has.has(a.k))]; const at = "h|" + f, whole = sgOrder(list, sgSort) ?? list; const cutL = filCut(whole, at); const shown = sgYou ? sgMine(cutL, at + "|" + filV(at)) : cutL;
   return `<div class="hgpage"><button class="backlink" data-hgback="1" style="margin-top:4px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Home</button>
   <h2 class="hgh sgh"><span>${esc(titleCase(f))} <small>${list.length.toLocaleString()} album${list.length === 1 ? "" : "s"}</small></span>${list.length > 1 ? sgTools(sgSort, at, whole) : ""}</h2>
   ${shown.length ? `<div class="grid">${shown.slice(0, sLim).map(a => tile(a, sgSort === "pop" && !sgYou && a.r ? (a.n || 0) + " ratings" : String(a.year || ""))).join("")}</div>${shown.length > sLim ? `<button class="btn wide" id="smore" style="width:100%;margin-top:18px">Show more · ${(shown.length - sLim).toLocaleString()} left</button>` : ""}` : `<div class="empty">${list.length ? "You've been through everything here. Nice digging." : "No albums in this genre yet."}</div>`}<footer aria-hidden="true"></footer></div>`; };
@@ -3376,10 +3380,10 @@ const SGE = new Map(), sgFirst = l => { const i = l.findIndex(g => g.k === "indi
   sgList = () => SGC ??= sgFirst(SGL.map(g => SGE.get(g[0]) ?? sgOne(g)).filter(g => g.n >= 3).sort((x, y) => y.n - x.n));
 const sgOne = ([k, l, re]) => { const as = A.filter(a => inSG(a, k)), c = {};
     const own = isBroad(k) ? f => (homeTag(f)?.[k] ?? 0) >= (k === "experimental" ? .4 : .5) : f => re.test(f);
-    for (const a of as) for (const f of featOf(a)) if (own(f)) c[f] = (c[f] ?? 0) + 1;
+    for (const a of as) for (const f of featOf(a)) if (own(f) && inSub(a, f)) c[f] = (c[f] ?? 0) + 1;
     const every = Object.entries(c).filter(([f, n]) => n >= 4 && f !== l.toLowerCase() && !/^(music|electronic|pop|rock|jazz|metal|folk|soul|funk|hip.?hop|rap|r&b|dance)$/.test(f)).sort((x, y) => y[1] - x[1]), subs = Object.entries(c).filter(([f, n]) => n >= 4 && f !== l.toLowerCase()).sort((x, y) => y[1] - x[1]).slice(0, 28);
     for (const f of SG_PIN[k] ?? []) { const j = subs.findIndex(x => x[0] === f); if (j > 5) subs.splice(5, 0, subs.splice(j, 1)[0]); else if (j < 0 && c[f]) subs.splice(5, 0, [f, c[f]]); }
-    if (SG_LEAD[k]) { const n = f => as.reduce((t, a) => t + featOf(a).includes(f), 0), lead = SG_LEAD[k].map(f => [f, n(f)]).filter(x => x[1] >= 4), has = new Set(lead.map(x => x[0])); subs.splice(0, subs.length, ...lead, ...subs.filter(([f]) => !has.has(f) && !clubby(f))); }
+    if (SG_LEAD[k]) { const n = f => as.reduce((t, a) => t + inSub(a, f), 0), lead = SG_LEAD[k].map(f => [f, n(f)]).filter(x => x[1] >= 4), has = new Set(lead.map(x => x[0])); subs.splice(0, subs.length, ...lead, ...subs.filter(([f]) => !has.has(f) && !clubby(f))); }
     if (k === "pop") { const j = subs.findIndex(x => x[0] === "electropop"); if (j >= 0 && j < 6 && subs.length > 6) subs.splice(6, 0, subs.splice(j, 1)[0]); } // sign-up and tuning show it under Electronic
     return { k, l, has: new Set(as), n: as.length, subs, every }; };
 // Build 339: browse by mood. Mood words grouped into a few feelings; each group has the same shape as a genre
@@ -3444,7 +3448,7 @@ const sgPickG = function* () { const d = today(); if (SGPICK?.d === d) return; c
 // Subgenre tiles: shades around the genre's color, each with an artist that lives in that subgenre (changes daily)
 const SUBPICK = new Map();
 /* Build 323: every subgenre photo changes each day too; where few artists live in a sound, anyone with an album in it can stand in */
-const subPicks = G => { const d = today(), key = d + "|" + G.k; if (SUBPICK.has(key)) return SUBPICK.get(key); const all = artists().filter(v => v.fans > 0), P = G.subs.slice(0, 12).map(([f]) => { const has = all.map(v => [v, v.albums.filter(a => featOf(a).includes(f)).length]).filter(x => x[1]);
+const subPicks = G => { const d = today(), key = d + "|" + G.k; if (SUBPICK.has(key)) return SUBPICK.get(key); const all = artists().filter(v => v.fans > 0), P = G.subs.slice(0, 12).map(([f]) => { const has = all.map(v => [v, v.albums.filter(a => inSub(a, f)).length]).filter(x => x[1]);
     const core = has.filter(([v, n]) => featOf(v.best).includes(f) && n >= Math.max(1, v.albums.length * .6)).map(x => x[0]).sort((x, y) => y.fans - x.fans).slice(0, 16);
     if (core.length < 4) core.push(...has.filter(([v]) => !core.includes(v)).sort((x, y) => y[1] / y[0].albums.length - x[1] / x[0].albums.length || y[0].fans - x[0].fans).slice(0, 5 - core.length).map(x => x[0])); return [f, core]; });
   const day = (dd, last) => { const m = {}, used = new Set(); for (const [j, [f, pool]] of P.entries()) { const n = pool.length; if (!n) continue; let v = null; for (let i = 0; i < n && !v; i++) { const c = pool[(dd + j * 3 + i) % n]; if (!used.has(norm(c.name)) && (n < 2 || c.name !== last?.[f])) v = c; } v ??= pool.find(c => c.name !== last?.[f]) ?? pool[0]; used.add(norm(v.name)); m[f] = v.name; } return m; };
@@ -3483,7 +3487,7 @@ const results = () => { const s = q.trim().toLowerCase().replace(/[\u2018\u2019]
     <div class="sgrow"><p class="sgsubh">${md ? "Moods" : "Subgenres"}</p><div class="sgtools sgtop">${sgFy(false)}${filSel(sG, [...G.has])}</div></div><div class="sgt sgt2">${G.subs.slice(0, 12).map(([f, n], j) => `<button class="sgtile sm" data-sg="${G.k}" data-sub="${esc(f)}" style="--c1:${subAt(gi, j)}" aria-label="${esc(titleCase(f))}, ${n} albums">${pk[f] ? `<span class="sgph" data-pic="${esc(pk[f])}" aria-hidden="true"></span>` : ""}<span class="sgtl"><b>${esc(titleCase(f))}</b><small>${n + (!md && XTR?.[f] ? extraOf(f).length : 0)} albums</small></span></button>`).join("")}</div>`; }
   if (s && !G) return srchHtml(s);
   const by = sSub ? sgSort : sgSortM, seen = new Set(), fresh = (!G || s || md ? [] : sSub ? extraOf(sSub) : [...(by === "new" ? newRel(G.k) : [])]).filter(a => !seen.has(a.i) && seen.add(a.i));
-  const list = [...fresh, ...A.filter(a => md && G ? inMd(a, G, sSub) && (!s || hay(a).includes(s)) : (!G || sSub || inSG(a, G.k)) && (!sSub || (featOf(a).includes(sSub) && (!isBroad(G.k) || broadsOf(a).includes(G.k)))) && (!s || hay(a).includes(s)))]; if (G) list.splice(0, list.length, ...sgOrder(list.slice(), by)); else list.sort((a, b) => b.r - a.r);
+  const list = [...fresh, ...A.filter(a => md && G ? inMd(a, G, sSub) && (!s || hay(a).includes(s)) : (!G || sSub || inSG(a, G.k)) && (!sSub || (inSub(a, sSub) && (!isBroad(G.k) || broadsOf(a).includes(G.k)))) && (!s || hay(a).includes(s)))]; if (G) list.splice(0, list.length, ...sgOrder(list.slice(), by)); else list.sort((a, b) => b.r - a.r);
   const nAll = list.length, whole = G ? list.slice() : list; if (G && filV(sG)) list.splice(0, nAll, ...filCut(whole, sG)); const nList = list.length, you = G && sgYou; if (you) list.splice(0, nList, ...sgMine(list.slice(), sG + "|" + (sSub ?? "") + "|" + filV(sG) + "|" + s, !sSub || !!md));
   const genres = G && !sSub ? G.subs.slice(0, 8).map(x => titleCase(x[0])) : [];
   return `${G ? `<div class="sghead sgpage" style="--c1:${tintAt(gl.indexOf(G))}"><button class="sgback" data-sgback="1" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${sSub || (sAll && G.subs.length) ? esc(G.l) : sQback ? "Results" : allL}</button></div>` : ""}<h2 class="sgh">${G ? esc(sSub ? titleCase(sSub) : sAll ? "All " + G.l : G.l) : q.trim().length >= 2 ? "In your crate" : "Results"}${G ? "" : ` <small>${list.length} albums</small>`}${G && nAll > 1 ? sgTools(by, sG, whole) : ""}</h2>
@@ -5500,7 +5504,7 @@ let BX = 0; // where the bar starts on screen: measured once per drag, not on ev
 const tabAt = (x, cur) => { const p = x - BX, L = NB.L; if (p < 0 || p > NB.W) return null; const c = cur && L.find(t => t.b === cur); if (c && p > c.l - 6 && p < c.l + c.w + 6) return cur; return L.reduce((a, t) => Math.abs(p - t.l - t.w / 2) < Math.abs(p - a.l - a.w / 2) ? t : a).b; };
 const nbPull = (x, b) => { const t = NB.L.find(t => t.b === b); return t ? Math.max(-1, Math.min(1, (x - BX - t.l - t.w / 2) / (t.w / 2))) * 6 : 0; };
 bar.addEventListener("pointerdown", e => { if (tdrag) return; nbHalt(); nbSize(); const r = bar.getBoundingClientRect(); BX = r.left + (r.width - NB.W) / 2; const b = tabAt(e.clientX); if (!b) return; if (document.activeElement?.matches?.("input,textarea")) document.activeElement.blur(); tdrag = { x0: e.clientX, lx: e.clientX, id: e.pointerId, moved: false, over: b }; bar.classList.add("press"); b.classList.add("over");
-  if (Math.abs(NB.s) < .05) { NB.f = NB.L.find(t => t.b === b).l + b.offsetWidth / 2; NB.vf = 0; } nbAim(b, nbPull(e.clientX, b)); nbGo(); try { bar.setPointerCapture(e.pointerId); } catch {} if (b.dataset.tab !== tabOf()) { const me = tdrag; requestAnimationFrame(() => setTimeout(() => { if (tdrag === me && !me.moved) tabPre(b.dataset.tab); }, 0)); } });
+  if (Math.abs(NB.s) < .05) { NB.f = NB.L.find(t => t.b === b).l + b.offsetWidth / 2; NB.vf = 0; } nbAim(b, nbPull(e.clientX, b)); nbGo(); try { bar.setPointerCapture(e.pointerId); } catch {} if (b.dataset.tab !== tabOf()) { const me = tdrag; requestAnimationFrame(() => requestAnimationFrame(() => { if (tdrag !== me || me.moved || b.dataset.tab === tabOf()) return; me.went = true; tabGo(b.dataset.tab); })); } }); // frames, not a timer: browsers hold timers back right after a touch
 let moveRaf = 0, moveX = 0;
 bar.addEventListener("pointermove", e => { if (!tdrag || e.pointerId !== tdrag.id) return; if (Math.abs(e.clientX - tdrag.x0) > 6) tdrag.moved = true; moveX = e.clientX; if (!moveRaf) moveRaf = requestAnimationFrame(dragStep); });
 const dragStep = () => { moveRaf = 0; if (!tdrag) return; const e = { clientX: moveX }, b = tabAt(e.clientX, tdrag.over) ?? tdrag.over; nbAim(b, nbPull(e.clientX, b)); nbGo(); if (b !== tdrag.over) TBTN.forEach(t => t.classList.toggle("over", t === b));
@@ -5529,12 +5533,12 @@ const bounceTab = b => { const i = b.querySelector("svg"); if (!i?.animate || st
   i.animate([{ transform: "scale(1)" }, { transform: "scale(.78,.86)", offset: .18 }, { transform: "translateY(-4px) scale(1.22)", offset: .48 }, { transform: "translateY(0) scale(.94,1.04)", offset: .74 }, { transform: "scale(1)" }], { duration: 620, easing: "cubic-bezier(.3,1.25,.4,1)" }); };
 // the tab lights up and the lens sets off first; the page follows a frame later
 let NAVQ = null;
-const tabSoon = b => { const t = NAVQ = b.dataset.tab; TBTN.forEach(x => x === b ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current")); moveLens(); requestAnimationFrame(() => setTimeout(() => { if (NAVQ !== t) return; NAVQ = null; tabGo(t); }, 0)); };
-const dropLens = e => { if (!tdrag || e.pointerId !== tdrag.id) return; clearTimeout(navT); cancelAnimationFrame(moveRaf); moveRaf = 0; const moved = tdrag.moved; const last = tdrag.over; tdrag = null; bar.classList.remove("press"); document.querySelectorAll(".tab.over").forEach(t => t.classList.remove("over"));
+const tabSoon = b => { const t = NAVQ = b.dataset.tab; TBTN.forEach(x => x === b ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current")); moveLens(); requestAnimationFrame(() => { if (NAVQ !== t) return; NAVQ = null; tabGo(t); }); };
+const dropLens = e => { if (!tdrag || e.pointerId !== tdrag.id) return; clearTimeout(navT); cancelAnimationFrame(moveRaf); moveRaf = 0; const moved = tdrag.moved, went = tdrag.went; const last = tdrag.over; tdrag = null; bar.classList.remove("press"); document.querySelectorAll(".tab.over").forEach(t => t.classList.remove("over"));
   const b = e.type === "pointerup" ? last : null;
   if (b) { skipTab = true; setTimeout(() => skipTab = false, 400); if (!moved) bounceTab(b);
     if (b.dataset.tab !== tabOf()) return tabSoon(b);
-    NAVQ = null; if (!moved) retap(); }
+    NAVQ = null; if (!moved && !went) retap(); }
   TBTN.forEach(x => x.dataset.tab === tabOf() ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current")); moveLens(); };
 bar.addEventListener("touchend", () => tick(), { passive: true }); bar.addEventListener("pointerup", dropLens); bar.addEventListener("pointercancel", dropLens);
 addEventListener("resize", () => { moveLens(true); });
@@ -5593,13 +5597,10 @@ const TAB_ORDER = ["home", "for-you", "new", "search", "activity", "profile"];
 /* Build 317: someone else's profile (and their lists and followers) wears the accent they picked; the tab bar stays yours */
 const viewAcc = () => { const v = $("view"), m = tabOf() === "profile" && /^(u|uf|ul):([^/]+)/.exec(pView ?? ""), p = m && PPL.users[m[2]]?.p, a = p && (p.id === AU?.uid ? lookNow().acc : p.accent);
   if (a && (LOOKA.some(x => x[0] === a) || lookX(a))) v.dataset.acc = a; else delete v.dataset.acc; };
-const TPICS = {}; let TPRE = null;
-// the finger is on another tab: work its page out now, so it is ready when the finger lifts. Any other change in between throws it away
-const tabPre = t => { TPRE = null; if (t === tabOf() || (TABMEM[t] && TABMEM[t].hash !== t) || t === "new") return; try { const html = TABS[t](); TPRE = { t, html, n: preTok, at: performance.now() }; } catch { TPRE = null; } };
-const tabHtml = t => { const p = TPRE; TPRE = null; return p && p.t === t && p.n === preTok && !pView && performance.now() - p.at < 600 ? p.html : TABS[t](); };
+const TPICS = {}; // each tab's covers, kept loaded for when you come back
 const natNow = () => !HX.tap && Date.now() - natAt < 600;
 const render = () => { if (drag?.moved) { renderLater = true; return; } const t = tabOf(); const cx = t === shownTab ? $("car")?.scrollLeft ?? 0 : 0, hx = t === shownTab ? $("hs")?.scrollLeft : null; const vw = $("view"), di = TAB_ORDER.indexOf(t) - TAB_ORDER.indexOf(shownTab);
-  vw.classList.remove("enter", "sl", "sr"); if (t === "new" && shownTab !== "new") { aDock = "suggested"; aBig = false; } if (t !== shownTab && !natNow()) { void vw.offsetWidth; vw.classList.add("enter", shownTab && di ? (di > 0 ? "sr" : "sl") : "up"); } const was = shownTab; if (was && was !== t) TPICS[was] = picsOf(vw); shownTab = t; document.documentElement.dataset.tab = t; viewPut(vw, was === t ? TABS[t]() : tabHtml(t), was === t ? null : TPICS[t]); if (was !== t) delete TPICS[t]; viewAcc(); const car = $("car"); if (car) { car.scrollLeft = cx; carSync(car); }
+  vw.classList.remove("enter", "sl", "sr"); if (t === "new" && shownTab !== "new") { aDock = "suggested"; aBig = false; } const was = shownTab, inn = t !== was && !natNow(); if (was && was !== t) TPICS[was] = picsOf(vw); shownTab = t; document.documentElement.dataset.tab = t; if (inn) { vw.classList.add("enter", was && di ? (di > 0 ? "sr" : "sl") : "up"); } viewPut(vw, TABS[t](), was === t ? null : TPICS[t]); if (was !== t) delete TPICS[t]; viewAcc(); const car = $("car"); if (car) { car.scrollLeft = cx; carSync(car); }
   document.querySelectorAll(".tab").forEach(b => b.dataset.tab === t ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")); if (!tdrag) moveLens();
   const hs = $("hs"); if (hs) hs.scrollLeft = hx ?? hs.scrollWidth; armArtMore(); dnGo();
   if (t === "new") { if (!Object.keys(REL).length || Object.values(REL).some(v => v.t < feedSlot())) setTimeout(refreshFeed, 480); } // once the page has settled badge();
@@ -6226,7 +6227,7 @@ const obGrid = () => { const list = obArtistList(), show = list.slice(0, ONB.aLi
 /* the albums step has tabs: picks from the artists you followed, each genre you love, and the highest rated overall */
 const obAlTabs = () => [["all", "For you"], ...[...ONB.like].filter(f => f.startsWith("b:")).map(f => [f.slice(2), tuneLabel(f)]), ...[...ONB.like].filter(f => f.startsWith("f:")).map(f => [f, tuneLabel(f)]), ["top", "Top rated"]];
 const obAlFor = tab => tab === "all" ? obAlbumList() : (ONB._at ??= {})[tab] ??= (tab === "top" ? A.filter(a => a.art && obGenreScore(a) > -1 && obCnt(a) >= 4000).sort((x, y) => y.q - x.q || obCnt(y) - obCnt(x))
-  : sgOrder(A.filter(a => a.art && pickable(a) && obGenreScore(a) > -1 && (tab.startsWith("f:") ? featOf(a).includes(tab.slice(2)) : broadsOf(a).includes(tab))), "mp").sort((x, y) => tab === "electronic" ? broadsOf(x).includes("dance") - broadsOf(y).includes("dance") : 0)).slice(0, 120);
+  : sgOrder(A.filter(a => a.art && pickable(a) && obGenreScore(a) > -1 && (tab.startsWith("f:") ? inSub(a, tab.slice(2)) : broadsOf(a).includes(tab))), "mp").sort((x, y) => tab === "electronic" ? broadsOf(x).includes("dance") - broadsOf(y).includes("dance") : 0)).slice(0, 120);
 const obAlGrid = () => { const list = obAlFor(ONB.btab ?? "all"), show = list.slice(0, ONB.bLim);
   return show.map(a => { const on = ONB.al.has(a.k); return `<button class="wzal${on ? " on" : ""}" data-obal="${esc(a.k)}" aria-pressed="${on}"><span class="wzac"><img src="${esc(src(a))}" alt="" loading="lazy" decoding="async"><i>${obIc(OBI.check)}</i></span><b>${esc(a.title)}</b><small>${esc(a.artist)}</small></button>`; }).join("") + (list.length > ONB.bLim ? `<button class="wzmore" data-obmore="b">Show more albums</button>` : ""); };
 const obAlbumList = () => { const key = [...ONB.ar].join("|") + "#" + [...ONB.like].join("|") + "#" + [...ONB.hate].join("|"); if (ONB._alk === key) return ONB._al; ONB._alk = key; return ONB._al = obAlbumList0(); };
