@@ -1722,9 +1722,12 @@ html[data-base=black] .wi-bg,html[data-base=gray] .wi-bg{fill:#f5f6f8}html[data-
 @property --bgc{syntax:"<color>";inherits:true;initial-value:#000}
 html.lkfade{transition:--bgc .45s ease,color .45s ease!important}
 html::before{content:"";position:absolute;left:0;right:0;top:-100vh;height:100vh;z-index:-1;pointer-events:none;will-change:transform;opacity:var(--uo);background:linear-gradient(90deg,var(--v1) 4%,transparent 74%),linear-gradient(90deg,transparent 1%,color-mix(in srgb,var(--v2) 88%,transparent) 54%,transparent 107%),linear-gradient(270deg,var(--v3),transparent 68%)}
-html.swh :is(#view,#view *),html.swh body::before{visibility:hidden!important}
+/* Build 403: only the real page hides while its copies slide; the copies keep the id #view for their styles, so they have to be left out by name */
+html.swh :is(#view:not(.swc),#view:not(.swc) *),html.swh body::before{visibility:hidden!important}
 .hmnh{display:flex;align-items:center;gap:12px}.hmnh .sgsubh{min-width:0;flex:1}.hmnh .hmore{flex:none;border:0;background:none;padding:8px 0 8px 8px;margin:-8px 0 -8px auto;font-family:inherit;line-height:1.2;-webkit-tap-highlight-color:transparent}
 #later.ll{isolation:isolate}#later .lf{position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:var(--acc);pointer-events:none}
+/* Build 403: an empty obsession box has one clean black outline */
+html[data-base] .obs.none .obsc{border:2px solid #000!important;box-shadow:none!important;outline:0!important;background:none!important}
 .swcd{position:absolute;inset:0;z-index:12;overflow:hidden}.swg{z-index:0!important;display:block}#view .hmp>.sghead{margin-top:4px}#later.ll{min-width:92px}@media(max-width:350px){#later.ll{min-width:86px}}
 .mdnear{margin:-2px 0 12px;font-size:13.5px}.hgmd>span{color:color-mix(in srgb,var(--mc) 62%,var(--ink))}.hgmd>span small{color:var(--dim)}
 .comh .compc{float:right;margin-top:3px;padding:4px 11px;border-radius:999px;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);font-size:12.5px;font-weight:700;letter-spacing:0;line-height:1.3}.comp{margin:-4px 0 12px;font-size:13.5px}
@@ -2563,7 +2566,7 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 402;
+const BUILD = 403;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -6065,7 +6068,7 @@ const swCopy = n => { const c = n.cloneNode(false); for (const k of n.childNodes
 const swShot = () => { const vw = $("view"), r0 = vw.getBoundingClientRect(), top = r0.top + GOFF, cs = getComputedStyle(vw), rows = []; for (const e of SWH) { if (!e.isConnected) SWH.delete(e); else if (e.scrollLeft > 0 && vw.contains(e)) { e.dataset.swx = Math.round(e.scrollLeft); rows.push(e); } }
   visPin = null; const g = swCopy(vw), pin = visPin; visPin = null; for (const e of rows) delete e.dataset.swx; g.querySelectorAll("[id]").forEach(e => { e.dataset.i = e.id; e.removeAttribute("id"); }); g.querySelectorAll("img").forEach(i => { i.loading = "eager"; i.decoding = "sync"; }); g.removeAttribute("aria-live"); g.classList.remove("enter", "sl", "sr", "up"); g.classList.add("swc");
   Object.assign(g.style, { left: r0.left + "px", top: Math.max(top, 0) + "px", width: r0.width + "px", height: innerHeight - Math.max(top, 0) + "px", padding: cs.padding, paddingBottom: "60vh", boxSizing: "border-box" }); return { g, top, pin, sy: Math.max(0, scrollY - GOFF), y: Math.max(0, -top), w: innerWidth, h: innerHeight }; };
-const cardShot = () => { const sh = sheetEl, full = sh.classList.contains("full"), g = document.createElement("div"), u = document.createElement("div"), h = sh.offsetHeight; g.className = "swcd"; g.style.background = full ? "transparent" : getComputedStyle($("scrim")).backgroundColor; u.className = "sheet under" + (full ? " full" : ""); u.innerHTML = snapSheet(sh); u.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); u.querySelectorAll("img").forEach(i => { i.loading = "eager"; i.decoding = "sync"; }); u.style.height = u.style.maxHeight = h + "px"; g.append(u); return { g, y: sh.scrollTop }; };
+const cardShot = () => { const sh = sheetEl, full = sh.classList.contains("full"), g = document.createElement("div"), u = document.createElement("div"), h = sh.offsetHeight; g.className = "swcd"; g.style.background = full ? "transparent" : getComputedStyle($("scrim")).backgroundColor; u.className = "sheet under" + (full ? " full" : ""); u.innerHTML = snapSheet(sh); u.querySelectorAll("[id]").forEach(x => x.removeAttribute("id")); u.querySelectorAll("img").forEach(i => { i.loading = "eager"; i.decoding = "sync"; }); u.style.height = u.style.maxHeight = getComputedStyle(sh).height; g.append(u); return { g, y: sh.scrollTop }; };
 // a page left through an open card (a style, mood or person on it) comes back with that card, so its copy has the card as well
 const swSave = h => { const up = !$("scrim").hidden, hs = h ?? location.hash; if (still.matches || !shownTab || document.documentElement.classList.contains("onbon") || up && !(cmRet?.at > Date.now() - 1500 && cmRet.hash === hs.slice(1))) { if (up) SWP.delete(swKey(hs)); return; } const k = swKey(hs); SWP.delete(k); try { const o = swShot(); if (up) o.card = cardShot(); SWP.set(k, o); } catch {} if (SWP.size > 14) SWP.delete(SWP.keys().next().value); };
 const swHide = on => document.documentElement.classList.toggle("swh", !!on);
