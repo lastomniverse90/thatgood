@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 401 · Dec 23, 2026
+- Icon swap, glowing accents, real mood pages, five in common
+
 ## Build 398 · Dec 23, 2026
 - Mood buttons, albums in common, niche score
 
