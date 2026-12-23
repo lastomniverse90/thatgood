@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 378 · Dec 23, 2026
+- 42,000 albums, checked years and styles; smoother everywhere
+
 ## Build 376 · Dec 23, 2026
 - Genre pages keep their place, load instantly and move smoothly; nav bar never sticks
 
