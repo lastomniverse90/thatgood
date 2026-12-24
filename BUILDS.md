@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 417 · Dec 24, 2026
+- Niche score opens without the explanation text
+
 ## Build 416 · Dec 24, 2026
 - Because you rated line spaced properly on the full card
 
