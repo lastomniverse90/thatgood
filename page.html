@@ -2589,7 +2589,7 @@ rk-wheel{transition:transform .16s cubic-bezier(.3,.7,.3,1)}rk-wheel::before{con
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 418;
+const BUILD = 419;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2598,7 +2598,11 @@ const BYK = new Map(A.map(a => [a.k, a]));
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const DAY = 864e5, dayOf = d => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY);
-const today = () => dayOf(new Date());
+/* Build 419: the Big 3 and the Top 50 turn over for everyone at the same moment: midnight Eastern, 11 PM Central, whatever time zone the phone is in.
+   today() and dayTs() are days on that shared clock (picks, tuning, taste). tdLoc() and dayLoc() are your own calendar day (activity, streaks, XP, the day you rated something).
+   US summer time: from the second Sunday in March (7:00 UTC) to the first Sunday in November (6:00 UTC) */
+const EDST = {}, etOff = ts => { const y = new Date(ts).getUTCFullYear(), r = EDST[y] ??= [[2, 8, 7], [10, 1, 6]].map(([m, d, h]) => Date.UTC(y, m, d + (7 - new Date(Date.UTC(y, m, d)).getUTCDay()) % 7, h)); return (ts >= r[0] && ts < r[1] ? 4 : 5) * 36e5; };
+const pkDay = ts => Math.floor((ts - etOff(ts)) / DAY), today = () => pkDay(Date.now()), tdLoc = () => dayOf(new Date());
 const dateOf = on => { const u = new Date(on * DAY); return new Date(u.getUTCFullYear(), u.getUTCMonth(), u.getUTCDate()); };
 const sayDay = (on, o = { weekday: "short", month: "short", day: "numeric" }) => dateOf(on).toLocaleDateString(undefined, o);
 
@@ -2714,16 +2718,17 @@ const saveMeta = () => { keep(); if (!DB) return; clearTimeout(metaTimer); metaT
 
 // ---------- taste: your stars shape the days ahead and the For you tab ----------
 const mine = a => S.albums[a.k] ?? {};
-const hrdM = m => m.stars || (m.review ?? "").trim() || m.classic, clsBefore = (m, d) => !!m.classic && dayOf(new Date(+m.classic)) < d; // heard it; marked as a classic before that day
+const hrdM = m => m.stars || (m.review ?? "").trim() || m.classic, clsBefore = (m, d) => !!m.classic && dayTs(+m.classic) < d; // heard it; marked as a classic before that day
 // ---------- Taste model: For you is built from YOUR ratings, not from AOTY consensus ----------
 // Every album is described by its genres (primary counts most), sound family, artist and decade.
 // Each of your ratings pushes those features up or down: stars are read against both the middle of the scale
 // and your own average, so a 3.5 from someone who rates most things 4.5 counts as a mild "not for me".
 // Saving, listen-listing or logging an album without stars counts as a small yes. Only activity from before
-// today counts, so the list changes once a day, at midnight.
+// today counts, so the list changes once a day, at midnight Eastern.
 const featOf = a => a._f ??= [...new Set([a.genre, ...String(a.sound || "").split(",")].map(x => String(x).trim().toLowerCase()).filter(x => x && x !== "music"))];
 const decOf = a => a.year ? Math.floor(+a.year / 10) : -1;
-const dayTs = ts => typeof ts === "number" ? dayOf(new Date(ts)) : -Infinity;
+const dayTs = ts => typeof ts === "number" ? pkDay(ts) : -Infinity, dayLoc = ts => typeof ts === "number" ? dayOf(new Date(ts)) : -Infinity;
+const ratOn = v => v.rt && v.on != null ? dayTs(v.rt) : v.on; // the pick day a rating belongs to: rated after the changeover, it counts toward the next list
 // the last 3 weeks count far more than anything older (about 3x for this week, easing to nearly 2x at three weeks); older ratings still shape the base
 const RVS = { "-1": -1.5, 1: 1, 2: 2.2 }, RVM = { "-1": .4, 1: 1.3, 2: 1.7 }, RVQ = { "-1": .3, 1: 1.6, 2: 2.4 };
 const qMul = d => { const r = S.rv?.["q:"]; return r && r.d < d ? RVQ[r.v] : 1; };
@@ -2736,11 +2741,11 @@ const moodW = a => a.words?.length ? [a.words, 1 / Math.sqrt(a.words.length)] : 
 const recW = age => age <= 21 ? 3 - 1.2 * Math.max(0, age - 1) / 20 : 1;
 const tasteOf = before => { const t = { g: {}, b: {}, w: {}, fam: {}, ar: {}, dec: {}, n: 0, recent: 0, soft: 0, mass: 0, rated: new Set() }, sig = [];
   /* Build 260: after a taste reset, only what you do from then on counts (ratings, reviews and your albums all stay) */
-  const tf = S.tasteFrom ?? 0, tfd = tf ? dayOf(new Date(tf)) : -Infinity, fresh = v => !tf || (v.rt ? v.rt >= tf : v.on > tfd), freshTs = ts => !tf || (ts !== true && ts >= tf);
-  const nope = S.nope ?? {}, rs = Object.entries(S.albums).filter(([k, v]) => BYK.has(k) && v.stars && v.on < before && !nope[k] && fresh(v)), mean = rs.length >= 3 ? rs.reduce((x, [, v]) => x + v.stars, 0) / rs.length : 3;
+  const tf = S.tasteFrom ?? 0, tfd = tf ? dayTs(tf) : -Infinity, fresh = v => !tf || (v.rt ? v.rt >= tf : v.on > tfd), freshTs = ts => !tf || (ts !== true && ts >= tf);
+  const nope = S.nope ?? {}, rs = Object.entries(S.albums).filter(([k, v]) => BYK.has(k) && v.stars && ratOn(v) < before && !nope[k] && fresh(v)), mean = rs.length >= 3 ? rs.reduce((x, [, v]) => x + v.stars, 0) / rs.length : 3;
   for (const [k, v] of Object.entries(S.albums)) if (v.stars && nope[k]) t.rated.add(k);
-  for (const [k, v] of rs) { t.n++; t.rated.add(k); const age = before - v.on; if (age <= 21) t.recent++; sig.push([BYK.get(k), starW(starRel(v.stars, mean, rs.length)) * recW(age) * (v.classic ? .15 : 1), age, "rated"]); }
-  for (const [k, v] of Object.entries(S.albums)) { const a = BYK.get(k); if (!a || nope[k] || (v.stars && v.on < before)) continue;
+  for (const [k, v] of rs) { t.n++; t.rated.add(k); const age = before - ratOn(v); if (age <= 21) t.recent++; sig.push([BYK.get(k), starW(starRel(v.stars, mean, rs.length)) * recW(age) * (v.classic ? .15 : 1), age, "rated"]); }
+  for (const [k, v] of Object.entries(S.albums)) { const a = BYK.get(k); if (!a || nope[k] || (v.stars && ratOn(v) < before)) continue;
     let w = 0; /* Build 230: My Albums is automatic, so being in it adds nothing */ if (v.later && (v.later === true || dayTs(v.later) < before) && freshTs(v.later)) w += .1; if (v.logged && dayTs(v.logged) < before && freshTs(v.logged)) w += .3; if (w) { t.soft++; const ts = Math.max(v.later === true ? 0 : v.later ?? 0, v.logged ?? 0); sig.push([a, w * (ts ? recW(before - dayTs(ts)) : 1), ts ? before - dayTs(ts) : 999, v.later ? "later" : v.logged ? "logged" : "saved"]); } }
   for (const [k, n] of Object.entries(S.nope ?? {})) { const day = dayTs(n.at); if (day >= before || !freshTs(n.at)) continue;
     const a = BYK.get(k) ?? { artist: n.artist, genre: n.genre, sound: n.sound, year: n.year, fam: n.fam ?? -1 }; sig.push([a, -.5 * recW(before - day), before - day, "nope"]); }
@@ -2810,7 +2815,7 @@ const aotyB = a => { const ry = a.ry || (a.x ? rtOf(a)?.y : 0); if (!a.r && !ry)
 const tile = (a, why = "", ov = aotyB(a)) => `<button class="tile" data-a="${a.i}"><div class="cv">${a.art ? `<img src="${src(a)}" alt="Cover of ${esc(a.title)}" loading="lazy" decoding="async">` : `<span class="cv none" style="position:absolute;inset:0">${esc(a.title)}</span>`}${ov}${clsMark(a)}${mine(a).stars ? `<span class="badge">${starIcons(mine(a).stars)}</span>` : ""}</div><p class="t">${esc(a.title)}</p><p class="a">${esc(a.artist)}</p>${why ? `<p class="why">${esc(why)}</p>` : ""}</button>`;
 
 // ---------- one ranking for Home's Big 3 and the For you list ----------
-// Your stars from before the day shape it, and albums you rated or logged before then drop out, so it holds steady all day and turns over at midnight
+// Your stars from before the day shape it, and albums you rated or logged before then drop out, so it holds steady all day and turns over at midnight Eastern
 // "Tune tomorrow": albums to get more like, sounds to lean into and sounds to skip, for one day only.
 // It nudges the ranking (your taste still leads): close matches climb, skipped sounds sink out of sight
 // Build 374: does this album really belong to this subgenre? Its main sound counts; a lesser tag only counts when the artist mostly makes it
@@ -2902,7 +2907,7 @@ let fzT = 0; // written once the page has settled
    One rated album is never enough on its own. If you've marked a classic by them, their three biggest albums are taken as heard whatever the share. */
 let ARALB = null;
 const knOf = d => { ARALB ??= A.reduce((m, a) => (pickable(a) && (m.get(a.artist)?.push(a) ?? m.set(a.artist, [a])), m), new Map()); const ar = {}, put = (a, p, o = {}) => { const x = ar[a.artist] ??= { p: 0, n: 0, c: 0, l: 0, h: new Set() }; if (p && !x.h.has(a.k)) { x.h.add(a.k); x.p += p; x.n++; } if (o.c) x.c++; if (o.l) x.l++; };
-  for (const [k, m] of Object.entries(S.albums)) { const a = BYK.get(k); if (!a) continue; const v = before(m, d), c = clsBefore(m, d), rev = (m.review ?? "").trim() && m.on < d; if (c || v.stars || v.logged || rev) put(a, c ? 2.5 : 1, { c }); else if (m.later && (m.later === true || dayTs(m.later) < d)) put(a, 0, { l: 1 }); }
+  for (const [k, m] of Object.entries(S.albums)) { const a = BYK.get(k); if (!a) continue; const v = before(m, d), c = clsBefore(m, d), rev = (m.review ?? "").trim() && ratOn(m) < d; if (c || v.stars || v.logged || rev) put(a, c ? 2.5 : 1, { c }); else if (m.later && (m.later === true || dayTs(m.later) < d)) put(a, 0, { l: 1 }); }
   for (const k of S.seed?.al ?? []) { const a = BYK.get(k); if (a) put(a, 1); }
   for (const s of Object.values(S.songs ?? {})) { const a = BYK.get(s.ak); if (a && dayTs(s.ts) < d) put(a, .5); }
   const lv = {}, big = new Set(); for (const [n, x] of Object.entries(ar)) { const l = ARALB.get(n) ?? [], c = Math.max(x.h.size, new Set([...l.map(a => a.k), ...x.h]).size); let k = x.p / Math.max(1, c); if (x.n < 2 && !x.c) k = Math.min(k, .3);
@@ -2954,7 +2959,7 @@ const rankCoreG = function* (d, gk = null) {
 const rankCore = (d, gk = null) => { const g = rankCoreG(d, gk); let r; do r = g.next(); while (!r.done); return r.value; };
 const rankOn = (d, gk = null) => { const key = d + "|" + gk + "|" + Object.keys(S.albums).length + "|" + Object.keys(S.nope ?? {}).length; if (RANKS.has(key)) return RANKS.get(key); if (RANKS.size > 30) RANKS.clear();
   const { list: l0, ok } = rankCore(d, gk); let list = l0;
-  // today's order is written down the first time it's worked out, so nothing you do during the day reshuffles it; a fresh one comes at midnight with Home's
+  // today's order is written down the first time it's worked out, so nothing you do during the day reshuffles it; a fresh one comes at midnight Eastern with Home's
   if (d === today()) { const fz = S.fyFreeze?.d === d ? S.fyFreeze : (S.fyFreeze = { d, l: {} }), fk = String(gk);
     if (fz.l[fk]) { const head = fz.l[fk].map(k => BYK.get(k)).filter(a => a && ok(a)), hs = new Set(head); list = head.concat(list.filter(a => !hs.has(a))); }
     else { fz.l[fk] = list.slice(0, 80).map(a => a.k); clearTimeout(fzT); fzT = setTimeout(saveMeta, 700); } }
@@ -2965,8 +2970,8 @@ const topRated = (d, gk = null) => A.filter(a => a.art && (!gk || broadsOf(a).in
 const fresh3 = d => { if (S.fresh3v === 1) return; S.fresh3v = 1; const f = S.days[d], past = new Set(); for (const [k, g] of Object.entries(S.days)) if (+k < d && +k >= d - 45 && Array.isArray(g)) g.slice(0, 3).forEach(x => past.add(x));
   if (Array.isArray(f) && f.some(k => past.has(k))) { delete S.days[d]; if (S.fyFreeze?.d === d) S.fyFreeze = null; RANKS.clear(); } saveMeta(); };
 // Build 187: albums already on your listen list never take a Big 3 spot (they can still show on For you).
-// One you add to the list from today's Big 3 stays put until midnight.
-const listedBefore = (a, on) => { const v = mine(a).later; if (!v) return false; if (v === true) return true; const m = new Date(); m.setHours(0, 0, 0, 0); return on < today() || v < m.getTime(); };
+// One you add to the list from today's Big 3 stays put until midnight Eastern.
+const listedBefore = (a, on) => { const v = mine(a).later; if (!v) return false; return v === true || on < today() || dayTs(v) < on; };
 const big3On = on => { if (on === today()) fresh3(on); let f = S.days[on]; const d = today();
   if (on === d && Array.isArray(f) && f.some(k => BYK.has(k) && (listedBefore(BYK.get(k), on) || clsBefore(mine(BYK.get(k)), on)))) { delete S.days[on]; f = null; }
   if (Array.isArray(f) && f.length >= 3 && f.every(k => BYK.has(k)) && (f.length === 3 || on < d)) return f.slice(0, 3).map(k => BYK.get(k));
@@ -3117,10 +3122,10 @@ const warmHtml = (d, n) => { const one = d <= S.start; if (look != null || (n >=
   return `<div class="warm" id="warm"><div><div class="warmc"><div class="warmt"><b>${t}</b><p>${b}</p><div class="warmr"><span class="warmp" role="img" aria-label="${Math.min(n, 5)} of 5 albums rated">${[0, 1, 2, 3, 4].map(i => `<i${i < n ? ' class="on"' : ""}></i>`).join("")}</span>${n < 5 ? `<a href="#search">Rate albums<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>` : ""}</div></div><button class="warmx" data-warmx aria-label="Dismiss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div></div>`; };
 document.addEventListener("click", e => { if (!e.target.closest?.("[data-warmx]")) return; try { localStorage.setItem("thatgood-warm", String(S.start)); } catch {} const w = document.getElementById("warm"); if (!w) return; w.classList.add("off"); setTimeout(() => w.remove(), still.matches ? 0 : 380); });
 const home = () => { if (sFil?.at.startsWith("h|") && !homeG()) sFil = null; const hg = homeG(); if (hg) return homeGenre(hg); const d = today(), on = look ?? d, b3 = big3On(on), long = { weekday: "long", month: "long", day: "numeric" };
-  const m = activity(), dayE = m.get(on), dayList = dayE ? [...new Set([...dayE.rated, ...dayE.logged])] : [];
+  const m = activity(), dayE = m.get(look ?? tdLoc()), dayList = dayE ? [...new Set([...dayE.rated, ...dayE.logged])] : [];
   const later = MYA(v => v.later).sort((x, y) => laterAt(y) - laterAt(x)), rated = MYA(v => v.stars).sort(byRated).slice(0, 30);
   const wk = ALL().filter(a => mine(a).stars && mine(a).on > d - 7).length, all = MYA(v => v.stars), avg = all.length ? (all.reduce((s, a) => s + mine(a).stars, 0) / all.length).toFixed(1) : "–";
-  let streak = 0; for (let x = countOf(m.get(d)) ? d : d - 1; countOf(m.get(x)); x--) streak++;
+  const dl = tdLoc(); let streak = 0; for (let x = countOf(m.get(dl)) ? dl : dl - 1; countOf(m.get(x)); x--) streak++;
   const roll3 = rolls.length ? rolls[rolls.length - 1].map(k => BYK.get(k)).filter(Boolean) : [], fresh = look == null && follows().length ? feedItems().slice(0, 40) : [];
   return `<div class="wmrow"><h1 class="wordmark" aria-label="REKKO"><svg class="wmicon" viewBox="0 0 1024 1024" aria-hidden="true"><rect class="wi-bg" width="1024" height="1024"/><circle class="wi-rim" cx="512" cy="512" r="372"/><circle class="wi-gap" cx="512" cy="512" r="352"/><circle class="wi-sur" cx="512" cy="512" r="330"/><circle class="wi-cone" cx="512" cy="512" r="276"/><circle class="wi-cap" cx="512" cy="512" r="112"/><ellipse class="wi-hl" cx="470" cy="462" rx="44" ry="26" transform="rotate(-30 470 462)"/><circle class="wi-glow" cx="872" cy="872" r="74"/><circle class="wi-ledb" cx="872" cy="872" r="30"/><circle class="wi-led" cx="872" cy="872" r="23"/></svg><span class="wm1"><i>R</i><i>E</i><i>K</i></span><span class="wm2"><i>K</i><i>O</i></span></h1><span class="wmr">${DEMO ? `<button class="fbbtn" id="fbopen" aria-label="Send feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Feedback</span></button>` : ""}<button class="cwheel" id="cwheel" aria-label="Colors" aria-haspopup="true"></button></span></div>${warmHtml(d, all.length)}
   <section class="b3">
@@ -3380,8 +3385,8 @@ const explainOf = (a, d) => { const t = tasteOf(d), fa = featOf(a), aoty = a.r >
   if (!fw.length) return fallback;
   const names = fw.slice(0, 2).map(x => titleCase(x.f)).join(" and "), ex = pos.filter(x => x.kind === "rated" && x.c / sum >= .2).slice(0, 2).map(x => x.b.title), like = ex.length ? `, like ${ex.join(" and ")}` : "";
   return lead + (fw[0].rec / fw[0].all >= .6 ? `lately you've been into ${names}${like}.` : `you like ${names}${like}.`) + aoty; };
-// For you is worked out from what you had rated and logged before today, so it changes once a day, at midnight
-const before = (v, d) => ({ stars: v.stars && v.on < d ? v.stars : 0, logged: v.logged && dayOf(new Date(v.logged)) < d });
+// For you is worked out from what you had rated and logged before today, so it changes once a day, at midnight Eastern
+const before = (v, d) => ({ stars: v.stars && ratOn(v) < d ? v.stars : 0, logged: v.logged && dayTs(v.logged) < d });
 // Which For you tiles are drawn big changes each day: one every five to eight tiles, alternating sides
 let BIG = new Map();
 // Today's layout under the top 3: a big cover straight away, then big ones dropped in at uneven gaps, left or right, with the odd full-width one
@@ -4113,20 +4118,20 @@ const bonusRec = () => { try { const b = JSON.parse(localStorage.getItem(BONKEY)
 const xpOf = () => { const day = new Map(), bump = (d, k) => { let o = day.get(d); if (!o) day.set(d, o = { rate: 0, rev: 0, later: 0, log: 0, fol: 0 }); return ++o[k]; }, p = { rate: 0, review: 0, later: 0, listened: 0, follow: 0, days: 0 }, c = { rate: 0, review: 0, later: 0, listened: 0, follow: 0, days: 0 };
   for (const v of Object.values(S.albums ?? {})) {
     if (v.stars && v.on != null) { c.rate++; const n = bump(v.on, "rate"); p.rate += n <= 5 ? XPV.rate : XPV.rateMax; }
-    if ((v.review ?? "").trim().length >= 20) { c.review++; const n = bump(v.reviewed ? dayTs(v.reviewed) : v.on ?? -1, "rev"); p.review += n <= 3 ? XPV.review : XPV.reviewMax; }
-    if (v.later || v.laterXp) { c.later++; const lt = v.later || v.laterXp, d = lt === true ? -1 : dayTs(lt), n = bump(d, "later"); if (d < 0 || n <= 10) p.later += XPV.later; }
-    if (v.logged && !v.stars) { c.listened++; const n = bump(dayTs(v.logged), "log"); if (n <= 10) p.listened += XPV.listened; } }
-  for (const f of Object.values(S.follow ?? {})) { c.follow++; const d = f.at ? dayTs(f.at) : -1, n = bump(d, "fol"); if (d < 0 || n <= 10) p.follow += XPV.follow; }
+    if ((v.review ?? "").trim().length >= 20) { c.review++; const n = bump(v.reviewed ? dayLoc(v.reviewed) : v.on ?? -1, "rev"); p.review += n <= 3 ? XPV.review : XPV.reviewMax; }
+    if (v.later || v.laterXp) { c.later++; const lt = v.later || v.laterXp, d = lt === true ? -1 : dayLoc(lt), n = bump(d, "later"); if (d < 0 || n <= 10) p.later += XPV.later; }
+    if (v.logged && !v.stars) { c.listened++; const n = bump(dayLoc(v.logged), "log"); if (n <= 10) p.listened += XPV.listened; } }
+  for (const f of Object.values(S.follow ?? {})) { c.follow++; const d = f.at ? dayLoc(f.at) : -1, n = bump(d, "fol"); if (d < 0 || n <= 10) p.follow += XPV.follow; }
   for (const [d, o] of day) if (d >= 0 && (o.rate || o.rev)) { p.days += XPV.day; c.days++; }
   // a small cost for each full day with nothing rated, logged, reviewed, listen-listed or followed (counted from when XP began; today never counts)
-  const act = new Set([...day.keys()].filter(d => d >= 0)), t0 = S.xpFrom ?? today(), td = today(); let away = 0, last = -1; for (let d = t0; d < td; d++) if (!act.has(d)) away++;
+  const act = new Set([...day.keys()].filter(d => d >= 0)), t0 = S.xpFrom ?? tdLoc(), td = tdLoc(); let away = 0, last = -1; for (let d = t0; d < td; d++) if (!act.has(d)) away++;
   for (const d of act) if (d < td && d > last) last = d; p.away = away; p.awayXp = away * XPV.away;
   // missed days in a row right before today, while nothing's been done yet today: show the warning until you do something
   let run = 0; if (!act.has(td)) for (let d = td - 1; d >= t0 && !act.has(d); d--) run++; p.run = run;
   const earned = Math.max(0, p.rate + p.review + p.later + p.listened + p.follow + p.days - p.awayXp), bonus = bonusRec()?.n ?? 0, xp = earned + bonus; let i = 0; while (i < TIERS.length - 1 && xp >= TIERS[i + 1][2]) i++;
   return { xp, earned, bonus, p, c, i, t: TIERS[i], next: TIERS[i + 1] ?? null, now: day.get(td) ?? { rate: 0, rev: 0 } }; };
 const fmtXp = n => Math.round(n).toLocaleString("en-US");
-const markOpen = () => { const d = today(); S.open ??= []; if (S.xpFrom == null) S.xpFrom = d; if (!S.open.includes(d)) { S.open.push(d); if (S.open.length > 900) S.open.splice(0, S.open.length - 900); keep(); } };
+const markOpen = () => { const d = tdLoc(); S.open ??= []; if (S.xpFrom == null) S.xpFrom = d; if (!S.open.includes(d)) { S.open.push(d); if (S.open.length > 900) S.open.splice(0, S.open.length - 900); keep(); } };
 const ROMAN = { I: 1, II: 2, III: 3 };
 // Rank icons: each tier its own shape (Bronze a vinyl record, Silver a hex gem with a note, Gold a star medal, Platinum a cut crystal, Ultra a prism crown), each step I → III bigger and more ornate
 const RKC = { bronze: ["#ffd2a8", "#f0782c", "#8a3208", "#ffb347"], silver: ["#ffffff", "#bcd0e6", "#56677d", "#9fe0ff"], gold: ["#fff4b8", "#ffc81f", "#a35f00", "#ffe066"], platinum: ["#f3ddff", "#b45cff", "#4a0ca6", "#e2a6ff"], ultra: ["#ffffff", "#ff4fd8", "#3b1aa8", "#7ff3ff"] };
@@ -4287,15 +4292,15 @@ let actMonth = null;   // [year, month] shown
 let actScroll = null;
 /* Build 178: a day's summary, XP first (same rules as xpOf, counted for one day) */
 const dayXp = on => { const c = { rate: 0, rev: 0, later: 0, log: 0, fol: 0, vote: 0 }, x = { rate: 0, rev: 0, later: 0, log: 0, fol: 0, day: 0, vote: 0 };
-  for (const r of Object.values(S.rv ?? {})) if (r.d === on && ++c.vote <= 10) x.vote += XPV.vote;
+  for (const r of Object.values(S.rv ?? {})) if ((r.at ? dayLoc(r.at) : r.d) === on && ++c.vote <= 10) x.vote += XPV.vote;
   for (const v of Object.values(S.albums ?? {})) {
     if (v.stars && v.on === on) { const n = ++c.rate; x.rate += n <= 5 ? XPV.rate : XPV.rateMax; }
-    if ((v.review ?? "").trim().length >= 20 && (v.reviewed ? dayTs(v.reviewed) : v.on ?? -1) === on) { const n = ++c.rev; x.rev += n <= 3 ? XPV.review : XPV.reviewMax; }
-    const lt = v.later || v.laterXp; if (lt && lt !== true && dayTs(lt) === on) { if (++c.later <= 10) x.later += XPV.later; }
-    if (v.logged && !v.stars && dayTs(v.logged) === on) { if (++c.log <= 10) x.log += XPV.listened; } }
-  for (const f of Object.values(S.follow ?? {})) if (f.at && dayTs(f.at) === on) { if (++c.fol <= 10) x.fol += XPV.follow; }
+    if ((v.review ?? "").trim().length >= 20 && (v.reviewed ? dayLoc(v.reviewed) : v.on ?? -1) === on) { const n = ++c.rev; x.rev += n <= 3 ? XPV.review : XPV.reviewMax; }
+    const lt = v.later || v.laterXp; if (lt && lt !== true && dayLoc(lt) === on) { if (++c.later <= 10) x.later += XPV.later; }
+    if (v.logged && !v.stars && dayLoc(v.logged) === on) { if (++c.log <= 10) x.log += XPV.listened; } }
+  for (const f of Object.values(S.follow ?? {})) if (f.at && dayLoc(f.at) === on) { if (++c.fol <= 10) x.fol += XPV.follow; }
   if (c.rate || c.rev) x.day = XPV.day;
-  const songs = Object.values(S.songs ?? {}).filter(v => v.on === on || (v.on == null && dayTs(v.ts) === on));
+  const songs = Object.values(S.songs ?? {}).filter(v => v.on === on || (v.on == null && dayLoc(v.ts) === on));
   return { c, x, songs, xp: Object.values(x).reduce((a, b) => a + b, 0), n: c.rate + c.rev + c.later + c.log + c.fol + songs.length }; };
 const fmtN = n => n.toLocaleString();
 const daySum = (on, e) => { const z = dayXp(on), list = [...new Set([...e.rated, ...e.logged])].sort((a, b) => (mine(b).stars ?? 0) - (mine(a).stars ?? 0));
@@ -4317,7 +4322,7 @@ const actDayPage = on => { const x = activity().get(on) ?? { logged: [], rated: 
   return `<button class="backlink" id="actback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Activity</button>
   <h1 style="margin-top:6px">${esc(sayDay(on, { weekday: "long", month: "long", day: "numeric" }))}</h1><p class="muted" style="margin:-4px 0 0">Your day in music</p>
   ${daySum(on, x) || `<div class="empty" style="margin-top:18px">Nothing logged on this day.</div>`}<footer aria-hidden="true"></footer>`; };
-const actTab = () => { const dv = actDayView(); if (dv != null) return actDayPage(dv); const m = activity(), d = today(), begin = Math.min(d, S.start ?? d, ...m.keys()), total = [...m.values()].reduce((x, e) => x + countOf(e), 0);
+const actTab = () => { const dv = actDayView(); if (dv != null) return actDayPage(dv); const m = activity(), d = tdLoc(), begin = Math.min(d, S.start ?? d, ...m.keys()), total = [...m.values()].reduce((x, e) => x + countOf(e), 0);
   let cur = 0; for (let on = countOf(m.get(d)) ? d : d - 1; countOf(m.get(on)); on--) cur++;
   let best = 0, run = 0; for (let on = begin; on <= d; on++) { run = countOf(m.get(on)) ? run + 1 : 0; best = Math.max(best, run); }
   const now = dateOf(d), b0 = dateOf(begin); if (!actMonth) actMonth = [now.getFullYear(), now.getMonth()];
@@ -5431,7 +5436,7 @@ const paintSong = (el, v) => { if (el.dataset.v === String(v)) return; el.datase
 const albumByK = k => BYK.get(k) ?? [...X.values()].find(x => x.k === k) ?? null;
 const rateSong = (a, id, x) => { const t = [].concat(TRK.get(a.k) || []).find(y => String(y.trackId) === id); if (!t) return;
   const cur = songOf(id)?.s; if (x === cur) { delete S.songs[id]; }
-  else { S.songs[id] = { s: x, t: t.trackName, ar: t.artistName || a.artist, ak: a.k, at: a.title, art: t.artworkUrl100 || "", n: t.trackNumber, on: today(), ts: songOf(id)?.ts ?? Date.now() }; }
+  else { S.songs[id] = { s: x, t: t.trackName, ar: t.artistName || a.artist, ak: a.k, at: a.title, art: t.artworkUrl100 || "", n: t.trackNumber, on: tdLoc(), ts: songOf(id)?.ts ?? Date.now() }; }
   keep(); tick?.(); if ($("tracks")) $("tracks").innerHTML = trackHtml(a);
   if (x !== cur && !still.matches) $("tracks")?.querySelectorAll(".trate .star").forEach((st, i) => { if (i < Math.ceil(x)) st.animate([{ transform: "scale(1)" }, { transform: "scale(1.22)", offset: .45 }, { transform: "scale(1)" }], { duration: 380, delay: i * 45, easing: "cubic-bezier(.3,1.4,.5,1)" }); }); };
 const APL = (() => { try { let raw = localStorage.getItem("thatgood-apple2"); if (raw == null) { const old = JSON.parse(localStorage.getItem("thatgood-apple") || "{}"); raw = JSON.stringify(Object.fromEntries(Object.entries(old).filter(([, v]) => v?.[1]))); localStorage.removeItem("thatgood-apple"); }
@@ -6631,7 +6636,7 @@ const openZoom = (a, from) => { if (zoomEl || !a.art) return; const rr = a.round
 addEventListener("keydown", e => { if (e.key === "Escape" && zoomEl) { e.stopImmediatePropagation(); zoomEl._close(); } }, true);
 // Rating: tap or slide across the stars; the left half of a star is a half
 const rateAt = x => { const r = $("rate").getBoundingClientRect(); return Math.max(0.5, Math.min(5, Math.ceil(((x - r.left) / r.width) * 10) / 2)); };
-const setRate = v => { WH.undo = null; flushReview(); const a = open, m = mine(a); if (!a) return; if (v === m.stars) { setMine(a, { stars: null, on: null }); } else { setMine(a, { stars: v, on: today(), logged: m.logged ?? Date.now() }); } $("sheet").innerHTML = sheet(a); if (mine(a).stars) $("rate")?.querySelectorAll(".star")[Math.ceil(mine(a).stars) - 1]?.classList.add("pop"); };
+const setRate = v => { WH.undo = null; flushReview(); const a = open, m = mine(a); if (!a) return; if (v === m.stars) { setMine(a, { stars: null, on: null }); } else { setMine(a, { stars: v, on: tdLoc(), logged: m.logged ?? Date.now() }); } $("sheet").innerHTML = sheet(a); if (mine(a).stars) $("rate")?.querySelectorAll(".star")[Math.ceil(mine(a).stars) - 1]?.classList.add("pop"); };
 let rating = null;
 /* Build 405: the rating wheel. A ribbed metal wheel drawn live: every rib has its own angle, and mirrors a white light and the colors of the album's cover as it turns (Build 412).
    Its place IS the rating (one notch = half a star), so tapping or sliding the stars turns it too. */
@@ -7079,6 +7084,10 @@ render();
 if (RESUME) { const r = RESUME; requestAnimationFrame(() => { scrollTo(0, r.y || 0); const s2 = r.sheet; if (!s2) return;
   if (s2.a?.name) openArtist({ name: s2.a.name, id: s2.a.id ?? AID[s2.a.name] ?? null, from: null, more: {} }); else if (s2.o && BYK.get(s2.o)) openSheet(BYK.get(s2.o), s2.full); else return;
   [350, 900].forEach(t => setTimeout(() => { const sh = $("sheet"); if (!sh || $("scrim").hidden) return; if (s2.full) sh.classList.add("full"); if (s2.top) sh.scrollTop = s2.top; }, t)); }); }
+/* Build 419: left open past the changeover (or reopened after it), the new Big 3 and Top 50 are worked out in the background and put on screen once you're not touching anything */
+let DTURN = today(), dtT = 0; const dtShow = () => { if (document.hidden || !$("scrim").hidden || TN || look != null || document.activeElement?.matches?.(TXT)) return void setTimeout(dtShow, 1500); if (["home", "for-you"].includes(shownTab)) calm(() => { const y = scrollY; render(); scrollTo(0, y); veil(); }); };
+const dayTurn = () => { clearTimeout(dtT); const n = Date.now(), o = etOff(n); dtT = setTimeout(dayTurn, Math.min(DAY - (n - o) % DAY + 400, 36e5)); if (DTURN === today()) return; DTURN = today(); stepRun(rankCoreG(DTURN), dtShow); };
+dayTurn(); document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(dayTurn, 1000); });
 preGo(1100); preDone(() => rtLoad()); document.fonts?.load("850 40px RekkoWide").catch(() => {}); markOpen(); refreshFeed(); feedArm(); preDone(() => stepRun(sgaG(), () => calm(warmPics))); setTimeout(() => preDone(tileWarm), 3200); addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { preGo(1500); markOpen(); refreshFeed(); feedArm(); setTimeout(cloudTick, 2500); setTimeout(acCheck, 400); setTimeout(acCheck, 5000); } else if (AU && localStorage.getItem(DIRTY)) acPush(true); });
 setTimeout(acCheck, 2500);
 setTimeout(cloudTick, 4000); setInterval(cloudTick, 20 * 60e3);

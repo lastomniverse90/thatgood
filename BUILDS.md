@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 419 · Dec 24, 2026
+- Big 3 and Top 50 update at 11 PM Central, midnight Eastern
+
 ## Build 418 · Dec 24, 2026
 - Listen list button presses in and out cleanly
 
