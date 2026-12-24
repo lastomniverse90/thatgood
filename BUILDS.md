@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 415 · Dec 24, 2026
+- Removed the marker on the rating wheel
+
 ## Build 414 · Dec 23, 2026
 - The rating wheel clicks through every half star
 
