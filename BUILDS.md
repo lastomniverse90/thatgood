@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 422 · Dec 24, 2026
+- Nothing on an album moves when you come back from an artist
+
 ## Build 421 · Dec 24, 2026
 - Demo: just the reason, no plus button
 
