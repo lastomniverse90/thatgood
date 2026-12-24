@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 424 · Dec 24, 2026
+- Roll a random profile picture
+
 ## Build 423 · Dec 24, 2026
 - Niche score counts each artist once
 
