@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 418 · Dec 24, 2026
+- Listen list button presses in and out cleanly
+
 ## Build 417 · Dec 24, 2026
 - Niche score opens without the explanation text
 
