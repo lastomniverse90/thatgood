@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 420 · Dec 24, 2026
+- Swiping left no longer shows a blank page
+
 ## Build 419 · Dec 24, 2026
 - Big 3 and Top 50 update at 11 PM Central, midnight Eastern
 

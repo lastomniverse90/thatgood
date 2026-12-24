@@ -2589,7 +2589,7 @@ rk-wheel{transition:transform .16s cubic-bezier(.3,.7,.3,1)}rk-wheel::before{con
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 419;
+const BUILD = 420;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2614,11 +2614,18 @@ const sayDay = (on, o = { weekday: "short", month: "short", day: "numeric" }) =>
 const HX = { i: history.state?.ix ?? 0, base: history.state?.bs ?? 0, h: [], rep: false, tap: false }, hxPush = history.pushState.bind(history);
 history.pushState = (st, t, u) => hxPush({ ...st, ix: HX.i, bs: HX.base }, t, u);
 history.replaceState({ ...history.state, ix: HX.i, bs: HX.base }, ""); HX.h[HX.i] = location.hash;
-let hxSelf = 0, natAt = 0; const hxBack0 = history.back.bind(history); history.back = () => { hxSelf = Date.now(); hxBack0(); };
+let hxSelf = 0, natAt = 0; const hxBack0 = history.back.bind(history); history.back = () => { hxSelf = Date.now(); if (histArmed || pnIn) hxBack0(); else hxGo(); }; // with a card or panel open, back closes just that
+/* Build 420: nothing is ever left "ahead" in the phone's history. Going back used to leave the page or card you came from there, so a swipe left from the right edge
+   slid over to it, and the phone had only a blank picture to show. Now an open card or panel sits on a copy of the page's own entry (pk counts the copies), closing it stays on that copy,
+   and after every step back a fresh copy is laid on top, which clears whatever was ahead. Going back a page steps over the copies */
+const hxGo = () => { const n = history.state?.pk ?? 0; if (n) history.go(-1 - n); else hxBack0(); };
+const hxPark = () => { const { g, ...st } = history.state ?? {}; hxPush({ ...st, ix: HX.i, bs: HX.base, tgSheet: 1, pk: (st.pk ?? 0) + 1 }, ""); HXL = history.state; };
+let HXL = history.state, HXO = false, pkT = 0;
+addEventListener("popstate", () => { HXO = histArmed || pnIn; }, true); // first in line: was a card or panel open before this step?
 addEventListener("popstate", () => { if (history.state?.ix != null && Date.now() - hxSelf > 900) natAt = Date.now(); });
-const hashRep = h => { if (new URL(h, location.href).hash === location.hash) return; HX.rep = true; history.replaceState(null, ""); location.replace(h); };
+const hashRep = h => { if (new URL(h, location.href).hash === location.hash) return; HX.rep = true; HX.pk = HX.i === history.state?.ix ? history.state.pk ?? 0 : 0; history.replaceState(null, ""); location.replace(h); };
 const hxSync = () => { const ix = history.state?.ix;
-  if (ix == null) { if (!HX.rep) HX.i++; HX.rep = false; HX.h.length = HX.i; HX.h[HX.i] = location.hash; history.replaceState({ ...history.state, ix: HX.i, bs: HX.base }, ""); return; }
+  if (ix == null) { const pk = HX.rep && HX.pk; if (!HX.rep) HX.i++; HX.rep = false; HX.h.length = HX.i; HX.h[HX.i] = location.hash; history.replaceState({ ...history.state, ix: HX.i, bs: HX.base, ...(pk ? { pk } : {}) }, ""); return; }
   const to = Math.max(HX.i - 1, HX.base), under = ix < HX.base, want = HX.h[to] ?? (under ? HX.h[HX.i] : null);
   if (ix < HX.i && ix !== to && want != null && (under || want !== location.hash)) { HX.i = to; hxPush({ ix: to, bs: HX.base }, "", want || location.pathname + location.search); } else { if (under) HX.base = history.state.bs ?? 0; HX.i = ix; }
   if (history.state?.g) { hxPush({ ix: HX.i, bs: HX.base }, "", location.hash || location.pathname + location.search); rootBack(); } // first page of a tab: stay on it
@@ -3203,9 +3210,9 @@ const TSTEPS = 5;
 /* Build 359: swiping back while a panel is open belongs to that panel, never to the page under it. The three tall panels (Tune tomorrow, Your taste, Obsession)
    also hold a history entry while open, so the phone's own back gesture steps through them as well */
 let pnArmed = false, pnIn = false, pnPopAt = 0, pnFin = null, pg = null;
-const pnPush = () => { if (!pnArmed || pnIn) return; if (ignorePop) return setTimeout(pnPush, 50); pnIn = true; history.pushState({ pnl: 1 }, ""); };
+const pnPush = () => { if (!pnArmed || pnIn) return; if (ignorePop) return setTimeout(pnPush, 50); pnIn = true; if (!history.state?.tgSheet || histArmed) hxPark(); };
 const pnArm = () => { pnArmed = true; pnPush(); };
-const pnDisarm = () => { pnArmed = false; if (!pnIn) return; pnIn = false; ignorePop++; history.back(); };
+const pnDisarm = () => { pnArmed = false; if (!pnIn) return; pnIn = false; };
 const pnShut = (el, slid) => { if (!el || el.hidden || el.classList.contains("out")) return; el.classList.remove("in"); document.documentElement.classList.remove("locked"); pnDisarm(); if (slid) { el.hidden = true; return; } const c = el.querySelector(".tcard"); if (c) c.style.animation = ""; el.classList.add("out"); setTimeout(() => { if (!el.classList.contains("out")) return; el.hidden = true; el.classList.remove("out"); }, still.matches ? 0 : 420); };
 const pnTop = () => { for (const [id, close] of [["lookpop", lookClose], ["npop", notifClose], ["gpop", () => document.querySelector("#gpop .nx")?.click()], ["fbpop", () => document.querySelector("#fbpop .nx")?.click()], ["clx", clClose], ["xpdlg", xpClose], ["whypop", whyClose], ["obsx", obsClose], ["tastex", tasteClose], ["tunex", tuneClose]]) { const el = document.getElementById(id); if (el && !el.hidden && el.open !== false && !el.classList.contains("out") && !el.dataset.closing) return { id, el, close, card: el.classList.contains("tunex") ? el.querySelector(".tcard") : null }; } return null; };
 addEventListener("popstate", () => { if (ignorePop || !pnIn) return; pnIn = false; const t = pnTop(); if (!t?.card) { pnArmed = false; return; }
@@ -4821,8 +4828,8 @@ const SHSTACK = [];
 // edge first where iOS allows it
 let histArmed = false, ignorePop = 0, pendingArm = false;
 // (a "back" we started is still on its way: wait for it before adding the new entry, so the two never cross)
-const armHist = () => { if (histArmed) return; histArmed = true; if (ignorePop) pendingArm = true; else history.pushState({ tgSheet: 1 }, ""); };
-const disarmHist = () => { if (!histArmed) return; histArmed = false; if (pendingArm) { pendingArm = false; return; } ignorePop++; history.back(); };
+const armHist = () => { if (histArmed) return; histArmed = true; if (ignorePop) pendingArm = true; else if (!history.state?.tgSheet) hxPark(); };
+const disarmHist = () => { if (!histArmed) return; histArmed = false; pendingArm = false; };
 let visAt = 0; document.addEventListener("visibilitychange", () => { visAt = Date.now(); });
 /* Build 184: leaving the app freezes the screen as it was; if anything changed by the time you're back (and you haven't touched it), it's put back */
 let resumeSnap = null, resumeTouched = false;
@@ -6155,7 +6162,7 @@ const swLayer = (o, cls) => { const l = document.createElement("div"); l.classNa
   const busy = () => !$("scrim").hidden || pnTop() || document.documentElement.classList.contains("onbon") || $("onb") || $("splash") || zoomEl || !$("cropper").hidden || tdrag || drag;
   // the real step back. The page is ready two frames after the phone reports it
   const step = () => { const d = deep(); let ok; const w = wait = { p: new Promise(r => { ok = r; }) }, end = () => { if (wait !== w) return; removeEventListener("popstate", on); clearTimeout(t); wait = null; ok(); if (queued) { queued = 0; if (room() && !busy()) step(); } }, on = () => requestAnimationFrame(() => requestAnimationFrame(end)), t = setTimeout(end, 800); natAt = Date.now();
-    if (d && !(history.state?.sgnav > 0)) { sgBackTo(d - 1); quietView(); on(); } else { addEventListener("popstate", on); hxBack0(); } return w.p; };
+    if (d && !(history.state?.sgnav > 0)) { sgBackTo(d - 1); quietView(); on(); } else { addEventListener("popstate", on); hxGo(); } return w.p; };
   addEventListener("popstate", () => { if (wait) natAt = Date.now(); else if (g?.on) { g.t?.remove(); g.u?.remove(); swHide(0); g = null; fin?.(); } }, true);
   const begin = g => { g.on = true; g.x += 9; g.go = room() && !(tabOf() === "profile" && t5Edit); if (!g.go) return; const o = SWP.get(prevKey()); if (!o || o.w !== innerWidth || Math.abs(o.h - innerHeight) > 2 || still.matches) return; if (document.activeElement?.matches?.(TXT)) document.activeElement.blur(); quietView(); g.y = o.y; g.u = swLayer(o, "swu"); g.t = swLayer(swShot(), "swt"); put(g); swHide(1); };
   const put = g => { if (!g.t) return; const f = Math.min(1, g.dx / W()); g.t.style.transform = `translate3d(${g.dx}px,0,0)`; g.u.style.transform = `translate3d(${-26 * (1 - f)}%,0,0)`; g.u.dm.style.opacity = (.3 * (1 - f)).toFixed(3); };
@@ -6174,6 +6181,9 @@ const swLayer = (o, cls) => { const l = document.createElement("div"); l.classNa
     const go = !stop && (m.dx > W() * .3 || m.dx > 14 && (vx > .25 || vx > -.05 && m.dx / Math.max(1, now - m.at) > .3)); if (!m.go) { if (go) { tick(); rootBack(); } return; } if (!m.t) { if (go) { tick(); plain(); } return; } if (go) tick(); land(m, go, vx); };
   const plain = () => { if (deep() && !(history.state?.sgnav > 0)) { const d = deep(); return sgMove(-1, () => sgBackTo(d - 1)); } natAt = 0; history.back(); };
   document.addEventListener("touchstart", start, { passive: false, capture: true }); document.addEventListener("touchmove", move, { passive: false, capture: true }); document.addEventListener("touchend", end, { capture: true }); document.addEventListener("touchcancel", end, { capture: true }); }
+const pkSoon = () => { clearTimeout(pkT); pkT = setTimeout(() => calm(() => { if (document.documentElement.classList.contains("onbon")) return; hxPark(); }), 350); };
+addEventListener("popstate", () => { const a = HXL, b = history.state; HXL = b; if (!HXO && a && b && a.ix === b.ix && (a.sgnav ?? 0) === (b.sgnav ?? 0) && (b.pk ?? 0) < (a.pk ?? 0)) { if (HX.i > HX.base || b.sgnav) return void history.back(); if (!HX.i) return; rootBack(); } pkSoon(); });
+addEventListener("hashchange", () => { HXL = history.state; pkSoon(); });
 let hashWas = location.hash, ixWas = HX.i;
 addEventListener("hashchange", () => { GOFF = scrollY - seenY; const tg = tagPlan(), n1 = location.hash.split("/").length, n0 = hashWas.split("/").length, mv = !tg && tabOf() === shownTab && location.hash !== hashWas && !HX.tap && !still.matches && $("scrim").hidden && Date.now() - natAt > 600 ? (n1 !== n0 ? Math.sign(n1 - n0) : HX.i < ixWas ? -1 : 1) : 0; if (location.hash !== hashWas) swSave(hashWas); hashWas = location.hash; ixWas = HX.i; if (mv) requestAnimationFrame(() => slideView(mv));
   if (tg) ghostView(0); else if (tabOf() === shownTab && mv) ghostView(mv); GOFF = 0; artKeep.clear(); artList = null; histArmed = false; if (!$("scrim").hidden) closeSheet(); pView = viewOf(); if (!pView) { pPushed = false; pSorts = PSORTS; } window.scrollTo(0, 0); render(); if (tabOf() === "profile" && !pView && pScroll != null) { window.scrollTo(0, pScroll); pScroll = null; } else if (tabOf() !== "profile") pScroll = null;
