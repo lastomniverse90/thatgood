@@ -1990,7 +1990,7 @@ html[data-base=black],html:not([data-base]){--line:light-dark(#e2e2de,#2d2e33)}
 /* Build 228: the plus stays with the last word */
 .whynw{white-space:nowrap}
 .whynw .whyb{margin-left:4px!important}
-.whyb{color:#fff!important;opacity:1!important;vertical-align:middle!important;position:relative;top:-1px}
+.whyb{color:light-dark(#16181c,#fff)!important;opacity:1!important;vertical-align:middle!important;position:relative;top:-1px}
 
 /* Build 231: Tune tomorrow stacked over the date, both full width */
 .hdlow{flex-direction:column!important;align-items:stretch!important;gap:10px!important}
@@ -2528,6 +2528,8 @@ a.slot.t5one{display:flex;justify-content:center!important;align-items:center;pa
 @media(max-width:350px){.hw .wzp{font-size:12.5px;letter-spacing:-.02em;white-space:nowrap}.hwt small{font-size:12.5px}}
 @media(max-width:380px){.wznext{padding:0 14px!important;font-size:15.5px!important}}
 @media(max-width:350px){#onb .wznext{padding-left:4px!important;padding-right:4px!important;font-size:12.5px!important}}
+/* Build 416: on the full card the "Because you rated" line sits midway between the genre tags and the stars, in even lines */
+.sheet.full .shx .shwhyi{margin-top:17px;max-width:340px;text-wrap:balance}.sheet.full .sh:has(.shwhyi)~.stars{margin-top:13px}.sheet.full.tight .shx .shwhyi{margin-top:12px}.sheet.full.tight .sh:has(.shwhyi)~.stars{margin-top:6px}
 /* Build 405: the rating wheel */
 .rwh{position:relative;margin:8px 0 0}.rwd{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:0 0 9px;pointer-events:none}.rwd i{height:4px;border-radius:9px;background:light-dark(#0000001f,#ffffff24);transition:background-color .16s ease,box-shadow .16s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}.rwd i.on{background:var(--wc,var(--acc));box-shadow:0 0 8px -1px color-mix(in srgb,var(--wc,var(--acc)) 70%,transparent)}.rwd i.now{transform:scaleY(1.75)}
 rk-wheel{display:block;position:relative;height:54px;border-radius:17px;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:light-dark(#8d9299,#050506);box-shadow:0 0 0 1px light-dark(#0000002e,#ffffff1f),0 1px 0 1px light-dark(#fff,#ffffff0f)}
@@ -2583,7 +2585,7 @@ rk-wheel{transition:transform .16s cubic-bezier(.3,.7,.3,1)}rk-wheel::before{con
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 415;
+const BUILD = 416;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
