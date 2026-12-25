@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 432 · Dec 25, 2026
+- A welcome screen for each tab for new users
+
 ## Build 431 · Dec 25, 2026
 - Genre tiles skip photos that are black or blank
 
