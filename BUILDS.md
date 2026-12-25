@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 446 · Dec 25, 2026
+- Build 446: see who rated an album, main genres fixed
+
 ## Build 445 · Dec 25, 2026
 - Build 445: seamless header when pulled down
 
