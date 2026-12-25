@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 437 · Dec 25, 2026
+- Build 437: new picture dice
+
 ## Build 436 · Dec 25, 2026
 - Build 436: taste match, albums in common, invite link, Home Screen page, song cards, faster Off streaming
 
