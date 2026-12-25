@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 440 · Dec 25, 2026
+- Build 440: music picture dice, tabs go to top
+
 ## Build 439 · Dec 25, 2026
 - Build 439: genre breakdown, wheel stays still when rating with stars
 
