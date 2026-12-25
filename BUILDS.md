@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 438 · Dec 25, 2026
+- Build 438: signing up through a friend's link follows them
+
 ## Build 437 · Dec 25, 2026
 - Build 437: new picture dice
 

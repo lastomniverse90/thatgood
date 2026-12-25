@@ -2727,7 +2727,7 @@ html.gated #gate{position:fixed;inset:0;z-index:2147483000;display:flex;flex-dir
 </style>
 </head>
 <body>
-<script>/* Build 436: Rekko runs from the Home Screen. In a phone's browser only this page shows, with how to add it. Computers and the app itself are left alone */(()=>{const q=new URLSearchParams(location.search),inv=(q.get("add")||"").replace(/^@/,""),who=/^[\w.]{2,30}$/.test(inv)?inv:null;if(who)window.__inv=who;
+<script>/* Build 436: Rekko runs from the Home Screen. In a phone's browser only this page shows, with how to add it. Computers and the app itself are left alone */(()=>{const q=new URLSearchParams(location.search),inv=(q.get("add")||"").replace(/^@/,""),who=/^[\w.]{2,30}$/.test(inv)?inv:null;const IK="thatgood-invw";try{if(who)localStorage.setItem(IK,who);const w=who||localStorage.getItem(IK);if(/^[\w.]{2,30}$/.test(w||""))window.__inv=w}catch{if(who)window.__inv=who}
 const ua=navigator.userAgent,ios=/iP(hone|ad|od)/.test(ua)||(/Mac/.test(navigator.platform||"")&&navigator.maxTouchPoints>1),and=/Android/i.test(ua),app=navigator.standalone===true||["standalone","fullscreen","minimal-ui"].some(m=>matchMedia(`(display-mode: ${m})`).matches),local=/^(localhost|127\.)/.test(location.hostname);
 if(app||window.claude||window.top!==window||!(ios||and)||(local&&!q.has("gate"))){if(app&&who)history.replaceState(history.state,"",location.pathname+location.hash);return}
 if(who&&ios)document.querySelector('link[rel="manifest"]')?.remove();window.__gated=true;
@@ -2787,7 +2787,7 @@ let ev=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;c
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 437;
+const BUILD = 438;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -5245,10 +5245,22 @@ document.addEventListener("click", async e => { const b = e.target.closest?.("#f
   if (!still.matches) b.querySelector(".shar")?.animate([{ transform: "none" }, { transform: "translateY(1.500px)", offset: .22 }, { transform: "translateY(-4px)", offset: .55 }, { transform: "none" }], { duration: 620, easing: "cubic-bezier(.33,0,.2,1)" });
   if (navigator.share) { try { await navigator.share({ title: "Rekko", text: `Add me on Rekko: @${S.profile.username}`, url: u }); done(); return; } catch (x) { if (x?.name === "AbortError") return; } }
   try { await navigator.clipboard.writeText(u); done(); } catch { nudge(b); } }, true);
-/* a friend's link: once this phone is signed in and set up, their profile opens, one time */
-{ const INVK = "thatgood-inv"; let who = window.__inv ?? null, tm = 0; try { if (who && localStorage.getItem(INVK) === who.toLowerCase()) who = null; } catch {}
-  const go = () => { if (!who) return clearInterval(tm); if (document.hidden || !AU || ONB || !S.profile?.username || !$("scrim").hidden || document.querySelector("dialog[open],#splash:not(.out)")) return; clearInterval(tm); const w = who; who = null; try { localStorage.setItem(INVK, w.toLowerCase()); } catch {} if (w.toLowerCase() !== S.profile.username.toLowerCase()) location.hash = "profile/u/" + encodeURIComponent(w.toLowerCase()); };
-  if (who) tm = setInterval(go, 1200); }
+/* a friend's link: once this phone is signed in and set up, their profile opens, one time.
+   Build 438: someone who signs up through the link also follows that friend, by itself. If there's no signal it is tried again later; it happens once, so unfollowing sticks */
+const INVK = "thatgood-inv", INVW = "thatgood-invw", INVF = "thatgood-invf"; let invBusy = null;
+const invNew = () => { try { if (window.__inv && AU) { localStorage.setItem(INVF, JSON.stringify({ u: AU.uid, w: window.__inv.toLowerCase() })); localStorage.removeItem(INVK); } } catch {} };
+const invWant = () => { try { const f = JSON.parse(localStorage.getItem(INVF) || "null"); return f && AU && f.u === AU.uid ? f.w : null; } catch { return null; } };
+const invFollow = () => invBusy ??= (async () => { const w = invWant(), end = () => { try { localStorage.removeItem(INVF); } catch {} }; if (!w || ONB) return null; if (w === S.profile?.username?.toLowerCase()) return end(), null;
+  try { const p = (await sbf(`/rest/v1/profiles?username=eq.${encodeURIComponent(w)}&select=id,username,name,photo,rank`))?.[0]; if (!p || p.id === AU.uid) return end(), null; if (!PPL.ok) await pplLoad();
+    if (!PPL.following?.has(p.id)) try { await sbf("/rest/v1/follows", { method: "POST", prefer: "return=minimal", body: { follower: AU.uid, followee: p.id } }); } catch (x) { if (x?.status !== 409) throw x; }
+    (PPL.following ??= new Set()).add(p.id); PPL.prof[p.id] = p; end(); delete PPL.users[w]; pfSet(p.id, true); pfcPaint(); pplSave(); const l = $("ppllists"); if (l && pView === "people") l.innerHTML = pplLists(); return p.id; } catch { return null; } })().finally(() => { invBusy = null; });
+{ let who = window.__inv ?? null, tm = 0, on = false; try { if (who && localStorage.getItem(INVK) === who.toLowerCase()) { if (!S.onb?.done) localStorage.removeItem(INVK); else { who = null; localStorage.removeItem(INVW); } } } catch {}
+  const go = async () => { if (!who) return clearInterval(tm); if (on || document.hidden || !AU || ONB || !S.profile?.username || !$("scrim").hidden || document.querySelector("dialog[open],#splash:not(.out)")) return; on = true; clearInterval(tm); const w = who.toLowerCase(); who = null;
+    const id = await Promise.race([invFollow(), new Promise(r => setTimeout(r, 4000))]); try { localStorage.setItem(INVK, w); localStorage.removeItem(INVW); } catch {} if (w === S.profile.username.toLowerCase() || !$("scrim").hidden) return; location.hash = "profile/u/" + encodeURIComponent(w);
+    /* the Following button pops once their profile is up, like it does after a tap */
+    if (id && !still.matches) for (let i = 0; i < 40; i++) { await new Promise(r => setTimeout(r, 150)); const b = PPL.users[w]?.p && document.querySelector(`#view [data-fol="${CSS.escape(id)}"]`); if (b) { setTimeout(() => { const c = document.querySelector(`#view [data-fol="${CSS.escape(id)}"]`); if (c?.classList.contains("on")) { clickFx(c, true); ringFx(c); } }, 450); break; } } };
+  if (who) tm = setInterval(go, 1200); else setTimeout(() => { if (invWant()) invFollow(); }, 2500);
+  addEventListener("online", () => { if (invWant()) invFollow(); }); }
 const pplSearch = v => { PPL.q = v; clearTimeout(pplT); const q = v.trim().toLowerCase().replace(/^@/, "").replace(/[^a-z0-9_.]/g, "").slice(0, 20);
   if (q.length < 2) { PPL.res = null; PPL.busy = false; return pplResPaint(); } PPL.busy = true; pplResPaint();
   pplT = setTimeout(async () => { try { const r = await sbf(`/rest/v1/profiles?username=ilike.*${encodeURIComponent(q.replace(/_/g, "\\_"))}*&select=id,username,name,photo,rank&limit=20`);
@@ -5266,7 +5278,7 @@ addEventListener("focusin", e => { if (e.target.id === "pplq") { psEnter(); setT
 addEventListener("focusout", e => { if (e.target.id === "pplq") setTimeout(() => { if (document.activeElement?.id !== "pplq" && !PPL.q.trim()) psExit(); else pfPos(); }, 160); });
 addEventListener("hashchange", () => { if (psOn()) { document.documentElement.classList.remove("psmode"); PPL.q = ""; PPL.res = null; } });
 const pplPaint = () => { const l = $("ppllists"); if (l) l.innerHTML = pplLists(); pplResPaint(); if ((pView?.startsWith("u:") || pView?.startsWith("uf:") || pView?.startsWith("ul:")) && tabOf() === "profile") { const y = scrollY; render(); scrollTo(0, y); } };
-const pplFollow = async (id, b) => { if (!AU || !id) return; tick(); if (!PPL.following) await pplLoad(); const on = PPL.following.has(id);
+const pplFollow = async (id, b) => { if (!AU || !id) return; tick(); try { const w = invWant(); if (w && [PPL.prof[id], ...Object.values(PPL.users).map(x => x?.p)].some(x => x?.id === id && x.username?.toLowerCase() === w)) localStorage.removeItem(INVF); } catch {} if (!PPL.following) await pplLoad(); const on = PPL.following.has(id);
   on ? PPL.following.delete(id) : PPL.following.add(id); pfSet(id, !on);
   if (b && !still.matches) { clickFx(b, !on); if (!on) ringFx(b); } const u = Object.values(PPL.users).find(x => x?.p?.id === id); if (u) u.followers += on ? -1 : 1;
   try { on ? await sbf(`/rest/v1/follows?follower=eq.${AU.uid}&followee=eq.${id}`, { method: "DELETE" }) : await sbf("/rest/v1/follows", { method: "POST", prefer: "return=minimal", body: { follower: AU.uid, followee: id } }); }
@@ -7590,7 +7602,7 @@ const obFinish = async () => { if (ONB.pv) { const el = $("onb"); S.t9 = 434; S.
   S.follow = { ...(S.follow ?? {}) }; const ids = [];
   for (const n of names) { const id = ONB.ids[n]; if (id && !S.follow[id]) { const v = obArts().get(norm(n)); S.follow[String(id)] = { name: n, at: Date.now(), art: v?.best ? abs(src(v.best)) : "" }; ids.push(String(id)); } }
   S.seed = { like: [...ONB.like], hate: [...ONB.hate], ar: names, al: [...ONB.al], at: Date.now() }; S.onb = { done: S.onb?.done ?? Date.now(), ...(ONB.reset ? { resetAt: Date.now() } : {}) };
-  if (newbie) S.tt = {}; delete S.days?.[today()]; S.fyFreeze = null; fyClear(); RANKS.clear(); saveMeta(); try { localStorage.removeItem(OBKEY); } catch {}
+  if (newbie) { S.tt = {}; invNew(); } delete S.days?.[today()]; S.fyFreeze = null; fyClear(); RANKS.clear(); saveMeta(); try { localStorage.removeItem(OBKEY); } catch {}
   const el = $("onb"); ONB = null; location.hash = "#home"; render(); if (ids.length) refreshFeed(true, ids).catch?.(() => {});
   obLeave(el); };
 const fyClear = () => { SGO = {}; sgPans.fill(null); S.fyT = null; S.fyH = {}; S.fyV = {}; S.fyP = {}; S.fyD = null; };
@@ -7759,7 +7771,7 @@ const faqData = () => { const p = (...t) => t.map(x => `<p>${x}</p>`).join(""), 
     ["What is my streak?", p("How many days in a row you've been active. It's in the Activity tab, next to your best one.")]],
   prof: [
     ["How do I set my Top 5?", p("Open an album and tap the pin. On Profile, tap <b>Reorder</b> and drag them into place.")],
-    ["How do I find friends?", p("Tap the person icon on Profile and search for their username. You'll need a username of your own so they can find you too.")],
+    ["How do I find friends?", p("Tap the person icon on Profile and search for their username. Or tap the share icon there to send your link: anyone who signs up with it follows you automatically.")],
     ["What can other people see?", p("Your name, username, photo, bio, Top 5, obsession, rank, XP and ratings, plus any lists and reviews you made public.", "Never your email.")],
     ["What is In common?", p("On someone else's profile, it shows the albums you've both rated, starting with the ones you rated most alike.")],
     ["What is the taste match?", p("How close your taste is to someone else's, on their profile. It compares genres, moods, artists you both like and how you rated the same albums. Tap it to see why. You both need 5 rated albums.")],
