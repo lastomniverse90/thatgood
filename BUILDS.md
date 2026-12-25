@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 433 · Dec 25, 2026
+- FAQ, More like this, no welcome screen on Home
+
 ## Build 432 · Dec 25, 2026
 - A welcome screen for each tab for new users
 

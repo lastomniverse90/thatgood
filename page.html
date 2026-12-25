@@ -2624,6 +2624,46 @@ html:is([data-base=white],[data-base=light]) .twx-cv{box-shadow:0 calc(var(--q)*
 @media(max-height:620px){.twx-h{font-size:29px;margin-top:5px}.twx-p{font-size:15px;margin-top:6px}.twx-go{height:50px;margin-top:14px}}
 @media(max-width:350px){.twx-h{font-size:30px}.twx-p{font-size:15.5px}}
 @media(prefers-reduced-motion:reduce){#tabin *,#tabin *::after{animation:none!important}.twx-ring,.twx-go::after,.twx-cal i.now::after{display:none}.twx-lens{transform:translate(calc(var(--q)*-83),calc(var(--q)*-111))}}
+.thp{display:flex;justify-content:center;gap:4px;flex:1 0 100%}.logmini>span{display:grid}.logmini.on>span>svg.tdn{fill:light-dark(#e0393e,#ff6464)!important}.logmini.on>span>.tdn .o{opacity:0}.logmini.on>span>.tdn .f{opacity:1}.logmini>span:has(>.tup){transform:scaleY(-1)}.logmini.on>span>svg.tup{fill:var(--acc)!important}.logmini.yep.on{color:var(--acc)}.fql svg.tup{transform:scaleY(-1)}
+/* Build 433: the question mark by the color wheel opens the FAQ. It and the demo's feedback button are the same glass circle, sized like the wheel */
+.hdb{position:relative;flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;color:var(--ink);background:linear-gradient(160deg,light-dark(#ffffffb3,#ffffff2b),light-dark(#ffffff4d,#ffffff0d) 60%);box-shadow:inset 0 0 0 1px light-dark(#0000001f,#ffffff33),inset 1px 1.5px 1px -1px light-dark(#fff,#ffffff99);-webkit-tap-highlight-color:transparent;transition:transform .35s var(--ease)}
+.hdb::before{content:"";position:absolute;inset:-5px;border-radius:50%}.hdb:active{transform:scale(.9)}
+.hdb svg{width:18px;height:18px;overflow:visible;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hdb.faqb{color:var(--acc);background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 34%,light-dark(#ffffffb3,transparent)),color-mix(in srgb,var(--acc) 12%,light-dark(#ffffff66,transparent)) 65%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 72%,transparent),inset 1px 2px 1px -1px light-dark(#fff,#ffffff99)}
+.hdb.faqb::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 1.5px var(--acc),0 0 12px var(--acc);opacity:0;pointer-events:none;animation:fqRing 5.6s ease-out 1.4s infinite}
+.fqm{width:20px!important;height:20px!important;stroke-width:2.5!important}.fqm g{transform-box:view-box;transform-origin:12px 15px;animation:fqTilt 5.6s ease-in-out 1.4s infinite}
+.fqm path{stroke-dasharray:1;animation:fqDraw 5.6s ease-in-out 1.4s infinite}.fqm circle{fill:currentColor;stroke:none;transform-box:view-box;transform-origin:12px 18.4px;animation:fqDot 5.6s ease-in-out 1.4s infinite}
+@keyframes fqDraw{0%{stroke-dashoffset:0}1%{stroke-dashoffset:1}13%,100%{stroke-dashoffset:0}}
+@keyframes fqTilt{0%,13%{transform:none}18%{transform:rotate(-13deg)}24%{transform:rotate(11deg)}30%{transform:rotate(-6deg)}36%,100%{transform:none}}
+@keyframes fqDot{0%{transform:none}1%{transform:scale(0)}11%{transform:scale(0)}16%{transform:scale(1.5)}20%{transform:scale(.9)}24%,100%{transform:none}}
+@keyframes fqRing{0%,12%{opacity:0;transform:scale(1)}15%{opacity:.8;transform:scale(1)}32%,100%{opacity:0;transform:scale(1.5)}}
+@media(max-width:350px){.wmrow{gap:6px}.wmrow h1.wordmark{flex:none}.wmr{gap:6px}.wmr .hdb,.wmr .cwheel{width:29px;height:29px}.wmr .hdb svg{width:16px;height:16px}.wmr .fqm{width:18px!important;height:18px!important}}
+#faqx .tcard{padding:0 0 env(safe-area-inset-bottom);overflow:hidden;height:min(92%,820px)}
+#faqx .tcard::before{content:"";position:absolute;z-index:0;left:0;right:0;top:0;height:260px;pointer-events:none;opacity:calc(var(--uo)*.8);background:radial-gradient(70% 90% at 4% 0%,var(--v1),transparent),radial-gradient(70% 90% at 100% 0%,var(--v3),transparent);-webkit-mask-image:linear-gradient(#000,#0000);mask-image:linear-gradient(#000,#0000)}
+#faqx .tcard>*{position:relative;z-index:1}#faqx .thead{flex:none;padding:18px 18px 0}
+.fqh{display:flex;align-items:center;gap:11px;margin:0;font-size:28px;line-height:36px;font-weight:800;letter-spacing:-.03em}
+.fqh .hdb{width:36px;height:36px}
+#faqx .fqtw{flex:none;padding:14px 18px 12px}#faqx .fqtw>*{margin:0!important}
+.faqt .kpill{min-height:36px;padding:0 15px;font-size:14px;font-weight:700;white-space:nowrap}
+.fqps{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}.fqps::-webkit-scrollbar{display:none}
+.fqp{flex:none;width:100%;box-sizing:border-box;padding:2px 18px 0;overflow-y:auto;overscroll-behavior-x:auto;overscroll-behavior-y:contain;scroll-snap-align:start;scroll-snap-stop:always;scrollbar-width:none}.fqp::-webkit-scrollbar{display:none}
+.fqin{min-height:calc(100% + 1px);box-sizing:border-box;padding-bottom:22px}
+.fqi{border-bottom:1px solid var(--line)}.fqi:last-of-type{border-bottom:0}
+.fqq{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:56px;padding:12px 0;border:0;background:none;color:var(--ink);font:inherit;font-size:16.5px;line-height:1.3;font-weight:700;letter-spacing:-.01em;text-align:left;-webkit-tap-highlight-color:transparent}
+.fqq i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--soft);transition:background .3s,color .3s}
+.fqq svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .36s cubic-bezier(.3,1.4,.5,1)}
+.fqi.open .fqq i{background:var(--acc);color:var(--acc-ink)}.fqi.open .fqq svg{transform:rotate(180deg)}
+.fqa{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .36s cubic-bezier(.22,.9,.28,1),visibility 0s .36s}.fqi.open .fqa{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .36s cubic-bezier(.22,.9,.28,1),visibility 0s}
+.fqa>div{min-height:0;overflow:hidden;opacity:0;transition:opacity .2s ease}.fqi.open .fqa>div{opacity:1;transition:opacity .3s ease .07s}
+.fqa p{margin:0 0 10px;font-size:15.5px;line-height:1.45;color:var(--soft)}.fqa>div>:last-child{margin-bottom:18px}.fqa b{color:var(--ink);font-weight:700}
+.fql{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:13px}.fql li{display:grid;grid-template-columns:28px 1fr;column-gap:12px;align-items:start}
+.fql li>i{display:grid;place-items:center;width:28px;height:28px;color:var(--c,var(--acc))}.fql svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.fql .fp,.fql svg.tdn,.fql svg.tdn path{fill:currentColor;stroke:none}
+.fql span{font-size:15px;line-height:1.4;color:var(--soft);padding-top:3px}
+.fqx{list-style:none;margin:0 0 10px;padding:0;border-radius:16px;background:color-mix(in srgb,var(--ink) 6%,transparent);overflow:hidden}
+.fqx li{display:flex;align-items:center;gap:11px;min-height:42px;padding:0 14px;font-size:15px;color:var(--soft)}.fqx li+li{box-shadow:inset 0 1px 0 var(--line)}.fqx li>b{margin-left:auto;font-variant-numeric:tabular-nums}
+.fqx .rkb{flex:none;width:26px;height:26px}.fqx .rkb svg{width:100%;height:100%}.fqx .nsw{flex:none;width:20px;height:20px;border-radius:50%}
+.fqf{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:50px;margin:18px 0 0;border:0;border-radius:999px;font:inherit;font-size:15.5px;font-weight:750;color:var(--acc);background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 70%,transparent)}.fqf:active{transform:scale(.98)}.fqf svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){.fqm *,.hdb.faqb::after{animation:none}.fqa,.fqa>div,.fqq svg{transition:none!important}}
 .sheet.full .shx .shwhyi{margin-top:17px;max-width:340px;text-wrap:balance}.sheet.full .sh:has(.shwhyi)~.stars{margin-top:13px}.sheet.full.tight .shx .shwhyi{margin-top:12px}.sheet.full.tight .sh:has(.shwhyi)~.stars{margin-top:6px}
 /* Build 405: the rating wheel */
 .rwh{position:relative;margin:8px 0 0}.rwd{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:0 0 9px;pointer-events:none}.rwd i{height:4px;border-radius:9px;background:light-dark(#0000001f,#ffffff24);transition:background-color .16s ease,box-shadow .16s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}.rwd i.on{background:var(--wc,var(--acc));box-shadow:0 0 8px -1px color-mix(in srgb,var(--wc,var(--acc)) 70%,transparent)}.rwd i.now{transform:scaleY(1.75)}
@@ -2702,7 +2742,7 @@ rk-wheel{transition:transform .16s cubic-bezier(.3,.7,.3,1)}rk-wheel::before{con
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 432;
+const BUILD = 433;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2869,6 +2909,7 @@ const tasteOf = before => { const t = { g: {}, b: {}, w: {}, fam: {}, ar: {}, de
     let w = 0; /* Build 230: My Albums is automatic, so being in it adds nothing */ if (v.later && (v.later === true || dayTs(v.later) < before) && freshTs(v.later)) w += .1; if (v.logged && dayTs(v.logged) < before && freshTs(v.logged)) w += .3; if (w) { t.soft++; const ts = Math.max(v.later === true ? 0 : v.later ?? 0, v.logged ?? 0); sig.push([a, w * (ts ? recW(before - dayTs(ts)) : 1), ts ? before - dayTs(ts) : 999, v.later ? "later" : v.logged ? "logged" : "saved"]); } }
   for (const [k, n] of Object.entries(S.nope ?? {})) { const day = dayTs(n.at); if (day >= before || !freshTs(n.at)) continue;
     const a = BYK.get(k) ?? { artist: n.artist, genre: n.genre, sound: n.sound, year: n.year, fam: n.fam ?? -1 }; sig.push([a, -.5 * recW(before - day), before - day, "nope"]); }
+  for (const [k, n] of Object.entries(S.yep ?? {})) { const day = dayTs(n.at), a = BYK.get(k); if (!a || nope[k] || day >= before || !freshTs(n.at)) continue; t.soft++; sig.push([a, .25 * recW(before - day), before - day, "yep"]); }
   /* Build 259: what you picked while setting up (albums, artists, genres) seeds your taste, then fades as your own ratings take over */
   const sd = S.seed, sfade = sd ? 1 / (1 + t.n / 20) : 0;
   if (sd) { for (const k of sd.al ?? []) { const a = BYK.get(k); if (a && !t.rated.has(k)) sig.push([a, .9 * sfade, 99, "seed"]); }
@@ -3247,7 +3288,7 @@ const home = () => { if (sFil?.at.startsWith("h|") && !homeG()) sFil = null; con
   const wk = ALL().filter(a => mine(a).stars && mine(a).on > d - 7).length, all = MYA(v => v.stars), avg = all.length ? (all.reduce((s, a) => s + mine(a).stars, 0) / all.length).toFixed(1) : "–";
   const dl = tdLoc(); let streak = 0; for (let x = countOf(m.get(dl)) ? dl : dl - 1; countOf(m.get(x)); x--) streak++;
   const roll3 = rolls.length ? rolls[rolls.length - 1].map(k => BYK.get(k)).filter(Boolean) : [], fresh = look == null && follows().length ? feedItems().slice(0, 40) : [];
-  return `<div class="wmrow"><h1 class="wordmark" aria-label="REKKO"><svg class="wmicon" viewBox="0 0 1024 1024" aria-hidden="true"><rect class="wi-bg" width="1024" height="1024"/><circle class="wi-rim" cx="512" cy="512" r="372"/><circle class="wi-gap" cx="512" cy="512" r="352"/><circle class="wi-sur" cx="512" cy="512" r="330"/><circle class="wi-cone" cx="512" cy="512" r="276"/><circle class="wi-cap" cx="512" cy="512" r="112"/><ellipse class="wi-hl" cx="470" cy="462" rx="44" ry="26" transform="rotate(-30 470 462)"/><circle class="wi-glow" cx="872" cy="872" r="74"/><circle class="wi-ledb" cx="872" cy="872" r="30"/><circle class="wi-led" cx="872" cy="872" r="23"/></svg><span class="wm1"><i>R</i><i>E</i><i>K</i></span><span class="wm2"><i>K</i><i>O</i></span></h1><span class="wmr">${DEMO ? `<button class="fbbtn" id="fbopen" aria-label="Send feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Feedback</span></button>` : ""}<button class="cwheel" id="cwheel" aria-label="Colors" aria-haspopup="true"></button></span></div>${warmHtml(d, all.length)}
+  return `<div class="wmrow"><h1 class="wordmark" aria-label="REKKO"><svg class="wmicon" viewBox="0 0 1024 1024" aria-hidden="true"><rect class="wi-bg" width="1024" height="1024"/><circle class="wi-rim" cx="512" cy="512" r="372"/><circle class="wi-gap" cx="512" cy="512" r="352"/><circle class="wi-sur" cx="512" cy="512" r="330"/><circle class="wi-cone" cx="512" cy="512" r="276"/><circle class="wi-cap" cx="512" cy="512" r="112"/><ellipse class="wi-hl" cx="470" cy="462" rx="44" ry="26" transform="rotate(-30 470 462)"/><circle class="wi-glow" cx="872" cy="872" r="74"/><circle class="wi-ledb" cx="872" cy="872" r="30"/><circle class="wi-led" cx="872" cy="872" r="23"/></svg><span class="wm1"><i>R</i><i>E</i><i>K</i></span><span class="wm2"><i>K</i><i>O</i></span></h1><span class="wmr">${DEMO ? `<button class="hdb" id="fbopen" aria-label="Send feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></button>` : ""}<button class="hdb faqb" id="faqopen" aria-label="FAQ" aria-haspopup="dialog">${FQM}</button><button class="cwheel" id="cwheel" aria-label="Colors" aria-haspopup="true"></button></span></div>${warmHtml(d, all.length)}
   <section class="b3">
   <p class="b3k">${look == null ? "Today · tuned to your last 3 weeks" : "Looking back"}</p>
   <h2 class="b3h">The Big 3 of ${esc(sayDay(on, { weekday: "long" }))},<br><span>${esc(sayDay(on, { month: "long", day: "numeric", year: dateOf(on).getFullYear() !== dateOf(d).getFullYear() ? "numeric" : undefined }))}</span></h2>
@@ -3327,7 +3368,7 @@ const pnPush = () => { if (!pnArmed || pnIn) return; if (ignorePop) return setTi
 const pnArm = () => { pnArmed = true; pnPush(); };
 const pnDisarm = () => { pnArmed = false; if (!pnIn) return; pnIn = false; };
 const pnShut = (el, slid) => { if (!el || el.hidden || el.classList.contains("out")) return; el.classList.remove("in"); document.documentElement.classList.remove("locked"); pnDisarm(); if (slid) { el.hidden = true; return; } const c = el.querySelector(".tcard"); if (c) c.style.animation = ""; el.classList.add("out"); setTimeout(() => { if (!el.classList.contains("out")) return; el.hidden = true; el.classList.remove("out"); }, still.matches ? 0 : 420); };
-const pnTop = () => { for (const [id, close] of [["lookpop", lookClose], ["npop", notifClose], ["gpop", () => document.querySelector("#gpop .nx")?.click()], ["fbpop", () => document.querySelector("#fbpop .nx")?.click()], ["clx", clClose], ["xpdlg", xpClose], ["whypop", whyClose], ["obsx", obsClose], ["tastex", tasteClose], ["tunex", tuneClose]]) { const el = document.getElementById(id); if (el && !el.hidden && el.open !== false && !el.classList.contains("out") && !el.dataset.closing) return { id, el, close, card: el.classList.contains("tunex") ? el.querySelector(".tcard") : null }; } return null; };
+const pnTop = () => { for (const [id, close] of [["faqx", faqClose], ["lookpop", lookClose], ["npop", notifClose], ["gpop", () => document.querySelector("#gpop .nx")?.click()], ["fbpop", () => document.querySelector("#fbpop .nx")?.click()], ["clx", clClose], ["xpdlg", xpClose], ["whypop", whyClose], ["obsx", obsClose], ["tastex", tasteClose], ["tunex", tuneClose]]) { const el = document.getElementById(id); if (el && !el.hidden && el.open !== false && !el.classList.contains("out") && !el.dataset.closing) return { id, el, close, card: el.classList.contains("tunex") ? el.querySelector(".tcard") : null }; } return null; };
 addEventListener("popstate", () => { if (ignorePop || !pnIn) return; pnIn = false; const t = pnTop(); if (!t?.card) { pnArmed = false; return; }
   if (pg?.on) { pg.nat = 1; return pnPush(); } if (Date.now() - pnPopAt < 1200) return pnPush();
   if (t.id === "tunex" && TN.step > 0) { pnPush(); tuneGo(TN.step - 1, -1); } else t.close(); });
@@ -3438,7 +3479,7 @@ const tasteHtml = () => { TXN = (() => { const sv = S.tadj; S.tadj = undefined; 
   const neg = keep("neg", Object.entries(t.g).filter(([, w]) => w < 0).sort((x, y) => x[1] - y[1]).slice(0, 5)).filter(([f]) => tAdj("f:" + f) !== "x"), nmax = Math.max(.001, ...neg.map(x => -x[1]));
   const ars = keep("ars", Object.entries(t.ar).filter(([ar, w]) => w > 0 && st.Ar[ar]).sort((x, y) => y[1] - x[1]).slice(0, 6)).filter(([ar]) => tAdj("a:" + ar) !== "x"), amax = Math.max(.001, ...ars.map(x => x[1]));
   const decs = Object.entries(st.Dc).sort((x, y) => y[1].n - x[1].n).slice(0, 6), dtot = decs.reduce((x, [, v]) => x + v.n, 0) || 1, fav = decs[0] ? decs[0][0] + "0s" : "–";
-  const gone = Object.entries(S.tadj ?? {}).filter(([, v]) => v === "x"), nopes = Object.entries(S.nope ?? {}).map(([k, v]) => [k, BYK.get(k), v]).filter(([, a]) => a).slice(-12).reverse();
+  const gone = Object.entries(S.tadj ?? {}).filter(([, v]) => v === "x"), nopes = Object.entries(S.nope ?? {}).map(([k, v]) => [k, BYK.get(k), v]).filter(([, a]) => a).slice(-12).reverse(), yeps = Object.keys(S.yep ?? {}).map(k => [k, BYK.get(k)]).filter(([, a]) => a).slice(-12).reverse();
   const sub = o => o ? `${o.n} album${o.n === 1 ? "" : "s"} · ★${(o.s / o.n).toFixed(1)} avg` : "From what you've saved";
   return `<div class="tcard"><div class="thead"><span style="width:36px"></span><b class="txh">Your taste</b><button class="tib" data-txact="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
   <div class="tbody">
@@ -3448,6 +3489,7 @@ const tasteHtml = () => { TXN = (() => { const sv = S.tadj; S.tadj = undefined; 
   ${ars.length ? `<p class="tsec">Artists</p>${ars.map(([ar, w]) => tRow("a:" + ar, ar, sub(st.Ar[ar]), w, amax)).join("")}` : ""}
   ${neg.length ? `<p class="tsec">Steering away from</p>${neg.map(([f, w]) => tRow("f:" + f, titleCase(f), st.F[f] ? sub(st.F[f]) : "From your thumbs-downs", w, nmax, true)).join("")}` : ""}
   ${decs.length ? `<p class="tsec">Decades</p><div class="txdec">${decs.map(([d, v]) => `<span><b>${d}0s</b><i>${Math.round(v.n / dtot * 100)}%</i></span>`).join("")}</div>` : ""}
+  ${yeps.length ? `<p class="tsec">More like these</p>${yeps.map(([k, a]) => `<div class="txr"><div class="txm"><b>${esc(a.title)}</b><small>${esc(a.artist)}</small></div><button class="txundo" data-txyep="${esc(k)}">Undo</button></div>`).join("")}` : ""}
   ${nopes.length ? `<p class="tsec">Not for me</p>${nopes.map(([k, a]) => `<div class="txr"><div class="txm"><b>${esc(a.title)}</b><small>${esc(a.artist)}</small></div><button class="txundo" data-txnope="${esc(k)}">Undo</button></div>`).join("")}` : ""}
   <div id="txgone">${tGoneHtml()}</div>
   </div></div>`; };
@@ -3474,6 +3516,7 @@ const tasteClick = e => { const el = e.target.closest("button"); if (!el) return
     if (!still.matches) row.querySelector(".txm em")?.animate([{ transform: "scale(1.25)" }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.3,1.4,.5,1)" });
     if (!$("txgone").querySelector("[data-txact]") !== !Object.keys(S.tadj ?? {}).length) $("txgone").innerHTML = tGoneHtml(); return; }
   if (el.dataset.txback) { delete S.tadj?.[el.dataset.txback]; return tasteSave(); }
+  if (el.dataset.txyep) { const a = BYK.get(el.dataset.txyep); if (a) toggleYep(a); return tastePaint(); }
   if (el.dataset.txnope) { const a = BYK.get(el.dataset.txnope); if (a) toggleNope(a); return tastePaint(); } };
 addEventListener("keydown", e => { if (e.key === "Escape" && !$("tastex")?.hidden && $("tastex")) tasteClose(); });
 
@@ -3489,17 +3532,17 @@ const explainOf = (a, d) => { const t = tasteOf(d), fa = featOf(a), aoty = a.r >
   const fallback = a.r ? `A standout ${titleCase(a.genre)} pick: AOTY users rate it ${a.r}.` : "";
   if (!t.mass || !t.sig?.length) return fallback;
   const src = t.sig.map(([b, w, age, kind]) => ({ b, w, age, kind, c: w * (fa.reduce((x, f) => x + featW(b, f) * featW(a, f), 0) + (b.fam === a.fam && a.fam >= 0 ? .55 : 0) + (b.artist === a.artist ? .8 : 0) + (decOf(b) === decOf(a) ? .2 : 0)) }));
-  const pos = src.filter(x => x.c > 0 && (x.b !== a || x.kind === "later")).sort((x, y) => y.c - x.c), sum = pos.reduce((x, y) => x + y.c, 0);
+  const pos = src.filter(x => x.c > 0 && (x.b !== a || x.kind === "later" || x.kind === "yep")).sort((x, y) => y.c - x.c), sum = pos.reduce((x, y) => x + y.c, 0);
   if (!pos.length) return fallback;
   const top = pos[0], share = top.c / sum, recent = top.age <= 21, st = top.kind === "rated" ? " " + starsTxt(mine(top.b).stars) : "";
   const lead = "We think you'll like this because ";
   if (top.kind === "rated" && (top.b.artist === a.artist || share >= .5))
   { const sh = fa.filter(f => featW(top.b, f)).sort((x, y) => featW(top.b, y) * featW(a, y) - featW(top.b, x) * featW(a, x)).slice(0, 2).map(titleCase).join(" and ");
     return lead + `you ${recent ? "recently " : ""}rated ${top.b.artist === a.artist ? "their album " + top.b.title : top.b.title + " by " + top.b.artist}${st}${sh && top.b.artist !== a.artist ? `, and it shares that ${sh} sound` : ""}.`.replace(/\.\.$/, ".") + aoty; }
-  if (top.b === a) return lead + "you added it to your listen list." + aoty;
+  if (top.b === a) return lead + (top.kind === "yep" ? "you asked for more like it." : "you added it to your listen list.") + aoty;
   if ((top.kind === "seed" || top.kind === "seedart") && share >= .4) return lead + (top.kind === "seed" ? `you picked ${top.b.title} by ${top.b.artist} when you set up Rekko.` : top.b.artist === a.artist ? `you follow ${a.artist}.` : `you follow ${top.b.artist}, and it has a similar sound.`) + aoty;
   if (top.kind !== "rated" && share >= .5)
-    return lead + (top.kind === "later" ? `${top.b.artist === a.artist ? "their album " + top.b.title : top.b.title + " by " + top.b.artist} is on your listen list.` : top.kind === "logged" ? `you listened to ${top.b.title} by ${top.b.artist}.` : `${top.b.title} by ${top.b.artist} is in your albums.`) + aoty;
+    return lead + (top.kind === "yep" ? `you asked for more like ${top.b.title} by ${top.b.artist}.` : top.kind === "later" ? `${top.b.artist === a.artist ? "their album " + top.b.title : top.b.title + " by " + top.b.artist} is on your listen list.` : top.kind === "logged" ? `you listened to ${top.b.title} by ${top.b.artist}.` : `${top.b.title} by ${top.b.artist} is in your albums.`) + aoty;
   // otherwise it's the sound: the genres this album shares with what you like, and whether that's a recent thing
   const fw = fa.map(f => { let all = 0, rec = 0; for (const x of pos) { const v = x.w * featW(x.b, f) * featW(a, f); all += v; if (x.age <= 21) rec += v; } return { f, all, rec }; }).filter(x => x.all > 0).sort((x, y) => y.all - x.all);
   if (!fw.length) return fallback;
@@ -5603,9 +5646,15 @@ const loadTracks = async a => { if (a.off) { if (TRK.has(a.k) || TRKP.has(a.k)) 
 // ---------- album sheet ----------
 let open = null;
 // "Less like this": a quiet note of the album's artist, genre and sound. It nudges similar music down, never out
-const toggleNope = a => { S.nope ??= {}; const was = !!S.nope[a.k];
+const toggleNope = a => { S.nope ??= {}; const was = !!S.nope[a.k]; if (!was && S.yep) delete S.yep[a.k];
   if (was) delete S.nope[a.k]; else S.nope[a.k] = { at: Date.now(), artist: a.artist, genre: a.genre, sound: a.sound || "", year: a.year || "", fam: a.fam ?? -1 };
   RANKS.clear(); saveMeta(); tick(); return !was; };
+/* Build 433: "More like this". A small push toward an album's sound: more than saving it to the listen list, less than marking it as listened, and far less than a good rating. Newest ones count most, from the next day */
+const toggleYep = a => { S.yep ??= {}; const was = !!S.yep[a.k]; if (was) delete S.yep[a.k]; else { S.yep[a.k] = { at: Date.now() }; if (S.nope) delete S.nope[a.k]; } RANKS.clear(); saveMeta(); tick(); return !was; };
+const TUP = TDN.replace('class="tdn"', 'class="tdn tup"');
+/* only the two thumbs change, the card around them is never rebuilt */
+const thPaint = (a, tap) => { for (const [id, o] of [["yep", S.yep], ["nope", S.nope]]) { const b = $(id); if (!b) continue; const on = !!o?.[a.k], was = b.classList.contains("on"); b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); const v = b.querySelector("svg"); if (id !== tap || still.matches || !v?.animate) continue; const d = id === "yep" ? -1 : 1; v.getAnimations().filter(x => x.id === "thumb").forEach(x => x.cancel());
+  v.animate(on ? [{ transform: "none" }, { transform: `translateY(${3 * d}px) rotate(${-11 * d}deg) scale(1.16)`, offset: .38 }, { transform: `translateY(${-.6 * d}px) rotate(${2 * d}deg)`, offset: .74 }, { transform: "none" }] : [{ transform: "none" }, { transform: "scale(.88)", offset: .4 }, { transform: "none" }], { id: "thumb", duration: on ? 520 : 260, easing: "cubic-bezier(.33,0,.2,1)" }); } };
 // Top 5 badge on the album page cover: gold for No. 1, silver for 2-5
 // Build 193: the album page cover wears its Top 5 frame (gold, silver, bronze, then white with tracing lines), or flames if it's your current obsession
 const isObs = a => (S.obs?.kind === "album" && S.obs.k === a.k);
@@ -5650,7 +5699,7 @@ const sheet = a => { if (artistOf) return artistPage(); const m = mine(a); queue
   <div class="llrow"><button class="ll${m.later ? " on" : ""}" id="later" aria-label="Listen list" aria-pressed="${!!m.later}"><i class="lf"></i><span class="lc" aria-hidden="true"><span class="lw"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><b>Listen list</b></span><span class="lw lw1"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><b>On list</b></span><span class="lw lk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-dasharray="24"/></svg></span></span></button><a class="amhalf" data-alb="${esc(a.k)}" href="${esc(albLink(a))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>${a.off ? "Find it" : appName()}</a><div class="abar" role="group" aria-label="Album buttons">${(() => { const on = S.obs?.kind === "album" && S.obs.k === a.k; return `<button class="obsb${on ? " on" : ""}" id="obsb" aria-pressed="${on}" aria-label="${on ? "Your current obsession. Tap to clear" : "Make this your current obsession"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><svg class="abk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-dasharray="24"/></svg></button>`; })()}${(() => { const n = S.top.indexOf(a.k) + 1; return `<button class="pinc${n ? " on" : ""}${swapOpen ? " swap" : ""}" id="pin" aria-pressed="${!!n}" aria-label="${n ? `Pinned to your top 5, No. ${n}. Tap to unpin` : S.top.length >= 5 ? "Swap into your top 5" : "Pin to your top 5"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg><svg class="abk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-dasharray="24"/></svg>${n ? `<i>${n}</i>` : ""}</button>`; })()}<button class="obsb clsb${m.classic ? " on" : ""}" id="clsb" aria-pressed="${!!m.classic}" aria-label="${m.classic ? "Marked as a classic. Tap to unmark" : "Mark as a classic you already know"}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="5.5"/><path d="m8.6 13 -1.6 8 5-2.6 5 2.6-1.6-8"/></svg><svg class="abk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-dasharray="24"/></svg></button>${clBtn(a)}</div></div>${S.btnHelpSeen ? "" : `<button class="llhint" id="llhelp">What do these buttons do?</button>`}
   ${moodBtns(a)}
   ${m.saved && tabOf() === "profile" && (pView === "albums" || pView === "unrated") && !SHSTACK.length ? `<button class="libout" id="libout" aria-label="Delete from My Albums"><span class="lotc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg></span>Delete from My Albums</button>` : ""}
-  <div class="logrow"><button class="logmini nope ${S.nope?.[a.k] ? "on" : ""}" id="nope" aria-pressed="${!!S.nope?.[a.k]}">${TDN}${S.nope?.[a.k] ? "Suggesting less like this" : "Less like this"}</button><button class="logmini ${m.logged ? "on" : ""}" id="log" aria-pressed="${!!m.logged}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>${m.logged ? "Listened " + esc(sayDay(dayOf(new Date(m.logged)), { month: "short", day: "numeric" })) : "Mark as listened"}</button></div>
+  <div class="logrow"><span class="thp"><button class="logmini yep ${S.yep?.[a.k] ? "on" : ""}" id="yep" aria-pressed="${!!S.yep?.[a.k]}"><span>${TUP}</span>More like this</button><button class="logmini nope ${S.nope?.[a.k] ? "on" : ""}" id="nope" aria-pressed="${!!S.nope?.[a.k]}"><span>${TDN}</span>Less like this</button></span><button class="logmini ${m.logged ? "on" : ""}" id="log" aria-pressed="${!!m.logged}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>${m.logged ? "Listened " + esc(sayDay(dayOf(new Date(m.logged)), { month: "short", day: "numeric" })) : "Mark as listened"}</button></div>
   <div class="sacts">
   ${swapOpen && !S.top.includes(a.k) ? `<div class="swap wide" id="swapbox"><p class="swaphead">Tap the album ${esc(a.title)} replaces. It takes that spot.</p>
   <div class="swaprow">${S.top.map((k, i) => { const b = BYK.get(k); return `<button class="swapc m${i + 1}" data-swap="${i}" aria-label="Replace No. ${i + 1}, ${esc(b?.title ?? "")}"><div class="pw"><div class="cv">${b?.art ? `<img src="${src(b)}" alt="" draggable="false">` : ""}</div><span class="plaque">${i + 1}</span></div><p class="t">${esc(b?.title ?? "")}</p></button>`; }).join("")}</div>
@@ -6005,14 +6054,14 @@ document.addEventListener("click", e => { const wb = e.target.closest?.(".whyb")
   if (S.rv[k]?.v === n) delete S.rv[k]; else S.rv[k] = { v: n, d: today(), at: Date.now() };
   b.parentElement.querySelectorAll(".rvb").forEach(x => { const on = S.rv[k]?.v === +x.dataset.rv; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
   if (S.rv[k]) ripple(b, n < 0 ? "#ff6b6b" : "var(--acc)"); tick(); saveMeta(); }, true);
-{ let sw = null; const scOf = c => c.classList.contains("tcard") ? c.querySelector(".tbody") ?? c : c;
-  document.addEventListener("touchstart", e => { const c = e.target.closest?.("#whypop .whycard, #tastex .tcard, #tunex .tcard"); sw = c && !e.target.closest(".rvb,button.tx,input,textarea") ? { c, y: e.touches[0].clientY, x: e.touches[0].clientX, t: Date.now(), on: false, off: false } : null; }, { passive: true });
+{ let sw = null; const scOf = c => c.closest("#faqx") ? c.querySelectorAll(".fqp")[FQ.i] ?? c : c.classList.contains("tcard") ? c.querySelector(".tbody") ?? c : c;
+  document.addEventListener("touchstart", e => { const c = e.target.closest?.("#whypop .whycard, #tastex .tcard, #tunex .tcard, #faqx .tcard"); sw = c && !e.target.closest(".rvb,button.tx,input,textarea,.fqtw") ? { c, y: e.touches[0].clientY, x: e.touches[0].clientX, t: Date.now(), on: false, off: false } : null; }, { passive: true });
   document.addEventListener("touchmove", e => { if (!sw || sw.off) return; const dy = e.touches[0].clientY - sw.y, dx = e.touches[0].clientX - sw.x, sc = scOf(sw.c);
     if (!sw.on) { if (Math.abs(dx) > Math.abs(dy) || dy < -4 || (sc.scrollTop > 0 && !e.target.closest(".whyh,.thead"))) { if (Math.abs(dy) > 6 || Math.abs(dx) > 6) sw.off = true; return; } if (dy < 8) return; sw.on = true; sw.c.style.animation = "none"; sw.c.style.transition = "none"; }
     e.preventDefault(); sw.dy = Math.max(0, dy - 8); sw.c.style.transform = `translateY(${sw.dy}px)`; }, { passive: false });
   const end = () => { if (!sw?.on) { sw = null; return; } const { c, dy = 0, t } = sw; sw = null; const v = dy / Math.max(1, Date.now() - t);
     c.style.transition = "transform .26s cubic-bezier(.2,.8,.2,1)";
-    if (dy > 110 || (dy > 40 && v > .5)) { c.style.transform = "translateY(110%)"; const box = c.closest("#tastex,#tunex")?.id; setTimeout(() => { box === "tastex" ? tasteClose() : box === "tunex" ? tuneClose() : whyClose(); setTimeout(() => { c.style.transform = c.style.transition = c.style.animation = ""; }, 480); }, 180); }
+    if (dy > 110 || (dy > 40 && v > .5)) { c.style.transform = "translateY(110%)"; const box = c.closest("#tastex,#tunex,#faqx")?.id; setTimeout(() => { box === "faqx" ? faqClose() : box === "tastex" ? tasteClose() : box === "tunex" ? tuneClose() : whyClose(); setTimeout(() => { c.style.transform = c.style.transition = c.style.animation = ""; }, 480); }, 180); }
     else { c.style.transform = ""; setTimeout(() => { c.style.transition = ""; }, 280); } };
   document.addEventListener("touchend", end); document.addEventListener("touchcancel", end); }
 
@@ -6332,7 +6381,7 @@ $("view").addEventListener("click", e => {
   if (el.id === "acuname") return unSave();
   if (el.dataset.t5add != null) { e.preventDefault(); t5Edit = false; t5Shown = false; return openView("rated"); }
   if (el.id === "pscancel") return psExit();
-  if (el.id === "fbopen") return fbOpen();
+  if (el.id === "fbopen") return fbOpen(); if (el.id === "faqopen") return faqOpen();
   if (el.id === "nbell" || el.id === "pnote") return notifOpen();
   if (el.id === "pplopen" || el.id === "pfcount") return openView("people");
   if (el.id === "rstbtn") { if (!el.classList.contains("arm")) { el.classList.add("arm"); el.textContent = "Are you absolutely sure?"; tick?.(); clearTimeout(el._t); el._t = setTimeout(() => { el.classList.remove("arm"); el.textContent = "Reset taste profile"; }, 5000); return; } clearTimeout(el._t); return tasteReset(); }
@@ -6910,7 +6959,7 @@ $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return 
   if (el.dataset.more && artistOf) { artistOf.more = { ...artistOf.more, [el.dataset.more]: !artistOf.more?.[el.dataset.more] }; return paintArtist(artistOf); }
   if (el.id === "backalb" && artistOf?.from) { const b = artistOf.from; if (histArmed && SHSTACK[SHSTACK.length - 1]?.open?.k === b.k) return history.back(); artistOf = null; open = b; $("sheet").innerHTML = sheet(b); sheetEl.scrollTop = 0; return; }
   if (!open) return; flushReview(); const a = open, m = mine(a), d = today();
-  if (el.id === "nope") toggleNope(a);
+  if (el.id === "nope" || el.id === "yep") { (el.id === "yep" ? toggleYep : toggleNope)(a); thPaint(a, el.id); return; }
   if (el.id === "log") setMine(a, { logged: m.logged ? null : Date.now() });
   if (el.id === "pin") { if (S.top.includes(a.k)) { S.top = S.top.filter(k => k !== a.k); } else if (S.top.length >= 5) { swapOpen = !swapOpen; if (swapOpen && !$("sheet").classList.contains("full")) setFull(true); swapGlide(() => { $("sheet").innerHTML = sheet(a); }); if (swapOpen) $("swapbox")?.scrollIntoView({ behavior: "smooth", block: "nearest" }); return; } else { S.top = [...S.top, a.k]; } saveMeta(); pinPaint(a); tick?.(); return; }
   if (el.dataset.swap != null) { const i = +el.dataset.swap, out = BYK.get(S.top[i]); S.top = S.top.map((k, j) => j === i ? a.k : k); swapOpen = false; saveMeta(); }
@@ -7240,7 +7289,7 @@ const obStepHtml = () => { const st = ONB.step;
   // Build 390: the bar fills and you climb Bronze, Silver, Gold, once, as the page opens
   const RK = ["Bronze", "Silver", "Gold"], rk = k => { try { return rankBadge(TIERS.find(t => t[0] === k && t[1] === "II")); } catch { return ""; } };
   return page(cv(4, 5, 6) + `<div class="hwzr"><s></s><em>${RK.map((k, i) => `<i class="hr${i}">${rk(k)}</i>`).join("")}</em><span><em>${RK.map((k, i) => `<b class="hr${i}">${k}</b>`).join("")}</em><u>${RK.map((k, i) => `<i class="hr${i}"></i>`).join("")}</u></span></div>`, "You're all set", "A few last things.",
-    [["", obIc(OBI.home), "New picks every day", "A Big 3 on Home, a top 50 in For You."], ["ink", star, "XP and ranks", "Rate and show up daily to climb."], ["", obIc(OBI.newt), "New releases", "The latest from who you follow."], ["", obIc(OBI.chat), "Feedback", "Tap the speech bubble on Home."]]); };
+    [["", obIc(OBI.home), "New picks every day", "A Big 3 on Home, a top 50 in For You."], ["ink", star, "XP and ranks", "Rate and show up daily to climb."], ["", obIc(OBI.newt), "New releases", "The latest from who you follow."], ["", FQM.replace("fqm", ""), "Questions?", DEMO ? "Tap the ? or speech bubble on Home." : "Tap the ? at the top of Home."]]); };
 // the covers on those pages, fetched while albums are being picked so they're there when the page slides in
 // Build 388: your own picks come first, then albums by the artists you followed, then a few we chose
 const HWPIC = ["5651bc10ce0fa4d75df6ad4321afef7c", "22d68d10ed024e92b65d010d5df24c04", "5718f7c81c27e0b2417e2a4c45224f8a", "041ab5ceb6fb6ebf9512966835be9e1b", "de5b9b704cd4ec36f8bf49beb3e17ba2", "aa7e6de00b0810f5051aa60b489f58d8"].map(m => [DZ("dz:" + m, 250), DZ("dz:" + m, 500)]); HWPIC.push(HWPIC[1]);
@@ -7428,15 +7477,99 @@ const obStart = () => { if (!obNeed() || $("onb")) return; ONB = obLoad(); if (O
       return obFootPaint(); }
     if (b.dataset.obal) { const k = b.dataset.obal; ONB.al.has(k) ? ONB.al.delete(k) : ONB.al.add(k); const on = ONB.al.has(k); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); obSave(); tick?.(); setTimeout(hwWarm, 250);
       if (on && !still.matches) b.querySelector(".wzac").animate([{ transform: "scale(.92)" }, { transform: "scale(1.03)" }, { transform: "none" }], { duration: 340, easing: "cubic-bezier(.3,1.4,.5,1)" }); return obFootPaint(); } }); };
-/* Build 432: one welcome screen per tab, each shown once, only to people who set up from here on (S.tt says which are done; it follows the account).
+/* Build 433: the FAQ. A sheet with the glass tabs, one page each, that also swipe sideways. XP, ranks and colors are read from the app itself, so they can't drift */
+const FQM = `<svg class="fqm" viewBox="0 0 24 24" aria-hidden="true"><g><path pathLength="1" d="M8.2 8.6a3.9 3.9 0 0 1 7.6 1.2c0 2.6-3.8 2.9-3.8 5"/><circle cx="12" cy="18.4" r="1.6"/></g></svg>`, FQ = { i: 0, to: null };
+const FQT = [["basics", "Basics"], ["picks", "Your picks"], ["rate", "Ratings"], ["btns", "Album buttons"], ["find", "Finding music"], ["xp", "XP & ranks"], ["prof", "Profile"], ["acct", "Account"]];
+const faqData = () => { const p = (...t) => t.map(x => `<p>${x}</p>`).join(""), tb = t => document.querySelector(`.tab[data-tab="${t}"] svg`)?.outerHTML ?? "", ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, li = l => `<ul class="fql">${l.map(([i, t, d, c]) => `<li${c ? ` style="--c:${c}"` : ""}><i>${i}</i><span><b>${t}</b> ${d}</span></li>`).join("")}</ul>`, tab = l => `<ul class="fqx">${l.map(([a, b, x = ""]) => `<li>${x}<span>${a}</span><b>${b}</b></li>`).join("")}</ul>`;
+  const cl = ["var(--acc)", "light-dark(#d8641c,#ff9a4f)", "light-dark(#6b7684,#cfd6df)", "light-dark(#a37a12,#e9c46a)", "light-dark(#7a4fe0,#b79bff)"], bt = albumBtns(), rk = k => TIERS.find(t => t[0] === k);
+  return { basics: [
+    ["What is Rekko?", p("A music app that learns your taste and picks albums for you. The more you rate, the better the picks get.")],
+    ["What does each tab do?", li([[tb("home"), "Home.", "Your Big 3 for today."], [tb("for-you"), "For you.", "Your Top 50."], [tb("new"), "New.", "Releases from artists you follow."], [tb("search"), "Search.", "Albums, artists, genres and moods."], [tb("activity"), "Activity.", "Everything you've rated and logged, by day."], [tb("profile"), "Profile.", "Your Top 5, rank, taste, lists and settings."]])],
+    ["Does Rekko play music?", p("No. Every album has a button that opens it in Apple Music or Spotify.", "To choose which one, tap the gear on Profile and look for <b>Open music in</b>.")],
+    ["How do I get around?", p("<b>Tap</b> an album for a quick look. <b>Swipe up</b> for its full page, <b>swipe down</b> to close it.", "<b>Swipe from the left edge</b> to go back.", "<b>Hold and slide</b> along the bottom bar, or any row of glass tabs, to move through them.")],
+    ["How do I change the colors?", p("Tap the color wheel at the top of Home. Pick a background and an accent. Some accents unlock as you go:") + tab([...LOOKR, ...LOOKT].map(([v, n, c]) => [n, lookNeed(v).t, `<span class="nsw" style="background:${c}"></span>`]))],
+    ["How do I put it on my Home Screen?", p("On iPhone, open Rekko in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. It then opens like any other app.")],
+    ...(DEMO ? [["How do I report a problem or share an idea?", p("Tap the speech bubble at the top of Home. It goes straight to the developer.")]] : [])],
+  picks: [
+    ["How are my picks chosen?", p("Mostly from your ratings, and recent ones count more. What you picked during setup gets you started, and your listen list nudges things a little.")],
+    ["When do I get new picks?", p("Every night at midnight Eastern, 11 PM Central. It's the same moment for everyone.")],
+    ["I rated something. Why didn't my Big 3 change?", p("Your Big 3 is set for the day once you open the app. What you rate today shapes tomorrow's.")],
+    ["How does the Top 50 work?", p("New albums join at the top each day and older ones move down.", "Use the tabs to see one genre, and <b>Sort</b> to order them by best match, best rated, newest or oldest.")],
+    ["What is Outside your usual?", p("Five albums a day from sounds you don't normally go for, each with a reason you might like it.")],
+    ["What is Tune tomorrow?", p("A way to steer the next day. Pick albums or sounds you want more of, and anything you'd rather skip.", "It lasts one day, then your picks go back to your taste.")],
+    ["How do I see more or less of something?", li([[TUP, "More like this.", "Open an album, swipe up, and tap the thumbs up. It's a small nudge toward that sound.", "var(--acc)"], [TDN, "Less like this.", "The thumbs down next to it eases off that sound.", "var(--ink)"], [TDN, "An artist.", "Tap the thumbs down on their page and their albums drop to the back of the line.", "var(--ink)"]]) + p("They all start with the next day's picks. Tap again to undo.")],
+    ["What does % match mean?", p("How closely a new release fits your taste. You'll see it in the New tab.")],
+    ["Can I look back at older picks?", p("Yes. Tap the date on Home to open the calendar and choose a day.")],
+    ["My picks feel off. What can I do?", p("Rate a few more albums, since that helps the most. You can also open <b>Your taste</b> on Profile to see and edit what Rekko has learned" + (DEMO ? "." : ", or tap the plus next to a pick's reason to vote on it."), "To start over, tap the gear on Profile, then <b>Reset taste profile</b>. Your ratings, lists and XP stay.")]],
+  rate: [
+    ["How do I rate an album?", p("Open it and turn the wheel, or tap the stars. It clicks through half stars, up to 5.")],
+    ["How do I change or remove a rating?", p("Turn the wheel to change it. Press the wheel once to take the rating off, and press again to bring it back.")],
+    ["Can I rate songs?", p("Yes. Swipe an album up to its full page and rate songs in the tracklist. They're kept in <b>My Songs</b> on Profile.")],
+    ["I listened but don't want to rate it", p("Swipe the album up and tap <b>Mark as listened</b>. It goes in your Activity.")],
+    ["Who can see my reviews?", p("You choose. Each review has a <b>Public</b> or <b>Private</b> switch above it.")],
+    ["What are the scores on an album?", tab([["Album of the Year", "Out of 100"], ["Rate Your Music", "Out of 5"], ["Metacritic", "Out of 100"], ["Fantano", "Out of 10"], ["Rekko", "Out of 5"]]) + p("Only the ones that exist for that album show. The Rekko score is the average from people here, once at least two have rated it.")]],
+  btns: [
+    ["What do the album buttons do?", li(bt.map((b, i) => [ic(b[1]), b[2] + ".", b[3], cl[i]])) + p("Hold any of them to see this guide on the album.")],
+    ["When should I use Classic?", p("For old favorites you know inside out. You still get to rate it, but it won't pull your picks toward music you've already lived with.")],
+    ["What are the gray mood buttons?", p("They describe how the album feels. Tap one for more albums with that mood, starting with the closest to the one you're on.")],
+    ["Can't decide what to play?", p("Open your <b>Listen list</b> on Profile and roll the dice. You get 3 rolls a day.")],
+    ["Can I share a list?", p("Yes. Lists are private until you switch one to <b>Public</b>. Then anyone on Rekko can see it on your profile.")],
+    ["Can I see the cover bigger?", p("Tap it on the full page. Pinch or double-tap to zoom.")]],
+  find: [
+    ["What can I search for?", p("Albums, artists, genres and subgenres. You can also browse by genre or mood without typing.")],
+    ["How do I follow an artist?", p("Tap <b>Follow</b> on their page, or find them at the top of the New tab. Their releases then show up in New.")],
+    ["Does following change my picks?", p("No. Following is for new releases. Your ratings shape your picks.")],
+    ["What are Fresh drops?", p("The newest releases from artists you follow, one per artist.")],
+    ["How far back does New go?", p("The last four months.")],
+    ["What is Off streaming?", p("Mixtapes and projects you won't find on Apple Music. Look for the tab on an artist's page.")],
+    ["Where are the deluxe and anniversary editions?", p("On the album's full page. If other editions exist, they're linked there.")]],
+  xp: [
+    ["How do I earn XP?", tab([["Rate an album", "+" + XPV.rate], ["Write a review", "+" + XPV.review], ["Be active for a day", "+" + XPV.day], ["Follow an artist", "+" + XPV.follow], ["Add to your listen list", "+" + XPV.later], ["Mark as listened", "+" + XPV.listened]]) + p("Reviews need at least 20 characters.")],
+    ["Is there a daily limit?", p(`Your first 5 ratings and 3 reviews each day earn full XP. After that it's ${XPV.rateMax} a rating and ${XPV.reviewMax} a review until midnight.`)],
+    ["Can I lose XP?", p(`Yes. Each full day with no activity costs ${XPV.away}. Undoing something also takes back the XP it earned.`)],
+    ["What are the ranks?", tab(["Bronze", "Silver", "Gold", "Platinum", "Ultra"].map(k => [k, fmtXp(rk(k)[2]) + " XP", rankBadge(rk(k))])) + p("Bronze through Platinum each have three steps. Tap your rank on Profile to see how close you are.")],
+    ["What do ranks unlock?", p("New accent colors: Silver, Gold, Platinum and Ultra.")],
+    ["What is my streak?", p("How many days in a row you've been active. It's in the Activity tab, next to your best one.")]],
+  prof: [
+    ["How do I set my Top 5?", p("Open an album and tap the pin. On Profile, tap <b>Reorder</b> and drag them into place.")],
+    ["How do I find friends?", p("Tap the person icon on Profile and search for their username. You'll need a username of your own so they can find you too.")],
+    ["What can other people see?", p("Your name, username, photo, bio, Top 5, obsession, rank, XP and ratings, plus any lists and reviews you made public.", "Never your email.")],
+    ["What is In common?", p("On someone else's profile, it shows up to 5 albums you both rated most alike. Once you share 5 rated albums, you'll also see a taste match.")],
+    ["What is the Niche score?", p("How far off the beaten path your taste is, from 0 to 100. It looks at how well known the albums and artists you rate are. Each artist counts once.", "You need at least 5 rated albums.") + tab(NICT.map(([v, n, c]) => [n, v + (v === 0 ? "" : "+"), `<span class="nsw" style="background:${c}"></span>`]))],
+    ["How is my top genre picked?", p("It's the genre you've rated the most albums in.")],
+    ["Can I make a profile picture?", p("Yes. Tap the gear on Profile, then <b>Roll one</b>. Each spin builds five new ones to choose from.")]],
+  acct: [
+    ["Where are the settings?", p("Tap the gear on Profile.")],
+    ["Is there a password?", p("No. You sign in with your email and a code we send you.")],
+    ["What if I get a new phone?", p("Sign in with the same email. Your ratings, lists, XP and colors you've unlocked come back.")],
+    ["Can I change my username?", p(`Yes, up to ${UNMAX} times, at most once a week. Tap the gear on Profile.`)],
+    ["Where are my notifications?", p("Tap the bell on Profile. You'll see new followers, new releases and colors you unlock.")],
+    ["How do I delete my account?", p("Tap the gear on Profile and choose <b>Delete account</b> at the bottom. It removes your profile, follows and everything saved. This can't be undone.")]] }; };
+const faqHtml = () => { const d = faqData(), chev = `<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></i>`;
+  return `<div class="tcard"><div class="thead"><h2 class="fqh"><span class="hdb faqb" aria-hidden="true">${FQM}</span>FAQ</h2><button class="tib" data-fqx aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="fqtw"><div class="kpills faqt" role="group" aria-label="Topics">${FQT.map(([k, l], i) => `<button class="kpill" data-faq="${k}" aria-pressed="${i === 0}">${esc(l)}</button>`).join("")}</div></div>
+  <div class="fqps">${FQT.map(([k, l]) => `<section class="fqp" aria-label="${esc(l)}"><div class="fqin">${d[k].map(([q, a], j) => `<div class="fqi${j ? "" : " open"}"><button class="fqq" aria-expanded="${!j}">${q}${chev}</button><div class="fqa"><div>${a}</div></div></div>`).join("")}${DEMO ? `<button class="fqf" data-fqfb><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Still stuck? Send feedback</button>` : ""}</div></section>`).join("")}</div></div>`; };
+const faqTab = i => { if (i === FQ.i) return; FQ.i = i; document.querySelectorAll("#faqx [data-faq]").forEach((b, j) => b.setAttribute("aria-pressed", j === i)); };
+const faqClose = () => pnShut($("faqx"));
+const faqOpen = () => { let el = $("faqx"); if (el && !el.hidden && !el.classList.contains("out")) return; if (!el) { el = document.createElement("div"); el.id = "faqx"; el.className = "tunex"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "FAQ"); document.body.appendChild(el);
+    el.addEventListener("touchmove", e => { if (!e.target.closest(".fqps,.fqtw")) e.preventDefault(); }, { passive: false });
+    el.addEventListener("click", e => { if (e.target === el || e.target.closest("[data-fqx]")) return faqClose(); const t = e.target.closest("[data-faq]"), q = e.target.closest(".fqq"), pg = el.querySelector(".fqps");
+      if (e.target.closest("[data-fqfb]")) { faqClose(); return void setTimeout(fbOpen, 300); }
+      if (t) { const i = FQT.findIndex(x => x[0] === t.dataset.faq); if (i === FQ.i) return void el.querySelectorAll(".fqp")[i].scrollTo({ top: 0, behavior: "smooth" }); tick(); FQ.to = i; faqTab(i); pg.scrollTo({ left: i * pg.clientWidth, behavior: still.matches ? "auto" : "smooth" }); return; }
+      if (q) { const o = q.parentElement.classList.toggle("open"); q.setAttribute("aria-expanded", o); tick(); } }); }
+  FQ.i = 0; FQ.to = null; el.hidden = false; document.documentElement.classList.add("locked"); el.innerHTML = faqHtml(); const pg = el.querySelector(".fqps");
+  /* a sideways swipe moves the lens too; while a tapped tab is sliding in, the pages it passes don't count */
+  pg.addEventListener("scroll", () => { const w = pg.clientWidth || 1, x = pg.scrollLeft / w; if (FQ.to != null) { if (Math.abs(x - FQ.to) < .02) FQ.to = null; return; } faqTab(Math.max(0, Math.min(FQT.length - 1, Math.round(x)))); }, { passive: true }); pg.addEventListener("touchstart", () => { FQ.to = null; }, { passive: true });
+  el.classList.remove("out"); glRows(); void el.offsetWidth; el.classList.add("in"); pnArm(); tick(); };
+addEventListener("keydown", e => { if (e.key === "Escape" && $("faqx") && !$("faqx").hidden) faqClose(); });
+/* Build 432: one welcome screen per tab (not Home, you land on that right after signing up), each shown once, only to people who set up from here on (S.tt says which are done; it follows the account).
    test9 gets them all again once, to look at */
-const TWX = { home: ["Your Big 3", "Three albums a day, picked for your taste."], "for-you": ["Your Top 50", "Albums that fit your taste. The more you rate, the better it gets."], new: ["New releases", "The latest from the artists you follow, all in one place."],
+const TWX = { "for-you": ["Your Top 50", "Albums that fit your taste. The more you rate, the better it gets."], new: ["New releases", "The latest from the artists you follow, all in one place."],
   search: ["Find anything", "Search albums and artists, or browse by genre and mood."], activity: ["Your music diary", "Your ratings land on this calendar. Come back daily to build a streak."], profile: ["All about you", "Your Top 5, rank and taste. Rate albums to earn XP and climb."] };
 const twxArt = t => { const safe = (f, d) => { try { return f() ?? d; } catch { return d; } }, im = u => u ? `<img src="${esc(u)}" alt="" decoding="async" onerror="this.remove()">` : "", cu = (a, n) => !a?.art ? "" : isDz(a) ? DZ(a.art, n) : src(a);
   const at = (x, y, d, h, r = 0) => `<div class="twx-b" style="--t:${d}s;translate:calc(var(--q)*${x}) calc(var(--q)*${y})${r ? `;rotate:${r}deg` : ""}">${h}</div>`, fl = h => `<div class="twx-f">${h}</div>`;
   const cv = (a, w, n, r = 16) => `<span class="twx-cv" style="--w:${w};--r:${r}">${im(cu(a, w > 120 ? 500 : 250))}${n ? `<span class="twx-n${n === 3 ? " r" : ""}" style="--m:${["#e8c46a", "#cfd5dc", "#cf9468"][n - 1]}">${n}</span>` : ""}</span>`;
   const top = () => { const d = today(), b = safe(() => big3On(d), []), l = safe(() => top50On(d), []); return { b, l: [...new Set([...b, ...l])].filter(a => a?.art) }; };
-  if (t === "home") { const { l } = top(); return at(-96, 16, .22, fl(cv(l[1], 146, 2)), -8) + at(96, 16, .3, fl(cv(l[2], 146, 3)), 8) + at(0, -6, .08, fl(cv(l[0], 204, 1, 21))); }
   if (t === "for-you") { const l = top().l.filter((a, i) => !i || isDz(a)), g = [[0, 0, 2], [2, 0, 1], [3, 0, 1], [2, 1, 1], [3, 1, 1], [0, 2, 1], [1, 2, 1], [0, 3, 1], [1, 3, 1], [2, 2, 2]]; return g.map(([x, y, n], i) => at((x + n / 2 - 2) * 80, (y + n / 2 - 2) * 80, .06 + (x + y) * .055, cv(l[i], n * 80 - 8, i ? 0 : 1, n > 1 ? 16 : 11))).join(""); }
   if (t === "new") { const f = Object.values(S.follow ?? {}).filter(v => v?.name), sg = f.length < 4 ? safe(() => suggestedArtists().slice(0, 8), []) : [], pic = v => { const p = safe(() => picOf(v.name), null); return p ? picUrl(p, true) : v.art || cu(v.best, 250); }, us = [...new Set([...f, ...sg].slice(0, 24).map(pic).filter(Boolean))].slice(0, 4);
     return `<i class="twx-ring" style="--t:.7s"></i><i class="twx-ring" style="--t:1.15s"></i>` + [[-118, -84, 88], [112, -98, 74], [-106, 98, 74], [116, 82, 92]].map(([x, y, w], i) => us[i] ? at(x, y, .22 + i * .09, fl(`<span class="twx-cv twx-av" style="--w:${w}">${im(us[i])}</span>`)) : "").join("") + at(0, 0, .06, `<div class="twx-disc twx-bell" style="--w:128">${twxIc("new")}</div>`); }
@@ -7449,7 +7582,7 @@ const twxIc = t => document.querySelector(`.tab[data-tab="${t}"] svg`)?.outerHTM
 const twxOff = el => { if (!el || el.classList.contains("out")) return; el.classList.add("out"); el.inert = true; setTimeout(() => el.remove(), still.matches ? 0 : 420); };
 const twxShow = (late = 0) => { const t = tabOf(), old = document.querySelector("#tabin:not(.out)"); if (old) { if (old.dataset.t === t) return; twxOff(old); }
   if (!S.tt && S.profile?.username === "test9" && S.onb?.done) { S.tt = {}; saveMeta(); }
-  if (!S.tt || S.tt[t] || ONB || !["", "#" + t].includes(location.hash) || !$("scrim").hidden || pnTop() || zoomEl || !$("cropper").hidden || !$("roller").hidden) return;
+  if (!TWX[t] || !S.tt || S.tt[t] || ONB || !["", "#" + t].includes(location.hash) || !$("scrim").hidden || pnTop() || zoomEl || !$("cropper").hidden || !$("roller").hidden) return;
   if ($("splash")) return void setTimeout(twxShow, 250); const el = document.createElement("div"), [h, p] = TWX[t], nm = document.querySelector(`.tab[data-tab="${t}"]`)?.firstChild?.nextSibling?.textContent?.trim() || t;
   el.id = "tabin"; el.dataset.t = t; el.style.setProperty("--d", late + "s"); el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", h);
   el.innerHTML = `<div class="twx-glow" aria-hidden="true"><i></i><i></i><i></i></div><div class="twx-stage" aria-hidden="true"><div class="twx-art">${twxArt(t)}</div></div><div class="twx-txt"><p class="twx-k twx-up" style="--t:.16s">${twxIc(t)}${esc(nm)}</p><h2 class="twx-h twx-up" style="--t:.21s">${h}</h2><p class="twx-p twx-up" style="--t:.26s">${p}</p></div><button class="twx-go twx-up" style="--t:.34s"><span>Continue</span></button>`;
