@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 434 · Dec 25, 2026
+- Show test9 the last setup page again
+
 ## Build 433 · Dec 25, 2026
 - FAQ, More like this, no welcome screen on Home
 

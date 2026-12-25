@@ -2624,7 +2624,7 @@ html:is([data-base=white],[data-base=light]) .twx-cv{box-shadow:0 calc(var(--q)*
 @media(max-height:620px){.twx-h{font-size:29px;margin-top:5px}.twx-p{font-size:15px;margin-top:6px}.twx-go{height:50px;margin-top:14px}}
 @media(max-width:350px){.twx-h{font-size:30px}.twx-p{font-size:15.5px}}
 @media(prefers-reduced-motion:reduce){#tabin *,#tabin *::after{animation:none!important}.twx-ring,.twx-go::after,.twx-cal i.now::after{display:none}.twx-lens{transform:translate(calc(var(--q)*-83),calc(var(--q)*-111))}}
-.thp{display:flex;justify-content:center;gap:4px;flex:1 0 100%}.logmini>span{display:grid}.logmini.on>span>svg.tdn{fill:light-dark(#e0393e,#ff6464)!important}.logmini.on>span>.tdn .o{opacity:0}.logmini.on>span>.tdn .f{opacity:1}.logmini>span:has(>.tup){transform:scaleY(-1)}.logmini.on>span>svg.tup{fill:var(--acc)!important}.logmini.yep.on{color:var(--acc)}.fql svg.tup{transform:scaleY(-1)}
+.thp{display:flex;justify-content:center;gap:4px;flex:1 0 100%}.logmini>span{display:grid}.logmini.on>span>svg.tdn{fill:light-dark(#e0393e,#ff6464)!important}.logmini.on>span>.tdn .o{opacity:0}.logmini.on>span>.tdn .f{opacity:1}.logmini>span:has(>.tup){transform:scaleY(-1)}.logmini.on>span>svg.tup{fill:var(--acc)!important}.logmini.yep.on{color:var(--acc)}.fql svg.tup,.hwi svg.tup{transform:scaleY(-1)}
 /* Build 433: the question mark by the color wheel opens the FAQ. It and the demo's feedback button are the same glass circle, sized like the wheel */
 .hdb{position:relative;flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;color:var(--ink);background:linear-gradient(160deg,light-dark(#ffffffb3,#ffffff2b),light-dark(#ffffff4d,#ffffff0d) 60%);box-shadow:inset 0 0 0 1px light-dark(#0000001f,#ffffff33),inset 1px 1.5px 1px -1px light-dark(#fff,#ffffff99);-webkit-tap-highlight-color:transparent;transition:transform .35s var(--ease)}
 .hdb::before{content:"";position:absolute;inset:-5px;border-radius:50%}.hdb:active{transform:scale(.9)}
@@ -2742,7 +2742,7 @@ rk-wheel{transition:transform .16s cubic-bezier(.3,.7,.3,1)}rk-wheel::before{con
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 433;
+const BUILD = 434;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -7140,11 +7140,13 @@ if (RESUME && Date.now() - RESUME.t < 2 * 60e3) { if (RESUME.hash && RESUME.hash
 /* Build 259 (demo): first-run setup. Six steps that can't be skipped: welcome, profile + verified account, listening app + look, genres, artists + albums, the essentials */
 const OBKEY = "thatgood-onb";
 let ONB = null;
-const obSave = () => { try { localStorage.setItem(OBKEY, JSON.stringify({ step: ONB.step, like: [...ONB.like], hate: [...ONB.hate], ar: [...ONB.ar], al: [...ONB.al], mus: ONB.mus, look: ONB.look, ids: ONB.ids, fresh: ONB.fresh, shut: [...ONB.shut] })); } catch {} };
+const obSave = () => { if (ONB?.pv) return; try { localStorage.setItem(OBKEY, JSON.stringify({ step: ONB.step, like: [...ONB.like], hate: [...ONB.hate], ar: [...ONB.ar], al: [...ONB.al], mus: ONB.mus, look: ONB.look, ids: ONB.ids, fresh: ONB.fresh, shut: [...ONB.shut] })); } catch {} };
 const obLoad = () => { let o = {}; try { o = JSON.parse(localStorage.getItem(OBKEY) || "{}"); } catch {}
   return { step: o.step ?? 0, like: new Set(o.like ?? []), hate: new Set(o.hate ?? []), ar: new Set(o.ar ?? []), al: new Set(o.al ?? []), mus: !!o.mus, look: !!o.look, ids: o.ids ?? {}, fresh: o.fresh ?? 0,
     reset: !!S.onb?.reset, open: new Set(), shut: new Set(o.shut ?? []), tab: "all", aLim: 24, bLim: 30, last: null, code: false, email: AU?.email ?? "", busy: false, err: "", un: S.profile?.username ?? "", unSt: S.profile?.username ? "ok" : "" }; };
-const obNeed = () => { if (S.onb?.reset) return true; if (!AU) return true;
+/* Build 434: test9 opens on the last page of setup once more, to look at. Nothing it picked, followed or rated changes */
+const obPv = () => !!AU && S.profile?.username === "test9" && !!S.onb?.done && !S.onb.reset && S.t9 !== 434;
+const obNeed = () => { if (S.onb?.reset) return true; if (!AU || obPv()) return true;
   // Build 297: a setup that was left halfway (app closed) picks up where it stopped, on both builds
   if (!S.onb?.done) { try { if (localStorage.getItem(OBKEY)) return true; } catch {} } return false; };
 const OBN = 9, OBTOUR = 6;
@@ -7284,7 +7286,7 @@ const obStepHtml = () => { const st = ONB.step;
   const HP = hwPics(), cv = (...k) => `<div class="hwzg"><canvas width="72" height="54" data-gl="${esc(k.map(i => HP[i][0]).join(" "))}"></canvas></div><div class="hwzc">${k.map(i => `<img src="${esc(HP[i][1])}" alt="" decoding="sync">`).join("")}</div>`;
   const page = (pic, t, d, l) => `<div class="hw"><div class="hwz p${pg}" aria-hidden="true">${pic}</div><h2 class="wzh">${t}</h2><p class="wzp">${d}</p><ul class="hwl n${l.length}">${l.map(row).join("")}</ul></div>`;
   if (pg === 0) return page(cv(1, 0, 2) + `<div class="hwzs">${[0, 1, 2, 3, 4].map(i => `<i style="--i:${i}">${star}<b>${star}</b></i>`).join("")}</div>`, "Build your taste", "Three things teach Rekko what you like.",
-    [["ink", star, "Rate albums", "This teaches Rekko the most."], ["", obIc(OBI.tune), "Tune tomorrow", "Ask for more or less of a sound."], ["", TDN, "Thumbs down", "See less of an album or artist."]]);
+    [["ink", star, "Rate albums", "This teaches Rekko the most."], ["", obIc(OBI.tune), "Tune tomorrow", "Ask for more or less of a sound."], ["", TUP, "Thumbs up or down", "Get more or less like an album."]]);
   if (pg === 1) return page(cv(3) + `<div class="hwzb"><u class="hwln"></u>${albumBtns().map(b => `<i>${obIc(b[1])}</i>`).join("")}</div>`, "The album buttons", "On every album. Hold one to see what it does.", albumBtns().map(([, d, t, , sh], i) => ["hk hk" + i, obIc(d), t, sh]));
   // Build 390: the bar fills and you climb Bronze, Silver, Gold, once, as the page opens
   const RK = ["Bronze", "Silver", "Gold"], rk = k => { try { return rankBadge(TIERS.find(t => t[0] === k && t[1] === "II")); } catch { return ""; } };
@@ -7332,7 +7334,7 @@ const obPaint = (anim = 0) => { const el = $("onb"); if (!el) return; hwWarm(); 
 const obFootPaint = () => { const f = $("onb")?.querySelector(".wzfoot"); if (f) f.innerHTML = obFoot(); };
 // Build 274: swipe in from the left edge to go back a step in setup (and never slide the app behind it)
 { let g = null;
-  document.addEventListener("touchstart", e => { const el = $("onb"); if (!el || el.hidden || e.touches.length !== 1) { g = null; return; } const x = e.touches[0].clientX; if (x > 22 || e.target.closest("button,input,textarea,a,label")) { g = null; return; } e.preventDefault(); g = ONB.step > obFirst() || ONB.signin ? { x0: x, y0: e.touches[0].clientY, sc: el.querySelector(".wzs"), dx: 0, on: false } : null; }, { passive: false });
+  document.addEventListener("touchstart", e => { const el = $("onb"); if (!el || el.hidden || e.touches.length !== 1) { g = null; return; } const x = e.touches[0].clientX; if (x > 22 || e.target.closest("button,input,textarea,a,label")) { g = null; return; } e.preventDefault(); g = ONB.step > (ONB.pv ? OBTOUR : obFirst()) || ONB.signin ? { x0: x, y0: e.touches[0].clientY, sc: el.querySelector(".wzs"), dx: 0, on: false } : null; }, { passive: false });
   document.addEventListener("touchmove", e => { if (!g) return; const t = e.touches[0], dx = t.clientX - g.x0, dy = t.clientY - g.y0; if (!g.on) { if (Math.abs(dy) > 12 && Math.abs(dy) > dx) { g = null; return; } if (dx < 8) return; g.on = true; } e.preventDefault(); g.dx = Math.max(0, dx); g.sc.style.transition = "none"; g.sc.style.transform = `translateX(${g.dx * .9}px)`; g.sc.style.opacity = String(1 - Math.min(.5, g.dx / 600)); }, { passive: false });
   const end = () => { if (!g) return; const { sc, dx, on } = g; g = null; if (!on) return; if (dx > 90) { sc.style.transform = ""; sc.style.opacity = ""; sc.style.transition = ""; if (ONB.signin) { if (ONB.busy) return; ONB.signin = false; ONB.code = false; ONB.err = ""; obPaint(-1); } else obGo(-1); return; } sc.style.transition = "transform .3s cubic-bezier(.22,.9,.28,1), opacity .3s"; sc.style.transform = ""; sc.style.opacity = ""; setTimeout(() => { sc.style.transition = ""; }, 320); };
   document.addEventListener("touchend", end); document.addEventListener("touchcancel", end); }
@@ -7345,7 +7347,7 @@ const obFootPaint = () => { const f = $("onb")?.querySelector(".wzfoot"); if (f)
   const end = () => { if (!g) return; const { sc, dx, on, t } = g; g = null; if (!on || !ONB) return; const dir = dx < 0 ? 1 : -1, ok = dir > 0 ? ONB.step < obLast() : ONB.step > OBTOUR, far = Math.abs(dx) > 80 || (Math.abs(dx) > 30 && Date.now() - t < 260);
     if (ok && far) { sc.style.transition = sc.style.transform = sc.style.opacity = ""; return obGo(dir); } sc.style.transition = T; sc.style.transform = ""; sc.style.opacity = ""; setTimeout(() => { sc.style.transition = ""; }, 340); };
   document.addEventListener("touchend", end); document.addEventListener("touchcancel", end); }
-const obGo = dir => { ONB.step = Math.max(obFirst(), Math.min(obLast(), ONB.step + dir)); ONB.err = ""; obSave(); obPaint(dir); tick?.(); };
+const obGo = dir => { ONB.step = Math.max(ONB.pv ? OBTOUR : obFirst(), Math.min(obLast(), ONB.step + dir)); ONB.err = ""; obSave(); obPaint(dir); tick?.(); };
 const obUn = el => { const u = el.value.toLowerCase().replace(/^@/, "").replace(/[^a-z0-9_.]/g, ""); if (u !== el.value) el.value = u; ONB.un = u; clearTimeout(obUn.t);
   const n = $("obunote"), note = (t, c) => { ONB.unNote = t; ONB.unSt = c; if (n) { n.textContent = t; n.className = "wzunote " + (c || ""); } obFootPaint(); };
   if (u && u === S.profile?.username) return note("That's you.", "ok");
@@ -7358,7 +7360,7 @@ const obNext = async () => { if (obBlock()) return; const st = ONB.step;
     catch (e) { ONB.unSt = "bad"; ONB.unNote = e.status === 409 ? "@" + ONB.un + " is taken." : "Couldn't save: " + e.message; obPaint(); return; } }
   if (st === obLast()) return obFinish(); obGo(1); };
 const obLeave = el => { el.inert = true; document.documentElement.classList.remove("onbon"); twxShow(.22); requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add("out"); setTimeout(() => { el.remove(); if (!$("tabin")) window.__land?.(); }, 420); })); };
-const obFinish = async () => { const newbie = !ONB.reset && !S.onb?.done; const btn = $("obnext"); if (btn) { btn.disabled = true; btn.textContent = "Setting up…"; }
+const obFinish = async () => { if (ONB.pv) { const el = $("onb"); S.t9 = 434; S.tt = {}; saveMeta(); try { localStorage.removeItem(OBKEY); } catch {} ONB = null; location.hash = "#home"; render(); return obLeave(el); } const newbie = !ONB.reset && !S.onb?.done; const btn = $("obnext"); if (btn) { btn.disabled = true; btn.textContent = "Setting up…"; }
   const names = [...ONB.ar], need = names.filter(n => !ONB.ids[n]);
   await Promise.race([Promise.allSettled(need.map(n => artistIdFor(n, obArts().get(norm(n))?.best).then(id => { if (id) ONB.ids[n] = id; }))), new Promise(r => setTimeout(r, 6000))]);
   S.follow = { ...(S.follow ?? {}) }; const ids = [];
@@ -7398,7 +7400,7 @@ if (window.visualViewport) { const fit = scrollIt => { const el = $("onb"); if (
   window.__obFit = fit; visualViewport.addEventListener("resize", () => fit(true)); visualViewport.addEventListener("scroll", () => fit(false)); addEventListener("focusin", () => setTimeout(() => fit(true), 60)); addEventListener("focusout", () => setTimeout(() => fit(false), 120)); }
 const obFirst = () => ONB?.reset ? 3 : 0, obLast = () => ONB?.reset ? 5 : OBN - 1;
 const obSL = n => ONB?.reset ? `Step ${n - 2} of 3` : `Step ${n} of 5`;
-const obStart = () => { if (!obNeed() || $("onb")) return; ONB = obLoad(); if (ONB.reset && ONB.step < 3) ONB.step = 3; if (!AU && S.onb?.done && !ONB.reset) ONB.step = 0;
+const obStart = () => { if (!obNeed() || $("onb")) return; ONB = obLoad(); if (obPv()) { ONB.pv = 1; ONB.step = obLast(); ONB.al = new Set(S.seed?.al ?? []); ONB.ar = new Set(S.seed?.ar ?? []); } if (ONB.reset && ONB.step < 3) ONB.step = 3; if (!AU && S.onb?.done && !ONB.reset) ONB.step = 0;
   // Build 291: signed out means the last account's photo, name and username are gone; a new account starts blank (signing back in brings them back from the account)
   if (!AU && !ONB.reset && (S.onb?.done || S.profile?.username || S.profile?.photo || S.profile?.local || !isEmpty(S)) && ONB.step <= 1 && !ONB.fresh) { S = blank(); try { [DIRTY, SBK0, "thatgood-synch", "thatgood-sorts", "thatgood-notifs", "thatgood-notif", PPLK].forEach(k => localStorage.removeItem(k)); } catch {} ONB.un = ""; ONB.unSt = ""; keep(); }
   if (!ONB.fresh) { ONB.fresh = 1; obSave(); }
