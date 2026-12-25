@@ -18,7 +18,7 @@ self.addEventListener("fetch", e => {
   const page = r.mode === "navigate" ? u.origin + u.pathname.replace(/index\.html$/, "") : null;
   e.respondWith((async () => {
     const c = await caches.open(CACHE), hit = async (k, o) => { try { return await c.match(k, o); } catch { return undefined; } };
-    if (page && !u.search) { const [p, m] = await Promise.all([hit(page), hit(page + "__build")]); if (p && m) return p; }
+    if (page && (!u.search || /^\?add=[^&]*$/.test(u.search))) { const [p, m] = await Promise.all([hit(page), hit(page + "__build")]); if (p && m) return p; }
     if (keep) {
       const h = await hit(r); if (h) return h;
       const res = await fetch(r); if (res.ok) e.waitUntil(c.put(r, res.clone()).catch(() => {})); return res;
