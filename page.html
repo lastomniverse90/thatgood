@@ -1625,7 +1625,7 @@ html[data-led=white]:is([data-base=light],[data-base=white]) :is(.wmicon,.spt){-
 #xpdlg[open]{animation:xpIn .34s cubic-bezier(.2,.9,.25,1.1)}#xpdlg[open]::backdrop{animation:fadein .3s ease}#xpdlg.out{animation:xpOut .22s ease-in forwards}#xpdlg.out::backdrop{animation:fadeout .22s ease-in forwards}
 @keyframes xpIn{from{opacity:0;transform:translateY(14px) scale(.96)}}@keyframes xpOut{to{opacity:0;transform:translateY(10px) scale(.97)}}@keyframes fadeout{to{opacity:0}}
 .xph{max-height:min(82vh,720px);overflow-y:auto;overscroll-behavior:contain;padding:18px 20px 20px;border-radius:24px;background:color-mix(in srgb,var(--card) 94%,transparent);border:1px solid #ffffff1f;box-shadow:0 30px 80px -20px #000}
-.xph:focus{outline:none}@media(max-width:350px){.rkwr{gap:9px;padding-right:10px}.rkwr .ustar{font-size:12px}.rkwr .rkwd{display:none}}.xpgrab{display:block;width:38px;height:5px;margin:-6px auto 12px;border-radius:999px;background:light-dark(#0000002b,#ffffff40)}.xphh{display:flex;align-items:center;justify-content:space-between}#xpdlg.drop::backdrop{transition:opacity .26s;opacity:0}.xphh b{font-size:20px;letter-spacing:-.02em}.xpx{width:32px;height:32px;border-radius:50%;border:0;background:light-dark(#0000000f,#ffffff14);color:var(--ink);font-size:14px}
+.xph:focus{outline:none}@media(max-width:350px){.rkwr{gap:9px;padding-right:10px}.rkwr .ustar{font-size:12px}.rkwr .rkwd{display:none}}.xph .xpgo li.xpor{outline:0}.xph .xptoday li{gap:6px}.xph .xptoday b{flex:none;white-space:nowrap}@media(max-width:385px){.xph .xptoday li{padding-left:9px;padding-right:9px;font-size:13px}}@media(max-width:350px){.xph .xptoday li{padding-left:8px;padding-right:8px;font-size:11.5px;letter-spacing:-.02em}}.xpgrab{display:block;width:38px;height:5px;margin:-6px auto 12px;border-radius:999px;background:light-dark(#0000002b,#ffffff40)}.xphh{display:flex;align-items:center;justify-content:space-between}#xpdlg.drop::backdrop{transition:opacity .26s;opacity:0}.xphh b{font-size:20px;letter-spacing:-.02em}.xpx{width:32px;height:32px;border-radius:50%;border:0;background:light-dark(#0000000f,#ffffff14);color:var(--ink);font-size:14px}
 .xpme{display:flex;align-items:center;gap:12px;margin:14px 0 4px;padding:12px 14px;border-radius:16px;background:#ffffff0a;font-size:15px}.xpme small{color:var(--soft);font-size:12.5px}
 .xph h3{margin:18px 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .xpl,.xpn,.xpr{list-style:none;margin:0;padding:0}.xpl li{display:grid;grid-template-columns:1fr auto;column-gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}.xpl li b{color:var(--acc)}.xpl li.neg b{color:#ff7a7a}.xpl li small{grid-column:1/-1;color:var(--dim);font-size:12px}
@@ -2807,7 +2807,7 @@ let ev=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;c
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 447;
+const BUILD = 448;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3037,6 +3037,7 @@ const RKS = { m: {}, t: 0, u: null, busy: false }; try { Object.assign(RKS, JSON
 const rkStar = v => { v = Math.round((+v || 0) * 2) / 2; return v > 0 && v <= 5 ? v : 0; };
 const rkOf = a => { const o = (AU && RKS.u === AU.uid && RKS.m[a.k]) || [0, 0], my = rkStar(mine(a).stars), n = o[0] + (my ? 1 : 0); return n >= 2 ? { n, v: (o[1] + my) / n } : null; };
 const rkPaint = () => growSheet(() => document.querySelectorAll("#sheet .rtrow").forEach(el => { const a = BYK.get(el.dataset.rtk), h = a && rtHtml(a); if (a && el._h !== h) { el.innerHTML = h; el._h = h; } }));
+/* Build 448: the "or" between the two boxes is plain text */
 /* Build 446: the same read also remembers who gave each rating (in memory only), for the list behind the Rekko box (main only) */
 const RKW = { m: {}, t: 0, u: null, p: null };
 const rkRead = () => RKW.p ??= (async () => { const uid = AU.uid, m = {}, w = {}; for (const p of await sbf("/rest/v1/profiles?select=id,username,recent&username=not.is.null&limit=300")) { if (p.id === uid || !Array.isArray(p.recent)) continue; const seen = new Set();

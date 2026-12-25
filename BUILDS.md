@@ -2,8 +2,12 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 448 · Dec 25, 2026
+- Build 448: plain or on the XP sheet, tidier Today boxes
+
 ## Build 447 · Dec 25, 2026
 - Build 447: stop suggesting artists people keep passing over
+- New releases 2026-12-25
 
 ## Build 446 · Dec 25, 2026
 - Build 446: see who rated an album, main genres fixed
