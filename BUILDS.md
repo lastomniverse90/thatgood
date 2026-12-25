@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 427 · Dec 25, 2026
+- Five new styles for the picture dice
+
 ## Build 426 · Dec 24, 2026
 - Wheel clicks off and on in place, cleaner Top 5 reorder, three listen list rolls
 
