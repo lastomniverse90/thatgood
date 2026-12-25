@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 449 · Dec 25, 2026
+- Curate a Vibe on Search (main only): up to 5 albums and 3 moods, spin for the 3 closest albums
+
 ## Build 448 · Dec 25, 2026
 - Build 448: plain or on the XP sheet, tidier Today boxes
 
