@@ -2626,17 +2626,20 @@ html:is([data-base=white],[data-base=light]) .twx-cv{box-shadow:0 calc(var(--q)*
 @media(prefers-reduced-motion:reduce){#tabin *,#tabin *::after{animation:none!important}.twx-ring,.twx-go::after,.twx-cal i.now::after{display:none}.twx-lens{transform:translate(calc(var(--q)*-83),calc(var(--q)*-111))}}
 .thp{display:flex;justify-content:center;gap:4px;flex:1 0 100%}.logmini>span{display:grid}.logmini.on>span>svg.tdn{fill:light-dark(#e0393e,#ff6464)!important}.logmini.on>span>.tdn .o{opacity:0}.logmini.on>span>.tdn .f{opacity:1}.logmini>span:has(>.tup){transform:scaleY(-1)}.logmini.on>span>svg.tup{fill:var(--acc)!important}.logmini.yep.on{color:var(--acc)}.fql svg.tup,.hwi svg.tup{transform:scaleY(-1)}
 /* Build 433: the question mark by the color wheel opens the FAQ. It and the demo's feedback button are the same glass circle, sized like the wheel */
-.hdb{position:relative;flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;color:var(--ink);background:linear-gradient(160deg,light-dark(#ffffffb3,#ffffff2b),light-dark(#ffffff4d,#ffffff0d) 60%);box-shadow:inset 0 0 0 1px light-dark(#0000001f,#ffffff33),inset 1px 1.5px 1px -1px light-dark(#fff,#ffffff99);-webkit-tap-highlight-color:transparent;transition:transform .35s var(--ease)}
+.hdb{position:relative;flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;color:#f4f5f7;background:linear-gradient(170deg,#1d1f24,#0b0c0f 60%);box-shadow:inset 0 0 0 1px #ffffff2e,inset 0 1px 1px #ffffff2b;-webkit-tap-highlight-color:transparent;transition:transform .35s var(--ease)}
 .hdb::before{content:"";position:absolute;inset:-5px;border-radius:50%}.hdb:active{transform:scale(.9)}
 .hdb svg{width:18px;height:18px;overflow:visible;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.hdb.faqb{color:var(--acc);background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 34%,light-dark(#ffffffb3,transparent)),color-mix(in srgb,var(--acc) 12%,light-dark(#ffffff66,transparent)) 65%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 72%,transparent),inset 1px 2px 1px -1px light-dark(#fff,#ffffff99)}
-.hdb.faqb::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 1.5px var(--acc),0 0 12px var(--acc);opacity:0;pointer-events:none;animation:fqRing 5.6s ease-out 1.4s infinite}
-.fqm{width:20px!important;height:20px!important;stroke-width:2.5!important}.fqm g{transform-box:view-box;transform-origin:12px 15px;animation:fqTilt 5.6s ease-in-out 1.4s infinite}
-.fqm path{stroke-dasharray:1;animation:fqDraw 5.6s ease-in-out 1.4s infinite}.fqm circle{fill:currentColor;stroke:none;transform-box:view-box;transform-origin:12px 18.4px;animation:fqDot 5.6s ease-in-out 1.4s infinite}
-@keyframes fqDraw{0%{stroke-dashoffset:0}1%{stroke-dashoffset:1}13%,100%{stroke-dashoffset:0}}
-@keyframes fqTilt{0%,13%{transform:none}18%{transform:rotate(-13deg)}24%{transform:rotate(11deg)}30%{transform:rotate(-6deg)}36%,100%{transform:none}}
-@keyframes fqDot{0%{transform:none}1%{transform:scale(0)}11%{transform:scale(0)}16%{transform:scale(1.5)}20%{transform:scale(.9)}24%,100%{transform:none}}
-@keyframes fqRing{0%,12%{opacity:0;transform:scale(1)}15%{opacity:.8;transform:scale(1)}32%,100%{opacity:0;transform:scale(1.5)}}
+.hdb.faqb{--qa:color-mix(in srgb,var(--acc) 72%,light-dark(#fff,var(--acc)));color:var(--qa);box-shadow:inset 0 0 0 1.5px var(--qa),inset 0 2px 2px -1px #ffffff40}
+.fqm{width:20px!important;height:20px!important;stroke-width:2.5!important}.fqm g{transform-box:view-box;transform-origin:12px 15px}.fqm circle{fill:currentColor;stroke:none;transform-box:view-box;transform-origin:12px 18.4px}.fqm path{stroke-dasharray:1}
+/* tapped: the mark is drawn again while the FAQ grows out of the button, and shrinks back into it when you close it */
+.faqb.go .fqm g{animation:fqTilt .75s cubic-bezier(.3,.7,.3,1)}.faqb.go .fqm path{animation:fqDraw .5s cubic-bezier(.4,0,.2,1) backwards}.faqb.go .fqm circle{animation:fqDot .7s cubic-bezier(.3,.7,.3,1) backwards}.fqh .faqb.go :is(g,path,circle){animation-delay:.14s}
+@keyframes fqDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fqTilt{0%{transform:rotate(-24deg)}45%{transform:rotate(11deg)}72%{transform:rotate(-4deg)}100%{transform:none}}
+@keyframes fqDot{0%,45%{transform:scale(0)}72%{transform:scale(1.45)}100%{transform:none}}
+#faqx.in .tcard{animation:fqOpen .46s cubic-bezier(.2,.9,.25,1) both;transform-origin:var(--ox,85%) var(--oy,0px)}
+#faqx.out.toq{animation-duration:.3s}#faqx.out.toq .tcard{animation:fqShut .3s cubic-bezier(.5,0,.75,.4) both;transform-origin:var(--ox,85%) var(--oy,0px)}
+@keyframes fqOpen{0%{transform:scale(.08);opacity:0}28%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes fqShut{0%{transform:none;opacity:1}60%{opacity:1}100%{transform:scale(.08);opacity:0}}
 @media(max-width:350px){.wmrow{gap:6px}.wmrow h1.wordmark{flex:none}.wmr{gap:6px}.wmr .hdb,.wmr .cwheel{width:29px;height:29px}.wmr .hdb svg{width:16px;height:16px}.wmr .fqm{width:18px!important;height:18px!important}}
 #faqx .tcard{padding:0 0 env(safe-area-inset-bottom);overflow:hidden;height:min(92%,820px)}
 #faqx .tcard::before{content:"";position:absolute;z-index:0;left:0;right:0;top:0;height:260px;pointer-events:none;opacity:calc(var(--uo)*.8);background:radial-gradient(70% 90% at 4% 0%,var(--v1),transparent),radial-gradient(70% 90% at 100% 0%,var(--v3),transparent);-webkit-mask-image:linear-gradient(#000,#0000);mask-image:linear-gradient(#000,#0000)}
@@ -2663,7 +2666,7 @@ html:is([data-base=white],[data-base=light]) .twx-cv{box-shadow:0 calc(var(--q)*
 .fqx li{display:flex;align-items:center;gap:11px;min-height:42px;padding:0 14px;font-size:15px;color:var(--soft)}.fqx li+li{box-shadow:inset 0 1px 0 var(--line)}.fqx li>b{margin-left:auto;font-variant-numeric:tabular-nums}
 .fqx .rkb{flex:none;width:26px;height:26px}.fqx .rkb svg{width:100%;height:100%}.fqx .nsw{flex:none;width:20px;height:20px;border-radius:50%}
 .fqf{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:50px;margin:18px 0 0;border:0;border-radius:999px;font:inherit;font-size:15.5px;font-weight:750;color:var(--acc);background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 70%,transparent)}.fqf:active{transform:scale(.98)}.fqf svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(prefers-reduced-motion:reduce){.fqm *,.hdb.faqb::after{animation:none}.fqa,.fqa>div,.fqq svg{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.faqb .fqm *,#faqx .tcard{animation:none!important}.fqa,.fqa>div,.fqq svg{transition:none!important}}
 .sheet.full .shx .shwhyi{margin-top:17px;max-width:340px;text-wrap:balance}.sheet.full .sh:has(.shwhyi)~.stars{margin-top:13px}.sheet.full.tight .shx .shwhyi{margin-top:12px}.sheet.full.tight .sh:has(.shwhyi)~.stars{margin-top:6px}
 /* Build 405: the rating wheel */
 .rwh{position:relative;margin:8px 0 0}.rwd{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:0 0 9px;pointer-events:none}.rwd i{height:4px;border-radius:9px;background:light-dark(#0000001f,#ffffff24);transition:background-color .16s ease,box-shadow .16s ease,transform .22s cubic-bezier(.3,1.6,.5,1)}.rwd i.on{background:var(--wc,var(--acc));box-shadow:0 0 8px -1px color-mix(in srgb,var(--wc,var(--acc)) 70%,transparent)}.rwd i.now{transform:scaleY(1.75)}
@@ -2707,15 +2710,18 @@ rk-wheel{transition:transform .16s cubic-bezier(.3,.7,.3,1)}rk-wheel::before{con
     const h = t.closest(".wordmark"); if (!h) return;
     h.querySelectorAll("span i").forEach((l, i) => l.animate([{ transform: "none" }, { transform: "translateY(-9px) scale(1.06)", offset: .4 }, { transform: "translateY(1.5px)", offset: .75 }, { transform: "none" }], { duration: 460, delay: 170 + i * 60, easing: E })); };
   el.addEventListener("animationend", e => { if (e.target === el) done(); });
-  const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let fresh = false; try { fresh = sessionStorage.getItem("thatgood-fresh") === "1"; sessionStorage.removeItem("thatgood-fresh"); } catch {}
+  if (fresh) { el.querySelector(".spl").style.display = "none"; const off = () => { const a = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: "ease-out", fill: "forwards" }); a.onfinish = done; }; document.addEventListener("DOMContentLoaded", () => requestAnimationFrame(() => requestAnimationFrame(off))); }
+  else try { el.getAnimations({ subtree: true }).forEach(a => { if (a.effect.getComputedTiming().iterations !== Infinity) a.playbackRate = 1.5; }); } catch {}
+  const rm = fresh || matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!rm) setTimeout(() => { const t = [...document.querySelectorAll("#onb .wzicon .wzimg")].find(x => { const r = x.getBoundingClientRect(); return r.width > 4 && r.top >= 0 && r.bottom <= innerHeight; }) || [...document.querySelectorAll(".wmicon")].find(x => { const r = x.getBoundingClientRect(); return r.width > 4 && r.top >= 0 && r.bottom <= innerHeight; }), spl = el.querySelector(".spl");
     if (!t || !spl || !spl.animate) { el.classList.add("out"); return; }
     tgt = t; const a = spl.getBoundingClientRect(), b = t.getBoundingClientRect(), k = b.width / a.width;
     const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
     t.style.visibility = "hidden"; el.classList.add("fly"); requestAnimationFrame(() => el.classList.add("go"));
     spl.querySelector(".spt").style.boxShadow = "none";
-    spl.animate([{ transform: "none" }, { transform: `translate(${dx}px,${dy}px) scale(${k})` }], { duration: 620, easing: "cubic-bezier(.6,0,.15,1)", fill: "forwards" }).onfinish = done;
-  }, 1380);
+    spl.animate([{ transform: "none" }, { transform: `translate(${dx}px,${dy}px) scale(${k})` }], { duration: 480, easing: "cubic-bezier(.6,0,.15,1)", fill: "forwards" }).onfinish = done;
+  }, 920);
   window.__land = t => { if (t) try { land(t); } catch {} };
   setTimeout(done, 3400); })();</script>
 <main id="view" aria-live="polite"><h1 class="wordmark" aria-label="REKKO"><svg class="wmicon" viewBox="0 0 1024 1024" aria-hidden="true"><rect class="wi-bg" width="1024" height="1024"/><circle class="wi-rim" cx="512" cy="512" r="372"/><circle class="wi-gap" cx="512" cy="512" r="352"/><circle class="wi-sur" cx="512" cy="512" r="330"/><circle class="wi-cone" cx="512" cy="512" r="276"/><circle class="wi-cap" cx="512" cy="512" r="112"/><ellipse class="wi-hl" cx="470" cy="462" rx="44" ry="26" transform="rotate(-30 470 462)"/><circle class="wi-glow" cx="872" cy="872" r="74"/><circle class="wi-ledb" cx="872" cy="872" r="30"/><circle class="wi-led" cx="872" cy="872" r="23"/></svg><span class="wm1"><i>R</i><i>E</i><i>K</i></span><span class="wm2"><i>K</i><i>O</i></span></h1><p class="sub">Loading your crate…</p></main>
@@ -2742,7 +2748,7 @@ rk-wheel{transition:transform .16s cubic-bezier(.3,.7,.3,1)}rk-wheel::before{con
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 434;
+const BUILD = 435;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -2819,8 +2825,10 @@ const NORMC = new Map(); const norm = s => { s = String(s ?? ""); let v = NORMC.
 const cleanName = s => String(s ?? "").replace(/\s-\s*(single|ep)$/i, "").trim();
 const DLX = /[(\[][^)\]]*(deluxe|edition|version|remaster|expanded|bonus|anniversary|extended|explicit|clean)[^)\]]*[)\]]/gi;
 const ntitle = s => norm(cleanName(s).replace(DLX, ""));
-const X = new Map(), LINKID = new Map(), CRATEK = new Map();
-for (const a of A) { const m = String(a.link || "").match(/\/(\d+)(?:\?|$)/); if (m) LINKID.set(m[1], a); CRATEK.set(ntitle(a.title) + "|" + norm(a.artist), a); }
+const X = new Map();
+/* Build 435: finding an album by its Apple id, or by title and artist. Worked out the first time each is needed instead of holding up every launch */
+const LINKID = { m: null, get(id) { if (!this.m) { this.m = new Map(); for (const a of A) { const m = String(a.link || "").match(/\/(\d+)(?:\?|$)/); if (m) this.m.set(m[1], a); } } return this.m.get(id); } };
+const CRATEK = { m: null, get(k) { if (!this.m) { this.m = new Map(); for (const a of A) { const n = norm(a.artist), l = this.m.get(n); l ? l.push(a) : this.m.set(n, [a]); } } const i = k.lastIndexOf("|"); return this.m.get(k.slice(i + 1))?.findLast(a => ntitle(a.title) === k.slice(0, i)); } };
 const cidOf = a => a.x ? a.cid : String(a.link || "").match(/\/(\d+)(?:\?|$)/)?.[1];
 const ALL = () => X.size ? A.concat([...X.values()]) : A;
 // Build 198: your own albums, found from your saved entries instead of scanning the whole catalog (same order as before)
@@ -6960,7 +6968,7 @@ $("scrim").addEventListener("click", e => { if (e.target === $("scrim")) return 
   if (el.id === "backalb" && artistOf?.from) { const b = artistOf.from; if (histArmed && SHSTACK[SHSTACK.length - 1]?.open?.k === b.k) return history.back(); artistOf = null; open = b; $("sheet").innerHTML = sheet(b); sheetEl.scrollTop = 0; return; }
   if (!open) return; flushReview(); const a = open, m = mine(a), d = today();
   if (el.id === "nope" || el.id === "yep") { (el.id === "yep" ? toggleYep : toggleNope)(a); thPaint(a, el.id); return; }
-  if (el.id === "log") setMine(a, { logged: m.logged ? null : Date.now() });
+  if (el.id === "log") { setMine(a, { logged: m.logged ? null : Date.now() }); logPut(a); tick?.(); ripple(el, "var(--acc)"); return; }
   if (el.id === "pin") { if (S.top.includes(a.k)) { S.top = S.top.filter(k => k !== a.k); } else if (S.top.length >= 5) { swapOpen = !swapOpen; if (swapOpen && !$("sheet").classList.contains("full")) setFull(true); swapGlide(() => { $("sheet").innerHTML = sheet(a); }); if (swapOpen) $("swapbox")?.scrollIntoView({ behavior: "smooth", block: "nearest" }); return; } else { S.top = [...S.top, a.k]; } saveMeta(); pinPaint(a); tick?.(); return; }
   if (el.dataset.swap != null) { const i = +el.dataset.swap, out = BYK.get(S.top[i]); S.top = S.top.map((k, j) => j === i ? a.k : k); swapOpen = false; saveMeta(); }
   if (el.dataset.mball) { const b2 = BYK.get(el.dataset.mball) ?? a; MBX.has(b2.artist) ? MBX.delete(b2.artist) : MBX.add(b2.artist); el.closest(".moreby").innerHTML = moreByHtml(b2); return; }
@@ -7032,7 +7040,14 @@ const openZoom = (a, from) => { if (zoomEl || !a.art) return; const rr = a.round
 addEventListener("keydown", e => { if (e.key === "Escape" && zoomEl) { e.stopImmediatePropagation(); zoomEl._close(); } }, true);
 // Rating: tap or slide across the stars; the left half of a star is a half
 const rateAt = x => { const r = $("rate").getBoundingClientRect(); return Math.max(0.5, Math.min(5, Math.ceil(((x - r.left) / r.width) * 10) / 2)); };
-const setRate = (v, hold) => { flushReview(); const a = open, m = mine(a); if (!a) return; if (!hold) WOFF.delete(a.k); if (v === m.stars) { setMine(a, { stars: null, on: null }); } else { setMine(a, { stars: v, on: tdLoc(), logged: m.logged ?? Date.now() }); } $("sheet").innerHTML = sheet(a); if (mine(a).stars) $("rate")?.querySelectorAll(".star")[Math.ceil(mine(a).stars) - 1]?.classList.add("pop"); };
+/* Build 435: the parts of the card that can change with a rating, each redrawn only if it really did */
+const logTxt = m => m.logged ? "Listened " + sayDay(dayOf(new Date(m.logged)), { month: "short", day: "numeric" }) : "Mark as listened";
+const logPut = a => { const m = mine(a), b = $("log"); if (!b) return; b.classList.toggle("on", !!m.logged); b.setAttribute("aria-pressed", String(!!m.logged)); const t = [...b.childNodes].find(n => n.nodeType === 3), s = logTxt(m); if (t && t.data !== s) t.data = s; };
+const cardBits = a => [[".rtrow", rtHtml(a)], [".cmty", cmHtml(a)]];
+const ratePut = (a, was) => { const m = mine(a), v = m.stars ?? 0, F = $("rate"); if (!F) { $("sheet").innerHTML = sheet(a); return; } F.innerHTML = starsRow(v); F.setAttribute("aria-valuenow", v); F.setAttribute("aria-valuetext", v ? v + " stars" : "Not rated"); $("ratehint").textContent = v ? v + (v === 1 ? " star" : " stars") : ""; wheelLit(v);
+  const w = $("sheet").querySelector("rk-wheel"), at = wheelRest(a.k, v); if (w) { w.dataset.v = v; WH.el = w; w.classList.toggle("off", !v && at > 0); if (!wd) wheelTo(at); }
+  logPut(a); const l = $("later"); if (l && l.classList.contains("on") !== !!m.later) laterSet(l, !!m.later); cardBits(a).forEach(([q, h], i) => { if (h === was[i][1]) return; const e = $("sheet").querySelector(q); if (e) e.innerHTML = h; }); };
+const setRate = (v, hold) => { flushReview(); const a = open, m = mine(a); if (!a) return; const was = cardBits(a); if (!hold) WOFF.delete(a.k); if (v === m.stars) { setMine(a, { stars: null, on: null }); } else { setMine(a, { stars: v, on: tdLoc(), logged: m.logged ?? Date.now() }); } ratePut(a, was); if (mine(a).stars) $("rate")?.querySelectorAll(".star")[Math.ceil(mine(a).stars) - 1]?.classList.add("pop"); };
 let rating = null;
 /* Build 405: the rating wheel. A ribbed metal wheel drawn live: every rib has its own angle, and mirrors a white light and the colors of the album's cover as it turns (Build 412).
    Its place IS the rating (one notch = half a star), so tapping or sliding the stars turns it too. */
@@ -7482,10 +7497,11 @@ const obStart = () => { if (!obNeed() || $("onb")) return; ONB = obLoad(); if (o
 /* Build 433: the FAQ. A sheet with the glass tabs, one page each, that also swipe sideways. XP, ranks and colors are read from the app itself, so they can't drift */
 const FQM = `<svg class="fqm" viewBox="0 0 24 24" aria-hidden="true"><g><path pathLength="1" d="M8.2 8.6a3.9 3.9 0 0 1 7.6 1.2c0 2.6-3.8 2.9-3.8 5"/><circle cx="12" cy="18.4" r="1.6"/></g></svg>`, FQ = { i: 0, to: null };
 const FQT = [["basics", "Basics"], ["picks", "Your picks"], ["rate", "Ratings"], ["btns", "Album buttons"], ["find", "Finding music"], ["xp", "XP & ranks"], ["prof", "Profile"], ["acct", "Account"]];
+const STARI = `<svg viewBox="0 0 24 24" aria-hidden="true"><path class="fp" d="${STARP}"/></svg>`;
 const faqData = () => { const p = (...t) => t.map(x => `<p>${x}</p>`).join(""), tb = t => document.querySelector(`.tab[data-tab="${t}"] svg`)?.outerHTML ?? "", ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, li = l => `<ul class="fql">${l.map(([i, t, d, c]) => `<li${c ? ` style="--c:${c}"` : ""}><i>${i}</i><span><b>${t}</b> ${d}</span></li>`).join("")}</ul>`, tab = l => `<ul class="fqx">${l.map(([a, b, x = ""]) => `<li>${x}<span>${a}</span><b>${b}</b></li>`).join("")}</ul>`;
   const cl = ["var(--acc)", "light-dark(#d8641c,#ff9a4f)", "light-dark(#6b7684,#cfd6df)", "light-dark(#a37a12,#e9c46a)", "light-dark(#7a4fe0,#b79bff)"], bt = albumBtns(), rk = k => TIERS.find(t => t[0] === k);
   return { basics: [
-    ["What is Rekko?", p("A music app that learns your taste and picks albums for you. The more you rate, the better the picks get.")],
+    ["What is Rekko?", p("Your music taste, all in one place. Part catalog, part public profile, part recommendations.") + li([[tb("for-you"), "Discover.", "New album picks every day, matched to your taste."], [STARI, "Track.", "Rate and review albums and songs, and keep a diary of what you hear."], [ic(bt[0][1]), "Collect.", "A catalog of your favorite albums and artists, plus lists and a listen list."], [tb("profile"), "Showcase.", "A public profile with your Top 5, ratings and rank."], [tb("new"), "Keep up.", "Follow artists for new releases, and see what you and your friends have in common."]])],
     ["What does each tab do?", li([[tb("home"), "Home.", "Your Big 3 for today."], [tb("for-you"), "For you.", "Your Top 50."], [tb("new"), "New.", "Releases from artists you follow."], [tb("search"), "Search.", "Albums, artists, genres and moods."], [tb("activity"), "Activity.", "Everything you've rated and logged, by day."], [tb("profile"), "Profile.", "Your Top 5, rank, taste, lists and settings."]])],
     ["Does Rekko play music?", p("No. Every album has a button that opens it in Apple Music or Spotify.", "To choose which one, tap the gear on Profile and look for <b>Open music in</b>.")],
     ["How do I get around?", p("<b>Tap</b> an album for a quick look. <b>Swipe up</b> for its full page, <b>swipe down</b> to close it.", "<b>Swipe from the left edge</b> to go back.", "<b>Hold and slide</b> along the bottom bar, or any row of glass tabs, to move through them.")],
@@ -7493,16 +7509,16 @@ const faqData = () => { const p = (...t) => t.map(x => `<p>${x}</p>`).join(""), 
     ["How do I put it on my Home Screen?", p("On iPhone, open Rekko in Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. It then opens like any other app.")],
     ...(DEMO ? [["How do I report a problem or share an idea?", p("Tap the speech bubble at the top of Home. It goes straight to the developer.")]] : [])],
   picks: [
+    ["My picks feel off. What can I do?", p("Rate a few more albums, since that helps the most. You can also open <b>Your taste</b> on Profile to see and edit what Rekko has learned" + (DEMO ? "." : ", or tap the plus next to a pick's reason to vote on it."), "To start over, tap the gear on Profile, then <b>Reset taste profile</b>. Your ratings, lists and XP stay.")],
     ["How are my picks chosen?", p("Mostly from your ratings, and recent ones count more. What you picked during setup gets you started, and your listen list nudges things a little.")],
-    ["When do I get new picks?", p("Every night at midnight Eastern, 11 PM Central. It's the same moment for everyone.")],
+    ["When do I get new picks?", p("12 AM Eastern, every night.")],
     ["I rated something. Why didn't my Big 3 change?", p("Your Big 3 is set for the day once you open the app. What you rate today shapes tomorrow's.")],
     ["How does the Top 50 work?", p("New albums join at the top each day and older ones move down.", "Use the tabs to see one genre, and <b>Sort</b> to order them by best match, best rated, newest or oldest.")],
     ["What is Outside your usual?", p("Five albums a day from sounds you don't normally go for, each with a reason you might like it.")],
     ["What is Tune tomorrow?", p("A way to steer the next day. Pick albums or sounds you want more of, and anything you'd rather skip.", "It lasts one day, then your picks go back to your taste.")],
     ["How do I see more or less of something?", li([[TUP, "More like this.", "Open an album, swipe up, and tap the thumbs up. It's a small nudge toward that sound.", "var(--acc)"], [TDN, "Less like this.", "The thumbs down next to it eases off that sound.", "var(--ink)"], [TDN, "An artist.", "Tap the thumbs down on their page and their albums drop to the back of the line.", "var(--ink)"]]) + p("They all start with the next day's picks. Tap again to undo.")],
     ["What does % match mean?", p("How closely a new release fits your taste. You'll see it in the New tab.")],
-    ["Can I look back at older picks?", p("Yes. Tap the date on Home to open the calendar and choose a day.")],
-    ["My picks feel off. What can I do?", p("Rate a few more albums, since that helps the most. You can also open <b>Your taste</b> on Profile to see and edit what Rekko has learned" + (DEMO ? "." : ", or tap the plus next to a pick's reason to vote on it."), "To start over, tap the gear on Profile, then <b>Reset taste profile</b>. Your ratings, lists and XP stay.")]],
+    ["Can I look back at older picks?", p("Yes. Tap the date on Home to open the calendar and choose a day.")]],
   rate: [
     ["How do I rate an album?", p("Open it and turn the wheel, or tap the stars. It clicks through half stars, up to 5.")],
     ["How do I change or remove a rating?", p("Turn the wheel to change it. Press the wheel once to take the rating off, and press again to bring it back.")],
@@ -7548,21 +7564,21 @@ const faqData = () => { const p = (...t) => t.map(x => `<p>${x}</p>`).join(""), 
     ["Where are my notifications?", p("Tap the bell on Profile. You'll see new followers, new releases and colors you unlock.")],
     ["How do I delete my account?", p("Tap the gear on Profile and choose <b>Delete account</b> at the bottom. It removes your profile, follows and everything saved. This can't be undone.")]] }; };
 const faqHtml = () => { const d = faqData(), chev = `<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></i>`;
-  return `<div class="tcard"><div class="thead"><h2 class="fqh"><span class="hdb faqb" aria-hidden="true">${FQM}</span>FAQ</h2><button class="tib" data-fqx aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  return `<div class="tcard"><div class="thead"><h2 class="fqh"><span class="hdb faqb go" aria-hidden="true">${FQM}</span>FAQ</h2><button class="tib" data-fqx aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
   <div class="fqtw"><div class="kpills faqt" role="group" aria-label="Topics">${FQT.map(([k, l], i) => `<button class="kpill" data-faq="${k}" aria-pressed="${i === 0}">${esc(l)}</button>`).join("")}</div></div>
   <div class="fqps">${FQT.map(([k, l]) => `<section class="fqp" aria-label="${esc(l)}"><div class="fqin">${d[k].map(([q, a], j) => `<div class="fqi${j ? "" : " open"}"><button class="fqq" aria-expanded="${!j}">${q}${chev}</button><div class="fqa"><div>${a}</div></div></div>`).join("")}${DEMO ? `<button class="fqf" data-fqfb><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Still stuck? Send feedback</button>` : ""}</div></section>`).join("")}</div></div>`; };
 const faqTab = i => { if (i === FQ.i) return; FQ.i = i; document.querySelectorAll("#faqx [data-faq]").forEach((b, j) => b.setAttribute("aria-pressed", j === i)); };
-const faqClose = () => pnShut($("faqx"));
+const faqClose = (toq = false) => { const el = $("faqx"); el?.classList.toggle("toq", toq); pnShut(el); };
 const faqOpen = () => { let el = $("faqx"); if (el && !el.hidden && !el.classList.contains("out")) return; if (!el) { el = document.createElement("div"); el.id = "faqx"; el.className = "tunex"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "FAQ"); document.body.appendChild(el);
     el.addEventListener("touchmove", e => { if (!e.target.closest(".fqps,.fqtw")) e.preventDefault(); }, { passive: false });
-    el.addEventListener("click", e => { if (e.target === el || e.target.closest("[data-fqx]")) return faqClose(); const t = e.target.closest("[data-faq]"), q = e.target.closest(".fqq"), pg = el.querySelector(".fqps");
-      if (e.target.closest("[data-fqfb]")) { faqClose(); return void setTimeout(fbOpen, 300); }
+    el.addEventListener("click", e => { if (e.target === el || e.target.closest("[data-fqx]")) return faqClose(true); const t = e.target.closest("[data-faq]"), q = e.target.closest(".fqq"), pg = el.querySelector(".fqps");
+      if (e.target.closest("[data-fqfb]")) { faqClose(true); return void setTimeout(fbOpen, 300); }
       if (t) { const i = FQT.findIndex(x => x[0] === t.dataset.faq); if (i === FQ.i) return void el.querySelectorAll(".fqp")[i].scrollTo({ top: 0, behavior: "smooth" }); tick(); FQ.to = i; faqTab(i); pg.scrollTo({ left: i * pg.clientWidth, behavior: still.matches ? "auto" : "smooth" }); return; }
       if (q) { const o = q.parentElement.classList.toggle("open"); q.setAttribute("aria-expanded", o); tick(); } }); }
   FQ.i = 0; FQ.to = null; el.hidden = false; document.documentElement.classList.add("locked"); el.innerHTML = faqHtml(); const pg = el.querySelector(".fqps");
   /* a sideways swipe moves the lens too; while a tapped tab is sliding in, the pages it passes don't count */
   pg.addEventListener("scroll", () => { const w = pg.clientWidth || 1, x = pg.scrollLeft / w; if (FQ.to != null) { if (Math.abs(x - FQ.to) < .02) FQ.to = null; return; } faqTab(Math.max(0, Math.min(FQT.length - 1, Math.round(x)))); }, { passive: true }); pg.addEventListener("touchstart", () => { FQ.to = null; }, { passive: true });
-  el.classList.remove("out"); glRows(); void el.offsetWidth; el.classList.add("in"); pnArm(); tick(); };
+  el.classList.remove("out", "toq"); glRows(); { const q = $("faqopen"), c = el.querySelector(".tcard"); if (q) { const r = q.getBoundingClientRect(), k = c.getBoundingClientRect(); c.style.setProperty("--ox", (r.left + r.width / 2 - k.left).toFixed(1) + "px"); c.style.setProperty("--oy", (r.top + r.height / 2 - k.top).toFixed(1) + "px"); q.classList.remove("go"); void q.offsetWidth; q.classList.add("go"); } } void el.offsetWidth; el.classList.add("in"); pnArm(); tick(); };
 addEventListener("keydown", e => { if (e.key === "Escape" && $("faqx") && !$("faqx").hidden) faqClose(); });
 /* Build 432: one welcome screen per tab (not Home, you land on that right after signing up), each shown once, only to people who set up from here on (S.tt says which are done; it follows the account).
    test9 gets them all again once, to look at */

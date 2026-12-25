@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 435 · Dec 25, 2026
+- Opens from the phone, much faster; steadier rating; FAQ button
+
 ## Build 434 · Dec 25, 2026
 - Show test9 the last setup page again
 

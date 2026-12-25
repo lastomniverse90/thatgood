@@ -19,6 +19,8 @@ subs = [
     ('"extra.json"', '"../extra.json"'),
     ('"newrel.json"', '"../newrel.json"'),
     ('href="icon-', 'href="../icon-'),
+    ('href="data/albums-', 'href="../data/albums-'),
+    ('src="data/albums-', 'src="../data/albums-'),
 ]
 out = src
 for a, b in subs:
@@ -34,6 +36,7 @@ d = os.path.join(root, "demo")
 os.makedirs(d, exist_ok=True)
 open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(out)
 shutil.copy(os.path.join(root, "sw.js"), os.path.join(d, "sw.js"))
+shutil.copy(os.path.join(root, "version.json"), os.path.join(d, "version.json"))
 m = json.load(open(os.path.join(root, "manifest.webmanifest")))
 m["name"] = "Rekko"
 for ic in m.get("icons", []):
