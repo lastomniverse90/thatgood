@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 444 · Dec 25, 2026
+- Build 444: clean opening
+
 ## Build 443 · Dec 25, 2026
 - Build 443: FAQ pointer for new people
 
