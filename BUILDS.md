@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 442 · Dec 25, 2026
+- Build 442: Coming soon tab
+
 ## Build 441 · Dec 25, 2026
 - Build 441: one New releases list, notifications always open
 

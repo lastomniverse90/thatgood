@@ -604,7 +604,7 @@ footer[aria-hidden]{margin:0;height:0}
 .nsub{margin:6px 0 0;font-size:14px}.nsub b{color:var(--ink);font-weight:700}
 .nclr{flex:none;align-self:center;min-height:28px;padding:0 12px;line-height:1;white-space:nowrap;border-radius:999px;border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);font:inherit;font-size:12px;font-weight:800;cursor:pointer;margin:0}
 .nclr{transition:opacity .35s,transform .45s cubic-bezier(.22,.9,.28,1)}.nclr:active{transform:scale(.96)}.nclr.off{opacity:0;transform:scale(.86);pointer-events:none}
-.nhr{margin:26px 0 12px;min-height:30px}.nsort.aseg.nkt{grid-template-columns:repeat(4,1fr);margin:0}.nkt .kdot{position:absolute;top:8px;margin:0 0 0 3px;width:6px;height:6px;box-shadow:none;animation:none;transition:opacity .4s,scale .4s}.nkt .kdot.off{opacity:0;scale:0;animation:none}.nhs{margin:4px 0 12px}#nfeed .nhtx small{white-space:nowrap}@media(max-width:350px){#nfeed>.nhero{grid-template-columns:112px minmax(0,1fr);height:152px}#nfeed>.nhero .nhcv,#nfeed>.nhero .nhcv>img{width:112px;height:112px}#nfeed .nhtx small{font-size:12px}}.nhs .muted{font-size:13.5px}#nfeed>.nhero{width:100%;margin-bottom:18px}.ncv>img,.nhcv>img{transition:filter .5s}
+.nhr{margin:26px 0 12px;min-height:36px}.ntt{display:flex;gap:clamp(12px,4.4vw,20px);min-width:0}.ntt button{position:relative;padding:5px 0 8px;font-size:clamp(15px,4.75vw,20px);font-weight:700;letter-spacing:-.02em;white-space:nowrap;color:var(--dim);transition:color .35s;-webkit-tap-highlight-color:transparent}.ntt button[aria-selected=true]{color:var(--ink)}.ntt button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:var(--acc);transform:scaleX(0);transition:transform .45s cubic-bezier(.22,.9,.28,1)}.ntt button:first-child::after{transform-origin:100% 50%}.ntt button:last-child::after{transform-origin:0 50%}.ntt button[aria-selected=true]::after{transform:none}@media(prefers-reduced-motion:reduce){.ntt button,.ntt button::after{transition:none}}.nsort.aseg.nkt{grid-template-columns:repeat(4,1fr);margin:0}.nkt .kdot{position:absolute;top:8px;margin:0 0 0 3px;width:6px;height:6px;box-shadow:none;animation:none;transition:opacity .4s,scale .4s}.nkt .kdot.off{opacity:0;scale:0;animation:none}.nhs{margin:4px 0 12px;min-height:36px}#nfeed .nhtx small{white-space:nowrap}@media(max-width:350px){#nfeed>.nhero{grid-template-columns:112px minmax(0,1fr);height:152px}#nfeed>.nhero .nhcv,#nfeed>.nhero .nhcv>img{width:112px;height:112px}#nfeed .nhtx small{font-size:12px}}.nhs .muted{font-size:13.5px}#nfeed>.nhero{width:100%;margin-bottom:18px}.ncv>img,.nhcv>img{transition:filter .5s}
 .newtag{display:inline-block;vertical-align:2px;margin-right:7px;padding:1px 7px;border-radius:999px;background:var(--acc);color:var(--acc-deep);font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .linkbtn{color:var(--acc);font-weight:700;font-size:inherit;padding:4px 2px}
 .ahead{display:flex;align-items:center;gap:16px;margin-top:14px}
@@ -1778,7 +1778,7 @@ html[data-base] .obs.none .obsc{border:2px solid #000!important;box-shadow:none!
 @keyframes ndot{0%,100%{transform:scale(1)}50%{transform:scale(1.28);box-shadow:0 0 0 2px #000a,0 0 18px 6px color-mix(in srgb,var(--acc) 60%,transparent)}}
 .ndot::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--acc);animation:nring 2.4s cubic-bezier(.2,.6,.3,1) infinite}
 @keyframes nring{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(3.2);opacity:0}}
-.nhtx .nhnew{animation:nnew 2.4s ease-in-out infinite}@keyframes nnew{50%{box-shadow:0 0 18px 3px color-mix(in srgb,var(--acc) 85%,transparent);transform:scale(1.06)}}
+.nhtx .nhnew{animation:nnew 2.4s ease-in-out infinite}.nhtx .nhsn{animation:none;box-shadow:none}.nsn .ntile .ncv>img{filter:none}@keyframes nnew{50%{box-shadow:0 0 18px 3px color-mix(in srgb,var(--acc) 85%,transparent);transform:scale(1.06)}}
 @media(prefers-reduced-motion:reduce){.ndot,.ndot::after,.nhtx .nhnew{animation:none}}
 .nfit{position:absolute;left:7px;bottom:7px;z-index:3;padding:2px 7px;border-radius:999px;background:#000000d6;color:#fff;font-size:11px;font-weight:700}
 .nstk .ncv{margin-top:8px}.nstk .ncv>.nbk{transform-origin:50% 100%;box-shadow:none}.nstk .ncv>.nbk0{transform:translateY(-6px) scale(.92) rotate(4deg);filter:brightness(.55)}.nstk .ncv>.nbk1{transform:translateY(-11px) scale(.85) rotate(-5deg);filter:brightness(.4)}
@@ -2792,7 +2792,7 @@ let ev=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;c
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 441;
+const BUILD = 442;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -4711,7 +4711,7 @@ const fyWatch = v => { if (!fyIO || tabOf() !== "for-you") return; fyIO.disconne
    Tapping a tab then only puts a finished page on screen. If anything it shows has changed, the page is made fresh as before */
 let SHOWN = null, kwT = 0; const KEEP = {}, KTABS = ["home", "for-you", "search", "activity", "profile"];
 const keepKey = () => [today(), preTok, AU?.uid ?? "", lookNow().base, lookNow().acc].join("|"), keepRoot = t => { const h = location.hash.slice(1); return h === t || !h && t === "home"; };
-const keepStash = (vw, t) => { const S0 = SHOWN; SHOWN = null; if (!S0 || S0.t !== t || !S0.root) { delete KEEP[t]; return; } const el = document.createElement("div"), x = []; for (const e of SWH) if (e.scrollLeft > 0 && vw.contains(e)) x.push([e, e.scrollLeft]); el.append(...vw.childNodes); KEEP[t] = { el, html: S0.html, key: S0.key, at: S0.at, x, was: true }; };
+const keepStash = (vw, t) => { const S0 = SHOWN; SHOWN = null; if (!S0 || S0.t !== t || !S0.root) { delete KEEP[t]; return; } const el = document.createElement("div"), x = []; for (const e of SWH) if (e.scrollLeft > 0 && vw.contains(e)) x.push([e, e.scrollLeft]); el.append(...vw.childNodes); KEEP[t] = { el, html: S0.html, key: t === "new" ? "" : S0.key, at: S0.at, x, was: true }; /* New is always worked out again, so it comes back sorted fresh */ };
 const keepShow = (vw, t) => { const K = KEEP[t], root = keepRoot(t), hit = K && root && K.key === keepKey(), html = hit ? K.html : TABS[t](); if (shownTab !== t && shownTab) keepStash(vw, shownTab); delete KEEP[t];
   if (K && root && html === K.html) { let n = 0; for (const i of K.el.getElementsByTagName("img")) { if (n++ > 30) break; i.decoding = "sync"; } vw.replaceChildren(...K.el.childNodes); for (const [e, l] of K.x) e.scrollLeft = l; if (!K.was) inkMe(vw); else for (const e of vw.querySelectorAll(".rkmax,.dayx")) e.style.animation = "none"; fyWatch(vw); } else viewPut(vw, html, K ? picsOf(K.el) : null);
   SHOWN = { t, html, root, key: keepKey(), at: Date.now() }; if (hit) { const me = SHOWN, t0 = performance.now(); setTimeout(() => calm(() => { if (SHOWN !== me || lastTouch > t0 + 500 || document.hidden || !$("scrim").hidden || document.activeElement?.matches?.(TXT)) return; const h = TABS[t](); if (h !== me.html) { const y = scrollY; render(); scrollTo(0, y); } }), 650); } };
@@ -4829,7 +4829,8 @@ const isNew = x => { if (FRESH.has(x.a.k)) return true; if ((S.relSeen ?? []).in
 // A release stops counting as new once you open it, or when you clear them all
 const newCount = () => feedItems().filter(isNew).length;
 const nclrHtml = n => `<button class="nclr${n ? "" : " off"}" id="nclr"${n ? "" : ' tabindex="-1" aria-hidden="true"'}>Clear all</button>`;
-const badge0 = () => { const n = newCount(), b = $("nbadge"); if (b) { b.hidden = !n; b.textContent = n > 9 ? "9+" : n; } const w = $("nclr"); if (w) { w.classList.toggle("off", !n); n ? (w.removeAttribute("tabindex"), w.removeAttribute("aria-hidden")) : (w.tabIndex = -1, w.setAttribute("aria-hidden", "true")); } nkDots(); };
+const badge0 = () => { const n = newCount(), b = $("nbadge"); if (b) { b.hidden = !n; b.textContent = n > 9 ? "9+" : n; } nClrPut(n); nkDots(); };
+const nClrPut = n => { const w = $("nclr"); if (!w) return; n = n && !nSoon; w.classList.toggle("off", !n); n ? (w.removeAttribute("tabindex"), w.removeAttribute("aria-hidden")) : (w.tabIndex = -1, w.setAttribute("aria-hidden", "true")); };
 const badge = () => { badge0(); try { pbPaint(); } catch {} };
 const markSeen = () => { const list = feedItems().filter(isNew); if (!list.length) return;
   S.relSeen = [...new Set([...(S.relSeen ?? []), ...list.map(x => x.cid)])].slice(-3000); saveMeta(); };
@@ -4837,7 +4838,7 @@ const seenOne = a => { const hit = a && feedItems().filter(x => x.a === a && isN
   S.relSeen = [...new Set([...(S.relSeen ?? []), ...hit.map(x => x.cid)])].slice(-3000); saveMeta(); badge(); document.querySelectorAll(`#feed [data-a="${CSS.escape(a.i)}"]`).forEach(nSaw); };
 /* the dot shrinks away and the cover settles; the tile itself never moves */
 const nSaw = e => { if (!e.classList.contains("unseen")) return; e.classList.remove("unseen"); e.querySelectorAll(".ndot,.nhnew").forEach(d => { if (still.matches || !d.animate) return d.remove(); d.style.animation = "none"; d.animate([{ transform: "scale(1)", opacity: 1 }, { transform: "scale(1.25)", opacity: 1, offset: .3 }, { transform: "scale(0)", opacity: 0 }], { duration: 420, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" }).finished.then(() => d.remove(), () => d.remove()); }); };
-const nkDots = () => { const L = document.querySelectorAll("#feed .nkt .kdot"); if (!L.length) return; const v = feedItems().filter(isNew); L.forEach(d => d.classList.toggle("off", !v.some(x => kindMatch(x.kind, d.parentNode.dataset.nk)))); };
+const nkDots = () => { const L = document.querySelectorAll("#feed .nkt .kdot"); if (!L.length) return; const v = feedItems().filter(isNew); L.forEach(d => d.classList.toggle("off", nSoon || !v.some(x => kindMatch(x.kind, d.parentNode.dataset.nk)))); };
 // The New tab
 let newKind = "all", fq = "", fRes = null, fBusy = false, fT = 0;
 const KTAB = [["all", "All"], ["Album", "Albums"], ["EP", "EPs"], ["Single", "Singles"]];
@@ -4897,23 +4898,27 @@ const nTile = (x, cls = "") => { const a = x.a, nw = isNew(x), p = fitPct(a), m 
 /* Build 441: albums, EPs and singles share one list, newest first. Opening one never moves it, and nothing new slides in while you're reading; leaving the New tab and coming back sorts it fresh */
 let NSNAP = null, NF = { on: false, ids: null, ord: {} }; const wasNew = x => NSNAP?.has(x.cid) || isNew(x);
 const nFresh = () => { NSNAP = null; NF = { on: false, ids: null, ord: {} }; };
-addEventListener("hashchange", () => { if (tabOf() !== "new") { newKind = "all"; nFresh(); } }); { let d0 = 0; document.addEventListener("visibilitychange", () => { if (document.hidden) d0 = today(); else if (d0 && d0 !== today()) nFresh(); }); }
+addEventListener("hashchange", () => { if (tabOf() !== "new") { newKind = "all"; nSoon = false; nFresh(); } }); { let d0 = 0; document.addEventListener("visibilitychange", () => { if (document.hidden) d0 = today(); else if (d0 && d0 !== today()) nFresh(); }); }
 const nKr = x => ({ Album: 0, EP: 1 })[x.kind] ?? 2;
 const nOrder = list => list.slice().sort(nSort === "fit" ? (x, y) => (fitPct(y.a) ?? 0) - (fitPct(x.a) ?? 0) || y.date.localeCompare(x.date) : (x, y) => y.date.localeCompare(x.date) || wasNew(y) - wasNew(x) || nKr(x) - nKr(y));
 const nList = past => { if (!NF.on || !NF.ids) { NF.ids = new Set(past.map(x => x.cid)); NF.ord = {}; } const L = past.filter(x => NF.ids.has(x.cid)), o = NF.ord[nSort] ??= new Map(nOrder(L).map((x, i) => [x.cid, i])); return L.sort((x, y) => (o.get(x.cid) ?? 1e6) - (o.get(y.cid) ?? 1e6)); };
-const nGo = (k, el) => { if (k === newKind) return; const o = KTAB.findIndex(x => x[0] === newKind), n = KTAB.findIndex(x => x[0] === k), y = scrollY; newKind = k; paintFeed(); const f = $("nfeed"); if (scrollY !== y) scrollTo(0, y); if (!f?.animate || still.matches) return; f.animate([{ opacity: 0, transform: `translateX(${n > o ? 22 : -22}px)` }, { opacity: 1, transform: "none" }], { duration: 440, easing: "cubic-bezier(.22,.8,.28,1)" }); };
+/* Build 442: New releases and Coming soon are two tabs. The page keeps its height while a shorter list comes in, so nothing jumps */
+let nSoon = false; const nWhen = d => { const n = Math.round((new Date(d + "T12:00:00") - new Date(ymd(new Date()) + "T12:00:00")) / 864e5); return n === 1 ? "Tomorrow" : `In ${n} days`; };
+const nIn = (dir, y) => { const f = $("nfeed"); if (!f) return; f.style.minHeight = ""; const short = y + innerHeight - document.documentElement.scrollHeight; if (short > 0) f.style.minHeight = f.offsetHeight + short + "px"; if (Math.abs(scrollY - y) > .5) scrollTo(0, y); if (!f.animate || still.matches) return; f._in?.cancel(); f._in = f.animate([{ opacity: 0, transform: `translateX(${dir * 22}px)` }, { opacity: 1, transform: "none" }], { duration: 440, easing: "cubic-bezier(.22,.8,.28,1)" }); };
+const nGo = k => { if (k === newKind) return; const ix = v => KTAB.findIndex(x => x[0] === v), dir = ix(k) > ix(newKind) ? 1 : -1, y = scrollY; newKind = k; paintFeed(); nIn(dir, y); };
+const nSwap = on => { if (on === nSoon) return; const f = $("nfeed"), y = scrollY; nSoon = on; NV++; if (!f) return paintFeed(); f.innerHTML = nBody(); document.querySelectorAll("#feed [data-nsn]").forEach(b => b.setAttribute("aria-selected", (b.dataset.nsn === "1") === on)); nClrPut(newCount()); nkDots(); nIn(on ? 1 : -1, y); };
 const nHero = x => { const a = x.a, nw = isNew(x), p = fitPct(a);
-  return `<button class="nhero${nw ? " unseen" : ""}" data-a="${a.i}">${a.art ? `<img class="nhbg" src="${esc(src(a))}" alt="" aria-hidden="true" decoding="async">` : ""}<div class="nhcv">${a.art ? `<img src="${esc(srcHi(a))}" alt="Cover of ${esc(a.title)}" decoding="async">` : nImg(a)}</div><div class="nhtx">${nw ? `<span class="nhnew">New</span>` : ""}<b>${esc(a.title)}</b><span>${esc(a.artist)}</span><small>${esc(x.kind)} · ${esc(sayDate(x.date))}</small>${p != null ? `<em>${p}% match</em>` : ""}</div></button>`; };
-const feedHtml = () => { const fl = follows(); if (!fl.length) return "";
-  const all = feedItems(), t = ymd(new Date()), past = nList(all.filter(x => x.date <= t)); if (!NSNAP) NSNAP = new Set(all.filter(isNew).map(x => x.cid)); const soon = all.filter(x => x.date > t && kindMatch(x.kind, newKind)).sort((x, y) => x.date.localeCompare(y.date));
-  const seg = `<div class="nh2row nhr"><h2>New releases</h2>${nclrHtml(newCount())}</div><div class="nsort aseg nkt" role="group" aria-label="Show">${KTAB.map(([k, l]) => `<button data-nk="${k}" aria-pressed="${newKind === k}">${l}${k === "all" ? "" : `<i class="kdot${past.some(x => isNew(x) && kindMatch(x.kind, k)) ? "" : " off"}"></i>`}</button>`).join("")}</div>`;
+  return `<button class="nhero${nw ? " unseen" : ""}" data-a="${a.i}">${a.art ? `<img class="nhbg" src="${esc(src(a))}" alt="" aria-hidden="true" decoding="async">` : ""}<div class="nhcv">${a.art ? `<img src="${esc(srcHi(a))}" alt="Cover of ${esc(a.title)}" decoding="async">` : nImg(a)}</div><div class="nhtx">${nw ? `<span class="nhnew">New</span>` : x.date > ymd(new Date()) ? `<span class="nhnew nhsn">${nWhen(x.date)}</span>` : ""}<b>${esc(a.title)}</b><span>${esc(a.artist)}</span><small>${esc(x.kind)} · ${esc(sayDate(x.date))}</small>${p != null ? `<em>${p}% match</em>` : ""}</div></button>`; };
+const nBody = () => { const t = ymd(new Date()), all = feedItems(), past = nList(all.filter(x => x.date <= t)); if (!NSNAP) NSNAP = new Set(all.filter(isNew).map(x => x.cid));
+  const list = (nSoon ? all.filter(x => x.date > t).sort((x, y) => x.date.localeCompare(y.date) || nKr(x) - nKr(y)) : past).filter(x => kindMatch(x.kind, newKind)), nm = { all: ["release", "releases"], Album: ["album", "albums"], EP: ["EP", "EPs"], Single: ["single", "singles"] }[newKind];
   const sortb = `<div class="nsort" role="group" aria-label="Sort"><button data-nsort="new" aria-pressed="${nSort === "new"}">Newest</button><button data-nsort="fit" aria-pressed="${nSort === "fit"}">Best for you</button></div>`;
+  if (!list.length) return `<div class="empty" style="margin-top:14px">${nSoon ? `No ${nm[1]} announced right now. Upcoming ones from artists you follow show up here.` : `No ${nm[1]} from your artists in the last four months.`}</div>`;
+  return `<div class="nh2row nhs"><span class="muted">${list.length} ${nSoon ? "upcoming " : ""}${nm[list.length === 1 ? 0 : 1]}</span>${nSoon ? `<span class="muted">Soonest first</span>` : sortb}</div>${nHero(list[0])}<div class="ngrid${nSoon ? " nsn" : ""}">${list.slice(1).map(x => nTile(x)).join("")}</div>`; };
+const feedHtml = () => { const fl = follows(); if (!fl.length) return ""; const all = feedItems(), v = all.filter(isNew);
+  const seg = `<div class="nh2row nhr"><div class="ntt" role="tablist" aria-label="Releases"><button role="tab" data-nsn="0" aria-selected="${!nSoon}">New releases</button><button role="tab" data-nsn="1" aria-selected="${nSoon}">Coming soon</button></div>${nclrHtml(nSoon ? 0 : newCount())}</div><div class="nsort aseg nkt" role="group" aria-label="Show">${KTAB.map(([k, l]) => `<button data-nk="${k}" aria-pressed="${newKind === k}">${l}${k === "all" ? "" : `<i class="kdot${!nSoon && v.some(x => kindMatch(x.kind, k)) ? "" : " off"}"></i>`}</button>`).join("")}</div>`;
   const foot = `<p class="muted" style="text-align:center;margin-top:18px">${feeding ? "Checking…" : feedAt || Object.values(REL)[0] ? `Checked ${esc(agoOf(Math.max(feedAt, ...Object.values(REL).map(v => v.t))))} · next check ${esc(new Date(feedNext()).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }))}` : ""} · <button class="linkbtn" id="frefresh">Check now</button></p>`;
   if (!all.length) return seg + `<div class="empty" style="margin-top:14px">${feeding ? "Checking Apple Music for new releases…" : feedErr ? `Couldn't reach Apple Music. <button class="linkbtn" id="frefresh">Try again</button>` : "No releases from these artists in the last four months. New ones show up here the day they drop."}</div>` + foot;
-  const list = past.filter(x => kindMatch(x.kind, newKind)), nm = { all: ["release", "releases"], Album: ["album", "albums"], EP: ["EP", "EPs"], Single: ["single", "singles"] }[newKind];
-  let body = seg + `<div id="nfeed">` + (list.length ? `<div class="nh2row nhs"><span class="muted">${list.length} ${nm[list.length === 1 ? 0 : 1]}</span>${sortb}</div>${nHero(list[0])}<div class="ngrid">${list.slice(1).map(x => nTile(x)).join("")}</div>` : `<div class="empty" style="margin-top:14px">No ${nm[1]} from your artists in the last four months.</div>`);
-  if (soon.length) body += `<h2 class="nh2">Coming soon <small>${soon.length}</small></h2><div class="nshelf">${soon.map(x => nTile(x, "sm")).join("")}</div>`;
-  return body + "</div>" + foot; };
+  return seg + `<div id="nfeed">${nBody()}</div>` + foot; };
 const agoOf = t => { const m = Math.round((Date.now() - t) / 6e4); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago"; };
 const suggest = () => { const seen = new Set(), out = [];
   for (const a of [...S.top.map(k => BYK.get(k)).filter(Boolean), ...ALL().filter(a => mine(a).stars >= 4).sort((x, y) => mine(y).stars - mine(x).stars), ...MYA(v => v.later)]) if (!seen.has(a.artist)) { seen.add(a.artist); out.push(a); }
@@ -5021,8 +5026,8 @@ const newTab = () => { if (newView()) return artViewPage(newView()); const fl = 
   <input id="fq" type="search" placeholder="Find an artist to follow" value="${esc(fq)}" autocomplete="off" aria-label="Find an artist to follow"></label>
   <div id="fres">${fresHtml()}</div>
   ${dockHtml()}
-  <div id="feed">${feedHtml()}</div><footer aria-hidden="true"></footer>`; };
-const paintFeed = () => { if (tabOf() === "new" && $("feed")) $("feed").innerHTML = feedHtml(); };
+  <div id="feed" data-v="${NV}">${feedHtml()}</div><footer aria-hidden="true"></footer>`; };
+let NV = 0; const paintFeed = () => { if (tabOf() === "new" && $("feed")) { NV++; $("feed").innerHTML = feedHtml(); } };
 // The artist page
 let artistOf = null, swapOpen = false;
 // Pages opened inside a sheet stack up: album → artist → album. Swiping one away goes back a single step
@@ -6574,7 +6579,8 @@ $("view").addEventListener("click", e => {
   if (el.id === "artback") { if (HX.i > HX.base) history.back(); else hashRep("#new"); return; }
   if (el.dataset.aname && el.dataset.ahint != null) return openArtist({ name: el.dataset.aname, id: AID[el.dataset.aname] ?? null, from: null, hint: albumAt(el.dataset.ahint), more: {} });
   if (el.dataset.aname) return openArtist({ name: el.dataset.aname, id: AID[el.dataset.aname] ?? null, from: el.dataset.a2 != null ? albumAt(el.dataset.a2) : null, more: {} });
-  if (el.dataset.nk) { tick(); return nGo(el.dataset.nk, el); }
+  if (el.dataset.nsn) { tick(); return nSwap(el.dataset.nsn === "1"); }
+  if (el.dataset.nk) { tick(); return nGo(el.dataset.nk); }
   if (el.id === "t5done") { tick(); return closeT5(); } if (el.id === "t5re") { t5Edit = el.id === "t5re"; t5Shown = false; const y = scrollY; tick(); render(); scrollTo(0, y); t5Shown = t5Edit; return; }
   if (el.id === "sgfy") { tick(); if (el.closest(".sgtop")) { sgYou = true; return sgInto(); } sgYou = !sgYou; sgFlow(); return; }
   if (el.dataset.nsort) { nSort = el.dataset.nsort; try { localStorage.setItem("thatgood-nsort", nSort); } catch {} tick(); return paintFeed(); }
@@ -7883,7 +7889,7 @@ const faqData = () => { const p = (...t) => t.map(x => `<p>${x}</p>`).join(""), 
     ["What can I search for?", p("Albums, artists, genres and subgenres. You can also browse by genre or mood without typing.")],
     ["How do I follow an artist?", p("Tap <b>Follow</b> on their page, or find them at the top of the New tab. Their releases then show up in New.")],
     ["Does following change my picks?", p("No. Following is for new releases. Your ratings shape your picks.")],
-    ["How is the New tab sorted?", p("Newest first, with albums, EPs and singles in one list. A dot marks what you haven't opened.", "The list stays put while you look through it, and sorts fresh when you come back to the tab.")],
+    ["How is the New tab sorted?", p("Newest first, with albums, EPs and singles in one list. A dot marks what you haven't opened.", "The list stays put while you look through it, and sorts fresh when you come back to the tab.", "<b>Coming soon</b>, next to New releases, shows what your artists have announced.")],
     ["How far back does New go?", p("The last four months.")],
     ["What is Off streaming?", p("Mixtapes and projects you won't find on Apple Music. Look for the tab on an artist's page.")],
     ["Where are the deluxe and anniversary editions?", p("On the album's full page. If other editions exist, they're linked there.")]],
