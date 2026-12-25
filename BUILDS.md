@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 429 · Dec 25, 2026
+- Listen list button pops in and out
+
 ## Build 428 · Dec 25, 2026
 - Listen list button draws a check, then the words slide back in
 

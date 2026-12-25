@@ -1731,11 +1731,10 @@ html.swh :is(#view:not(.swc),#view:not(.swc) *),html.swh body::before{visibility
 .hmnh{display:flex;align-items:center;gap:12px}.hmnh .sgsubh{min-width:0;flex:1}.hmnh .hmore{flex:none;border:0;background:none;padding:8px 0 8px 8px;margin:-8px 0 -8px auto;font-family:inherit;line-height:1.2;-webkit-tap-highlight-color:transparent}
 :is(#later,[data-o=later]).ll{isolation:isolate;display:inline-grid;place-items:center;background:transparent!important;box-shadow:none!important;transform:none;transition:transform .34s cubic-bezier(.3,1.55,.5,1)}:is(#later,[data-o=later]).ll.llpr{transform:scale(.93);transition:transform .09s cubic-bezier(.3,.7,.3,1)}
 :is(#later,[data-o=later]) .lf{position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:var(--acc);pointer-events:none;opacity:0;transition:opacity .2s ease}:is(#later,[data-o=later]).on .lf{opacity:1}
-/* Build 428: adding runs like a belt. The words leave to the right, a check draws itself in the middle, then it slides out and the new words fill the button. Taking it off runs the belt back */
-:is(#later,[data-o=later]) .lc{position:absolute;inset:0;display:grid;align-items:center;border-radius:inherit;overflow:hidden}:is(#later,[data-o=later]) .lw{--out:100%;grid-area:1/1;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;overflow:visible;color:var(--lt);transition:transform .38s cubic-bezier(.3,.7,.2,1),color .15s}:is(#later,[data-o=later]) .lw b{font-weight:inherit}:is(#later,[data-o=later]) :is(.lw1,.lk),:is(#later,[data-o=later]).on .lw{color:var(--acc-ink)}
-:is(#later,[data-o=later]).on .lw:not(.lw1,.lk){transform:translateX(var(--out))}:is(#later,[data-o=later]).on.chk .lw:not(.lw1,.lk){transition-duration:.22s,.15s;transition-timing-function:cubic-bezier(.4,0,.8,.7),ease}:is(#later,[data-o=later]):not(.on) .lw1,:is(#later,[data-o=later]).chk .lw1{transform:translateX(calc(-1*var(--out)))}
-:is(#later,[data-o=later]) .lk svg{width:21px;height:21px;stroke-width:3}:is(#later,[data-o=later]) .lk path{stroke-dashoffset:24;transition:stroke-dashoffset 0s .38s}:is(#later,[data-o=later]):not(.on) .lk{transform:translateX(calc(-1*var(--out)))}:is(#later,[data-o=later]).on:not(.chk) .lk{transform:translateX(var(--out))}
-:is(#later,[data-o=later]).on.chk:not(.lq) .lk{transition:none}:is(#later,[data-o=later]).on.chk .lk path{stroke-dashoffset:0;transition:stroke-dashoffset .3s cubic-bezier(.45,.05,.3,1) .16s}
+/* Build 429: everything pops. The words pop out, a check pops in and draws itself, then it pops out and the new words pop in. One rule for coming in (with a bounce), one for going out (a tiny swell, then gone) */
+:is(#later,[data-o=later]) .lc{position:absolute;inset:0;display:grid;align-items:center;border-radius:inherit;overflow:hidden}:is(#later,[data-o=later]) .lw{grid-area:1/1;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;overflow:visible;color:var(--lt);transition:transform .42s cubic-bezier(.3,1.9,.5,1) .11s,opacity .12s ease-out .11s,color .15s}:is(#later,[data-o=later]) .lw b{font-weight:inherit}:is(#later,[data-o=later]) :is(.lw1,.lk),:is(#later,[data-o=later]).on .lw{color:var(--acc-ink)}
+:is(#later,[data-o=later]).on .lw:not(.lw1,.lk),:is(#later,[data-o=later]):not(.on) .lw1,:is(#later,[data-o=later]).chk .lw1,:is(#later,[data-o=later]):not(.chk) .lk{transform:scale(.4);opacity:0;transition:transform .19s cubic-bezier(.5,-.55,.8,.6),opacity .1s ease-in .08s,color .15s}
+:is(#later,[data-o=later]) .lk svg{width:22px;height:22px;stroke-width:3}:is(#later,[data-o=later]) .lk path{stroke-dashoffset:24;transition:stroke-dashoffset 0s .2s}:is(#later,[data-o=later]).chk .lk path{stroke-dashoffset:0;transition:stroke-dashoffset .26s cubic-bezier(.45,.05,.3,1) .15s}
 @media(prefers-reduced-motion:reduce){:is(#later,[data-o=later]).ll,:is(#later,[data-o=later]).ll.llpr,:is(#later,[data-o=later]) .lf,:is(#later,[data-o=later]) .lw,:is(#later,[data-o=later]) .lk path{transition:none}}@media(max-width:350px){:is(#later,[data-o=later]) .lw:not(.lk) svg{display:none}}
 /* Build 403: an empty obsession box has one clean black outline */
 html[data-base] .obs.none .obsc{border:2px solid #000!important;box-shadow:none!important;outline:0!important;background:none!important}
@@ -2630,7 +2629,7 @@ rk-wheel{transition:transform .16s cubic-bezier(.3,.7,.3,1)}rk-wheel::before{con
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 428;
+const BUILD = 429;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -6851,7 +6850,7 @@ const ripple = (b, c) => { if (!b || still.matches) return; const r = document.c
 { let dn = null, t0 = 0, tm = 0; const up = () => { const b = dn; dn = null; if (!b) return; clearTimeout(tm); tm = setTimeout(() => b.classList.remove("llpr"), Math.max(0, 90 - (performance.now() - t0))); };
   document.addEventListener("pointerdown", e => { const b = e.isPrimary && e.target.closest?.("#later"); if (!b) return; clearTimeout(tm); dn = b; t0 = performance.now(); b.classList.add("llpr"); }, { passive: true });
   for (const n of ["pointerup", "pointercancel"]) document.addEventListener(n, up, { passive: true }); }
-const laterSet = (b, on) => { clearTimeout(b._lk); const k = b.querySelector(".lk"), go = on && !still.matches; /* tapped again mid-slide: the check turns around from where it is */ b.classList.toggle("lq", go && !!k?.getAnimations?.().length); b.classList.toggle("chk", go); b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); if (go) b._lk = setTimeout(() => b.classList.remove("chk", "lq"), 700); };
+const laterSet = (b, on) => { clearTimeout(b._lk); const go = on && !still.matches; b.classList.toggle("chk", go); b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); if (go) b._lk = setTimeout(() => b.classList.remove("chk"), 680); };
 
 // ---------- Cover viewer: tap a cover to see it big; pinch, double-tap or drag to zoom; swipe down or tap to close
 let zoomEl = null;
