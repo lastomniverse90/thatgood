@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 439 · Dec 25, 2026
+- Build 439: genre breakdown, wheel stays still when rating with stars
+
 ## Build 438 · Dec 25, 2026
 - Build 438: signing up through a friend's link follows them
 
