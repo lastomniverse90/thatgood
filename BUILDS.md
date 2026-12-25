@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 431 · Dec 25, 2026
+- Genre tiles skip photos that are black or blank
+
 ## Build 430 · Dec 25, 2026
 - Album buttons pop with a check
 
