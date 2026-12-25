@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 447 · Dec 25, 2026
+- Build 447: stop suggesting artists people keep passing over
+
 ## Build 446 · Dec 25, 2026
 - Build 446: see who rated an album, main genres fixed
 

@@ -2818,7 +2818,7 @@ let ev=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;c
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 446;
+const BUILD = 447;
 const RAW = window.__RAW; window.__RAW = null;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -4819,7 +4819,7 @@ let FWID = null; const fSel = (id, name) => [`[data-fname="${CSS.escape(name)}"]
 const toggleFollow = (id, name, art) => { id = String(id); try { const top = $("scrim").hidden ? $("view") : $("sheet"); FWID = [...top.querySelectorAll(fSel(id, name))].map(b => b.getBoundingClientRect().width); } catch { FWID = null; } S.follow = { ...(S.follow ?? {}) };
   const on = !S.follow[id];
   if (!on) { delete S.follow[id]; delete REL[id]; keepRel(); }
-  else { S.follow[id] = { name, at: Date.now(), art: art || "" }; if ($("scrim").hidden) nFresh(); refreshFeed(true, [id]); }
+  else { if (S.askip) delete S.askip[norm(name)]; S.follow[id] = { name, at: Date.now(), art: art || "" }; if ($("scrim").hidden) nFresh(); refreshFeed(true, [id]); }
   saveMeta(); badge(); tick(); requestAnimationFrame(() => followFx(id, name, on)); };
 // Following someone: no message, just a little flourish on the button. It pops, a ring ripples out with a few sparks,
 // and on iPhone you feel a light tap. Unfollowing gives a small, quiet dip
@@ -4988,7 +4988,26 @@ const dailyArtists = list => { const d = today(), pool = list.slice(0, 90), yest
   const ranked = pool.map((v, i) => [v, (1 - i / pool.length) * .55 + dayRand(d * 31 + SUGVER, norm(v.name)) * .45 - (yest.has(norm(v.name)) ? .3 : 0)]).sort((x, y) => y[1] - x[1]).map(x => x[0]);
   return ranked.concat(list.slice(90)); };
 const sgaSig = () => { let n = 0; for (const k in S.albums) { const m = S.albums[k]; n = (n * 31 + (m.stars ?? 0) * 8 + (m.later ? 1 : 0) + (m.saved ? 2 : 0)) % 1e9; } return n; }; // any new star or listen list change
-let SGA = null; const sgaKey = () => [today(), Object.keys(S.albums).length, Object.keys(S.follow ?? {}).length, Object.keys(S.nope ?? {}).length, arNoL().join(), artKeep.size, sgaSig()].join("|"); let SGAR = null; // the run under way
+/* Build 447: artists passed over while someone is really going through and following people. It takes two follows in one sitting before anything counts (looking around never does).
+   Then whoever was on screen long enough to read, and sat before an artist who got followed, takes one skip; two sittings at least an hour apart and they stop being suggested.
+   Opening them, following them, or a later 4+ star rating takes it back. S.askip = { name: [skips, day, time] } */
+const SK = { t: 0, f: 0, seen: new Set(), cand: new Set(), done: new Map(), open: new Set(), at: new Map(), io: null };
+const skOff = n => (S.askip?.[n]?.[0] ?? 0) >= 2, skNum = () => { let n = 0; for (const k in S.askip ?? {}) if (skOff(k)) n++; return n; };
+const skRows = () => tabOf() !== "new" ? [] : newView() ? newView() === "suggested" ? [...document.querySelectorAll("#alist .arow")] : [] : aDock === "suggested" ? [...document.querySelectorAll("#adock :is(.mini,.acard)")].filter(r => r.querySelector("[data-fname]")) : [];
+const skName = r => norm(r.querySelector("[data-fname]")?.dataset.fname ?? "");
+const skFresh = () => { const n = Date.now(); if (n - SK.t > 6e5) { SK.f = 0; for (const k of ["seen", "cand", "done", "open", "at"]) SK[k].clear(); } SK.t = n; };
+const skArm = () => { if (tabOf() !== "new" || !$("scrim").hidden || !("IntersectionObserver" in window)) return; const rows = skRows(); if (!rows.length) return; skFresh();
+  SK.io ??= new IntersectionObserver(es => { const now = Date.now(); for (const e of es) { const t = SK.at.get(e.target); if (e.isIntersecting && e.intersectionRatio >= .6) { if (!t) SK.at.set(e.target, now); } else if (t) { SK.at.delete(e.target); if (now - t >= 600) SK.seen.add(skName(e.target)); } } }, { threshold: [0, .6] });
+  for (const r of rows) if (!r._sk) { r._sk = 1; SK.io.observe(r); } };
+{ let t = 0; const go = () => { const n = Date.now(); if (n - t < 300) return; t = n; skArm(); }; for (const e of ["scroll", "pointerdown"]) document.addEventListener(e, go, { capture: true, passive: true }); }
+const skBefore = btn => { const rows = skRows(), i = rows.findIndex(r => r.contains(btn)); if (i < 0) return null; skFresh(); const now = Date.now();
+  return rows.slice(0, i).filter(r => { const t = SK.at.get(r); if (SK.seen.has(skName(r)) || t && now - t >= 600) return true; const b = r.getBoundingClientRect(); return b.width && b.top >= 0 && b.bottom <= innerHeight && b.left >= -4 && b.right <= innerWidth + 4; }).map(skName); };
+const skFollowed = L => { if (!L) return; SK.f++; L.forEach(n => SK.cand.add(n)); if (SK.f < 2) return; const o = S.askip ??= {}, now = Date.now(), d = today(); FNS = null; const fol = fnSet(); let hit = false;
+  for (const k in o) if (o[k][0] < 2 && d - o[k][1] > 120) delete o[k];
+  for (const n of SK.cand) { if (!n || SK.done.has(n) || SK.open.has(n) || fol.has(n)) continue; const x = o[n]; SK.done.set(n, x ?? null); if (x && now - x[2] < 36e5) continue; o[n] = [(x?.[0] ?? 0) + 1, d, now]; hit = true; }
+  SK.cand.clear(); if (hit) saveMeta(); };
+document.addEventListener("click", e => { const b = e.target.closest?.("[data-aname]"); if (!b || tabOf() !== "new") return; const n = norm(b.dataset.aname); SK.open.add(n); if (SK.done.has(n)) { const x = SK.done.get(n); if (x) S.askip[n] = x; else delete S.askip?.[n]; saveMeta(); } }, true);
+let SGA = null; const sgaKey = () => [skNum(), today(), Object.keys(S.albums).length, Object.keys(S.follow ?? {}).length, Object.keys(S.nope ?? {}).length, arNoL().join(), artKeep.size, sgaSig()].join("|"); let SGAR = null; // the run under way
 const sgaG = function* () { const k = sgaKey(); if (SGA?.k === k) return SGA.v; if (SGAR?.k !== k) SGAR = { k, g: suggestedG(), v: null }; const r = SGAR; if (!r.v) { let x; while (!(x = r.g.next()).done) yield; if (x.value) r.v = x.value; } r.v ??= suggestedRaw(); if (SGA?.k !== k) { SGA = { k, v: dailyArtists(r.v) }; if (fastGet().sa?.k !== k) fastSet({ sa: { k, l: SGA.v.slice(0, 40).map(v => [v.name, v.why]) } }); } if (SGAR === r) SGAR = null; return SGA.v; };
 const suggestedFirst = () => { const k = sgaKey(), f = SGA?.k === k ? null : fastGet().sa; if (f?.k === k) { const m = arBy(), l = f.l.map(([n, why]) => m.get(norm(n)) && { ...m.get(norm(n)), why }).filter(v => v && showArt(v)); if (l.length >= 20) return l; } return suggestedArtists(); }; // the row on New needs only the first 20
 const suggestedArtists = () => { const g = sgaG(); let r; do r = g.next(); while (!r.done); return r.value; };
@@ -5002,7 +5021,7 @@ const suggestedG = function* () { const t = tasteOf(today() + 1), fitA = t.mass 
   const row = v => { const w = Math.max(...v.albums.slice(0, 4).map(a => fitA(a))), mine2 = liked.get(norm(v.name));
       const fav = loved.get(norm(v.name)), share = g.filter(f => v.albums.some(a => featOf(a).includes(f))).slice(0, 2).map(titleCase);
       return { ...v, score: w + (mine2 ? .25 + mine2 / 20 : 0) + .02 * (v.best.q - 80) / 10 + .012 * Math.min(5.5, Math.max(...v.albums.slice(0, 4).map(popOf))), why: fav ? `Because you liked ${fav.a.title}` : share.length ? `Because you like ${share.join(" and ")}` : "Fits your taste" }; };
-  const res = []; let n = 0; for (const v of artists()) { if (v.cover && showArt(v)) res.push(row(v)); if (!(++n % 150)) yield; } return res
+  const res = []; let n = 0; for (const v of artists()) { if (v.cover && showArt(v)) { const q = norm(v.name); if (!skOff(q) || (loved.get(q)?.on ?? 0) > S.askip[q][1]) res.push(row(v)); } if (!(++n % 150)) yield; } return res
     .filter(v => v.score > 0).sort((x, y) => y.score - x.score); };
 const artCard = (v, why) => { const on = followedName(v.name); return `<div class="acard"><button class="acv" data-aname="${esc(v.name)}" data-ahint="${v.best.i}" aria-label="${esc(v.name)}: discography"><span class="av" data-pic="${esc(v.name)}">${v.cover ? `<img src="${esc(src(v.cover))}" alt="" loading="lazy">` : esc(v.name.charAt(0))}</span></button>
   <b>${esc(v.name)}</b><small>${esc(why)}</small><button class="fpill ${on ? "on" : ""}" data-fname="${esc(v.name)}" data-fa="${v.best.i}">${on ? "Following" : "Follow"}</button></div>`; };
@@ -6605,7 +6624,7 @@ $("view").addEventListener("click", e => {
   if (el.id === "nophoto") { if (AU) { hdSet({ del: AU.uid }); hdPush(); } else try { localStorage.removeItem(HDK); } catch {} S.profile = { ...S.profile, photo: null, local: null }; saveMeta(); return render(); }
   if (el.dataset.follow) { const y = scrollY; toggleFollow(el.dataset.follow, el.dataset.name, ""); render(); scrollTo(0, y); return; }
   if (el.dataset.artist) return openArtist({ name: el.dataset.name, id: el.dataset.artist, from: null, more: {} });
-  if (el.dataset.fname) return followByName(el.dataset.fname, el.dataset.fa != null ? albumAt(el.dataset.fa) : null, el);
+  if (el.dataset.fname) { const nm = el.dataset.fname, L = followedName(nm) ? null : skBefore(el); return followByName(nm, el.dataset.fa != null ? albumAt(el.dataset.fa) : null, el).then(() => { if (L && followedName(nm)) skFollowed(L); }); }
   if (el.id === "amore-btn") return artMore();
   if (el.id === "lrbtn") return lroll();
   if (el.dataset.nope) { const a = BYK.get(el.dataset.nope); if (!a) return; const on = toggleNope(a); el.classList.toggle("on", on); el.setAttribute("aria-pressed", on);
@@ -8029,7 +8048,7 @@ setTimeout(cloudTick, 4000); setInterval(cloudTick, 20 * 60e3);
 }
 </script>
 <script>
-window.THATGOOD_BUILD = 446;
+window.THATGOOD_BUILD = 447;
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
 (() => { if (!("caches" in window)) return;
   const CN = "thatgood-v3", PAGE = new URL("./", location.href.split(/[?#]/)[0]).href, MARK = PAGE + "__build"; let busy = false, ready = 0, used = false; const t0 = Date.now();
