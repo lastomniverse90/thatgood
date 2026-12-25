@@ -33,7 +33,7 @@ html[data-base=white]{color-scheme:light;--bg:#ffffff;--card:#f2f3f6;--tint:#e8e
 :is(html,#view)[data-acc=pink]{--acc:light-dark(#f0207e,#ff8cc8);--acc-ink:light-dark(#fff,#45082a);--acc-deep:#2a0718;--l1:#ffd6ea;--l2:#ff9fcf;--l3:#e85a9f;--l4:#a8296a}
 :is(html,#view)[data-acc=green]{--acc:light-dark(#00b85c,#3dfb8f);--acc-ink:light-dark(#fff,#022e15);--acc-deep:#022411;--l1:#c4fadb;--l2:#5ef5a0;--l3:#14d672;--l4:#009a4c}
 html[data-base=light] h1.wordmark span i,html[data-base=white] h1.wordmark span i{background:linear-gradient(180deg,#3a3d42 0%,#1b1c1f 45%,#5a5e65 55%,#26282c 100%);-webkit-background-clip:text;background-clip:text}
-html[data-base=light] body::after,html[data-base=white] body::after{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 8px);background:linear-gradient(#000000a6,#0000);z-index:4;pointer-events:none}
+html[data-base=light] body::after,html[data-base=white] body::after{content:"";position:fixed;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 8px);opacity:var(--clk,1);background:linear-gradient(#000000a6,#0000);z-index:4;pointer-events:none}
 html.lkfade,html.lkfade *{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease!important}
 .wmrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 14px}
 .wmrow h1.wordmark{margin:0}
@@ -1289,7 +1289,8 @@ html[data-acc]:is([data-base=light],[data-base=white]) h1.wordmark span i{backgr
 @keyframes uwFlow{0%{background-position:calc(-330px - var(--o)) 0,0 0,calc(0px - var(--o)) 0}38%{background-position:calc(40px - var(--o)) 0,0 0,calc(-98.8px - var(--o)) 0}100%{background-position:calc(40px - var(--o)) 0,0 0,calc(-260px - var(--o)) 0}}
 html[data-acc=ultra] h1:not(.wordmark){width:max-content;max-width:100%}
 html[data-acc=ultra] .pname h1{width:auto}
-body::before,.swg{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:460px;pointer-events:none;opacity:var(--uo);background:radial-gradient(70% 62% at 4% 0%,var(--v1),transparent),radial-gradient(60% 52% at 54% -6%,var(--v2),transparent),radial-gradient(70% 66% at 102% 2%,var(--v3),transparent),radial-gradient(60% 40% at 50% 46%,var(--v4),transparent);-webkit-mask-image:linear-gradient(#000,#0000);mask-image:linear-gradient(#000,#0000)}
+html{--vm:color-mix(in srgb,color-mix(in srgb,var(--v1),var(--v2)) 67%,var(--v3))}html[data-acc=ultra]{--vm:color-mix(in srgb,var(--v1) 58%,var(--v4))}
+body::before,.swg{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:460px;pointer-events:none;opacity:var(--uo);background:linear-gradient(var(--vm),color-mix(in srgb,var(--vm) 93%,transparent) 26px,color-mix(in srgb,var(--vm) 72%,transparent) 62px,color-mix(in srgb,var(--vm) 40%,transparent) 108px,color-mix(in srgb,var(--vm) 14%,transparent) 156px,transparent 210px),radial-gradient(70% 62% at 4% 0%,var(--v1),transparent),radial-gradient(60% 52% at 54% -6%,var(--v2),transparent),radial-gradient(70% 66% at 102% 2%,var(--v3),transparent),radial-gradient(60% 40% at 50% 46%,var(--v4),transparent);-webkit-mask-image:linear-gradient(#000,#000000f7 26px,#000000c4 108px,#0000);mask-image:linear-gradient(#000,#000000f7 26px,#000000c4 108px,#0000)}
 html[data-acc=ultra] :is(.btn.acc,.btn.on,.tbig,.addlib.on,.t5done,.mplus.on){color:#14121c}
 html[data-acc] :is(.glens,.tabs .lens){background-image:linear-gradient(color-mix(in srgb,var(--acc) 26%,transparent),color-mix(in srgb,var(--acc) 10%,transparent))}
 html[data-acc=ultra] :is(.star,.ss):nth-of-type(1){--star:light-dark(#f0127c,#ff3d9b)}html[data-acc=ultra] .ms>:nth-child(1){color:light-dark(#f0127c,#ff3d9b)}html[data-acc=ultra] :is(.star,.ss):nth-of-type(2){--star:light-dark(#f06400,#ff9a2e)}html[data-acc=ultra] .ms>:nth-child(2){color:light-dark(#f06400,#ff9a2e)}html[data-acc=ultra] :is(.star,.ss):nth-of-type(3){--star:light-dark(#d9a400,#ffe02e)}html[data-acc=ultra] .ms>:nth-child(3){color:light-dark(#d9a400,#ffe02e)}html[data-acc=ultra] :is(.star,.ss):nth-of-type(4){--star:light-dark(#00a868,#22f5a0)}html[data-acc=ultra] .ms>:nth-child(4){color:light-dark(#00a868,#22f5a0)}html[data-acc=ultra] :is(.star,.ss):nth-of-type(5){--star:light-dark(#0a84ff,#2fb9ff)}html[data-acc=ultra] .ms>:nth-child(5){color:light-dark(#0a84ff,#2fb9ff)}
@@ -1508,7 +1509,7 @@ html.psmode .tabs{opacity:0;visibility:hidden}
 .fbk{flex:none;align-self:center;margin-top:0;line-height:1.25;min-width:58px;text-align:center;box-sizing:border-box;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800;background:color-mix(in srgb,var(--ink) 10%,transparent)}.fbk-bug{background:#ff453a2e;color:#ff7a72}.fbk-idea{background:color-mix(in srgb,var(--acc) 20%,transparent);color:var(--acc)}
 .fbrow .fbmsg{white-space:normal!important;font-weight:600;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 /* Build 444: the accent glow belongs to the page itself, so it could be drawn a moment before the splash was there to cover it. It now waits until the splash is on screen */
-html.boot::before,html.boot body::before,html.boot body::after{display:none!important}
+html.boot body::before,html.boot body::after{display:none!important}
 #splash{position:fixed;inset:0;z-index:9999;background:var(--bg,#000);display:grid;place-items:center}#splash.out{animation:spCurtain .5s cubic-bezier(.75,0,.2,1) forwards;will-change:clip-path}#splash.fly{transition:background-color .5s ease}#splash.fly.go{background-color:transparent}
 .spl{position:relative;width:108px;height:108px}#splash.out .spl{animation:spLift .5s cubic-bezier(.75,0,.2,1) forwards}
 .spt{position:absolute;inset:0;border-radius:27px;overflow:hidden;box-shadow:0 0 0 1px #ffffff14,0 22px 50px -22px #ffffff40;animation:spTile .55s cubic-bezier(.2,.9,.25,1) both}
@@ -1733,10 +1734,9 @@ html[data-base=black] .wi-bg,html[data-base=gray] .wi-bg{fill:#f5f6f8}html[data-
 .sgph{-webkit-mask:none!important;mask:none!important}
 .sgph::after{opacity:1!important;mix-blend-mode:normal!important;background:linear-gradient(90deg,#060607 14%,#0606078a 42%,#06060700 72%)!important}
 .sgph::before{opacity:1!important;mix-blend-mode:normal!important;background:radial-gradient(90% 110% at 88% 12%,color-mix(in srgb,var(--c1) 9%,transparent),transparent 70%)!important}
-/* Build 402: pull the page down past its top and the accent glow carries on instead of black (this block sits above the page; --ovc colors the space behind it) */
+/* Build 445: an iPhone fills the space above a pulled-down page with one flat color (--ovc) and draws nothing else there. So the glow starts as exactly that color across its whole top edge (--vm) and melts into the colors below: no line where they meet */
 @property --bgc{syntax:"<color>";inherits:true;initial-value:#000}
 html.lkfade{transition:--bgc .45s ease,color .45s ease!important}
-html::before{content:"";position:absolute;left:0;right:0;top:-100vh;height:100vh;z-index:-1;pointer-events:none;will-change:transform;opacity:var(--uo);background:linear-gradient(90deg,var(--v1) 4%,transparent 74%),linear-gradient(90deg,transparent 1%,color-mix(in srgb,var(--v2) 88%,transparent) 54%,transparent 107%),linear-gradient(270deg,var(--v3),transparent 68%)}
 /* Build 403: only the real page hides while its copies slide; the copies keep the id #view for their styles, so they have to be left out by name */
 html.swh :is(#view:not(.swc),#view:not(.swc) *),html.swh body::before{visibility:hidden!important}
 .hmnh{display:flex;align-items:center;gap:12px}.hmnh .sgsubh{min-width:0;flex:1}.hmnh .hmore{flex:none;border:0;background:none;padding:8px 0 8px 8px;margin:-8px 0 -8px auto;font-family:inherit;line-height:1.2;-webkit-tap-highlight-color:transparent}
@@ -2814,7 +2814,7 @@ let ev=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;c
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 444;
+const BUILD = 445;
 const RAW = window.__RAW; window.__RAW = null;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -6107,9 +6107,9 @@ const lookNow = () => ({ base: document.documentElement.dataset.base || "black",
 const lookHtml = () => { const l = lookNow(), row = (set, k, cur) => set.map(([v, n, c]) => `<button data-${k}="${v}" class="${v === cur ? "on" : ""}" aria-pressed="${v === cur}"><i style="background:${c}"></i>${n}</button>`).join("");
   return `<div class="lkp" role="dialog" aria-label="Colors"><h4>Base</h4><div class="lkrow">${row(LOOKB, "lkb", l.base)}</div>${`<button class="lkh" aria-expanded="${lookX(l.acc)}">Accent<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`}<div class="lkrow">${row(LOOKA, "lka", l.acc)}</div>${`<div class="lkmore${lookX(l.acc) ? " open" : ""}">${lookMore(l.acc)}<div class="lkn" role="status"><div><p></p><span><u></u></span></div></div></div>`}</div>`; };
 // the space iPhone shows past the top of the page takes the glow's average color; everywhere else in the page it stays the page color
-let ovcC = "", ovcOn = null; const ovcMix = () => { const cs = getComputedStyle(document.documentElement), V = n => { const p = document.createElement("i"); p.style.color = `var(${n})`; p.style.transition = "none"; document.body.append(p); const m = getComputedStyle(p).color.match(/[\d.]+/g).map(Number); p.remove(); return m; }, bg = V("--bg"), v = ["--v3", "--v2", "--v1"].map(V), uo = parseFloat(cs.getPropertyValue("--uo")) || 0, sum = [0, 0, 0]; for (let i = 0; i <= 10; i++) { const x = i / 10, w = [1 - (1 - x) / .68, .88 * (1 - Math.abs(x - .54) / .53), 1 - (x - .04) / .7].map(n => Math.max(0, Math.min(1, n))); let c = bg.slice(0, 3); const g = [0, 0, 0]; let a = 0; v.forEach((q, j) => { for (let k = 0; k < 3; k++) g[k] = q[k] * w[j] + g[k] * (1 - w[j]); a = w[j] + a * (1 - w[j]); }); for (let k = 0; k < 3; k++) sum[k] += (g[k] * uo + c[k] * (1 - a * uo)) / 11; } ovcC = `rgb(${sum.map(Math.round).join(",")})`; ovcOn = null; ovcSet(); };
+let ovcC = "", ovcOn = null; const ovcMix = () => { const cs = getComputedStyle(document.documentElement), V = n => { const p = document.createElement("i"); p.style.color = `var(${n})`; p.style.transition = "none"; document.body.append(p); const t = getComputedStyle(p).color, m = t.match(/[\d.]+/g).map(n => /^color\(/.test(t) ? n * 255 : +n); p.remove(); return m; }, bg = V("--bg"), uo = parseFloat(cs.getPropertyValue("--uo")) || 0, m = V("--vm"); ovcC = `rgb(${[0, 1, 2].map(k => Math.round(bg[k] * (1 - uo) + m[k] * uo)).join(",")})`; ovcOn = null; ovcSet(); };
 const ovcSet = () => { const max = document.documentElement.scrollHeight - innerHeight, on = scrollY <= Math.max(0, max / 2); if (on === ovcOn) return; ovcOn = on; document.documentElement.style.setProperty("--ovc", on ? ovcC : "var(--bg)"); };
-addEventListener("scroll", () => { ovcSet(); }, { passive: true }); { const go = () => $("splash") ? setTimeout(go, 120) : requestAnimationFrame(ovcMix); go(); }
+let clkV = 1; addEventListener("scroll", () => { ovcSet(); const v = scrollY < 0 ? Math.max(0, 1 + scrollY / 36) : 1; if (v !== clkV) { clkV = v; document.documentElement.style.setProperty("--clk", v.toFixed(2)); } }, { passive: true }); { const go = () => $("splash") ? setTimeout(go, 120) : requestAnimationFrame(ovcMix); go(); }
 const setLook = (k, v) => { const h = document.documentElement, l = { ...lookNow(), [k]: v }; h.classList.remove("lkfade", "lkacc"); h.classList.add(k === "acc" ? "lkacc" : "lkfade"); void h.offsetWidth; h.dataset.base = l.base; h.dataset.acc = l.acc; window.__bar?.(); if (k === "acc") h.dataset.led = "acc"; if (h.dataset.led !== "acc") delete l.acc;
   try { localStorage.setItem("thatgood-look", JSON.stringify(l)); } catch (e) {} window.__acMark?.(); clearTimeout(setLook.t); setLook.t = setTimeout(() => { h.classList.remove("lkfade", "lkacc"); ovcMix(); }, 560); if (k === "acc") { clearTimeout(setLook.p); setLook.p = setTimeout(accPub, 1500); } };
 // your accent goes on your public profile. One you never picked only fills in a blank, so it can't replace a real choice made elsewhere
@@ -8013,7 +8013,7 @@ setTimeout(cloudTick, 4000); setInterval(cloudTick, 20 * 60e3);
 }
 </script>
 <script>
-window.THATGOOD_BUILD = 444;
+window.THATGOOD_BUILD = 445;
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
 (() => { if (!("caches" in window)) return;
   const CN = "thatgood-v3", PAGE = new URL("./", location.href.split(/[?#]/)[0]).href, MARK = PAGE + "__build"; let busy = false, ready = 0, used = false; const t0 = Date.now();
