@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 450 · Dec 26, 2026
+- Classics barely count toward picks; the Big 3 is never all one style
+
 ## Build 449 · Dec 25, 2026
 - Curate a Vibe on Search (main only): up to 5 albums and 3 moods, spin for the 3 closest albums
 
