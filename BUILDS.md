@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 451 · Dec 26, 2026
+- KAYTRANADA is house first; four more genre and mood corrections
+
 ## Build 450 · Dec 26, 2026
 - Classics barely count toward picks; the Big 3 is never all one style
 
