@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 458 · Dec 26, 2026
+- Build 458: energy label on the owner's profile
+
 ## Build 457 · Dec 26, 2026
 - Build 457: the Top 5 plus leaves out albums already in it
 
