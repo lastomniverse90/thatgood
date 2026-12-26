@@ -15,7 +15,7 @@ else if(ds&&da&&ma&&da.uid===ma.uid&&L.getItem(P+"thatgood-dirty"))L.setItem("th
 <link rel="apple-touch-icon" href="icon-180.png?v=11">
 <link rel="icon" href="icon-192.png?v=11">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" as="script" href="data/albums-d1db050b5d5c.js">
+<link rel="preload" as="script" href="data/albums-124c3220eef8.js">
 <title>Rekko</title>
 <meta name="claude:search" content="A personal music diary app for albums: three daily picks with a dice roll, star ratings, a listen-later list, recommendations tuned by your ratings, genre search and a profile of everything you have logged. Clean modern layout with big album covers, a bottom tab bar and Album of the Year user scores. Like a film diary app, but for albums.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -869,6 +869,7 @@ html{min-height:100%;overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adju
 .tchip.sub{min-height:30px;padding:0 12px;font-size:13px}
 .tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
 .tal{display:grid;gap:5px;text-align:left;border:0;padding:0;background:none;color:var(--ink);cursor:pointer;min-width:0}
+.tgall .tal{content-visibility:auto;contain-intrinsic-size:auto calc(33.3vw + 28px)}
 .tal .cv{position:relative;border-radius:12px;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
 .tal b{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tal small{line-height:1}
@@ -2833,12 +2834,12 @@ let ev=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;c
 <canvas class="rlbig" id="rlbig" role="img" aria-label="Your picture"></canvas>
 <div class="rlm"><canvas id="rlwin" aria-hidden="true"></canvas><div class="rlslots" id="rlslots" role="radiogroup" aria-label="Pick a picture"><i class="rlring"></i><button role="radio" data-sl="0" aria-label="Poster"></button><button role="radio" data-sl="1" aria-label="Shapes"></button><button role="radio" data-sl="2" aria-label="Landscape"></button><button role="radio" data-sl="3" aria-label="Face"></button><button role="radio" data-sl="4" aria-label="Lights"></button></div></div>
 <div class="acts rlacts"><button class="btn" id="rlroll" aria-label="Roll again"><svg class="rld" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5"/><g><circle cx="8" cy="8" r="1.3"/><circle cx="16" cy="8" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="8" cy="16" r="1.3"/><circle cx="16" cy="16" r="1.3"/></g></svg><span class="rlt"><b>Roll again</b><b>Stop</b></span></button><button class="btn pri" id="rluse">Use this one</button></div></div></div>
-<script src="data/albums-d1db050b5d5c.js" onerror="noAlbums()"></script>
+<script src="data/albums-124c3220eef8.js" onerror="noAlbums()"></script>
 <script>
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 455;
+const BUILD = 456;
 const RAW = window.__RAW; window.__RAW = null;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3217,8 +3218,8 @@ const mixG = function* (list, W, t, gk, N = 60, on = []) { const T = mixT(t), pe
 const RESTD = 45, beltAt = d => { const T = S.fyT; return !T ? [] : T.d === d ? T.b ?? [] : T.d < d ? T.l ?? [] : []; }, beltN = d => { const T = S.fyT; return !T || (T.d === d ? T.bs : T.s) ? 10 : 3; };
 const restOf = (d, gk = null) => { const off = new Set(), ar = new Set(), nic = String(gk).startsWith("n:"), tn = S.tune?.d === d; for (const [k, x] of Object.entries(S.fyH ?? {})) if (x < d && x > d - RESTD) { off.add(k); if (!nic && !tn && x > d - 10) ar.add(BYK.get(k)?.artist); }
   if (!nic && !tn) { for (const k of beltAt(d)) { off.add(k); ar.add(BYK.get(k)?.artist); } for (let i = 1; i <= 14; i++) for (const k of Array.isArray(S.days?.[d - i]) ? S.days[d - i].slice(0, 3) : []) ar.add(BYK.get(k)?.artist); } ar.delete(undefined); return { off, ar }; };
-const beltSave = (d, b, l) => { const T = S.fyT, H = S.fyH ??= {}, V = S.fyV ??= {}, P = S.fyP ??= {}, same = T?.d === d, was = JSON.stringify(T ?? 0); S.fyT = { d, b, l, s: same ? T.s ?? 0 : 0, bs: same ? T.bs : T ? T.s ?? 0 : 1 }; const on = new Set(l);
-  for (const k of b) if (!on.has(k) && H[k] !== d) { H[k] = d; const v = V[k], m = S.albums[k] ?? {}; if (v && v.n >= 3 && !v.o && !m.stars && !m.logged && !m.later && !m.classic && !S.nope?.[k]) P[k] = d; delete V[k]; }
+const beltSave = (d, b, l) => { const T = S.fyT, H = S.fyH ??= {}, V = S.fyV ??= {}, P = S.fyP ??= {}, same = T?.d === d, was = JSON.stringify(T ?? 0); S.fyT = { d, b, l, s: same ? T.s ?? 0 : 0, bs: same ? T.bs : T ? T.s ?? 0 : 1 }; const on = new Set(l), L = llOf(d).ok; for (const k of l) if (L.has(k) && !b.includes(k) && S.ll?.[k]?.a !== d) (S.ll ??= {})[k] = { ...S.ll[k], a: d };
+  for (const k of b) if (!on.has(k) && H[k] !== d) { H[k] = d; const v = V[k], m = S.albums[k] ?? {}; if (S.ll?.[k] && m.later && v?.n && !v.o) S.ll[k] = { ...S.ll[k], n: (S.ll[k].n ?? 0) + 1 }; if (v && v.n >= 3 && !v.o && !m.stars && !m.logged && !m.later && !m.classic && !S.nope?.[k]) P[k] = d; delete V[k]; }
   for (const k of l) if (H[k] === d) { delete H[k]; delete P[k]; } for (const o of [H, P]) for (const k in o) if (o[k] <= d - RESTD) delete o[k]; for (const k in V) if (V[k].d < d - 20) delete V[k];
   if (JSON.stringify(S.fyT) !== was) { clearTimeout(fzT); fzT = setTimeout(saveMeta, 700); keep(); } };
 /* Build 453: someone you follow but have never touched here (nothing rated, saved, logged, listed or turned down, no songs) wins a near tie, and nothing more.
@@ -3232,15 +3233,26 @@ const fTie = (l, f) => { if (!f.size || l.length < 200) return l; const by = FTI
 const REDO = 20813, redoOn = d => d === REDO && S.redo?.d === d, redoDay = () => { if (today() !== REDO || S.redo || AU?.uid !== "e2acf25d-119e-4b3f-ab26-feb6762ecd9b") return; const old = (S.days?.[REDO] ?? []).slice(0, 3), T = S.fyT; S.redo = { d: REDO, x: old };
   if (S.days) delete S.days[REDO]; S.fyFreeze = null; RANKS.clear(); const l = (T?.d === REDO ? T.b : T?.l) ?? []; if (l.length) { const top = new Set(rankCore(REDO).list.slice(0, 250).map(a => a.k)), b = (T.d === REDO ? T.l : l).filter(k => { const m = S.albums[k] ?? {}; return !old.includes(k) && top.has(k) && !m.stars && !m.logged && !m.classic; }); S.fyT = { d: REDO, b, l: b, s: 0, bs: 1 }; }
   RANKS.clear(); saveMeta(); };
+/* Build 456: something that has sat on your listen list for 3 weeks, by someone you've never rated, logged or marked as a classic, gets a small lift if it already fits your taste.
+   Two at most in the Top 50, one Big 3 spot every 10 days (always the third). Pass on it twice and it stops. Everything else you saved before today is left out: you already know about it.
+   S.ll = { album: { a: day it last came in, n: times it left without a tap, h: day it was in a Big 3 } } */
+const LLFROM = 20814, LLWAIT = 21, LLTOP = 300, LLLIFT = .25, LLGAP = 10, llParts = x => { const f = norm(x ?? ""); return [f, ...String(x ?? "").split(/\s*(?:,|&|\band\b|\bwith\b|\bfeat\.?|\bx\b)\s*/i).map(norm)].filter(Boolean); }, llDay = v => v.later === true ? S.start ?? 0 : dayTs(v.later);
+const llOf = d => { const ok = new Map(), no = new Set(); if (d < LLFROM) return { ok, no }; const L = Object.entries(S.albums).filter(([, m]) => m.later && llDay(m) < d); if (!L.length) return { ok, no };
+  const kn = new Set(), add = x => llParts(x).forEach(p => kn.add(p)); for (const [k, m] of Object.entries(S.albums)) { const v = before(m, d); if (v.stars || v.logged || clsBefore(m, d)) add(BYK.get(k)?.artist ?? k.split("|")[0]); } for (const v of Object.values(S.songs ?? {})) if ((v.on ?? 0) < d) add(v.ar);
+  for (const [k0, m] of L) { const a = BYK.get(k0); if (!a) continue; if (d - llDay(m) >= LLWAIT && !llParts(a.artist).some(p => kn.has(p)) && !((S.ll?.[a.k]?.n ?? 0) >= 2)) ok.set(a.k, llDay(m)); else no.add(a.k); } return { ok, no }; };
+const llOpen = d => S.tune?.d !== d && !Object.values(S.ll ?? {}).some(x => x?.h > d - LLGAP && x.h < d);
+/* what the line under it says */
+const llSince = a => { const m = S.albums[a.k]; if (!m?.later || !S.ll?.[a.k]) return ""; const d = llDay(m), n = Math.floor((today() - d) / 7), x = dateOf(d); return n < 3 ? "" : x.getMonth() !== dateOf(today()).getMonth() || n > 8 ? `On your list since ${x.toLocaleDateString(undefined, { month: "long" })}` : `On your list for ${n} weeks`; };
 let RCORE = { sig: null, base: null, m: new Map() };
 /* Build 378: the ranking is worked out in steps, so warming it up after opening never holds the screen */
 const rankCoreG = function* (d, gk = null) { if (redoOn(d)) d++;
-  const t = tasteOf(d),  out = new Set([...Object.keys(S.nope ?? {}).filter(k => S.nope[k]), ...(S.seed?.al ?? []), ...Object.entries(S.albums).filter(([, m]) => { const v = before(m, d); return v.stars || v.logged || clsBefore(m, d); }).map(x => x[0])].map(k => BYK.get(k)?.k)), ok = a => { return a.art && pickable(a) && !out.has(a.k) && inGk(a); }, inGk = a => (!gk || (gk.startsWith("n:") ? featOf(a).includes(gk.slice(2)) : broadsOf(a).includes(gk)));
-  const fo = fTieSet(d, t), kn = knOf(d), sig = JSON.stringify([kn.lv, [...kn.big], kn.on, d, t.mass, t.g, t.b, t.w, t.fam, t.ar, t.dec, qMul(d), [...out]]), key = JSON.stringify([gk, qkOn(d), S.tune?.d === d ? S.tune : 0, arNoL(d), Object.entries(S.days ?? {}).filter(([k, f]) => +k < d && +k >= d - 45 && Array.isArray(f)).map(([k, f]) => f.slice(0, 3)), [...fo], beltAt(d), Object.keys(S.fyH ?? {}).filter(k => S.fyH[k] < d && S.fyH[k] > d - RESTD)]);
+  const ll = llOf(d), llB = beltAt(d).filter(k => ll.ok.has(k)), t = tasteOf(d),  out = new Set([...ll.no, ...Object.keys(S.nope ?? {}).filter(k => S.nope[k]), ...(S.seed?.al ?? []), ...Object.entries(S.albums).filter(([, m]) => { const v = before(m, d); return v.stars || v.logged || clsBefore(m, d); }).map(x => x[0])].map(k => BYK.get(k)?.k)), ok = a => { return a.art && pickable(a) && !out.has(a.k) && inGk(a); }, inGk = a => (!gk || (gk.startsWith("n:") ? featOf(a).includes(gk.slice(2)) : broadsOf(a).includes(gk)));
+  const fo = fTieSet(d, t), kn = knOf(d), sig = JSON.stringify([kn.lv, [...kn.big], kn.on, d, t.mass, t.g, t.b, t.w, t.fam, t.ar, t.dec, qMul(d), [...out]]), key = JSON.stringify([gk, qkOn(d), S.tune?.d === d ? S.tune : 0, arNoL(d), Object.entries(S.days ?? {}).filter(([k, f]) => +k < d && +k >= d - 45 && Array.isArray(f)).map(([k, f]) => f.slice(0, 3)), [...fo], [...ll.ok.keys()], llOpen(d), beltAt(d), Object.keys(S.fyH ?? {}).filter(k => S.fyH[k] < d && S.fyH[k] > d - RESTD)]);
   if (RCORE.sig !== sig) RCORE = { sig, base: null, m: new Map() }; const C = RCORE, hit = C.m.get(key); if (hit) return { list: hit, ok }; C.g ??= new Map(); let run = C.g.get(key); if (!run) C.g.set(key, run = (function* () {
   let list, W = null, rested = []; const rs = restOf(d, gk), split = l => { if (!rs.off.size && !rs.ar.size) return l; const hi = [], mid = [], lo = []; for (const a of l) (rs.off.has(a.k) ? lo : rs.ar.has(a.artist) ? mid : hi).push(a); rested = mid.concat(lo); return hi; };
   if (t.mass) { // your taste decides; AOTY score only breaks near-ties
-    const fit = wMem(t); if (!C.base) { const l = []; let n = 0; for (const a of A) { if (a.art && pickable(a) && !out.has(a.k)) l.push({ a, w: fit(a) + .04 * qMul(d) * ((a.un ? 74 : a.q) - 80) / 10 }); if (!(++n % 600)) yield; } C.base = l.sort((x, y) => y.w - x.w); yield; } list = C.base;  if (list.length && Object.values(kn.lv).some(v => v)) { const span = list[0].w - list[Math.min(199, list.length - 1)].w; list = list.map(x => { const j = knAdj(kn, x.a); return j ? { a: x.a, w: x.w + j * span } : x; }).sort((x, y) => y.w - x.w); } if (gk) list = list.filter(x => inGk(x.a)); list = fTie(list, fo); yield; const qa = qkOn(d); if (qa && list.length) { const span = list[0].w - list[Math.min(199, list.length - 1)].w; list = list.map(x => ({ a: x.a, w: x.w + .6 * span * qkFit(qa, x.a, t) })).sort((x, y) => y.w - x.w); } yield; W = new Map(list.map(x => [x.a, x.w])); list = list.map(x => x.a);
+    const fit = wMem(t); if (!C.base) { const l = []; let n = 0; for (const a of A) { if (a.art && pickable(a) && !out.has(a.k)) l.push({ a, w: fit(a) + .04 * qMul(d) * ((a.un ? 74 : a.q) - 80) / 10 }); if (!(++n % 600)) yield; } C.base = l.sort((x, y) => y.w - x.w); yield; } list = C.base;  if (list.length && Object.values(kn.lv).some(v => v)) { const span = list[0].w - list[Math.min(199, list.length - 1)].w; list = list.map(x => { const j = knAdj(kn, x.a); return j ? { a: x.a, w: x.w + j * span } : x; }).sort((x, y) => y.w - x.w); } if (gk) list = list.filter(x => inGk(x.a)); list = fTie(list, fo);
+    if (ll.ok.size) { const n = Math.max(0, 2 - llB.length), top = C.base.slice(0, LLTOP), pk = new Set(top.filter(x => ll.ok.has(x.a.k) && !rs.off.has(x.a.k)).slice(0, n).map(x => x.a.k)), up = LLLIFT * ((top[0]?.w ?? 0) - (top[Math.min(199, top.length - 1)]?.w ?? 0)); list = list.filter(x => !ll.ok.has(x.a.k) || pk.has(x.a.k)).map(x => pk.has(x.a.k) ? { a: x.a, w: x.w + up } : x).sort((x, y) => y.w - x.w); } yield; const qa = qkOn(d); if (qa && list.length) { const span = list[0].w - list[Math.min(199, list.length - 1)].w; list = list.map(x => ({ a: x.a, w: x.w + .6 * span * qkFit(qa, x.a, t) })).sort((x, y) => y.w - x.w); } yield; W = new Map(list.map(x => [x.a, x.w])); list = list.map(x => x.a);
     yield; // keep it varied: at most 2 per artist and 8 per primary genre near the top
     list = yield* mixG(split(list), W, t, gk, 60, gk || S.tune?.d === d ? [] : beltAt(d).slice(0, 40).map(k => BYK.get(k)).filter(Boolean));
   } else { // nothing rated yet: a spread of starter picks across every sound, so your first ratings teach it something
@@ -3249,9 +3261,9 @@ const rankCoreG = function* (d, gk = null) { if (redoOn(d)) d++;
   // the Big 3 stays fresh: anything that was in a Big 3 in the last 45 days can't take a top 3 spot again (it can still sit lower down)
   { const past = new Set(); for (const [k, f] of Object.entries(S.days ?? {})) if (+k < d && +k >= d - 45 && Array.isArray(f)) f.slice(0, 3).forEach(x => past.add(x)); if (S.redo && d > S.redo.d && d < S.redo.d + 45) for (const x of S.redo.x ?? []) past.add(x);
     if (S.tune?.d === d) { const no = new Set(arNoL(d)); yield; list = yield* tunedG(list, S.tune, W, a => past.has(a.k) || no.has(a._an ??= norm(a.artist)) || kn.on && (kn.lv[a.artist] === 2 || kn.big.has(a.k))); } yield; list = arSink(knSink(list, kn), d).concat(rested);
-    { const head = [], one = new Set(); /* Build 450: three different styles (a catch-all label like "pop" is not one), and no more than two from one main genre unless it is most of what you like. A day you tuned, or one genre's own list, keeps what you asked for */
-      if (!gk && S.tune?.d !== d) { const st = new Set(), gn = {}, T = mixT(t)?.b ?? {}; let n = 0; for (const a of list) { if (head.length >= 3 || n >= 20) break; if (past.has(a.k)) continue; n++; const b = broadsOf(a)[0]; if (one.has(a.artist) || !OUG.has(a.genre) && st.has(a.genre) || (gn[b] ?? 0) >= 2 && !(T[b] > .5)) continue; head.push(a); one.add(a.artist); st.add(a.genre); gn[b] = (gn[b] ?? 0) + 1; } }
-      for (const a of list) { if (head.length >= 3) break; if (!past.has(a.k) && !one.has(a.artist)) { head.push(a); one.add(a.artist); } } const hs = new Set(head); list = head.concat(list.filter(a => !hs.has(a))); } }
+    { const head = [], one = new Set(), isL = a => ll.ok.has(a.k), lp = !gk && ll.ok.size && llOpen(d) ? list.slice(0, 15).find(a => isL(a) && !past.has(a.k)) : null, h3 = lp ? 2 : 3; /* Build 450: three different styles (a catch-all label like "pop" is not one), and no more than two from one main genre unless it is most of what you like. A day you tuned, or one genre's own list, keeps what you asked for */
+      if (!gk && S.tune?.d !== d) { const st = new Set(), gn = {}, T = mixT(t)?.b ?? {}; let n = 0; for (const a of list) { if (head.length >= h3 || n >= 20) break; if (past.has(a.k) || isL(a) || lp && (a.artist === lp.artist || a.genre === lp.genre && !OUG.has(a.genre))) continue; n++; const b = broadsOf(a)[0]; if (one.has(a.artist) || !OUG.has(a.genre) && st.has(a.genre) || (gn[b] ?? 0) >= 2 && !(T[b] > .5)) continue; head.push(a); one.add(a.artist); st.add(a.genre); gn[b] = (gn[b] ?? 0) + 1; } }
+      for (const a of list) { if (head.length >= h3) break; if (!past.has(a.k) && !isL(a) && !one.has(a.artist) && a.artist !== lp?.artist) { head.push(a); one.add(a.artist); } } if (lp) head.push(lp); const hs = new Set(head); list = head.concat(list.filter(a => !hs.has(a))); } }
   C.m.set(key, list); })());
   try { while (!run.next().done) yield; } finally { if (C.m.has(key)) C.g.delete(key); } if (!C.m.has(key)) { C.g.delete(key); return yield* rankCoreG(d, gk); } return { list: C.m.get(key), ok }; };
 const rankCore = (d, gk = null) => { const g = rankCoreG(d, gk); let r; do r = g.next(); while (!r.done); return r.value; };
@@ -3271,9 +3283,9 @@ const fresh3 = d => { if (S.fresh3v >= 2) return; const v1 = S.fresh3v === 1; S.
 // One you add to the list from today's Big 3 stays put until midnight Eastern.
 const listedBefore = (a, on) => { const v = mine(a).later; if (!v) return false; return v === true || on < today() || dayTs(v) < on; };
 const big3On = on => { if (on === today()) fresh3(on); let f = S.days[on]; const d = today();
-  if (on === d && Array.isArray(f) && f.some(k => BYK.has(k) && (listedBefore(BYK.get(k), on) || clsBefore(mine(BYK.get(k)), on)))) { delete S.days[on]; f = null; }
+  if (on === d && Array.isArray(f) && f.some(k => BYK.has(k) && (listedBefore(BYK.get(k), on) && S.ll?.[k]?.h !== on || clsBefore(mine(BYK.get(k)), on)))) { delete S.days[on]; f = null; }
   if (Array.isArray(f) && f.length >= 3 && f.every(k => BYK.has(k)) && (f.length === 3 || on < d)) return f.slice(0, 3).map(k => BYK.get(k));
-  const out = rankOn(on).filter(a => on < d || !mine(a).later).slice(0, 3); if (on >= S.start && on <= d) { S.days[on] = out.map(a => a.k); for (const k of Object.keys(S.days)) if (+k < d - 400) delete S.days[k]; saveMeta(); } return out; };
+  const r = rankOn(on), lp = r[2] && on >= d && mine(r[2]).later && llOf(on).ok.has(r[2].k) ? r[2] : null, out = r.filter(a => on < d || !mine(a).later || a === lp).slice(0, 3); if (on >= S.start && on <= d) { if (lp && on === d) (S.ll ??= {})[lp.k] = { ...S.ll[lp.k], h: d, a: d }; S.days[on] = out.map(a => a.k); for (const k of Object.keys(S.days)) if (+k < d - 400) delete S.days[k]; saveMeta(); } return out; };
 const freeze = () => { big3On(today()); };
 
 // ---------- Home: the Big 3 of the day, a calendar of past days, the dice and your recent activity ----------
@@ -3537,7 +3549,10 @@ const tuneOpen = () => { const tn = S.tune?.d === today() + 1 ? S.tune : null; T
 const tuneClose = () => pnShut($("tunex"));
 const recentFeats = () => { const d = today(), sc = {}; let pool = ALL().filter(a => mine(a).stars && mine(a).on >= d - 21 && !S.nope?.[a.k]); if (pool.length < 3) pool = ALL().filter(a => mine(a).stars >= 3.5 && !S.nope?.[a.k]);
   for (const a of pool) featOf(a).forEach((f, i) => sc[f] = (sc[f] ?? 0) + mine(a).stars * (i ? 1 : 1.4)); return Object.entries(sc).sort((x, y) => y[1] - x[1]).slice(0, 12).map(([f]) => f); };
-const tuneRecent = () => ALL().filter(a => mine(a).stars && !S.nope?.[a.k]).sort((a, b) => (mine(b).on ?? 0) - (mine(a).on ?? 0) || (mine(b).logged ?? 0) - (mine(a).logged ?? 0)).slice(0, 18);
+const tuneRecent = () => ALL().filter(a => mine(a).stars && !S.nope?.[a.k]).sort((a, b) => (mine(b).on ?? 0) - (mine(a).on ?? 0) || (mine(b).logged ?? 0) - (mine(a).logged ?? 0));
+/* Build 456: everything you've rated. The latest 18 lead, the rest follow with the best rated first */
+const tuneTile = a => `<button class="tal" data-ta="${a.k.replace(/"/g, "&quot;")}" aria-pressed="${TN.albums.has(a.k)}" aria-label="${esc(a.title)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}<span class="tck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span><b>${esc(a.title)}</b><small>${starIcons(mine(a).stars)}</small></button>`;
+const tuneAll = (rl, lists) => { const a = rl.slice(0, 18), b = rl.slice(18).sort((x, y) => mine(y).stars - mine(x).stars); return `${lists || b.length ? `<p class="tsec">Recent ratings</p>` : ""}<div class="tgrid">${a.map(tuneTile).join("")}</div>${b.length ? `<p class="tsec">All your other ratings</p><div class="tgrid tgall">${b.map(tuneTile).join("")}</div>` : ""}`; };
 const tchip = (f, set, cls) => `<button class="tchip ${cls}" data-tf="${esc(f)}" aria-pressed="${set.has(f)}">${esc(tuneLabel(f))}</button>`;
 // a picked genre opens its most popular subgenres right under it, to get more specific
 const tuneMore = k => { const g = sgList().find(g => g.k === k); return (g?.subs ?? []).slice(0, g?.n >= 1500 ? 14 : g?.n >= 700 ? 10 : 8).map(([f]) => "f:" + f); }; // shown under a genre; tuneSubs is what the genre alone stands for
@@ -3554,7 +3569,7 @@ const tuneHtml = () => { const st = TN.step, n = tuneN(), L = tuneLists(), tom =
   let body = "", foot = "";
   if (st === 0) { body = `<div class="tintro"><span class="tbig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><h2>Tune ${esc(tom)}</h2><p>Shape tomorrow's Big 3 and your Top 50. Pick albums${L.length ? " or a list" : ""} you want more like, sounds to lean into, and anything you'd rather skip.</p><small>Just for one day. Your taste still leads.</small></div>`;
     foot = `<button class="btn pri wide" data-tact="next">Start</button>`; }
-  if (st === 1) { const rl = tuneRecent(); body = `<h2 class="tt">More like these</h2>${L.length ? tuneLs(L) + `<p class="tsec">Recent ratings</p>` : ""}${rl.length ? `<div class="tgrid">${rl.map(a => `<button class="tal" data-ta="${a.k.replace(/"/g, "&quot;")}" aria-pressed="${TN.albums.has(a.k)}" aria-label="${esc(a.title)}"><span class="cv">${a.art ? `<img src="${esc(src(a))}" alt="" loading="lazy" decoding="async">` : `<span class="none">${esc(a.title)}</span>`}<span class="tck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></span><b>${esc(a.title)}</b><small>${starIcons(mine(a).stars)}</small></button>`).join("")}</div>` : `<p class="tnone">Rate a few albums and they'll show up here.</p>`}`;
+  if (st === 1) { const rl = tuneRecent(); body = `<h2 class="tt">More like these</h2>${L.length ? tuneLs(L) : ""}${rl.length ? tuneAll(rl, L.length) : `<p class="tnone">Rate a few albums and they'll show up here.</p>`}`;
     foot = `<button class="btn pri wide" data-tact="next">${tuneNext()}</button>`; }
   if (st === 2) { body = `<h2 class="tt">Lean into</h2><p class="tsub">Sounds you want more of ${esc(tom)}.</p>${tuneChips(TN.more, "more")}`; foot = `<button class="btn pri wide" data-tact="next">${TN.more.size ? `Next · ${TN.more.size} picked` : "Skip"}</button>`; }
   if (st === 3) { body = `<h2 class="tt">Less of</h2><p class="tsub">Anything you'd rather not see ${esc(tom)}.</p>${tuneChips(TN.less, "less")}`; foot = `<button class="btn pri wide" data-tact="next">${TN.less.size ? `Next · ${TN.less.size} picked` : "Skip"}</button>`; }
@@ -3660,12 +3675,13 @@ addEventListener("keydown", e => { if (e.key === "Escape" && !$("tastex")?.hidde
 // ---------- For you ----------
 const reasonAlbum = (a, liked) => { const by = f => liked.filter(f).sort((x, y) => mine(y).stars - mine(x).stars)[0];
   const fa = featOf(a); return by(x => x.artist === a.artist) ?? by(x => x.g === a.g) ?? by(x => featOf(x).some(f => fa.includes(f))) ?? by(x => x.fam === a.fam); };
-const reasonOf = (a, liked) => { const b = reasonAlbum(a, liked);
+const reasonOf = (a, liked) => { const ls = llSince(a); if (ls) return ls; const b = reasonAlbum(a, liked);
   return b ? "Because you rated " + b.title + " " + starsTxt(mine(b).stars) : ""; };
 // The Big 3's reason, traced from the same math that ranked it: each rating or save adds weight through the genres,
 // sound family, artist and decade it shares with the album, so we name whichever one pushed this album up the most
 const featW = (a, f) => { const gs = featOf(a), i = gs.indexOf(f); return i < 0 ? 0 : (i ? 1 : 1.6) / Math.sqrt(gs.length || 1); };
 const explainOf = (a, d) => { const t = tasteOf(d), fa = featOf(a), aoty = a.r >= 85 ? ` AOTY users rate it ${a.r}.` : "";
+  const ls = llSince(a); if (ls) return `${ls}, and it fits what you've been into.` + aoty;
   const fallback = a.r ? `A standout ${titleCase(a.genre)} pick: AOTY users rate it ${a.r}.` : "";
   if (!t.mass || !t.sig?.length) return fallback;
   const src = t.sig.map(([b, w, age, kind]) => ({ b, w, age, kind, c: w * (fa.reduce((x, f) => x + featW(b, f) * featW(a, f), 0) + (b.fam === a.fam && a.fam >= 0 ? .55 : 0) + (b.artist === a.artist ? .8 : 0) + (decOf(b) === decOf(a) ? .2 : 0)) }));
@@ -3803,8 +3819,8 @@ const FYWHY = new Map(); let sheetWhy = null;
 // Today's 50: the best matches first, then the last stretch kept varied: every genre gets at least its best match for you,
 // and the rest come from deeper in your ranking, shuffled a little differently each day
 let T50 = { k: "", v: [] };
-const top50On = d => { if (d === today() && !RANKS.size && S.fyT?.d === d) { const f = fastGet().t50; if (f && f.s === t50Sig(d)) { if (T50.k === f.s) return T50.v; const v = f.l.map(k => BYK.get(k)).filter(Boolean); if (v.length === f.l.length && v.length >= 50) { T50 = { k: f.s, v }; return v; } } } const r = rankOn(d), b3 = big3On(d), key = d + "|" + beltAt(d).length + (beltAt(d)[0] ?? "") + beltN(d) + "|" + (S.tune?.d === d) + "|" + b3.map(a => a.k).join() + "|" + r.length + "|" + r[0]?.k + "|" + Object.keys(S.nope ?? {}).length; if (T50.k === key) return T50.v;
-  const t = tasteOf(d), tn = S.tune?.d === d, b0 = beltAt(d), stay = a => { if (!a?.art || S.nope?.[a.k] || b3.includes(a)) return false; const m = S.albums[a.k], v = m && before(m, d); return !(v && (v.stars || v.logged || clsBefore(m, d))) && !((t.ar[a.artist] ?? 0) < 0) && !arNoL(d).includes(norm(a.artist)); }, B = b0.map(k => BYK.get(k)).filter(stay); let out;
+const top50On = d => { if (d === today() && !RANKS.size && S.fyT?.d === d) { const f = fastGet().t50; if (f && f.s === t50Sig(d)) { if (T50.k === f.s) return T50.v; const v = f.l.map(k => BYK.get(k)).filter(Boolean); if (v.length === f.l.length && v.length >= 50) { T50 = { k: f.s, v }; return v; } } else if (!f && S.tune?.d !== d && S.fyT.l?.length >= 50 && S.days?.[d]?.length) { /* Build 456: an update landed during the day, today's list stays */ const v = S.fyT.l.map(k => BYK.get(k)).filter(a => a?.art && !S.nope?.[a.k]); if (v.length === S.fyT.l.length && S.days[d].slice(0, 3).every((k, i) => k === v[i].k)) { const s = t50Sig(d); T50 = { k: s, v }; fastSet({ t50: { s, l: v.map(a => a.k) } }); return v; } } } const r = rankOn(d), b3 = big3On(d), key = d + "|" + beltAt(d).length + (beltAt(d)[0] ?? "") + beltN(d) + "|" + (S.tune?.d === d) + "|" + b3.map(a => a.k).join() + "|" + r.length + "|" + r[0]?.k + "|" + Object.keys(S.nope ?? {}).length; if (T50.k === key) return T50.v;
+  const t = tasteOf(d), tn = S.tune?.d === d, b0 = beltAt(d), llN = llOf(d).no, stay = a => { if (!a?.art || S.nope?.[a.k] || b3.includes(a) || llN.has(a.k)) return false; const m = S.albums[a.k], v = m && before(m, d); return !(v && (v.stars || v.logged || clsBefore(m, d))) && !((t.ar[a.artist] ?? 0) < 0) && !arNoL(d).includes(norm(a.artist)); }, B = b0.map(k => BYK.get(k)).filter(stay); let out;
   if (!tn && B.length >= 20) { // new ones first, then the rest one step further down
     const n = Math.max(beltN(d), 50 - B.length), nv = Math.floor(n * .3), has = new Set([...b3, ...B].map(a => a.k)), ars = new Set([...b3, ...B].map(a => a.artist)), nw = [...b3], put = a => { nw.push(a); has.add(a.k); ars.add(a.artist); };
     for (const a of r) { if (nw.length >= n - nv) break; if (!has.has(a.k) && !ars.has(a.artist)) put(a); }
@@ -8068,6 +8084,7 @@ const faqData = () => { const p = (...t) => t.map(x => `<p>${x}</p>`).join(""), 
   picks: [
     ["My picks feel off. What can I do?", p("Rate a few more albums, since that helps the most. You can also open <b>Your taste</b> on Profile to see and edit what Rekko has learned" + (DEMO ? "." : ", or tap the plus next to a pick's reason to vote on it."), "To start over, tap the gear on Profile, then <b>Reset taste profile</b>. Your ratings, lists and XP stay.")],
     ["How are my picks chosen?", p("Mostly from your ratings, and recent ones count more. What you picked during setup gets you started, and your listen list nudges things a little.")],
+    ["Why is something from my listen list in my picks?", p("It's a reminder. If an album has been on your list for 3 weeks, you haven't rated or logged anything by that artist, and it fits your taste, it can come back up.")],
     ["When do I get new picks?", p("12 AM Eastern, every night.")],
     ["I rated something. Why didn't my Big 3 change?", p("Your Big 3 is set for the day once you open the app. What you rate today shapes tomorrow's.")],
     ["How does the Top 50 work?", p("New albums join at the top each day and older ones move down.", "Use the tabs to see one genre, and <b>Sort</b> to order them by best match, best rated, newest or oldest.")],
@@ -8197,7 +8214,7 @@ setTimeout(cloudTick, 4000); setInterval(cloudTick, 20 * 60e3);
 }
 </script>
 <script>
-window.THATGOOD_BUILD = 455;
+window.THATGOOD_BUILD = 456;
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
 (() => { if (!("caches" in window)) return;
   const CN = "thatgood-v3", PAGE = new URL("./", location.href.split(/[?#]/)[0]).href, MARK = PAGE + "__build"; let busy = false, ready = 0, used = false; const t0 = Date.now();

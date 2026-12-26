@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 456 · Dec 26, 2026
+- Build 456: genre corrections, listen list reminders, all ratings in Tune tomorrow
+
 ## Build 455 · Dec 26, 2026
 - Build 455: Top 10 for the owner, billion XP look removed
 
