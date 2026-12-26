@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 460 · Dec 26, 2026
+- Build 460: thumbs up on the Big 3
+
 ## Build 459 · Dec 26, 2026
 - Build 459: energy on every profile, rank by the followers
 

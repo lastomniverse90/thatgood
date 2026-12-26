@@ -1002,7 +1002,7 @@ h2.t5h{margin-top:16px}
 .csc .cv .none{display:grid;place-items:center;height:100%;padding:8px;text-align:center;font-weight:700;color:var(--soft)}
 .csc .s3n{left:16px;top:16px;bottom:auto;transform:none}
 .csc:active{transform:scale(.98)}
-.csi{padding:14px 4px 4px}.cs{display:flex;flex-direction:column}.cs .csi{flex:1;display:flex;flex-direction:column}.cs .csno{margin-top:auto;align-self:flex-start}.cs .csi > :nth-last-child(2){margin-bottom:12px}
+.csi{padding:14px 4px 4px}.cs{display:flex;flex-direction:column}.cs .csi{flex:1;display:flex;flex-direction:column}.csth{display:flex;gap:8px;margin-top:auto}.cs .csno{margin-top:0;flex:1 1 0;min-width:0;justify-content:center;padding:0 6px;white-space:nowrap}.cs .csi > :nth-last-child(2){margin-bottom:12px}
 .cst{display:block;font-size:20px;letter-spacing:-.025em;line-height:1.15}
 .csa{margin:3px 0 0;color:#b9b9b6;font-size:15px}
 .csm{display:flex;gap:22px;margin:12px 0 10px}
@@ -1088,8 +1088,8 @@ h1.wordmark .wm2 i:last-child{margin-left:-.05em}h1.wordmark span i{display:inli
 .logmini.nope.on svg{color:#ff8f8f;opacity:1}
 .csno{display:inline-flex;align-items:center;gap:6px;margin-top:10px;min-height:30px;padding:0 12px 0 10px;border-radius:999px;font-size:12px;font-weight:600;color:var(--dim);background:#ffffff0a;box-shadow:inset 0 0 0 1px #ffffff12;transition:color .2s,background .2s}
 .csno svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.csno.on{color:#ff8f8f;background:#ff5a5a14;box-shadow:inset 0 0 0 1px #ff5a5a33}
-.cs:has(.csno.on) .csc{filter:saturate(.35) brightness(.7);transition:filter .3s}
+.csno.on{color:light-dark(#e0393e,#ff6464)}.csno.csup.on{color:var(--acc)}.csno>i{display:grid;flex:none}.csno>i:has(>.tup){transform:scaleY(-1)}.csno.on>i>svg.tdn{fill:currentColor!important}.csno.on>i>.tdn .o{opacity:0}.csno.on>i>.tdn .f{opacity:1}
+.cs .csc{transition:filter .3s}.cs:has(.csno.on:not(.csup)) .csc{filter:saturate(.35) brightness(.7)}
 .logmini{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:600;color:var(--dim);transition:color .2s,background .2s}
 .logmini svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
 .logmini:active{background:var(--tint)}
@@ -2833,7 +2833,7 @@ let ev=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;c
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 459;
+const BUILD = 460;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3312,7 +3312,7 @@ const stack3 = list => { const d = look ?? today(), liked = myOwnL(a => before(m
     <div class="csi"><b class="cst">${esc(a.title)}</b><p class="csa">${esc(a.artist)} · ${esc(a.year)}</p>
     <div class="csm">${a.r ? `<span class="csx"><b>${esc(a.r)}</b><small>AOTY${a.n ? ` · ${esc(a.n)} ratings` : ""}</small></span>` : (k => k ? `<span class="csx"><b>${k.v.toFixed(1)}</b><small>Rekko · ${k.n} ratings</small></span>` : "")(rkOf(a))}${m.stars ? `<span class="csx"><b class="ms">${starIcons(m.stars)}</b><small>Your rating</small></span>` : ""}</div>
     <div class="chips">${[a.genre, ...String(a.sound || "").split(",").map(x => x.trim())].filter((x, j, all) => x && all.findIndex(y => y.toLowerCase() === x.toLowerCase()) === j).slice(0, 4).map(x => `<button class="chip" data-hg="${esc(x.toLowerCase())}" aria-label="See all ${esc(titleCase(x))} albums">${esc(titleCase(x))}</button>`).join("")}</div>
-    ${why ? `<p class="csw">${whyTxt(why, a)}</p>` : ""}<button class="csno ${S.nope?.[a.k] ? "on" : ""}" data-nope="${a.k}" aria-pressed="${!!S.nope?.[a.k]}">${TDN}<span>${S.nope?.[a.k] ? "Less like this tomorrow" : "Not for me"}</span></button></div></article>`; }).join("")}</div>
+    ${why ? `<p class="csw">${whyTxt(why, a)}</p>` : ""}<div class="csth"><button class="csno csup${S.yep?.[a.k] ? " on" : ""}" data-yep="${esc(a.k)}" aria-pressed="${!!S.yep?.[a.k]}"><i>${TUP}</i>I like this</button><button class="csno${S.nope?.[a.k] ? " on" : ""}" data-nope="${esc(a.k)}" aria-pressed="${!!S.nope?.[a.k]}"><i>${TDN}</i>Not for me</button></div></div></article>`; }).join("")}</div>
   <div class="cdots" aria-hidden="true" title="Hold and slide">${list.slice(0, 3).map((_, i) => `<i class="${MEDAL[i]} ${i ? "" : "on"}"></i>`).join("")}</div>
 `; };
 const carSync = c => { const cs = [...c.children], mid = c.scrollLeft + c.clientWidth / 2; let n = 0, best = 1e9; cs.forEach((el, i) => { const dd = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (dd < best) { best = dd; n = i; } });
@@ -5917,8 +5917,9 @@ const toggleNope = a => { S.nope ??= {}; const was = !!S.nope[a.k]; if (!was && 
 const toggleYep = a => { S.yep ??= {}; const was = !!S.yep[a.k]; if (was) delete S.yep[a.k]; else { S.yep[a.k] = { at: Date.now() }; if (S.nope) delete S.nope[a.k]; } RANKS.clear(); saveMeta(); tick(); return !was; };
 const TUP = TDN.replace('class="tdn"', 'class="tdn tup"');
 /* only the two thumbs change, the card around them is never rebuilt */
-const thPaint = (a, tap) => { for (const [id, o] of [["yep", S.yep], ["nope", S.nope]]) { const b = $(id); if (!b) continue; const on = !!o?.[a.k], was = b.classList.contains("on"); b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); const v = b.querySelector("svg"); if (id !== tap || still.matches || !v?.animate) continue; const d = id === "yep" ? -1 : 1; v.getAnimations().filter(x => x.id === "thumb").forEach(x => x.cancel());
-  v.animate(on ? [{ transform: "none" }, { transform: `translateY(${3 * d}px) rotate(${-11 * d}deg) scale(1.16)`, offset: .38 }, { transform: `translateY(${-.6 * d}px) rotate(${2 * d}deg)`, offset: .74 }, { transform: "none" }] : [{ transform: "none" }, { transform: "scale(.88)", offset: .4 }, { transform: "none" }], { id: "thumb", duration: on ? 520 : 260, easing: "cubic-bezier(.33,0,.2,1)" }); } };
+const thPaint = (a, tap) => { for (const [id, o] of [["yep", S.yep], ["nope", S.nope]]) { const b = $(id); if (!b) continue; const on = !!o?.[a.k], was = b.classList.contains("on"); b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); if (id === tap) thPop(b.querySelector("svg"), on, id === "yep" ? -1 : 1); } };
+const thPop = (v, on, d) => { if (still.matches || !v?.animate) return; v.getAnimations().filter(x => x.id === "thumb").forEach(x => x.cancel());
+  v.animate(on ? [{ transform: "none" }, { transform: `translateY(${3 * d}px) rotate(${-11 * d}deg) scale(1.16)`, offset: .38 }, { transform: `translateY(${-.6 * d}px) rotate(${2 * d}deg)`, offset: .74 }, { transform: "none" }] : [{ transform: "none" }, { transform: "scale(.88)", offset: .4 }, { transform: "none" }], { id: "thumb", duration: on ? 520 : 260, easing: "cubic-bezier(.33,0,.2,1)" }); };
 // Top 5 badge on the album page cover: gold for No. 1, silver for 2-5
 // Build 193: the album page cover wears its Top 5 frame (gold, silver, bronze, then white with tracing lines), or flames if it's your current obsession
 const isObs = a => a.sid ? S.obs?.kind === "song" && S.obs.id === a.sid : S.obs?.kind === "album" && S.obs.k === a.k;
@@ -6800,8 +6801,8 @@ $("view").addEventListener("click", e => {
   if (el.dataset.fname) { const nm = el.dataset.fname, L = followedName(nm) ? null : skBefore(el); return followByName(nm, el.dataset.fa != null ? albumAt(el.dataset.fa) : null, el).then(() => { if (L && followedName(nm)) skFollowed(L); }); }
   if (el.id === "amore-btn") return artMore();
   if (el.id === "lrbtn") return lroll();
-  if (el.dataset.nope) { const a = BYK.get(el.dataset.nope); if (!a) return; const on = toggleNope(a); el.classList.toggle("on", on); el.setAttribute("aria-pressed", on);
-    el.querySelector("span").textContent = on ? "Less like this tomorrow" : "Not for me"; ripple(el, "#ff6b6b"); return; }
+  if (el.dataset.nope || el.dataset.yep) { const up = !!el.dataset.yep, a = BYK.get(el.dataset.yep ?? el.dataset.nope); if (!a) return; const on = (up ? toggleYep : toggleNope)(a);
+    for (const b of el.parentElement.querySelectorAll(".csno")) { const v = !!(b.dataset.yep ? S.yep : S.nope)?.[a.k]; b.classList.toggle("on", v); b.setAttribute("aria-pressed", v); } thPop(el.querySelector("svg"), on, up ? -1 : 1); return; }
   if (el.dataset.adk) { aDock = el.dataset.adk; return paintDock(); }
   if (el.dataset.agen != null) { aGen = el.dataset.agen || null; tick(); if (newView()) { artList = null; render(); } else paintDock(); return; }
   if (el.id === "adx") { aBig = !aBig; return paintDock(); }
@@ -8101,7 +8102,7 @@ const faqData = () => { const p = (...t) => t.map(x => `<p>${x}</p>`).join(""), 
     ["What is Outside your usual?", p("Five albums a day from sounds you don't normally go for, each with a reason you might like it.")],
     ["What is Tune tomorrow?", p("A way to steer the next day. Pick albums or sounds you want more of, and anything you'd rather skip.", "It lasts one day, then your picks go back to your taste.")],
     ...(DEMO ? [] : [["What is Curate a Vibe?", p("Pick up to 5 albums, up to 3 moods, or both, then spin. You get the 3 albums that fit that mix best, and spinning again brings the next closest.", "It's at the top of Search, and it doesn't change your taste or your daily picks.")]]),
-    ["How do I see more or less of something?", li([[TUP, "More like this.", "Open an album, swipe up, and tap the thumbs up. It's a small nudge toward that sound.", "var(--acc)"], [TDN, "Less like this.", "The thumbs down next to it eases off that sound.", "var(--ink)"], [TDN, "An artist.", "Tap the thumbs down on their page and their albums drop to the back of the line.", "var(--ink)"]]) + p("They all start with the next day's picks. Tap again to undo.")],
+    ["How do I see more or less of something?", li([[TUP, "More like this.", "Tap the thumbs up on your Big 3, or open any album and swipe up. It's a small nudge toward that sound.", "var(--acc)"], [TDN, "Less like this.", "The thumbs down next to it eases off that sound.", "var(--ink)"], [TDN, "An artist.", "Tap the thumbs down on their page and their albums drop to the back of the line.", "var(--ink)"]]) + p("They all start with the next day's picks. Tap again to undo.")],
     ["What does % match mean?", p("How closely a new release fits your taste. You'll see it in the New tab.")],
     ["Can I look back at older picks?", p("Yes. Tap the date on Home to open the calendar and choose a day.")]],
   rate: [
