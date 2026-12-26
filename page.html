@@ -2831,7 +2831,7 @@ let ev=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;c
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 452;
+const BUILD = 453;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3212,15 +3212,22 @@ const beltSave = (d, b, l) => { const T = S.fyT, H = S.fyH ??= {}, V = S.fyV ??=
   for (const k of b) if (!on.has(k) && H[k] !== d) { H[k] = d; const v = V[k], m = S.albums[k] ?? {}; if (v && v.n >= 3 && !v.o && !m.stars && !m.logged && !m.later && !m.classic && !S.nope?.[k]) P[k] = d; delete V[k]; }
   for (const k of l) if (H[k] === d) { delete H[k]; delete P[k]; } for (const o of [H, P]) for (const k in o) if (o[k] <= d - RESTD) delete o[k]; for (const k in V) if (V[k].d < d - 20) delete V[k];
   if (JSON.stringify(S.fyT) !== was) { clearTimeout(fzT); fzT = setTimeout(saveMeta, 700); keep(); } };
+/* Build 453: someone you follow but have never touched here (nothing rated, saved, logged, listed or turned down, no songs) wins a near tie, and nothing more.
+   Their album can only pass ones that already scored almost the same, so a follow never brings in anything your taste didn't */
+const FTIEW = .015, fTieSet = (d, t) => { const F = Object.values(S.follow ?? {}).filter(v => v?.name && !(v.at && dayTs(v.at) >= d)); if (!F.length) return new Set(); const n = x => norm(x ?? ""), no = new Set(t.sig.filter(x => x[3] !== "pass").map(x => n(x[0].artist)));
+  for (const o of [S.albums, S.ext]) for (const k in o ?? {}) no.add(n(BYK.get(k)?.artist ?? (Array.isArray(o[k]) ? o[k][3] : String(k).split("|")[0]))); for (const v of Object.values(S.songs ?? {})) no.add(n(v.ar)); for (const l of S.lists ?? []) for (const x of l.it ?? []) no.add(n(BYK.get(x.k)?.artist)); for (const x of S.seed?.ar ?? []) no.add(n(x));
+  return new Set(F.map(v => n(v.name)).filter(x => x && !no.has(x))); };
+const fTie = (l, f) => { if (!f.size || l.length < 200) return l; const by = FTIEW * (l[0].w - l[199].w), h = l.slice(0, 400); if (!h.some(x => f.has(x.a._an ??= norm(x.a.artist)))) return l;
+  return h.map(x => f.has(x.a._an ??= norm(x.a.artist)) ? { a: x.a, w: x.w + by } : x).sort((x, y) => y.w - x.w).concat(l.slice(400)); };
 let RCORE = { sig: null, base: null, m: new Map() };
 /* Build 378: the ranking is worked out in steps, so warming it up after opening never holds the screen */
 const rankCoreG = function* (d, gk = null) {
   const t = tasteOf(d),  out = new Set([...Object.keys(S.nope ?? {}).filter(k => S.nope[k]), ...(S.seed?.al ?? []), ...Object.entries(S.albums).filter(([, m]) => { const v = before(m, d); return v.stars || v.logged || clsBefore(m, d); }).map(x => x[0])].map(k => BYK.get(k)?.k)), ok = a => { return a.art && pickable(a) && !out.has(a.k) && inGk(a); }, inGk = a => (!gk || (gk.startsWith("n:") ? featOf(a).includes(gk.slice(2)) : broadsOf(a).includes(gk)));
-  const kn = knOf(d), sig = JSON.stringify([kn.lv, [...kn.big], kn.on, d, t.mass, t.g, t.b, t.w, t.fam, t.ar, t.dec, qMul(d), [...out]]), key = JSON.stringify([gk, qkOn(d), S.tune?.d === d ? S.tune : 0, arNoL(d), Object.entries(S.days ?? {}).filter(([k, f]) => +k < d && +k >= d - 45 && Array.isArray(f)).map(([k, f]) => f.slice(0, 3)), beltAt(d), Object.keys(S.fyH ?? {}).filter(k => S.fyH[k] < d && S.fyH[k] > d - RESTD)]);
+  const fo = fTieSet(d, t), kn = knOf(d), sig = JSON.stringify([kn.lv, [...kn.big], kn.on, d, t.mass, t.g, t.b, t.w, t.fam, t.ar, t.dec, qMul(d), [...out]]), key = JSON.stringify([gk, qkOn(d), S.tune?.d === d ? S.tune : 0, arNoL(d), Object.entries(S.days ?? {}).filter(([k, f]) => +k < d && +k >= d - 45 && Array.isArray(f)).map(([k, f]) => f.slice(0, 3)), [...fo], beltAt(d), Object.keys(S.fyH ?? {}).filter(k => S.fyH[k] < d && S.fyH[k] > d - RESTD)]);
   if (RCORE.sig !== sig) RCORE = { sig, base: null, m: new Map() }; const C = RCORE, hit = C.m.get(key); if (hit) return { list: hit, ok }; C.g ??= new Map(); let run = C.g.get(key); if (!run) C.g.set(key, run = (function* () {
   let list, W = null, rested = []; const rs = restOf(d, gk), split = l => { if (!rs.off.size && !rs.ar.size) return l; const hi = [], mid = [], lo = []; for (const a of l) (rs.off.has(a.k) ? lo : rs.ar.has(a.artist) ? mid : hi).push(a); rested = mid.concat(lo); return hi; };
   if (t.mass) { // your taste decides; AOTY score only breaks near-ties
-    const fit = wMem(t); if (!C.base) { const l = []; let n = 0; for (const a of A) { if (a.art && pickable(a) && !out.has(a.k)) l.push({ a, w: fit(a) + .04 * qMul(d) * ((a.un ? 74 : a.q) - 80) / 10 }); if (!(++n % 600)) yield; } C.base = l.sort((x, y) => y.w - x.w); yield; } list = C.base;  if (list.length && Object.values(kn.lv).some(v => v)) { const span = list[0].w - list[Math.min(199, list.length - 1)].w; list = list.map(x => { const j = knAdj(kn, x.a); return j ? { a: x.a, w: x.w + j * span } : x; }).sort((x, y) => y.w - x.w); } if (gk) list = list.filter(x => inGk(x.a)); yield; const qa = qkOn(d); if (qa && list.length) { const span = list[0].w - list[Math.min(199, list.length - 1)].w; list = list.map(x => ({ a: x.a, w: x.w + .6 * span * qkFit(qa, x.a, t) })).sort((x, y) => y.w - x.w); } yield; W = new Map(list.map(x => [x.a, x.w])); list = list.map(x => x.a);
+    const fit = wMem(t); if (!C.base) { const l = []; let n = 0; for (const a of A) { if (a.art && pickable(a) && !out.has(a.k)) l.push({ a, w: fit(a) + .04 * qMul(d) * ((a.un ? 74 : a.q) - 80) / 10 }); if (!(++n % 600)) yield; } C.base = l.sort((x, y) => y.w - x.w); yield; } list = C.base;  if (list.length && Object.values(kn.lv).some(v => v)) { const span = list[0].w - list[Math.min(199, list.length - 1)].w; list = list.map(x => { const j = knAdj(kn, x.a); return j ? { a: x.a, w: x.w + j * span } : x; }).sort((x, y) => y.w - x.w); } if (gk) list = list.filter(x => inGk(x.a)); list = fTie(list, fo); yield; const qa = qkOn(d); if (qa && list.length) { const span = list[0].w - list[Math.min(199, list.length - 1)].w; list = list.map(x => ({ a: x.a, w: x.w + .6 * span * qkFit(qa, x.a, t) })).sort((x, y) => y.w - x.w); } yield; W = new Map(list.map(x => [x.a, x.w])); list = list.map(x => x.a);
     yield; // keep it varied: at most 2 per artist and 8 per primary genre near the top
     list = yield* mixG(split(list), W, t, gk, 60, gk || S.tune?.d === d ? [] : beltAt(d).slice(0, 40).map(k => BYK.get(k)).filter(Boolean));
   } else { // nothing rated yet: a spread of starter picks across every sound, so your first ratings teach it something
@@ -8076,7 +8083,7 @@ const faqData = () => { const p = (...t) => t.map(x => `<p>${x}</p>`).join(""), 
   find: [
     ["What can I search for?", p("Albums, artists, genres and subgenres. You can also browse by genre or mood without typing.")],
     ["How do I follow an artist?", p("Tap <b>Follow</b> on their page, or find them at the top of the New tab. Their releases then show up in New.")],
-    ["Does following change my picks?", p("No. Following is for new releases. Your ratings shape your picks.")],
+    ["Does following change my picks?", p("Barely. If you follow someone you haven\u2019t rated or saved anything by, their album wins when two are nearly tied. Your ratings decide everything else.")],
     ["How is the New tab sorted?", p("Newest first, with albums, EPs and singles in one list. A dot marks what you haven't opened.", "The list stays put while you look through it, and sorts fresh when you come back to the tab.", "<b>Coming soon</b>, next to New releases, shows what your artists have announced.")],
     ["How far back does New go?", p("The last four months.")],
     ["What is Off streaming?", p("Mixtapes and projects you won't find on Apple Music. Look for the tab on an artist's page.")],

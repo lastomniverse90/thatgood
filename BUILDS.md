@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 453 · Dec 26, 2026
+- A follow only breaks a near tie, for artists you haven't touched
+
 ## Build 452 · Dec 26, 2026
 - Old albums rated in one sitting count less as recent taste
 
