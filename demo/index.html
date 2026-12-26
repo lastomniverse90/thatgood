@@ -15,7 +15,7 @@ else if(ds&&da&&ma&&da.uid===ma.uid&&L.getItem(P+"thatgood-dirty"))L.setItem("th
 <link rel="apple-touch-icon" href="../icon-180.png?v=11">
 <link rel="icon" href="../icon-192.png?v=11">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" as="script" href="../data/albums-7b22805e0460.js">
+<link rel="preload" as="script" href="../data/albums-18b450637fd6.js">
 <title>Rekko</title>
 <meta name="claude:search" content="A personal music diary app for albums: three daily picks with a dice roll, star ratings, a listen-later list, recommendations tuned by your ratings, genre search and a profile of everything you have logged. Clean modern layout with big album covers, a bottom tab bar and Album of the Year user scores. Like a film diary app, but for albums.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2841,12 +2841,12 @@ let ev=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;c
 <canvas class="rlbig" id="rlbig" role="img" aria-label="Your picture"></canvas>
 <div class="rlm"><canvas id="rlwin" aria-hidden="true"></canvas><div class="rlslots" id="rlslots" role="radiogroup" aria-label="Pick a picture"><i class="rlring"></i><button role="radio" data-sl="0" aria-label="Poster"></button><button role="radio" data-sl="1" aria-label="Shapes"></button><button role="radio" data-sl="2" aria-label="Landscape"></button><button role="radio" data-sl="3" aria-label="Face"></button><button role="radio" data-sl="4" aria-label="Lights"></button></div></div>
 <div class="acts rlacts"><button class="btn" id="rlroll" aria-label="Roll again"><svg class="rld" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4.5"/><g><circle cx="8" cy="8" r="1.3"/><circle cx="16" cy="8" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="8" cy="16" r="1.3"/><circle cx="16" cy="16" r="1.3"/></g></svg><span class="rlt"><b>Roll again</b><b>Stop</b></span></button><button class="btn pri" id="rluse">Use this one</button></div></div></div>
-<script src="../data/albums-7b22805e0460.js" onerror="noAlbums()"></script>
+<script src="../data/albums-18b450637fd6.js" onerror="noAlbums()"></script>
 <script>
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 463;
+const BUILD = 464;
 const RAW = window.__RAW; window.__RAW = null;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3912,11 +3912,17 @@ const newRel = k => { if (!NRD) { nrLoad(); return []; } if (k === "dance" && !N
 const popOf = a => a.pp || Math.log10(1 + nNum(a.n)) * .35 + Math.log10(1 + (a.fans || 0)) * .12;
 // most popular first; an artist's second and third albums step back a little so one name can't fill the page
 const sgOrder = (list, by) => { if (by !== "mp") return list.sort(sgCmp[by]); const c = {}; return list.map(a => [a, popOf(a)]).sort((x, y) => y[1] - x[1]).map(([a, p]) => { const k = norm(a.artist); c[k] = (c[k] ?? -1) + 1; return [a, p - c[k] * .45]; }).sort((x, y) => y[1] - x[1]).map(x => x[0]); };
-/* Build 348: For You on a genre or mood page: the same albums, ordered by your taste, minus what you've already rated, logged or passed on */
+/* Build 348: For You on a genre or mood page: the same albums, ordered by your taste, minus what you passed on.
+   Build 464: your own albums are in it too (rated, saved, logged, classics, listen list), best first, spread between the new ones; the ones you rated under 3 stars wait at the end.
+   The order is settled when you turn it on, so rating something doesn't shuffle the page under you */
 let sgYou = false, SGY = null;
-const sgMine = (list, at, mix) => { const d = today(), t = tasteOf(d), key = [d, at, list.length, Object.keys(S.albums).length, Object.keys(S.nope ?? {}).length, t.n].join("|"); if (SGY?.k === key) return SGY.v; const own = a => { const m = mine(a); return m.stars || m.logged || m.classic; };
-  let L = list.filter(a => a.art && !own(a) && !S.nope?.[a.k]); if (!t.mass) L = sgOrder(L, "mp"); else { L = L.map(a => [a, weightOf(t, a) + .04 * qMul(d) * ((a.un || !a.q ? 74 : a.q) - 80) / 10 - (pickable(a) ? 0 : 1e3)]).sort((x, y) => y[1] - x[1]).map(x => x[0]); const per = {}, gen = {}, top = [], rest = []; for (const a of L) { const k = norm(a.artist); if (top.length < 60 && ((per[k] ?? 0) >= 2 || a.un && a.kd === "E" || mix && (gen[a.genre] ?? 0) >= 8)) { rest.push(a); continue; } per[k] = (per[k] ?? 0) + 1; gen[a.genre] = (gen[a.genre] ?? 0) + 1; top.push(a); } L = arSink(knSink(top.concat(rest), knOf(d)), d); }
-  SGY = { k: key, v: L }; return L; };
+const sgHave = a => { const m = mine(a); return !!(m.stars || m.logged || m.classic || m.saved || m.later); };
+const sgOwnV = a => { const m = mine(a); return (m.stars || (m.classic ? 4.3 : m.later ? 3.4 : 3.5)) + (m.classic ? .3 : 0) + (isObs(a) || S.top?.includes(a.k) ? .6 : 0); };
+const sgBlend = (own, neu, t) => { const c = {}, w = t.mass ? a => .2 * Math.tanh(weightOf(t, a)) : () => 0, lo = [], L = own.map(a => [a, sgOwnV(a) + w(a)]).sort((x, y) => y[1] - x[1]).map(([a, v]) => { const k = norm(a.artist); c[k] = (c[k] ?? -1) + 1; return [a, v - c[k] * .35, v]; }).sort((x, y) => y[1] - x[1]).filter(x => { const m = mine(x[0]); return m.stars && m.stars < 3 ? (lo.push(x[0]), false) : true; });
+  const o = []; let i = 0, j = 0, cr = .62; while (i < L.length || j < neu.length) { const v = L[i]?.[2] ?? 0; cr += v >= 4.4 ? .46 : v >= 3.8 ? .38 : .28; if (i < L.length && (cr >= 1 || j >= neu.length)) { o.push(L[i++][0]); cr = Math.max(0, cr - 1); } else o.push(neu[j++]); } return o.concat(lo); };
+const sgMine = (list, at, mix) => { const d = today(), t = tasteOf(d), key = [d, AU?.uid ?? "", at, list.length].join("|"), nA = Object.keys(S.albums).length, ok = a => !S.nope?.[a.k]; if (SGY?.k === key && Math.abs(SGY.n - nA) < 25) return SGY.v.filter(ok);
+  const have = list.filter(a => a.art && ok(a) && sgHave(a)); let L = list.filter(a => a.art && ok(a) && !sgHave(a)); if (!t.mass) L = sgOrder(L, "mp"); else { L = L.map(a => [a, weightOf(t, a) + .04 * qMul(d) * ((a.un || !a.q ? 74 : a.q) - 80) / 10 - (pickable(a) ? 0 : 1e3)]).sort((x, y) => y[1] - x[1]).map(x => x[0]); const per = {}, gen = {}, top = [], rest = []; for (const a of L) { const k = norm(a.artist); if (top.length < 60 && ((per[k] ?? 0) >= 2 || a.un && a.kd === "E" || mix && (gen[a.genre] ?? 0) >= 8)) { rest.push(a); continue; } per[k] = (per[k] ?? 0) + 1; gen[a.genre] = (gen[a.genre] ?? 0) + 1; top.push(a); } L = arSink(knSink(top.concat(rest), knOf(d)), d); }
+  L = sgBlend(have, L, t); SGY = { k: key, v: L, n: nA }; return L; };
 /* Build 355: inside a mood you can narrow to a main genre, inside a genre to a mood. It stays while you're in that mood or genre and works with For You on or off */
 let sFil = null; const filHas = k => (isMd(k) ? mdOf(k) : SGC ? sgFind(k) : SGE.get(k) ?? (SGE.set(k, sgOne(SGL.find(g => g[0] === k))), SGE.get(k)))?.has, filV = at => sFil?.at === at ? sFil.v : "", filCut = (list, at) => { const v = filV(at), h = v && filHas(v); return h ? list.filter(a => h.has(a)) : list; };
 const filSel = (at, list) => { const md = isMd(at), cur = filV(at), opt = (md ? SGC ?? SGL.map(([k, l]) => ({ k, l })) : moodList()).filter(g => g.k === cur || md && !SGC || list.some(a => filHas(g.k).has(a))), on = opt.find(g => g.k === cur); if (!opt.length) return "";
@@ -6856,7 +6862,7 @@ $("view").addEventListener("click", e => {
   if (el.dataset.nsn) { tick(); return nSwap(el.dataset.nsn === "1"); }
   if (el.dataset.nk) { tick(); return nGo(el.dataset.nk); }
   if (el.id === "t5done") { tick(); return closeT5(); } if (el.id === "t5re") { t5Edit = el.id === "t5re"; t5Shown = false; const y = scrollY; tick(); render(); scrollTo(0, y); t5Shown = t5Edit; return; }
-  if (el.id === "sgfy") { tick(); if (el.closest(".sgtop")) { sgYou = true; return sgInto(); } sgYou = !sgYou; sgFlow(); return; }
+  if (el.id === "sgfy") { tick(); SGY = null; if (el.closest(".sgtop")) { sgYou = true; return sgInto(); } sgYou = !sgYou; sgFlow(); return; }
   if (el.dataset.nsort) { nSort = el.dataset.nsort; try { localStorage.setItem("thatgood-nsort", nSort); } catch {} tick(); return paintFeed(); }
   if (el.dataset.dstep) return dayStep(+el.dataset.dstep);
   if (el.dataset.hday != null) { const on = +el.dataset.hday; look = on >= today() ? null : on; calOpen = false; render(); document.querySelector(".b3")?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
@@ -8166,7 +8172,7 @@ const faqData = () => { const p = (...t) => t.map(x => `<p>${x}</p>`).join(""), 
     ["Can I share a list?", p("Yes. Lists are private until you switch one to <b>Public</b>. Then anyone on Rekko can see it on your profile.")],
     ["Can I see the cover bigger?", p("Tap it on the full page. Pinch or double-tap to zoom.")]],
   find: [
-    ["What can I search for?", p("Albums, artists, genres and subgenres. You can also browse by genre or mood without typing.")],
+    ["What can I search for?", p("Albums, artists, genres and subgenres. You can also browse by genre or mood without typing. For You on those pages sorts them to your taste, with the albums you already have mixed in.")],
     ["How do I follow an artist?", p("Tap <b>Follow</b> on their page, or find them at the top of the New tab. Their releases then show up in New.")],
     ["Does following change my picks?", p("Barely. If you follow someone you haven\u2019t rated or saved anything by, their album wins when two are nearly tied. Your ratings decide everything else.")],
     ["How is the New tab sorted?", p("Newest first, with albums, EPs and singles in one list. A dot marks what you haven't opened.", "The list stays put while you look through it, and sorts fresh when you come back to the tab.", "<b>Coming soon</b>, next to New releases, shows what your artists have announced.")],
@@ -8272,7 +8278,7 @@ setTimeout(cloudTick, 4000); setInterval(cloudTick, 20 * 60e3);
 }
 </script>
 <script>
-window.THATGOOD_BUILD = 463;
+window.THATGOOD_BUILD = 464;
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
 (() => { if (!("caches" in window)) return;
   const CN = "thatgood-v3", PAGE = new URL("./", location.href.split(/[?#]/)[0]).href, MARK = PAGE + "__build"; let busy = false, ready = 0, used = false; const t0 = Date.now();

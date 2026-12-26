@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 464 · Dec 26, 2026
+- Build 464: your own albums in For You on genre and mood pages
+
 ## Build 463 · Dec 26, 2026
 - Build 463: blank details hidden, more Apple Music links
 
