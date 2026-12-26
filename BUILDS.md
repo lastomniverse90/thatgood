@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 463 · Dec 26, 2026
+- Build 463: blank details hidden, more Apple Music links
+
 ## Build 462 · Dec 26, 2026
 - Build 462: songs picked for you, direct Apple Music links
 
