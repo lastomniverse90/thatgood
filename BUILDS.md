@@ -2,8 +2,12 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 452 · Dec 26, 2026
+- Old albums rated in one sitting count less as recent taste
+
 ## Build 451 · Dec 26, 2026
 - KAYTRANADA is house first; four more genre and mood corrections
+- New releases 2026-12-26
 
 ## Build 450 · Dec 26, 2026
 - Classics barely count toward picks; the Big 3 is never all one style
