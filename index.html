@@ -2842,7 +2842,7 @@ let ev=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;c
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 453;
+const BUILD = 454;
 const RAW = window.__RAW; window.__RAW = null;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3230,9 +3230,13 @@ const FTIEW = .015, fTieSet = (d, t) => { const F = Object.values(S.follow ?? {}
   return new Set(F.map(v => n(v.name)).filter(x => x && !no.has(x))); };
 const fTie = (l, f) => { if (!f.size || l.length < 200) return l; const by = FTIEW * (l[0].w - l[199].w), h = l.slice(0, 400); if (!h.some(x => f.has(x.a._an ??= norm(x.a.artist)))) return l;
   return h.map(x => f.has(x.a._an ??= norm(x.a.artist)) ? { a: x.a, w: x.w + by } : x).sort((x, y) => y.w - x.w).concat(l.slice(400)); };
+/* Build 454: Dec 26 2026 worked out again for the owner, once, on request: as if a day had passed, so everything rated up to then counts */
+const REDO = 20813, redoOn = d => d === REDO && S.redo?.d === d, redoDay = () => { if (today() !== REDO || S.redo || AU?.uid !== "e2acf25d-119e-4b3f-ab26-feb6762ecd9b") return; const old = (S.days?.[REDO] ?? []).slice(0, 3), T = S.fyT; S.redo = { d: REDO, x: old };
+  if (S.days) delete S.days[REDO]; S.fyFreeze = null; RANKS.clear(); const l = (T?.d === REDO ? T.b : T?.l) ?? []; if (l.length) { const top = new Set(rankCore(REDO).list.slice(0, 250).map(a => a.k)), b = (T.d === REDO ? T.l : l).filter(k => { const m = S.albums[k] ?? {}; return !old.includes(k) && top.has(k) && !m.stars && !m.logged && !m.classic; }); S.fyT = { d: REDO, b, l: b, s: 0, bs: 1 }; }
+  RANKS.clear(); saveMeta(); };
 let RCORE = { sig: null, base: null, m: new Map() };
 /* Build 378: the ranking is worked out in steps, so warming it up after opening never holds the screen */
-const rankCoreG = function* (d, gk = null) {
+const rankCoreG = function* (d, gk = null) { if (redoOn(d)) d++;
   const t = tasteOf(d),  out = new Set([...Object.keys(S.nope ?? {}).filter(k => S.nope[k]), ...(S.seed?.al ?? []), ...Object.entries(S.albums).filter(([, m]) => { const v = before(m, d); return v.stars || v.logged || clsBefore(m, d); }).map(x => x[0])].map(k => BYK.get(k)?.k)), ok = a => { return a.art && pickable(a) && !out.has(a.k) && inGk(a); }, inGk = a => (!gk || (gk.startsWith("n:") ? featOf(a).includes(gk.slice(2)) : broadsOf(a).includes(gk)));
   const fo = fTieSet(d, t), kn = knOf(d), sig = JSON.stringify([kn.lv, [...kn.big], kn.on, d, t.mass, t.g, t.b, t.w, t.fam, t.ar, t.dec, qMul(d), [...out]]), key = JSON.stringify([gk, qkOn(d), S.tune?.d === d ? S.tune : 0, arNoL(d), Object.entries(S.days ?? {}).filter(([k, f]) => +k < d && +k >= d - 45 && Array.isArray(f)).map(([k, f]) => f.slice(0, 3)), [...fo], beltAt(d), Object.keys(S.fyH ?? {}).filter(k => S.fyH[k] < d && S.fyH[k] > d - RESTD)]);
   if (RCORE.sig !== sig) RCORE = { sig, base: null, m: new Map() }; const C = RCORE, hit = C.m.get(key); if (hit) return { list: hit, ok }; C.g ??= new Map(); let run = C.g.get(key); if (!run) C.g.set(key, run = (function* () {
@@ -3245,7 +3249,7 @@ const rankCoreG = function* (d, gk = null) {
     const by = {}; for (const a of A.filter(ok).sort((x, y) => y.q - x.q)) (by[a.fam] ??= []).push(a);
     const fams = Object.values(by); list = []; for (let r = 0; fams.some(f => f.length > r); r++) for (const f of fams) if (f[r]) list.push(f[r]); list = split(list); }
   // the Big 3 stays fresh: anything that was in a Big 3 in the last 45 days can't take a top 3 spot again (it can still sit lower down)
-  { const past = new Set(); for (const [k, f] of Object.entries(S.days ?? {})) if (+k < d && +k >= d - 45 && Array.isArray(f)) f.slice(0, 3).forEach(x => past.add(x));
+  { const past = new Set(); for (const [k, f] of Object.entries(S.days ?? {})) if (+k < d && +k >= d - 45 && Array.isArray(f)) f.slice(0, 3).forEach(x => past.add(x)); if (S.redo && d > S.redo.d && d < S.redo.d + 45) for (const x of S.redo.x ?? []) past.add(x);
     if (S.tune?.d === d) { const no = new Set(arNoL(d)); yield; list = yield* tunedG(list, S.tune, W, a => past.has(a.k) || no.has(a._an ??= norm(a.artist)) || kn.on && (kn.lv[a.artist] === 2 || kn.big.has(a.k))); } yield; list = arSink(knSink(list, kn), d).concat(rested);
     { const head = [], one = new Set(); /* Build 450: three different styles (a catch-all label like "pop" is not one), and no more than two from one main genre unless it is most of what you like. A day you tuned, or one genre's own list, keeps what you asked for */
       if (!gk && S.tune?.d !== d) { const st = new Set(), gn = {}, T = mixT(t)?.b ?? {}; let n = 0; for (const a of list) { if (head.length >= 3 || n >= 20) break; if (past.has(a.k)) continue; n++; const b = broadsOf(a)[0]; if (one.has(a.artist) || !OUG.has(a.genre) && st.has(a.genre) || (gn[b] ?? 0) >= 2 && !(T[b] > .5)) continue; head.push(a); one.add(a.artist); st.add(a.genre); gn[b] = (gn[b] ?? 0) + 1; } }
@@ -7699,7 +7703,7 @@ addEventListener("claude:export", e => e.detail.setRows("#view", ALL().filter(a 
 for (const ev of ["gesturestart", "gesturechange"]) document.addEventListener(ev, e => e.preventDefault(), { passive: false });
 // the taste model changed (Build 40): rebuild today's Big 3 with it once; earlier days keep theirs
 if (S.algo !== 2) { if (S.days) delete S.days[today()]; S.algo = 2; saveMeta(); }
-if (S.days?.[today()]) fresh3(today()); /* before anything reads today's order */
+redoDay(); if (S.days?.[today()]) fresh3(today()); /* before anything reads today's order */
 try { localStorage.removeItem("thatgood-resume"); } catch {}
 /* Build 204: the screen you left (an artist page, an album, where you'd scrolled) survives a reload too: the app updating itself, or iOS closing it in the background */
 const RESK = "thatgood-resume2";
@@ -8197,7 +8201,7 @@ setTimeout(cloudTick, 4000); setInterval(cloudTick, 20 * 60e3);
 }
 </script>
 <script>
-window.THATGOOD_BUILD = 453;
+window.THATGOOD_BUILD = 454;
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
 (() => { if (!("caches" in window)) return;
   const CN = "thatgood-v3", PAGE = new URL("./", location.href.split(/[?#]/)[0]).href, MARK = PAGE + "__build"; let busy = false, ready = 0, used = false; const t0 = Date.now();
