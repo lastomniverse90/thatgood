@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 455 · Dec 26, 2026
+- Build 455: Top 10 for the owner, billion XP look removed
+
 ## Build 454 · Dec 26, 2026
 - One-time redo of a day's picks
 
