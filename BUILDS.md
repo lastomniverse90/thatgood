@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 459 · Dec 26, 2026
+- Build 459: energy on every profile, rank by the followers
+
 ## Build 458 · Dec 26, 2026
 - Build 458: energy label on the owner's profile
 
