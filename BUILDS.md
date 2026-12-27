@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 469 · Dec 27, 2026
+- Build 469: the preview bar moves while picking a look
+
 ## Build 468 · Dec 27, 2026
 - Build 468: niche score from albums you like, Light gray removed
 
