@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 477 · Dec 27, 2026
+- Build 477: near-black middle, soft color at the top and bottom
+
 ## Build 476 · Dec 27, 2026
 - Build 476: darker Color background, brighter toward the edges
 
