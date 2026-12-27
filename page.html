@@ -2803,6 +2803,16 @@ html:has(#scrim:not([hidden])) #vibex{z-index:9}html .tabs{transition:opacity .2
 .sheet:not(.full) .shx .ht{padding-bottom:3px;margin-bottom:-3px}.sheet:not(.full) .sh:has(.many){padding-top:7px}
 .rwh{margin-top:12px}.bhi.thu{color:light-dark(#1f8a4c,#6fd69a)}.bhi.thd{color:light-dark(#d23b3b,#ff8080)}
 @media(prefers-reduced-motion:reduce){.abm,.abm.on,.dtl svg,.abar .abmore svg{transition:none!important}}
+/* Build 483: Follow buttons never change width */
+.fbtn:is([data-fname],[data-follow]),.fpill[data-fname]{display:inline-grid;place-items:center;align-content:center}.fbtn:is([data-fname],[data-follow])::after,.fpill[data-fname]::after{content:"Following";height:0;overflow:hidden;visibility:hidden}
+/* Build 483: the Artists box on New */
+.adh{gap:10px;padding:0 8px 0 14px}.nsort.aseg.dkt{flex:1;min-width:0;margin:0;padding:3px;grid-template-columns:1.15fr 1.2fr .8fr;box-shadow:inset 0 0 0 1px light-dark(#0000001a,#ffffff1f),inset 0 0 18px -6px light-dark(#ffffffcc,#ffffff26)}.nsort.aseg.dkt>.glens{--gt:3px}.nsort.aseg.dkt button{min-height:32px;padding:0 4px;font-size:12.5px;white-space:nowrap}.adx{margin-left:-4px}
+.dkb{position:relative}.dks.gone{position:absolute;top:0;left:0;right:0;pointer-events:none}.adock :is(.mrow,.ashelf,.fgrid){animation:none}
+.adock.adock .kpills.agp{margin:12px 14px 0;padding-left:4px;padding-right:4px;gap:0}.adock .ashelf{margin-top:12px}
+.adock .acard small{white-space:pre-line}
+.mrow{gap:6px;padding:12px 8px 0;scroll-padding-inline:8px}.mini,.mini>button.acv,.mini.mall,button.mini{width:66px}.mini .av{width:50px;height:50px}.mini span:not(.av){max-width:64px;font-size:11px}.mplus{top:31px;right:4px}
+#alist .fbtn{padding:0 13px}
+@media(max-width:345px){.adt{display:none}.adh{padding-left:10px}}
 </style>
 <style>
 /* Build 466, main only: Color, a background that follows the accent. One tall fade sits still behind the page; scrolling moves it a little further along, and two wide lights drift very slowly over it. Only transforms move, so nothing is redrawn. The buttons, type and layout stay as they are */
@@ -2907,7 +2917,7 @@ let ev=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;c
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 482;
+const BUILD = 483;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -4992,7 +5002,7 @@ const shapeDisc = (id, rows) => { const name = rows.find(r => r.wrapperType === 
     return { r, a: register(metaOf(r)), kind: own ? kindOf(r.collectionName, r.trackCount, r.artistName, r.collectionType) : "Appears on", date: g.map(x => String(x.releaseDate || "").slice(0, 10)).sort()[0], eds: new Set(g.map(x => x.collectionName)).size - 1 }; });
   items.sort((x, y) => y.date.localeCompare(x.date)); return { id: String(id), name, items, t: Date.now() }; };
 const DISC = new Map();
-const loadDisc = async id => { const c = DISC.get(String(id)); if (c && Date.now() - c.t < 3 * 36e5) return c; const d = shapeDisc(id, await itunes(`lookup?id=${id}&entity=album&limit=200&sort=recent`)); DISC.set(String(id), d); return d; };
+const loadDisc = async id => { const c = DISC.get(String(id)); if (c && Date.now() - c.t < 3 * 36e5) return c; let rows = await itunes(`lookup?id=${id}&entity=album&limit=200&sort=recent`); if (rows.length >= 195) try { const have = new Set(rows.map(r => r.collectionId)); rows = rows.concat((await itunes(`lookup?id=${id}&entity=album&limit=200`)).filter(r => r.collectionId && !have.has(r.collectionId))); } catch {} const d = shapeDisc(id, rows); DISC.set(String(id), d); return d; };
 let AID = {}; try { AID = JSON.parse(localStorage.getItem("thatgood-artist-ids") || "{}"); } catch {}
 const artistIdFor = async (name, a) => { if (a?.x && a.artist === name && a.artistId) return a.artistId; if (AID[name]) return AID[name];
   let id = null; const cid = a && cidOf(a); if (cid) id = (await itunes(`lookup?id=${cid}`))[0]?.artistId ?? null;
@@ -5241,6 +5251,7 @@ const suggestedG = function* () { const t = tasteOf(today() + 1), fitA = t.mass 
 const artCard = (v, why) => { const on = followedName(v.name); return `<div class="acard"><button class="acv" data-aname="${esc(v.name)}" data-ahint="${v.best.i}" aria-label="${esc(v.name)}: discography"><span class="av" data-pic="${esc(v.name)}">${v.cover ? `<img src="${esc(src(v.cover))}" alt="" loading="lazy">` : esc(v.name.charAt(0))}</span></button>
   <b>${esc(v.name)}</b><small>${esc(why)}</small><button class="fpill ${on ? "on" : ""}" data-fname="${esc(v.name)}" data-fa="${v.best.i}">${on ? "Following" : "Follow"}</button></div>`; };
 const artRow = (v, why, n) => { const on = followedName(v.name); return `<div class="arow">${n ? `<span class="arank">${n}</span>` : ""}<button class="aname" data-aname="${esc(v.name)}" data-ahint="${v.best.i}">${avatar(v.cover ? src(v.cover) : "", v.name)}<span><b>${esc(v.name)}</b><small>${esc(why)}</small></span></button><button class="fbtn ${on ? "on" : ""}" data-fname="${esc(v.name)}" data-fa="${v.best.i}">${on ? "Following" : "Follow"}</button></div>`; };
+const whyS = w => String(w).replace(/^Because you like /, "").replace(/^Because you liked /, "You liked ");
 const ART_VIEWS = { suggested: ["Suggested artists", "Picked from your ratings, with the last 3 weeks counting most. Follow to get their new releases here."], top: ["Top artists", "The most popular artists, by their fans on Deezer."] };
 const newView = () => { const [t, v] = location.hash.slice(1).split("/"); return t === "new" && ART_VIEWS[v] ? v : null; };
 // Genre filter for Suggested and Top (expanded panel and View all): keeps artists with an album in that genre
@@ -5256,9 +5267,9 @@ const artShelves = () => { const sg = suggestedArtists().slice(0, 14), tp = topA
   <h2>Top artists ${more("top")}</h2><div class="ashelf">${tp.map((v, i) => artCard(v, `No. ${i + 1}${v.avg ? ` · AOTY ${v.avg}` : ""}`)).join("")}</div>`; };
 // View all: every artist, no cap. Rows come in 40 at a time as you scroll toward the end
 const ART_PAGE = 40; let artList = null;
-const artBuild = v => v === "top" ? topArtists().filter(showArt).map((x, i) => [x, fansTxt(x.fans, x.sp), i + 1]).filter(([x]) => artGenF(x)) : suggestedArtists().filter(artGenF).map(x => [x, x.why, 0]);
+const artBuild = v => v === "top" ? topArtists().filter(showArt).map(x => [x, fansTxt(x.fans, x.sp), 0]).filter(([x]) => artGenF(x)) : suggestedArtists().filter(artGenF).map(x => [x, whyS(x.why), 0]);
 const artViewPage = v => { const [title, sub] = ART_VIEWS[v], list = artBuild(v); artList = { v, list, n: Math.min(list.length, artList?.v === v ? artList.n : ART_PAGE) };
-  return `<button class="backlink" id="artback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>New</button><h1 style="margin-top:6px">${title}</h1><p class="muted" style="margin:-4px 0 0">${sub}</p>
+  return `<button class="backlink" id="artback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>New</button><h1 style="margin-top:6px">${title}</h1><p class="muted" style="margin:4px 0 0">${sub}</p>
   ${artGenPills(v === "top" ? topArtists().filter(showArt) : suggestedArtists())}<p class="acount">${list.length.toLocaleString()} artist${list.length === 1 ? "" : "s"}${aGen ? " in " + esc(GENRES.find(g => g[0] === aGen)?.[1] ?? "") : ""}</p><div class="alist" id="alist">${list.slice(0, artList.n).map(([x, why, n]) => artRow(x, why, n)).join("")}</div>${artList.n < list.length ? `<div class="amore" id="amore" aria-hidden="true"><span></span><span></span><span></span></div>` : ""}<footer aria-hidden="true"></footer>`; };
 const artMore = () => { const box = $("alist"); if (!box || !artList) return; const { list, n } = artList, next = list.slice(n, n + ART_PAGE);
   box.insertAdjacentHTML("beforeend", next.map(([x, why, k]) => artRow(x, why, k)).join("")); artList.n = n + next.length; if (artList.n >= list.length) { $("amore")?.remove(); $("amore-btn")?.remove(); } };
@@ -5269,21 +5280,29 @@ const armArtMore = () => { const el = $("amore"); if (el) artIO ? artIO.observe(
 let aDock = "suggested", aBig = false;
 const DOCKS = [["following", "Following"], ["suggested", "Suggested"], ["top", "Top"]];
 const dockHtml = () => { const fl = follows(); if (aDock === "following" && !fl.length || !aDock) aDock = "suggested";
-  const seg = DOCKS.filter(([k]) => k !== "following" || fl.length).map(([k, l]) => `<button class="adk" data-adk="${k}" aria-pressed="${aDock === k}">${l}${k === "following" ? `<small>${fl.length}</small>` : ""}</button>`).join("");
+  const seg = DOCKS.filter(([k]) => k !== "following" || fl.length).map(([k, l]) => `<button data-adk="${k}" aria-pressed="${aDock === k}">${l}</button>`).join("");
   const base = aDock === "following" ? null : aDock === "top" ? topArtists().filter(showArt) : aBig ? suggestedArtists() : suggestedFirst(), list = base && base.filter(v => !aBig || artGenF(v)).slice(0, aBig ? 14 : 20);
-  const why = (v, i) => aDock === "top" ? `No. ${base.indexOf(v) + 1} · ${fansTxt(v.fans, v.sp)}` : v.why;
+  const why = (v, i) => aDock === "top" ? fansTxt(v.fans, v.sp) : whyS(v.why);
   const all = aDock === "following" ? "" : `<a class="mini mall" href="#new/${aDock}"><span class="av">›</span><span>View all</span></a>`;
   const body = aDock === "following"
     ? aBig ? `<div class="fgrid">${fl.map(([id, v]) => `<button class="fol" data-artist="${id}" data-name="${esc(v.name)}">${avatar(v.art, v.name)}<span>${esc(v.name)}</span></button>`).join("")}</div>`
       : `<div class="mrow">${fl.map(([id, v]) => `<button class="mini" data-artist="${id}" data-name="${esc(v.name)}">${avatar(v.art, v.name)}<span>${esc(v.name)}</span></button>`).join("")}</div>`
-    : aBig ? `${artGenPills(base)}${list.length ? `<div class="ashelf">${list.map((v, i) => artCard(v, why(v, i))).join("")}</div>` : `<p class="muted" style="margin:10px 2px">No artists here yet.</p>`}<a class="hmore dmore" href="#new/${aDock}">View all ${aDock === "top" ? "top" : "suggested"} artists</a>`
+    : aBig ? `${list.length ? `<div class="ashelf">${list.map((v, i) => artCard(v, why(v, i))).join("")}</div>` : `<p class="muted" style="margin:10px 2px">No artists here yet.</p>`}<a class="hmore dmore" href="#new/${aDock}">View all ${aDock === "top" ? "top" : "suggested"} artists</a>`
       : `<div class="mrow">${list.map(v => `<div class="mini"><button class="acv" data-aname="${esc(v.name)}" data-ahint="${v.best.i}" aria-label="${esc(v.name)}: discography">${avatar(v.cover ? src(v.cover) : "", v.name)}<span>${esc(v.name)}</span></button><button class="mplus ${followedName(v.name) ? "on" : ""}" data-fname="${esc(v.name)}" data-fa="${v.best.i}" aria-label="Follow ${esc(v.name)}"></button></div>`).join("")}${all}</div>`;
-  return `<section class="adock${aBig ? " big" : ""}" id="adock"><div class="adh"><span class="adt">Artists</span><div class="adseg" role="group" aria-label="Artists">${seg}</div>
-    <button class="adx" id="adx" aria-expanded="${aBig}" aria-label="${aBig ? "Show less" : "Show more"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>${body}</section>`; };
-// Switching Following / Suggested / Top: the card eases to its new height while the new row fades in softly
-const paintDock = () => { const d = $("adock"); if (!d) return; const h0 = d.offsetHeight; d.outerHTML = dockHtml(); const n = $("adock"); if (!n.animate || still.matches) return;
-  const h1 = n.offsetHeight; n.classList.add("swap"); if (h0 !== h1) n.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: 420, easing: "cubic-bezier(.3,.8,.3,1)" });
-  n.querySelector(".mrow, .ashelf, .fgrid")?.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 460, easing: "cubic-bezier(.25,.8,.3,1)" }); };
+  return `<section class="adock${aBig ? " big" : ""}" id="adock"><div class="adh"><span class="adt">Artists</span><div class="nsort aseg dkt" role="group" aria-label="Artists">${seg}</div>
+    <button class="adx" id="adx" aria-expanded="${aBig}" aria-label="${aBig ? "Show less" : "Show more"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="dkg">${aBig && base ? artGenPills(base) : ""}</div><div class="dkb"><div class="dks">${body}</div></div></section>`; };
+/* Build 483: switching Following / Suggested / Top or a genre. The tabs and genres stay where they are, the old artists slide out as the new ones slide in, and the box eases to its new height */
+const DKC = new Map(), dkRest = n => { n.getAnimations().forEach(a => a.cancel()); n.classList.remove("gone"); n.removeAttribute("aria-hidden"); n.inert = false; }, dkRow = n => n.querySelector(".mrow,.ashelf");
+const paintDock = (dir = 0) => { const d = $("adock"); if (!d) return; const t = document.createElement("div"), h0 = d.offsetHeight, old = d.querySelector(".dks:not(.gone)"); t.innerHTML = dockHtml(); const nd = t.firstElementChild, fresh = nd.querySelector(".dks"), html = fresh.innerHTML, key = [aDock, aBig, aGen].join("|");
+  if (old) { old._sl = dkRow(old)?.scrollLeft ?? 0; if (old._k) DKC.set(old._k, old); } const was = DKC.get(key); let n = fresh; if (was && was._h === html) { n = was; dkRest(n); } else { n._h = html; if (was) picsIn(n, picsOf(was), true); if (old) picsIn(n, picsOf(old), true); } n._k = key; DKC.delete(key); DKC.set(key, n); if (DKC.size > 14) DKC.delete(DKC.keys().next().value);
+  d.classList.toggle("big", aBig); const x0 = d.querySelector("#adx"), x1 = nd.querySelector("#adx"); for (const a of ["aria-expanded", "aria-label"]) x0.setAttribute(a, x1.getAttribute(a)); const s0 = d.querySelector(".dkt"), s1 = nd.querySelector(".dkt"); if (glSig(s0) === glSig(s1)) glSync(s0, s1); else s0.replaceWith(s1);
+  const g0 = d.querySelector(".dkg"), p0 = g0.querySelector(".agp"), g1 = nd.querySelector(".dkg"), p1 = g1.querySelector(".agp"); let gin = false; if (p0 && p1 && glSig(p0) === glSig(p1)) glSync(p0, p1); else { gin = !p0 && !!p1; g0.replaceChildren(...g1.childNodes); }
+  const box = d.querySelector(".dkb"); box.querySelectorAll(".gone").forEach(e => { dkRest(e); e.remove(); }); if (n === old) return; const sl = n._sl ?? 0, put = () => { const r = dkRow(n); if (r && sl) r.scrollLeft = sl; };
+  if (still.matches || !old) { old ? old.replaceWith(n) : box.append(n); return put(); }
+  old.getAnimations().forEach(a => a.cancel()); const osl = old._sl; box.append(n); put(); old.classList.add("gone"); old.setAttribute("aria-hidden", "true"); old.inert = true; { const r = dkRow(old); if (r) r.scrollLeft = osl; }
+  const h1 = d.offsetHeight, E = "cubic-bezier(.22,.9,.28,1)"; const cap = Math.max(200, innerHeight - d.getBoundingClientRect().top + 30), c0 = Math.min(h0, cap), c1 = Math.min(h1, cap); if (c0 !== c1) d.animate([{ height: c0 + "px" }, { height: c1 + "px" }], { duration: 460, easing: E }); if (gin) g0.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 60, fill: "backwards", easing: "ease-out" });
+  const a = old.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-dir * 30}px)` }], { duration: 200, easing: "cubic-bezier(.4,0,.6,1)", fill: "forwards" }); a.onfinish = () => { if (old.classList.contains("gone")) { old.remove(); dkRest(old); } };
+  n.animate([{ opacity: 0, transform: dir ? `translateX(${dir * 40}px)` : "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 460, delay: 70, easing: E, fill: "backwards" }); };
 let followBusy = new Set();
 const followByName = async (name, a, btn) => { if (followBusy.has(name)) return; const cur = followIdOf(name);
   if (cur) { toggleFollow(cur, S.follow[cur].name, ""); return paintFollow(name); }
@@ -5937,7 +5956,7 @@ const artistPage = () => { const v = artistOf, d = v.id ? DISC.get(String(v.id))
     if (tab === "all") return seg + `<div class="atabp">${discList()}</div>`;
     if (tab === "off") { if (!ol) queueMicrotask(() => loadOff(v)); const c = OFF[String(v.id || norm(v.name))];
       return seg + `<div class="atabp">${!ol ? `<div class="grid offsk" style="margin-top:18px" role="status" aria-label="Looking for mixtapes and projects">${`<div><span class="cv"></span><i></i><i></i></div>`.repeat(6)}</div>`
-        : ol.length ? `<p class="muted offnote">Mixtapes and projects you won't find on Apple Music · from MusicBrainz</p><div class="grid">${(v.more?.off ? ol : ol.slice(0, 24)).map(b => tile(b, b.wasOff ? `${b.year} · now on Apple Music` : [b.year, b.offKind || b.kind].filter(Boolean).join(" · "))).join("")}</div>${ol.length > 24 ? `<button class="btn wide more" data-more="off" style="width:100%;margin-top:14px">${v.more?.off ? "Show fewer" : `Show all ${ol.length}`}</button>` : ""}`
+        : ol.length ? `<p class="muted offnote">Mixtapes and projects you won't find on Apple Music · from MusicBrainz</p><div class="grid">${(v.more?.off ? ol : ol.slice(0, 24)).map(b => tile(b, [b.year, b.offKind || b.kind].filter(Boolean).join(" · "))).join("")}</div>${ol.length > 24 ? `<button class="btn wide more" data-more="off" style="width:100%;margin-top:14px">${v.more?.off ? "Show fewer" : `Show all ${ol.length}`}</button>` : ""}`
         : `<div class="empty" style="margin-top:22px">${c?.err ? `Couldn't reach MusicBrainz. <button class="linkbtn" id="offretry">Try again</button>` : `No off-streaming projects found for ${esc(name)}.`}</div>`}</div>`; }
     const big = u => String(u || "").replace(/\/\d+x\d+[a-z]*\.(jpg|png|webp)/, "/200x200bb.jpg");
     const al = mineL.sort((x, y) => (mine(y).stars ?? 0) - (mine(x).stars ?? 0) || (+y.year || 0) - (+x.year || 0));
@@ -6004,11 +6023,15 @@ const loadOff = async v => { const key = String(v.id || norm(v.name)), c = OFF[k
     OFF[key] = { t: Date.now(), mbid, list: shape(all) };
   } catch (e) { if (!OFF[key]) OFF[key] = { t: Date.now(), list: [], err: true }; }
   OFFP.delete(key); put(); };
-// What's left once anything Apple Music has (by title) is taken out; one entry per title
-const offList = v => { const c = OFF[String(v.id || norm(v.name))]; if (!c) return null; const d = v.id ? DISC.get(String(v.id)) : null, amBy = new Map((d?.items ?? []).filter(x => x.kind !== "Appears on").map(x => [ntitle(x.a.title), x.a]));
+/* Build 483: what's left once everything on Apple Music is taken out, one entry per title. It waits for the discography, so nothing shows here first and then there.
+   Titles are compared loosely: EP, LP, mixtape, deluxe, hosted by, Vol./Volume, Pt./Part and x/× don't make a different record */
+const okey = s => { const t = String(s ?? "").replace(/×/g, "x").replace(/[(\[][^)\]]*(deluxe|edition|version|remaster|expanded|bonus|anniversary|extended|explicit|clean|mixtape|hosted|reissue|complete|feat\.?|ft\.|with )[^)\]]*[)\]]/gi, ""), b = norm(cleanName(t)); return b.replace(/\bvolume\b/g, "vol").replace(/\bpart\b/g, "pt").replace(/\b(vol|pt) (?=\d)/g, "").replace(/\bpt(?=\d)/g, "").replace(/(?<=.) (the mixtape|mixtape|deluxe|deluxe edition|e p|ep|l p|lp)$/, "").replace(/^the (?=.)/, "").replace(/ /g, "") || b; };
+const offList = v => { const c = OFF[String(v.id || norm(v.name))], d = v.id ? DISC.get(String(v.id)) : null; if (!c || (!d && !v.err)) return null; const name = d?.name || v.name, nn = norm(name);
+  v.onAm ??= new Set(A.filter(b => (b.link || APL[b.k]?.[1]) && norm(b.artist) === nn).map(b => okey(b.title)));
+  const full = new Set(), any = new Set(); for (const x of d?.items ?? []) { const t = okey(x.r?.collectionName ?? x.a.title); const l = [t], pr = (x.r?.collectionName ?? "").match(/\bpresents?(?::|\.{2,}|…)\s*(.+)$/i); if (pr) l.push(okey(pr[1])); for (const q of l) { any.add(q); if (x.kind !== "Single" && (x.r?.trackCount ?? 9) > 3) full.add(q); } }
   const genre = d?.items.find(x => x.kind === "Album")?.a.genre || "Hip-Hop/Rap", seen = new Map();
-  for (const [rg, title, date, type, mix] of c.list) { const t = ntitle(title); if (!t || (amBy.has(t) && !mix)) continue; const was = seen.get(t); if (!was || (date && (!was[2] || date < was[2]))) seen.set(t, [rg, title, date, type, mix]); }
-  return [...seen.values()].sort((x, y) => (y[2] || "0").localeCompare(x[2] || "0")).map(([rg, title, date, type, mix]) => amBy.get(ntitle(title)) ? Object.assign(amBy.get(ntitle(title)), { wasOff: 1 }) : offCrate(rg, mix ? "Mixtape" : type, register(["mb-" + rg, v.id ?? null, title, d?.name || v.name, date, genre, "https://archive.org/search?query=" + encodeURIComponent((d?.name || v.name) + " " + title), "", type === "EP" ? 5 : 12, 0, mix ? "Mixtape" : type]))); };
+  for (const [rg, title, date, type, mix] of c.list) { const t = okey(title); if (!t || v.onAm.has(t) || (type === "EP" ? any : full).has(t)) continue; const was = seen.get(t); if (!was || (date && (!was[2] || date < was[2]))) seen.set(t, [rg, title, date, type, mix]); }
+  return [...seen.values()].sort((x, y) => (y[2] || "0").localeCompare(x[2] || "0")).map(([rg, title, date, type, mix]) => offCrate(rg, mix ? "Mixtape" : type, register(["mb-" + rg, v.id ?? null, title, name, date, genre, "https://archive.org/search?query=" + encodeURIComponent(name + " " + title), "", type === "EP" ? 5 : 12, 0, mix ? "Mixtape" : type]))); };
 // An album already in the crate that Apple Music doesn't carry: tracks and listening links come from the off-streaming sources too
 const offCrate = (rg, kind, a) => { if (!a.x && !a.link && !APL[a.k]?.[1]) { a.off = true; a.mbrg = rg; a.offKind = kind; const t = TRK.get(a.k); if (t === "err" || (Array.isArray(t) && !t.length)) TRK.delete(a.k); } return a; };
 addEventListener("error", e => { const im = e.target; if (im?.tagName === "IMG" && /coverartarchive\.org/.test(im.src)) { im.closest(".cv, .sart, .lpick")?.classList.add("nocv"); im.remove(); } }, true);
@@ -7048,7 +7071,7 @@ $("view").addEventListener("click", e => {
   if (el.id === "lrbtn") return lroll();
   if (el.dataset.nope || el.dataset.yep) { const up = !!el.dataset.yep, a = BYK.get(el.dataset.yep ?? el.dataset.nope); if (!a) return; const on = (up ? toggleYep : toggleNope)(a);
     for (const b of el.parentElement.querySelectorAll(".csno")) { const v = !!(b.dataset.yep ? S.yep : S.nope)?.[a.k]; b.classList.toggle("on", v); b.setAttribute("aria-pressed", v); } thPop(el.querySelector("svg"), on, up ? -1 : 1); return; }
-  if (el.dataset.adk) { aDock = el.dataset.adk; return paintDock(); }
+  if (el.dataset.adk) { if (el.dataset.adk === aDock) return; const o = DOCKS.map(x => x[0]), dr = Math.sign(o.indexOf(el.dataset.adk) - o.indexOf(aDock)); aDock = el.dataset.adk; tick(); return paintDock(dr); }
   if (el.dataset.agen != null) { aGen = el.dataset.agen || null; tick(); if (newView()) { artList = null; render(); } else paintDock(); return; }
   if (el.id === "adx") { aBig = !aBig; return paintDock(); }
   if (el.id === "nclr") { if (el.classList.contains("off")) return; tick(); NF.on = true; markSeen(); document.querySelectorAll("#feed .unseen").forEach(nSaw); badge(); return; }

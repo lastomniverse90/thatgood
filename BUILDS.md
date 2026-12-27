@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 483 · Dec 27, 2026
+- Build 483: no repeats in Off streaming, Artists box rebuilt, steady Follow buttons
+
 ## Build 482 · Dec 27, 2026
 - Build 482: calmer album card, smoother accent switching
 
