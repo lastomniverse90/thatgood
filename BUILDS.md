@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 479 · Dec 27, 2026
+- Build 479: Mark as listened beside More and Less like this
+
 ## Build 478 · Dec 27, 2026
 - Build 478: recommended songs as rows that open in Apple Music
 
