@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 471 · Dec 27, 2026
+- Build 471: Color for everyone, news bubble, five palettes, four new unlockable colors
+
 ## Build 470 · Dec 27, 2026
 - Build 470: new colors, Activity on Profile, search highlight, song card swipe
 
