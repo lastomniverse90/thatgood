@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 467 · Dec 27, 2026
+- Build 467: color background on the demo, Niche and Energy fit without scrolling
+
 ## Build 466 · Dec 27, 2026
 - Build 466: a background that follows the accent, on main
 
