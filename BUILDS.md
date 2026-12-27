@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 470 · Dec 27, 2026
+- Build 470: new colors, Activity on Profile, search highlight, song card swipe
+
 ## Build 469 · Dec 27, 2026
 - Build 469: the preview bar moves while picking a look
 
