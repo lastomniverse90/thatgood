@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 468 · Dec 27, 2026
+- Build 468: niche score from albums you like, Light gray removed
+
 ## Build 467 · Dec 27, 2026
 - Build 467: color background on the demo, Niche and Energy fit without scrolling
 
