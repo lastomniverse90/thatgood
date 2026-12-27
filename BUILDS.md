@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 485 · Dec 27, 2026
+- Build 485: yellow dash for 2.5 and 3 stars
+
 ## Build 484 · Dec 27, 2026
 - Build 484: hold guide for the album buttons
 
