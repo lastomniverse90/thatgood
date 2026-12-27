@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 487 · Dec 27, 2026
+- Build 487: smooth opening animation, XP ranking podium and its own button on Profile
+
 ## Build 486 · Dec 27, 2026
 - Build 486: XP ranking, your scores on profiles, background and list arrow fixes, share text, no picture dice on the demo
 

@@ -67,7 +67,7 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { up
       if (v >= window.THATGOOD_BUILD && h !== v) h = await get(c, v);
       if (h > window.THATGOOD_BUILD) { ready = h; if (!used && Date.now() - t0 < 15000) swap(); } } catch {} busy = false; };
   document.addEventListener("visibilitychange", () => { if (document.hidden) return; if (ready) swap(); else check(); });
-  addEventListener("load", () => setTimeout(check, 900)); })();
+  /* after the opening, so it never lands on the animation */ const first = () => document.getElementById("splash") || performance.now() < (window.__spEnd || 0) + 1500 ? setTimeout(first, 250) : check(); addEventListener("load", () => setTimeout(first, 900)); })();
 </script>
 </body>""" % build
 s = s.replace("</body>", up, 1)
