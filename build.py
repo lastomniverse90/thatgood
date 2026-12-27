@@ -18,6 +18,13 @@ head = """<meta name="viewport" content="width=device-width, initial-scale=1, ma
 <meta name="apple-mobile-web-app-title" content="Rekko">
 <meta name="theme-color" content="#000000">
 <link rel="apple-touch-icon" href="icon-180.png?v=11">
+<meta name="description" content="Album picks that learn your taste.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rekko">
+<meta property="og:title" content="Rekko">
+<meta property="og:description" content="Album picks that learn your taste.">
+<meta property="og:image" content="https://lastomniverse90.github.io/thatgood/icon-512.png">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="icon-192.png?v=11">
 <link rel="manifest" href="manifest.webmanifest">"""
 old = '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">'
