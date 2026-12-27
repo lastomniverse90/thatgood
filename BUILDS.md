@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 475 · Dec 27, 2026
+- Build 475: search finds albums and songs outside the list, forgives typos
+
 ## Build 474 · Dec 27, 2026
 - Build 474: softer colors, Butter and Desert Sky, darker album card
 
