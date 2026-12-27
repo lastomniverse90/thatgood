@@ -2822,6 +2822,11 @@ html:has(#scrim:not([hidden])) #vibex{z-index:9}html .tabs{transition:opacity .2
 .mrow{gap:6px;padding:12px 8px 0;scroll-padding-inline:8px}.mini,.mini>button.acv,.mini.mall,button.mini{width:66px}.mini .av{width:50px;height:50px}.mini span:not(.av){max-width:64px;font-size:11px}.mplus{top:31px;right:4px}
 #alist .fbtn{padding:0 13px}
 @media(max-width:345px){.adt{display:none}.adh{padding-left:10px}}
+/* Build 484: the album button guide */
+.bgx{padding-bottom:14px}.bgl{list-style:none;margin:8px 0 0;padding:0}.bgl li{position:relative;display:flex;align-items:center;gap:15px;min-height:52px}.bgl li+li::before{content:"";position:absolute;top:0;left:37px;right:0;height:1px;background:light-dark(#00000012,#ffffff14)}.bgl svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--c);color:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.bgl span{min-width:0}.bgl b{display:block;font-size:15.5px;font-weight:650;line-height:20px;letter-spacing:-.005em}.bgl small{display:block;font-size:13.5px;line-height:17px;color:var(--dim)}
+.bgp{display:flex;align-items:center;gap:8px;margin:12px 0 -2px;padding-top:15px;border-top:1px solid light-dark(#0000001f,#ffffff26);font-size:13px;font-weight:650;color:var(--dim)}.bgp svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}.bgt{margin:10px 0 2px;text-align:center;font-size:13px;color:var(--dim)}
+.bgh{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;padding-top:14px;border-top:1px solid light-dark(#00000012,#ffffff14)}.bgh svg{flex:none;width:22px;height:22px;padding:4px;border-radius:50%;background:light-dark(#0000000f,#ffffff1a);fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+@media(max-height:700px){.bgl li{min-height:44px}.bgl b{font-size:15px;line-height:18px}.bgl small{font-size:12.5px;line-height:15px}.bgp{margin-top:8px;padding-top:11px}.bgt{margin-top:6px}.bgx .xphh b{font-size:18px}.bgl{margin-top:4px}}
 </style>
 <style>
 /* Build 466, main only: Color, a background that follows the accent. One tall fade sits still behind the page; scrolling moves it a little further along, and two wide lights drift very slowly over it. Only transforms move, so nothing is redrawn. The buttons, type and layout stay as they are */
@@ -2928,7 +2933,7 @@ let ev=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;c
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 483;
+const BUILD = 484;
 const RAW = window.__RAW; window.__RAW = null;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -4655,15 +4660,17 @@ const albumMore = () => [[ABI[1], "Current obsession", "Shows this album on your
   [ABI[2], `Pin to Top ${topCap()}`, `Pins it to the Top ${topCap()} on your profile. When all ${topCap()} are full, you pick which one it replaces.`],
   [ABI[3], "Classic", "For albums you already know inside out. Rate it like normal, but the rating barely moves your taste, so your picks keep following what you're discovering now."],
   [ABI[4], "Add to a list", "Puts it in a custom list. Make as many as you like, name them, and find them on your profile."]];
-const btnHelpHtml = (first = false) => { const ic = (cls, svg) => `<span class="bhi ${cls}"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg></span>`;
-  const it = albumBtns().map(([c, d, t, l]) => [ic(c, d), t, l]);
-  return `<div class="xph"><span class="xpgrab" aria-hidden="true"></span><div class="xphh"><b>Album buttons</b><button class="xpx" data-xpx aria-label="Close">✕</button></div><ul class="bhl">${it.map(([i, t, d]) => `<li>${i}<span><b>${t}</b><small>${d}</small></span></li>`).join("")}</ul>
-  <div class="bhtip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V6a2 2 0 0 1 4 0v5"/><path d="M13 10.5V9a2 2 0 0 1 4 0v3"/><path d="M17 11a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-1a8 8 0 0 1-6.4-3.2L3.3 15.4a2 2 0 0 1 3-2.6L9 15.5V11"/></svg><span><b>Hold down any of these buttons</b> to bring this guide back.${first ? `<small>The “What do these buttons do?” link goes away for good after this.</small>` : ""}</span></div></div>`; };
-// Build 197: the guide's link shows until it's been opened once; after that, holding any album button brings it back
-const openBtnHelp = () => { const first = !S.btnHelpSeen; if (first) { S.btnHelpSeen = 1; saveMeta(); document.querySelectorAll("#llhelp").forEach(b => b.remove()); } xpHelp(btnHelpHtml(first)); };
+const BHD = { row: () => [["var(--acc)", ABI[0], "Listen list", "Save it for later"], ["light-dark(#1f8a4c,#6fd69a)", albumBtns()[1][1], "More like this", "Nudges your picks toward it"], ["light-dark(#d23b3b,#ff8080)", albumBtns()[2][1], "Less like this", "Eases off that sound"], ["var(--ink)", albumBtns()[3][1], "Listened", "Heard it, no rating needed"]],
+  plus: () => [["light-dark(#d8641c,#ff9a4f)", ABI[1], "Current obsession", "Shows it on your profile"], ["light-dark(#6b7684,#cfd6df)", ABI[2], "Pin to Top " + topCap(), "Adds it to your Top " + topCap()], ["light-dark(#a37a12,#e9c46a)", ABI[3], "Classic", "Rate it without changing your picks"], ["light-dark(#7a4fe0,#b79bff)", ABI[4], "Add to a list", "Save it to one of your lists"]],
+  song: () => [["light-dark(#d8641c,#ff9a4f)", ABI[1], "Current obsession", "Shows this song on your profile"]] };
+const btnHelpHtml = kind => { const ul = l => `<ul class="bgl">${l.map(([c, d, t, x]) => `<li style="--c:${c}"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg><span><b>${t}</b><small>${x}</small></span></li>`).join("")}</ul>`, all = kind === "all", pl = `<svg viewBox="0 0 24 24" aria-hidden="true">${ABI[4]}</svg>`;
+  return `<div class="xph bgx"><span class="xpgrab" aria-hidden="true"></span><div class="xphh"><b>${kind === "plus" ? "Under the plus" : kind === "song" ? "Song button" : "Album buttons"}</b><button class="xpx" data-xpx aria-label="Close">✕</button></div>${kind === "plus" || kind === "song" ? ul(BHD[kind]()) : ul(kind === "row" ? BHD.row().slice(1) : BHD.row()) + (all ? `<p class="bgp">${pl}Under the plus</p>` + ul(BHD.plus()) + `<p class="bgt">Hold any button to see this again</p>` : `<p class="bgt bgh">Hold ${pl} for more features</p>`)}</div>`; };
+const openBtnHelp = kind => { if (!S.btnHelp2) { kind = open?.sid ? "song" : "all"; if (kind === "all") { S.btnHelp2 = 1; S.btnHelpSeen = 1; saveMeta(); document.querySelectorAll("#llhelp").forEach(b => b.remove()); } } xpHelp(btnHelpHtml(kind)); };
+/* the very first press of an album button does its job, then the whole guide comes up once */
+addEventListener("click", e => { if (S.btnHelp2 || lpFired || !open || open.sid) return; const b = e.target.closest?.("#sheet .llrow #later, #sheet .abar > button"); if (!b) return; const plus = b.id === "abmore", k = open.k; if (plus) { e.stopImmediatePropagation(); return openBtnHelp("all"); } setTimeout(() => { if (!S.btnHelp2 && open?.k === k && !$("scrim").hidden) openBtnHelp("all"); }, 750); }, true);
 let lpT = 0, lpXY = null, lpFired = false;
-document.addEventListener("pointerdown", e => { const b = e.target.closest?.("#sheet .llrow > :not(.abar), #sheet .abar > button"); if (!b) return; lpXY = [e.clientX, e.clientY]; clearTimeout(lpT);
-  lpT = setTimeout(() => { lpFired = true; try { navigator.vibrate?.(12); } catch {} tick?.(); abDrop(); openBtnHelp(); }, b.closest(".abar") ? 800 : 480); }, true);
+document.addEventListener("pointerdown", e => { const b = e.target.closest?.("#sheet .llrow > :not(.abar), #sheet .abar > button, #sheet .abmi"); if (!b) return; lpXY = [e.clientX, e.clientY]; clearTimeout(lpT);
+  lpT = setTimeout(() => { lpFired = true; try { navigator.vibrate?.(12); } catch {} tick?.(); abDrop(); openBtnHelp(open?.sid ? "song" : b.closest("#abmore,.abmi") ? "plus" : b.closest(".abar") ? "row" : "ll"); }, b.closest(".abar") ? 800 : 480); }, true);
 const lpStop = e => { if (e.type === "pointermove" && lpXY && Math.hypot(e.clientX - lpXY[0], e.clientY - lpXY[1]) < 10) return; clearTimeout(lpT); lpXY = null; };
 ["pointerup", "pointercancel", "pointermove"].forEach(t => document.addEventListener(t, lpStop, true)); addEventListener("scroll", () => clearTimeout(lpT), { capture: true, passive: true });
 addEventListener("click", e => { if (lpFired) { lpFired = false; if (e.target.closest?.("#sheet .llrow")) { e.preventDefault(); e.stopImmediatePropagation(); } } }, true);
@@ -6548,7 +6555,7 @@ document.addEventListener("click", e => {
     abSet(ob, !on); cvPaint(open); return; }
   const cb = e.target.closest("#clsb"); if (cb && open) { e.stopPropagation(); const on = !!mine(open).classic; setMine(open, { classic: on ? 0 : Date.now() }); RANKS.clear();
     abSet(cb, !on); tick?.(); return; }
-  if (e.target.closest("#llhelp")) { e.stopPropagation(); return openBtnHelp(); }
+  if (e.target.closest("#llhelp")) { e.stopPropagation(); return openBtnHelp("all"); }
   const tb = e.target.closest("[data-tobs]"); if (tb && open) { e.stopPropagation(); const id = tb.dataset.tobs, on = S.obs?.kind === "song" && S.obs.id === id;
     if (on) obsSet(null); else { const t = [].concat(TRK.get(alOf(open).k) || []).find(x => String(x.trackId) === id); if (!t) return;
       obsSet({ kind: "song", id, t: t.trackName, ar: t.artistName || open.artist, ak: alOf(open).k, at: alOf(open).title, art: t.artworkUrl100 || "" }); }
@@ -8513,7 +8520,7 @@ setTimeout(cloudTick, 4000); setInterval(cloudTick, 20 * 60e3);
 }
 </script>
 <script>
-window.THATGOOD_BUILD = 483;
+window.THATGOOD_BUILD = 484;
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
 (() => { if (!("caches" in window)) return;
   const CN = "thatgood-v3", PAGE = new URL("./", location.href.split(/[?#]/)[0]).href, MARK = PAGE + "__build"; let busy = false, ready = 0, used = false; const t0 = Date.now();
