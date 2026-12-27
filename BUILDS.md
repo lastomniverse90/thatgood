@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 481 · Dec 27, 2026
+- Build 481: soft tab fades, thumbs up and down marks, backgrounds fixed
+
 ## Build 480 · Dec 27, 2026
 - Build 480: listened button animation, listened albums gray out
 
