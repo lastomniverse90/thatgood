@@ -2892,7 +2892,7 @@ let ev=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;c
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 471;
+const BUILD = 472;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -5744,7 +5744,7 @@ const folNew = id => !NS.fol[id] || (PPL.at?.[id] ?? 0) > NS.fol[id], folSeen = 
 const notifFol = () => AU && PPL.followers ? [...PPL.followers].filter(id => folNew(id) && PPL.prof[id]?.username) : [];
 const notifRel = () => { try { return feedItems().filter(isNew); } catch { return []; } };
 /* Build 354: a color you unlock is announced once and then stays yours. S.unl keeps when each one opened (0 = already open when this began), so it follows the account to other phones */
-const unlHas = v => S.unl?.[v] != null, unlOpen = v => { const q = lookNeed(v); return q.have >= q.n; }, notifUnl = () => S.unl ? Object.keys(S.unl).filter(v => lookX(v) && S.unl[v] > (S.unlAt ?? 0)).sort((a, b) => S.unl[b] - S.unl[a]) : [];
+const OWNCLR = ["titanium", "chrome", "blackgold", "rosegold"], unlHas = v => S.unl?.[v] != null || AU?.uid === FB_ADMIN && OWNCLR.includes(v), unlOpen = v => { const q = lookNeed(v); return q.have >= q.n; }, notifUnl = () => S.unl ? Object.keys(S.unl).filter(v => lookX(v) && S.unl[v] > (S.unlAt ?? 0)).sort((a, b) => S.unl[b] - S.unl[a]) : [];
 const unlOld = () => S.unl ? Object.keys(S.unl).filter(v => lookX(v) && S.unl[v] && S.unl[v] <= (S.unlAt ?? 0) && S.unl[v] > (NS.clrAt ?? 0)).sort((a, b) => S.unl[b] - S.unl[a]).slice(0, 3) : [];
 let unlT = 0; const unlSoon = () => { clearTimeout(unlT); unlT = setTimeout(unlCheck, 500); };
 const unlCheck = () => { if (window.__wiped) return; const all = [...LOOKR, ...LOOKT].map(x => x[0]), got = all.filter(v => !unlHas(v) && unlOpen(v)); if (!S.unl) { S.unl = Object.fromEntries(got.map(v => [v, 0])); if (got.length) keep(); return; } if (!got.length) return; const now = Date.now(); got.forEach((v, i) => S.unl[v] = now + i); keep(); pbPaint(); };
