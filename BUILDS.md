@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 478 · Dec 27, 2026
+- Build 478: recommended songs as rows that open in Apple Music
+
 ## Build 477 · Dec 27, 2026
 - Build 477: near-black middle, soft color at the top and bottom
 
