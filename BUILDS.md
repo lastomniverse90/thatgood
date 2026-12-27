@@ -2,8 +2,13 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 466 · Dec 27, 2026
+- Build 466: a background that follows the accent, on main
+
 ## Build 465 · Dec 27, 2026
 - Build 465: going back is instant, listen list shuffles on Home
+- New releases 2026-12-27
+- Demo 3: the app in the dusk layout
 
 ## Build 464 · Dec 26, 2026
 - Build 464: your own albums in For You on genre and mood pages
