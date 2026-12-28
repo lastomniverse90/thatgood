@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 497 · Dec 28, 2026
+- Build 497: the half card is a half again, your match is a small badge on the cover
+
 ## Build 496 · Dec 28, 2026
 - Build 496: your match on albums, search by popularity, updates show right away, gecko outline and idle blinks, pop-ups stay put
 
