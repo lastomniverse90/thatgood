@@ -40,8 +40,9 @@ else:
     log = here / "data" / "albums-files.json"
     names = [name] + [n for n in (json.loads(log.read_text()) if log.exists() else []) if n != name]
     log.write_text(json.dumps(names[:4]))
+    used = "".join(q.read_text() for q in here.glob("demo*/index.html"))  # a demo left on an older build keeps its list
     for f in (here / "data").glob("albums-*.js"):
-        if f.name not in names[:4]: f.unlink()
+        if f.name not in names[:4] and f.name not in used: f.unlink()
     s = s.replace(old, head + f'\n<link rel="preload" as="script" href="data/{name}">').replace("const RAW = __DATA__;", "const RAW = window.__RAW; window.__RAW = null;")
     i = s.rindex("<script", 0, s.index("const RAW = "))
     s = s[:i] + f'<script src="data/{name}" onerror="noAlbums()"></script>\n' + s[i:]

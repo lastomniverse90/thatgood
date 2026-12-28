@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 511 · Dec 28, 2026
+- Main only: picks follow niche and energy with the last 3 weeks first, both shown on albums, Shapes your taste switch replaces Classic
+
 ## Build 510 · Dec 28, 2026
 - Build 510: genres the owner settled on five albums
 
