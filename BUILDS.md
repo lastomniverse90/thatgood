@@ -2,8 +2,12 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 506 · Dec 28, 2026
+- Build 506: smooth card slides, Following page, alternate versions inside their album, no flash on swipe back, flat color at startup, solace cover
+
 ## Build 505 · Dec 28, 2026
 - Build 505: every accent open on the owner's account
+- New releases 2026-12-28
 
 ## Build 504 · Dec 28, 2026
 - Build 504: See all 50 recommended removed from Home
