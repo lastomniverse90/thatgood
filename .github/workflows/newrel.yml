@@ -1,8 +1,9 @@
-# New releases: once a day, rebuild newrel.json (recent albums by every catalog artist, plus each genre's charts)
+# New releases: twice a day, rebuild newrel.json (recent albums by every catalog artist, plus each genre's charts)
 name: New releases
 on:
   schedule:
-    - cron: "41 7 * * *"   # daily, 07:41 UTC
+    - cron: "23 5 * * *"    # just after midnight Eastern, when albums come out (GitHub often starts these hours late)
+    - cron: "23 13 * * *"   # and again for anything that came out or got its genres later
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,7 +17,7 @@ jobs:
       - name: Build newrel.json
         run: python3 tools/newrel.py
       - name: Real styles for them (MusicBrainz only, never guessed)
-        run: python3 tools/nrstyles.py --minutes 25
+        run: python3 tools/nrstyles.py --minutes 40
       - name: Save
         run: |
           git config user.name "thatgood-newrel"

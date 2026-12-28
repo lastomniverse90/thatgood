@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 502 · Dec 28, 2026
+- Build 502: smaller eyelids
+
 ## Build 501 · Dec 28, 2026
 - Build 501: a blink you can see, the wave, wide wheel clicks, tiny Give XP, gecko on demo
 
