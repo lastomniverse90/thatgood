@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 499 · Dec 28, 2026
+- Build 499: sign-up background and keyboard bar, New keeps its pictures
+
 ## Build 498 · Dec 28, 2026
 - Build 498: tabs lead out of every page, updates wait, full-size covers, livelier gecko, confirmed styles only
 

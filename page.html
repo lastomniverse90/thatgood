@@ -2106,7 +2106,7 @@ html.onbon #roller .sheet{padding-bottom:calc(22px + env(safe-area-inset-bottom)
 .wzsi .wzh,.wzsi .wzp{text-align:center!important;align-self:stretch;justify-content:center}
 #onb.si .wztop{visibility:hidden}
 #onb.kb .wzsi{padding-top:10px;gap:12px}
-#onb.kb{box-shadow:0 0 0 100vmax var(--bg)}
+#onb::before{content:"";position:fixed;left:0;right:0;top:0;height:100vh;height:max(100lvh,100%);z-index:-1;background:var(--bg);pointer-events:none}html[data-fade] #onb::before{background:var(--fsh)}#onb.kb{box-shadow:none;background:none!important}
 /* Build 293: back arrow bottom left, button bottom right, always; they only ride up with the keyboard */
 .wzfoot{border-top:0!important}
 #onb.kb .wzsi .wzicon{display:none}
@@ -3005,7 +3005,7 @@ let ev=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;c
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 498;
+const BUILD = 499;
 const RAW = __DATA__;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3097,7 +3097,7 @@ const DZ = (art, n) => `https://cdn-images.dzcdn.net/images/cover/${String(art).
 const isDz = a => typeof a.art === "string" && a.art.startsWith("dz:");
 const src = a => a.x ? a.art : isDz(a) ? DZ(a.art, 500) : `covers/${a.i}.jpg?v=hd`;
 const srcHi = a => isDz(a) ? DZ(a.art, 1000) : a.x && /mzstatic\.com/.test(a.art) ? a.art.replace(/\/\d+x\d+[a-z]*\.(jpg|png|webp)(\?.*)?$/, "/600x600bb.jpg") : src(a);
-const sizedArt = (u, n) => String(u || "").replace(/\/[^/]+$/, `/${n}x${n}bb.jpg`);
+const sizedArt = (u, n) => { u = String(u || ""); return u.includes("mzstatic") ? u.replace(/\/[^/]+$/, `/${n}x${n}bb.jpg`) : u.replace(/\/\d+x\d+-/, `/${n}x${n}-`); };
 // Build 190: release type for catalog albums, from the datasets when known, else from the title
 const catKind = a => ({ E: "EP", S: "Single", M: "Mixtape", C: "Compilation" })[a.kd] || (/[(\[]\s*live\b|\blive\s*[)\]]|\blive (at|from|in|on)\b|\s-\s*live\b|\bunplugged\b|\bin concert\b/i.test(a.title) ? "Live album"
   : /greatest hits|best of|\bcollection\b|anthology|essentials|compilation|the singles|b-sides|rarities/i.test(a.title) || a.artist === "Various Artists" ? "Compilation" : /\bmixtape\b/i.test(a.title) ? "Mixtape" : /\s-\s*ep$|\(ep\)$/i.test(a.title) ? "EP" : "Album");
@@ -5045,8 +5045,9 @@ const glPress = (r, on) => { r.classList.toggle("press", on); if (glShell(r) !==
 const glSig = r => glCls(r) + "|" + glBtns(r).map(glId).join("");
 const glSync = (o, n) => { const B = glBtns(n); glBtns(o).forEach((b, i) => { const m = B[i]; if (b.innerHTML !== m.innerHTML) b.innerHTML = m.innerHTML; for (const a of m.attributes) { if (a.name === "style") continue; const v = a.name === "class" && b.classList.contains("over") ? a.value + " over" : a.value; if (b.getAttribute(a.name) !== v) b.setAttribute(a.name, v); } }); };
 /* Build 361: when a page is redrawn, every cover that was already loaded is carried over as is, so nothing blinks */
-const picsOf = v => { const m = new Map(); for (const i of v.getElementsByTagName("img")) if (i.complete && i.naturalWidth) { const k = i.outerHTML, l = m.get(k); l ? l.push(i) : m.set(k, [i]); } return m; };
-const picsIn = (v, m, copy) => { if (m?.size) for (const i of [...v.getElementsByTagName("img")]) { const l = m.get(i.outerHTML); let o; while (l?.length && (o = l.shift()).isConnected) o = null; if (!o || o === i) continue; if (copy && o.parentNode) o.replaceWith(o.cloneNode()); i.replaceWith(o); } };
+const picKey = i => i.outerHTML.replace(/ class="dz in"/, ' class="dz"');
+const picsOf = v => { const m = new Map(); for (const i of v.getElementsByTagName("img")) if (i.complete && i.naturalWidth) { const k = picKey(i), l = m.get(k); l ? l.push(i) : m.set(k, [i]); } return m; };
+const picsIn = (v, m, copy) => { if (m?.size) for (const i of [...v.getElementsByTagName("img")]) { const l = m.get(picKey(i)); let o; while (l?.length && (o = l.shift()).isConnected) o = null; if (!o || o === i) continue; if (copy && o.parentNode) o.replaceWith(o.cloneNode()); i.replaceWith(o); } };
 const fyIO = "IntersectionObserver" in window ? new IntersectionObserver(es => { for (const e of es) { const el = e.target; clearTimeout(el._ft); if (e.isIntersecting) el._ft = setTimeout(() => { if (!el.isConnected || document.hidden || tabOf() !== "for-you") return; fyIO.unobserve(el); fySeen(albumAt(el.dataset.a)); }, 700); } }, { threshold: .6 }) : null; let fySv = 0;
 const fySave = () => { clearTimeout(fySv); fySv = setTimeout(() => calm(saveMeta), 2500); };
 const fySeen = a => { const T = S.fyT, d = today(); if (!a || T?.d !== d) return; if (!T.s) { T.s = 1; fySave(); } if (S.fyD?.d === d && !S.fyD.s && S.fyD.l.some(x => x[0] === a.k)) { S.fyD.s = 1; fySave(); } if (!T.l.includes(a.k)) return; const v = (S.fyV ??= {})[a.k] ??= { n: 0, d: 0 }; if (v.d !== d) { v.d = d; v.n++; fySave(); } };
@@ -5071,7 +5072,9 @@ const keepStep = () => { if (document.hidden || preIt || drag || !$("scrim").hid
     if (K && K.html === html) { K.key = keepKey(); K.at = now; } else { const el = document.createElement("div"); el.innerHTML = html; if (K) picsIn(el, picsOf(K.el)); let n = 0; for (const h of el.querySelectorAll("[data-pic]")) { const u = picOf(h.dataset.pic); if (!u || PBAD.has(u) || n++ > 40) continue; new Image().src = tileSz(h) ? picSz(u, tileSz(h)) : picUrl(u, true); } KEEP[t] = { el, html, key: keepKey(), at: now, x: [], was: false }; }
     return keepWarm(90); } };
 const keepWarm = (ms = 900) => { clearTimeout(kwT); kwT = setTimeout(() => calm(keepStep), ms); };
-const viewPut = (v, html, pics) => { const m = pics ?? picsOf(v); viewPut0(v, html); inkMe(v); picsIn(v, m, !!RTAP); slideOn(); fyWatch(v); };
+/* the artist photos are put in after a page is drawn, so they are carried over by name */
+const dzOf = v => { const m = new Map(); for (const i of v.querySelectorAll("[data-pic]>img.dz.in:not(.cvr)")) if (i.complete && i.naturalWidth) { const h = i.parentNode, k = h.className + "|" + h.dataset.pic, l = m.get(k); l ? l.push(i) : m.set(k, [i]); } return m; }, dzIn = (v, m) => { if (m.size) for (const h of v.querySelectorAll("[data-pic]")) { if (h.querySelector("img.dz")) continue; const i = m.get(h.className + "|" + h.dataset.pic)?.shift(); if (i) h.append(i); } };
+const viewPut = (v, html, pics) => { const m = pics ?? picsOf(v), dz = dzOf(v); viewPut0(v, html); inkMe(v); picsIn(v, m, !!RTAP); dzIn(v, dz); slideOn(); fyWatch(v); };
 const viewPut0 = (v, html) => { const olds = [...v.children].map(c => c.classList.contains("glw") ? [c, c.firstElementChild] : c.matches(GLR) ? [c, c] : null).filter(x => x?.[1]?._gl); if (!olds.length) { v.innerHTML = html; return; }
   const t = document.createElement("template"); t.innerHTML = html; const keep = new Map(); let j = 0; for (const n of t.content.children) { if (!n.matches(GLR)) continue; const sg = glSig(n), k = olds.findIndex((o, i) => i >= j && glSig(o[1]) === sg); if (k >= 0) { keep.set(n, olds[k]); j = k + 1; } }
   if (!keep.size) { v.innerHTML = html; return; } const K = new Set([...keep.values()].map(o => o[0])); for (const c of [...v.childNodes]) if (!K.has(c)) c.remove();
@@ -5584,7 +5587,7 @@ const acPush = async (bg) => { if (!AU || acBusy || AC.choice) return; acBusy = 
 setTimeout(async () => { try { if (!AU || localStorage.getItem("thatgood-pub302") === AU.uid || localStorage.getItem(DIRTY)) return; await sbf("/rest/v1/profiles", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal", body: { id: AU.uid, recent: pubProfile().recent } }); localStorage.setItem("thatgood-pub302", AU.uid); } catch {} }, 12e3);
 const acGet = async () => (await sbf(`/rest/v1/user_state?id=eq.${AU.uid}&select=state,updated_at`))?.[0] ?? null;
 const acApply = r => { try { const v = JSON.stringify(r.state.S); localStorage.setItem(LS, v); LSV = v; for (const [k, v] of Object.entries(r.state.x ?? {})) localStorage.setItem(k, v); localStorage.removeItem(DIRTY); } catch {}
-  baseSet(r.updated_at, r.state); location.reload(); };
+  baseSet(r.updated_at, r.state); kbDown().then(() => location.reload()); };
 const acWipe = () => { AU = null; auSave(); window.__wiped = true; try { [LS, DIRTY, OBKEY, SBK0, "thatgood-synch", "thatgood-sorts", "thatgood-notifs", "thatgood-notif", PPLK].forEach(k => localStorage.removeItem(k)); } catch {} location.hash = "#home"; location.reload(); };
 const acFirst = async () => { const r = await acGet(); if (!r) return acPush(); if (isEmpty(S)) return acApply(r); if (isEmpty(r.state?.S)) return acPush(); AC.choice = r; acPaint(); };
 // signed in, signed out or changed in another tab
@@ -5630,7 +5633,7 @@ const acClick = async id => {
     AC.busy = true; AC.err = ""; acPaint(); try { await sbf("/auth/v1/otp", { method: "POST", auth: false, body: { email: em, create_user: true } }); AC.step = "code"; AC.code = ""; }
     catch (e) { AC.err = e.status === 429 ? "Too many codes. Wait a minute and try again." : "Couldn't send the code: " + e.message; } AC.busy = false; acPaint(); setTimeout(() => $("accode")?.focus(), 50); return; }
   if (id === "acverify") { const c = ($("accode")?.value ?? AC.code).replace(/\D/g, ""); if (c.length < 6) { AC.err = "Enter the code from the email."; return acPaint(); }
-    AC.busy = true; AC.err = ""; acPaint(); try { auSet(await sbf("/auth/v1/verify", { method: "POST", auth: false, body: { type: "email", email: AC.email, token: c } })); AC.step = "email"; AC.busy = false; acPaint(); await acFirst(); }
+    AC.busy = true; AC.err = ""; AC.code = c; await kbDown(); acPaint(); try { auSet(await sbf("/auth/v1/verify", { method: "POST", auth: false, body: { type: "email", email: AC.email, token: c } })); AC.step = "email"; AC.busy = false; acPaint(); await acFirst(); }
     catch (e) { AC.busy = false; AC.err = /expired|invalid/i.test(e.message) ? "That code didn't work. Check it, or send a new one." : "Couldn't sign in: " + e.message; acPaint(); } return; }
   if (id === "acback") { AC.step = "email"; AC.err = ""; return acPaint(); }
   if (id === "acnow") return acPush();
@@ -8503,13 +8506,14 @@ const tasteReset = () => { S.tasteFrom = Date.now(); S.top = []; S.obs = null; S
   S.onb = { ...(S.onb ?? {}), reset: Date.now() }; if (S.days) delete S.days[today()]; S.fyFreeze = null; RANKS.clear(); saveMeta();
   try { localStorage.setItem(OBKEY, JSON.stringify({ step: 3, mus: true })); } catch {} editing = false; location.hash = "#home"; render(); obStart(); };
 // Build 286: returning users sign in from the welcome screen: email, code, then their account comes back as it was
+const kbDown = async () => { const vv = window.visualViewport, up = () => !!vv && vv.height < innerHeight - 80, a = document.activeElement; if (a?.matches?.("input,textarea")) a.blur(); if (!up()) return; const t = performance.now(); while (up() && performance.now() - t < 900) await new Promise(r => setTimeout(r, 40)); await new Promise(r => setTimeout(r, 180)); };
 const obSignIn = async () => { const el = $("onb"); if (!el || ONB.busy) return;
   if (!ONB.code) { const em = (el.querySelector("#obsiemail")?.value ?? ONB.email ?? "").trim(); ONB.email = em; if (!/^\S+@\S+\.\S+$/.test(em)) { ONB.err = "Enter your email address."; return obPaint(); }
     ONB.busy = true; ONB.err = ""; obPaint(); try { await sbf("/auth/v1/otp", { method: "POST", auth: false, body: { email: em, create_user: false } }); ONB.code = true; }
     catch (x) { ONB.err = x.status === 429 ? "Too many codes. Wait a minute and try again." : /signup|not found|not allowed|422|400/i.test(`${x.status} ${x.message}`) ? "No account with that email yet. Go back and tap Let's get started." : "Couldn't send the code: " + x.message; }
     ONB.busy = false; obPaint(); setTimeout(() => el.querySelector("#obsicode")?.focus(), 60); return; }
   const c = (el.querySelector("#obsicode")?.value ?? "").replace(/\D/g, ""); if (c.length < 6) { ONB.err = "Enter the code from the email."; return obPaint(); }
-  ONB.busy = true; ONB.err = ""; obPaint();
+  ONB.busy = true; ONB.err = ""; await kbDown(); obPaint();
   try { auSet(await sbf("/auth/v1/verify", { method: "POST", auth: false, body: { type: "email", email: ONB.email, token: c } })); }
   catch (x) { ONB.busy = false; ONB.err = /expired|invalid/i.test(x.message) ? "That code didn't work. Check it, or send a new one." : "Couldn't sign in: " + x.message; return obPaint(); }
   try { localStorage.removeItem(OBKEY); } catch {}
@@ -8561,7 +8565,7 @@ const obStart = () => { if (!obNeed() || $("onb")) return; ONB = obLoad(); if (o
       ONB.busy = false; obPaint(); setTimeout(() => el.querySelector("#obcode")?.focus(), 60); return; }
     if (b.id === "obreemail") { ONB.code = false; ONB.err = ""; return obPaint(); }
     if (b.id === "obverify") { const c = (el.querySelector("#obcode")?.value ?? "").replace(/\D/g, ""); if (c.length < 6) { ONB.err = "Enter the code from the email."; return obPaint(); }
-      ONB.busy = true; ONB.err = ""; obPaint(); try { const vr = await sbf("/auth/v1/verify", { method: "POST", auth: false, body: { type: "email", email: ONB.email, token: c } }); const ca = Date.parse(vr?.user?.created_at || ""), cf = Date.parse(vr?.user?.email_confirmed_at || "");
+      ONB.busy = true; ONB.err = ""; await kbDown(); obPaint(); try { const vr = await sbf("/auth/v1/verify", { method: "POST", auth: false, body: { type: "email", email: ONB.email, token: c } }); const ca = Date.parse(vr?.user?.created_at || ""), cf = Date.parse(vr?.user?.email_confirmed_at || "");
         if (ca && cf && cf < (ONB.t0 || Date.now()) - 120000) { sbf("/auth/v1/logout", { method: "POST", auth: false }).catch(() => {}); ONB.busy = false; ONB.code = false; ONB.err = "That email already has an account. Go back to the first screen and tap Sign in."; return obPaint(); }
         auSet(vr); ONB.busy = false; ONB.code = false; obSave(); obPaint(); tick?.(); await acFirst(); }
       catch (x) { ONB.busy = false; ONB.err = /expired|invalid/i.test(x.message) ? "That code didn't work. Check it, or send a new one." : "Couldn't verify: " + x.message; obPaint(); } return; }
