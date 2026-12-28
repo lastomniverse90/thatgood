@@ -2,8 +2,13 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 507 · Dec 28, 2026
+- Build 507: a plain line about each subgenre under its title
+
 ## Build 506 · Dec 28, 2026
 - Build 506: smooth card slides, Following page, alternate versions inside their album, no flash on swipe back, flat color at startup, solace cover
+- New release genres: ask for eight albums at a time, and never save a failed lookup as no genres
+- New releases 2026-12-28
 
 ## Build 505 · Dec 28, 2026
 - Build 505: every accent open on the owner's account
