@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 494 · Dec 28, 2026
+- Build 494: the gecko, main only
+
 ## Build 493 · Dec 28, 2026
 - Build 493: five more other covers
 
