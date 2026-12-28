@@ -26,6 +26,8 @@ def mb(path):
             time.sleep(5 * (i + 1))
     return None
 ALIAS = {"hiphop": "hip-hop", "rnb": "r&b", "contemporaryrnb": "contemporary r&b", "electronica": "electronic", "edm": "edm", "rap": "hip-hop", "poprap": "pop rap", "randb": "r&b", "dnb": "drum and bass", "neosoul": "neo-soul"}
+# West Coast, East Coast and Southern hip hop mean the sound, not where someone is from (owner's rule), so they are never taken from a vote
+PLACE = {"west coast hip hop", "east coast hip hop", "southern hip hop"}
 WIDE = {"alternative", "electronic", "pop", "rock", "hip-hop", "r&b", "soul", "metal", "jazz", "folk", "country", "dance", "experimental", "punk", "classical", "indie", "funk", "blues", "latin", "alternative rock", "world"}
 class Styles:
     def __init__(self, rows):
@@ -50,13 +52,14 @@ class Styles:
         out = []
         for g in G:
             w = self.word(g["name"])
-            if w and w not in out and g["count"] >= max(1, top * .34): out.append(w)
+            if w and w not in PLACE and w not in out and g["count"] >= max(1, top * .34): out.append(w)
         fine = [w for w in out if w not in WIDE]          # exact names first, the wide ones only when nothing better
         return (fine or out)[:4]
 def main():
     a = sys.argv; mins = float(a[a.index("--minutes") + 1]) if "--minutes" in a else 14
     S = Styles(json.load(open(os.path.join(ROOT, "albums.json")))); p = os.path.join(ROOT, "data", "styles.json"); old = json.load(open(p)) if os.path.exists(p) else {}
     old = {k: v for k, v in old.items() if v[1] != "a"}   # guesses made before Dec 28
+    for v in old.values(): v[0] = ", ".join(x for x in v[0].split(", ") if x not in PLACE)
     day = int(time.time() // 86400); N = {}
     for g in json.load(open(os.path.join(ROOT, "newrel.json")))["g"].values():
         for m in g: N[str(m[0])] = m

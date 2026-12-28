@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 503 · Dec 28, 2026
+- Build 503: hand-checked genres restored, wheel down to no rating, panels swipe away in one move
+
 ## Build 502 · Dec 28, 2026
 - Build 502: smaller eyelids
 
