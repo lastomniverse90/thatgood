@@ -2,8 +2,12 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 509 · Dec 28, 2026
+- Build 509: short pages keep their own color past the end and never stay pushed up, no picture dice while signing up
+
 ## Build 508 · Dec 28, 2026
 - Build 508: more exact genres on 115 albums, each confirmed for that album
+- New releases 2026-12-28
 
 ## Build 507 · Dec 28, 2026
 - Build 507: a plain line about each subgenre under its title
