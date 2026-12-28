@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 489 · Dec 28, 2026
+- Build 489: other covers on main
+
 ## Build 488 · Dec 28, 2026
 - Build 488: playlists and other covers on main, Top genres without scrolling, real styles on new releases
 
