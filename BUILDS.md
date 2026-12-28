@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 512 · Dec 28, 2026
+- Main only: the whole top of an album's full page fits on one screen, taste switch included
+
 ## Build 511 · Dec 28, 2026
 - Main only: picks follow niche and energy with the last 3 weeks first, both shown on albums, Shapes your taste switch replaces Classic
 
