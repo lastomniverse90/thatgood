@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 513 · Dec 28, 2026
+- Main only: album counts removed from genres and moods, news bubble no longer covers albums
+
 ## Build 512 · Dec 28, 2026
 - Main only: the whole top of an album's full page fits on one screen, taste switch included
 
