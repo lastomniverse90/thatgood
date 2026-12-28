@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 495 · Dec 28, 2026
+- Build 495: gecko C beside the name, eyes that blink, a crawl home (main only)
+
 ## Build 494 · Dec 28, 2026
 - Build 494: the gecko, main only
 
