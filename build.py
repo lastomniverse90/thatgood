@@ -62,20 +62,18 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { up
     let refs = ""; const ks = await c.keys(); for (const k of ks) if (k.url.endsWith("/")) refs += ((await (await c.match(k)).text()).match(/albums-[0-9a-f]+\\.js/g) || []).join();
     for (const k of ks) { const n = (k.url.match(/albums-[0-9a-f]+\\.js/) || [])[0]; if (n && !refs.includes(n)) await c.delete(k); } return b; };
   /* Build 496: a new build shows at once. The check starts with the opening animation, which waits for the download and then carries on in the new build.
-     Later on (the app was already open, or just came back) it changes over as soon as nothing is being touched; the page, the scroll and an open album all come back */
+     Build 498: never while the app is in use. If it was already open, the new build is downloaded quietly and waits for the next open, or for you to come back after being away a while */
   const busyNow = () => { const ae = document.activeElement; return document.hidden || !!document.getElementById("onb") || !!(ae && /INPUT|TEXTAREA/.test(ae.tagName)) || !!document.querySelector("#q")?.value; };
   const go = how => { if (!ready || sessionStorage.getItem("thatgood-reloaded") === String(ready)) return false; sessionStorage.setItem("thatgood-reloaded", ready); sessionStorage.setItem("thatgood-fresh", how); location.reload(); return true; };
-  let touch = 0; for (const ev of ["pointerdown", "pointermove", "scroll", "keydown"]) addEventListener(ev, () => { touch = Date.now(); }, { capture: true, passive: true });
   const opening = () => { const e = document.getElementById("splash"); return !!e && !e.classList.contains("fly") && !e.classList.contains("out") && !document.getElementById("onb"); };
-  let cT = 0; const calm = () => { clearTimeout(cT); if (!ready) return; if (document.getElementById("splash") || performance.now() < (window.__spEnd || 0) + 1200 || busyNow() || Date.now() - touch < 3500) return void (cT = setTimeout(calm, 500)); go("1"); };
   const swap = () => { if (!busyNow()) go("1"); };
-  const take = async v => { if (busy || !(v > window.THATGOOD_BUILD)) return; if (ready === v) return void calm(); busy = true; const op = opening(); if (op) window.__upw = performance.now();
+  const take = async v => { if (busy || !(v > window.THATGOOD_BUILD)) return; if (ready === v) return; busy = true; const op = opening(); if (op) window.__upw = performance.now();
     try { const c = await caches.open(CN); let h = await kept(c); if (h !== v) h = await get(c, v); if (h > window.THATGOOD_BUILD) ready = h; } catch {} busy = false;
-    if (ready && op && opening() && go("2")) return; window.__upw = 0; if (ready) calm(); };
+    if (ready && op && opening() && go("2")) return; window.__upw = 0; };
   const ask = () => fetch(PAGE + "version.json?u=" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(j => +j.b || 0).catch(() => 0);
   const mark = async v => { /* the very first visit: keep a copy of this same build for the next open */ if (v !== window.THATGOOD_BUILD || busy) return; busy = true; try { const c = await caches.open(CN); if (await kept(c) !== v) await get(c, v); } catch {} busy = false; };
   (window.__ver || ask()).then(take);
-  document.addEventListener("visibilitychange", () => { if (document.hidden) return; if (ready) return swap(); ask().then(take); });
+  let away = 0; document.addEventListener("visibilitychange", () => { if (document.hidden) { away = Date.now(); return; } if (ready && away && Date.now() - away > 45000) return swap(); ask().then(take); });
   setInterval(() => { if (!document.hidden && !ready) ask().then(take); }, 60000);
   /* after the opening, so it never lands on the animation */ const first = () => document.getElementById("splash") || performance.now() < (window.__spEnd || 0) + 1500 ? setTimeout(first, 250) : ask().then(v => { take(v); mark(v); }); addEventListener("load", () => setTimeout(first, 900)); })();
 </script>
