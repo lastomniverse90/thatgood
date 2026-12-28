@@ -22,8 +22,8 @@ subs = [
     ('href="data/albums-', 'href="../data/albums-'),
     ('src="data/albums-', 'src="../data/albums-'),
 ]
-# the gecko icon is the main app's only; the demo keeps the old one
-out = re.sub(r'icon-gk-(\d+)\.png(\?v=\d+)?', r'icon-\1.png?v=11', src)
+# the demo wears the gecko too (since build 501)
+out = src
 for a, b in subs:
     n = out.count(a)
     if n == 0:
@@ -41,7 +41,7 @@ shutil.copy(os.path.join(root, "version.json"), os.path.join(d, "version.json"))
 m = json.load(open(os.path.join(root, "manifest.webmanifest")))
 m["name"] = "Rekko"
 for ic in m.get("icons", []):
-    ic["src"] = "../" + re.sub(r"icon-gk-(\d+)\.png\?v=\d+", r"icon-\1.png?v=11", ic["src"])
+    ic["src"] = "../" + ic["src"]
 json.dump(m, open(os.path.join(d, "manifest.webmanifest"), "w"), indent=2)
 open(os.path.join(d, "VERSION"), "w").write(f"Demo frozen from build {build}\n")
 print(f"demo/ frozen from build {build}")
