@@ -2969,7 +2969,7 @@ let ev=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;c
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 492;
+const BUILD = 493;
 const RAW = window.__RAW; window.__RAW = null;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -6235,7 +6235,7 @@ const frameOf = (a, html) => { const c = frameCls(a); if (!c) return html; const
 const topBadge = (html, a) => { const i = S.top.indexOf(a.k); if (i < 0) return html; const at = html.lastIndexOf("</div>");
   return html.slice(0, at) + `<span class="t5b${i ? "" : " g"}" role="img" aria-label="Number ${i + 1} in your Top ${topCap()}"><i>Top ${topCap()}</i><em></em><span class="t5n"><small>No.</small><b>${i + 1}</b></span></span>` + html.slice(at); };
 /* Build 488 (main only): other covers an album has had, from the Cover Art Archive. data/alt.json {album: [[release id, year, country, note]…]}, made by the private repo's altcovers job and looked over by hand */
-let ALT = null; if (!DEMO) addEventListener("load", () => setTimeout(() => fetch("../data/alt.json?b=" + BUILD).then(r => r.ok ? r.json() : null).catch(() => null).then(j => { ALT = j; if (j && open && !open.sid && !artistOf && altOf(open)) { const c = sheetEl.querySelector(".sh .cv"); if (c && !c.querySelector(".altb")) { c.insertAdjacentHTML("beforeend", altB); if (!still.matches) c.lastElementChild.animate([{ opacity: 0, transform: "scale(.7)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: "cubic-bezier(.22,.9,.28,1)" }); } } }), 2500));
+let ALT = null; if (!DEMO) addEventListener("load", () => setTimeout(() => fetch("../data/alt.json?d=" + new Date().toISOString().slice(0, 13)).then(r => r.ok ? r.json() : null).catch(() => null).then(j => { ALT = j; if (j && open && !open.sid && !artistOf && altOf(open)) { const c = sheetEl.querySelector(".sh .cv"); if (c && !c.querySelector(".altb")) { c.insertAdjacentHTML("beforeend", altB); if (!still.matches) c.lastElementChild.animate([{ opacity: 0, transform: "scale(.7)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: "cubic-bezier(.22,.9,.28,1)" }); } } }), 2500));
 const altOf = a => { const l = a && !a.round && ALT?.[(a.alb ?? a).k]; return l?.length ? l : null; }, altU = (id, n) => `https://coverartarchive.org/release/${id}/front-${n}`;
 const altB = `<button class="altb" aria-label="See other covers"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="8" width="12.500" height="12.500" rx="2.600"/><path d="M8.500 4.500h9.200a2.800 2.800 0 0 1 2.800 2.800v9.200"/></svg></button>`;
 const altPre = new Set(), altBadge = (html, a) => { const l = altOf(a); if (!l) return html; if (!altPre.has(l)) { altPre.add(l); setTimeout(() => { if (open && altOf(open) === l) new Image().src = altU(l[0][0], 500); else altPre.delete(l); }, 1200); } const at = html.lastIndexOf("</div>"); return html.slice(0, at) + altB + html.slice(at); };
@@ -8649,7 +8649,7 @@ setTimeout(cloudTick, 4000); setInterval(cloudTick, 20 * 60e3);
 }
 </script>
 <script>
-window.THATGOOD_BUILD = 492;
+window.THATGOOD_BUILD = 493;
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
 (() => { if (!("caches" in window)) return;
   const CN = "thatgood-v3", PAGE = new URL("./", location.href.split(/[?#]/)[0]).href, MARK = PAGE + "__build"; let busy = false, ready = 0, used = false; const t0 = Date.now();

@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 493 · Dec 28, 2026
+- Build 493: five more other covers
+
 ## Build 492 · Dec 28, 2026
 - Build 492: more other covers
 
