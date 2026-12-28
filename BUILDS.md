@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 492 · Dec 28, 2026
+- Build 492: more other covers
+
 ## Build 491 · Dec 28, 2026
 - Build 491: Playlist button only when it works
 
