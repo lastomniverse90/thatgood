@@ -53,8 +53,7 @@ up = """<script>
 window.THATGOOD_BUILD = %s;
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
 (() => { if (!("caches" in window)) return;
-  const CN = "thatgood-v3", PAGE = new URL("./", location.href.split(/[?#]/)[0]).href, MARK = PAGE + "__build"; let busy = false, ready = 0, used = false; const t0 = Date.now();
-  addEventListener("pointerdown", () => { used = true; }, { capture: true, passive: true, once: true });
+  const CN = "thatgood-v3", PAGE = new URL("./", location.href.split(/[?#]/)[0]).href, MARK = PAGE + "__build"; let busy = false, ready = 0;
   const kept = async c => { const m = await c.match(MARK); return m ? +(await m.text()) || 0 : 0; };
   // download the new page, and the album list if it changed, then swap both in together
   const get = async (c, want) => { const r = await fetch(PAGE + "?u=" + Date.now(), { cache: "no-store" }); if (!r.ok) return 0; const t = await r.text(), b = +(t.match(/const BUILD = (\\d+);/) || [])[1], d = (t.match(/<script src="([^"]*albums-[0-9a-f]+\\.js)"/) || [])[1];
@@ -62,12 +61,23 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { up
     await c.put(PAGE, new Response(t, { headers: { "content-type": "text/html; charset=utf-8" } })); await c.put(MARK, new Response(String(b)));
     let refs = ""; const ks = await c.keys(); for (const k of ks) if (k.url.endsWith("/")) refs += ((await (await c.match(k)).text()).match(/albums-[0-9a-f]+\\.js/g) || []).join();
     for (const k of ks) { const n = (k.url.match(/albums-[0-9a-f]+\\.js/) || [])[0]; if (n && !refs.includes(n)) await c.delete(k); } return b; };
-  const swap = () => { const ae = document.activeElement; if (!ready || document.hidden || document.getElementById("onb") || (ae && /INPUT|TEXTAREA/.test(ae.tagName)) || sessionStorage.getItem("thatgood-reloaded") === String(ready)) return; sessionStorage.setItem("thatgood-reloaded", ready); sessionStorage.setItem("thatgood-fresh", "1"); location.reload(); };
-  const check = async () => { if (busy) return; busy = true; try { const v = +(await (await fetch(PAGE + "version.json?u=" + Date.now(), { cache: "no-store" })).json()).b, c = await caches.open(CN); let h = await kept(c);
-      if (v >= window.THATGOOD_BUILD && h !== v) h = await get(c, v);
-      if (h > window.THATGOOD_BUILD) { ready = h; if (!used && Date.now() - t0 < 15000) swap(); } } catch {} busy = false; };
-  document.addEventListener("visibilitychange", () => { if (document.hidden) return; if (ready) swap(); else check(); });
-  /* after the opening, so it never lands on the animation */ const first = () => document.getElementById("splash") || performance.now() < (window.__spEnd || 0) + 1500 ? setTimeout(first, 250) : check(); addEventListener("load", () => setTimeout(first, 900)); })();
+  /* Build 496: a new build shows at once. The check starts with the opening animation, which waits for the download and then carries on in the new build.
+     Later on (the app was already open, or just came back) it changes over as soon as nothing is being touched; the page, the scroll and an open album all come back */
+  const busyNow = () => { const ae = document.activeElement; return document.hidden || !!document.getElementById("onb") || !!(ae && /INPUT|TEXTAREA/.test(ae.tagName)) || !!document.querySelector("#q")?.value; };
+  const go = how => { if (!ready || sessionStorage.getItem("thatgood-reloaded") === String(ready)) return false; sessionStorage.setItem("thatgood-reloaded", ready); sessionStorage.setItem("thatgood-fresh", how); location.reload(); return true; };
+  let touch = 0; for (const ev of ["pointerdown", "pointermove", "scroll", "keydown"]) addEventListener(ev, () => { touch = Date.now(); }, { capture: true, passive: true });
+  const opening = () => { const e = document.getElementById("splash"); return !!e && !e.classList.contains("fly") && !e.classList.contains("out") && !document.getElementById("onb"); };
+  let cT = 0; const calm = () => { clearTimeout(cT); if (!ready) return; if (document.getElementById("splash") || performance.now() < (window.__spEnd || 0) + 1200 || busyNow() || Date.now() - touch < 3500) return void (cT = setTimeout(calm, 500)); go("1"); };
+  const swap = () => { if (!busyNow()) go("1"); };
+  const take = async v => { if (busy || !(v > window.THATGOOD_BUILD)) return; if (ready === v) return void calm(); busy = true; const op = opening(); if (op) window.__upw = performance.now();
+    try { const c = await caches.open(CN); let h = await kept(c); if (h !== v) h = await get(c, v); if (h > window.THATGOOD_BUILD) ready = h; } catch {} busy = false;
+    if (ready && op && opening() && go("2")) return; window.__upw = 0; if (ready) calm(); };
+  const ask = () => fetch(PAGE + "version.json?u=" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(j => +j.b || 0).catch(() => 0);
+  const mark = async v => { /* the very first visit: keep a copy of this same build for the next open */ if (v !== window.THATGOOD_BUILD || busy) return; busy = true; try { const c = await caches.open(CN); if (await kept(c) !== v) await get(c, v); } catch {} busy = false; };
+  (window.__ver || ask()).then(take);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) return; if (ready) return swap(); ask().then(take); });
+  setInterval(() => { if (!document.hidden && !ready) ask().then(take); }, 60000);
+  /* after the opening, so it never lands on the animation */ const first = () => document.getElementById("splash") || performance.now() < (window.__spEnd || 0) + 1500 ? setTimeout(first, 250) : ask().then(v => { take(v); mark(v); }); addEventListener("load", () => setTimeout(first, 900)); })();
 </script>
 </body>""" % build
 s = s.replace("</body>", up, 1)

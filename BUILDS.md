@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 496 · Dec 28, 2026
+- Build 496: your match on albums, search by popularity, updates show right away, gecko outline and idle blinks, pop-ups stay put
+
 ## Build 495 · Dec 28, 2026
 - Build 495: gecko C beside the name, eyes that blink, a crawl home (main only)
 - 30 more other covers, 39 albums in all
