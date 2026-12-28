@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build newrel.json
         run: python3 tools/newrel.py
-      - name: Real styles for them (MusicBrainz, then the artist's own albums)
+      - name: Real styles for them (MusicBrainz only, never guessed)
         run: python3 tools/nrstyles.py --minutes 25
       - name: Save
         run: |

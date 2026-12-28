@@ -5,6 +5,7 @@ Every version of the app, newest first. The live app shows its build number at t
 ## Build 495 · Dec 28, 2026
 - Build 495: gecko C beside the name, eyes that blink, a crawl home (main only)
 - 30 more other covers, 39 albums in all
+- Removed guessed subgenres from new releases
 
 ## Build 494 · Dec 28, 2026
 - Build 494: the gecko, main only
