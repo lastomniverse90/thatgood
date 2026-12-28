@@ -15,16 +15,16 @@ def norm(s):
 def ntitle(s): return norm(re.sub(r"\s*-\s*(single|ep)$", "", str(s), flags=re.I))
 flat = lambda s: re.sub(r"[^a-z0-9&]+", "", str(s).lower().replace("and", "&"))
 def mb(path):
-    for i in range(3):
+    for i in range(6):   # it is often busy for a few seconds
         w = 1.1 - (time.time() - last[0])
         if w > 0: time.sleep(w)
         last[0] = time.time()
         try:
-            with urllib.request.urlopen(urllib.request.Request("https://musicbrainz.org/ws/2/" + path, headers={"User-Agent": UA}), timeout=25) as r: return json.load(r)
+            with urllib.request.urlopen(urllib.request.Request("https://musicbrainz.org/ws/2/" + path, headers={"User-Agent": UA}), timeout=20) as r: return json.load(r)
         except Exception as e:
             if "404" in str(e): return {}
-            time.sleep(5 * (i + 1))
-    return None
+            time.sleep(3 * (i + 1))
+    return None   # no answer, which is not the same as "no genres"
 ALIAS = {"hiphop": "hip-hop", "rnb": "r&b", "contemporaryrnb": "contemporary r&b", "electronica": "electronic", "edm": "edm", "rap": "hip-hop", "poprap": "pop rap", "randb": "r&b", "dnb": "drum and bass", "neosoul": "neo-soul"}
 # West Coast, East Coast and Southern hip hop mean the sound, not where someone is from (owner's rule), so they are never taken from a vote
 PLACE = {"west coast hip hop", "east coast hip hop", "southern hip hop"}
@@ -38,16 +38,21 @@ class Styles:
         for r in rows: self.art[norm(r[1])].append(r)
     def word(self, g):
         f = flat(g); return self.voc.get(f) or self.voc.get(flat(ALIAS.get(f, "")))
-    def album(self, title, artist):   # -> list, [] = found with no genres, None = not found
-        t, a = ntitle(title), norm(artist)
-        if not t: return None
-        lead = re.split(r",| & | feat\.? ", artist)[0]
-        q = f'releasegroup:"{re.sub(chr(34), "", re.sub(r"\s*[-(\[].*$", "", title) or title)}" AND artist:"{lead.replace(chr(34), "")}"'
-        j = mb("release-group?" + urllib.parse.urlencode({"query": q, "fmt": "json", "limit": 8}))
-        if j is None: return None
-        L = [x for x in j.get("release-groups", []) if ntitle(x["title"]) == t and any(norm(c.get("name", "")) in (a, norm(lead)) for c in x.get("artist-credit", []) if isinstance(c, dict))]
-        if not L: return None
-        d = mb(f"release-group/{L[0]['id']}?inc=genres&fmt=json") or {}
+    def find(self, L):   # several albums in one question -> {apple id: release group, or None when it isn't there}; None = no answer
+        P, qs = [], []
+        for m in L:
+            lead = re.split(r",| & | feat\.? ", m[3])[0]; P.append((m, ntitle(m[2]), norm(m[3]), norm(lead)))
+            qs.append(f'(releasegroup:"{re.sub(chr(34), "", re.sub(r"\s*[-(\[].*$", "", m[2]) or m[2])}" AND artist:"{lead.replace(chr(34), "")}")')
+        j = mb("release-group?" + urllib.parse.urlencode({"query": " OR ".join(qs), "fmt": "json", "limit": 100}))
+        if not j or "release-groups" not in j: return None
+        out = {}
+        for m, t, a, lead in P:
+            H = [x for x in j["release-groups"] if t and ntitle(x["title"]) == t and any(norm(c.get("name", "")) in (a, lead) for c in x.get("artist-credit", []) if isinstance(c, dict))]
+            out[str(m[0])] = next((x for x in H if x.get("tags")), H[0] if H else None)
+        return out
+    def genres(self, rg):   # -> list, None = no answer
+        d = mb(f"release-group/{rg['id']}?inc=genres&fmt=json")
+        if not d or "genres" not in d: return None
         G = sorted(d.get("genres", []), key=lambda g: -g.get("count", 0)); top = G[0]["count"] if G else 0
         out = []
         for g in G:
@@ -63,15 +68,19 @@ def main():
     day = int(time.time() // 86400); N = {}
     for g in json.load(open(os.path.join(ROOT, "newrel.json")))["g"].values():
         for m in g: N[str(m[0])] = m
-    # MusicBrainz answers are kept two weeks, everything else is asked again each day, oldest check first
-    todo = sorted([m for k, m in N.items() if k not in old or day - old[k][2] >= (14 if old[k][1] == "m" else 1)], key=lambda m: old.get(str(m[0]), [0, 0, 0])[2]); t0 = time.time()
-    for m in todo:
+    # MusicBrainz answers are kept two weeks, everything else is asked again each run, oldest check first
+    todo = sorted([m for k, m in N.items() if k not in old or day - old[k][2] >= (14 if old[k][1] == "m" else 0)], key=lambda m: old.get(str(m[0]), [0, 0, 0])[2]); t0 = time.time()
+    miss = 0
+    for i in range(0, len(todo), 8):
         if (time.time() - t0) / 60 > mins: break
-        k = str(m[0]); s = S.album(m[2], m[3]); src = "m"
-        if not s:
-            if old.get(k, ["", ""])[1] == "m": old[k][2] = day; continue
-            s, src = [], ""
-        old[k] = [", ".join(s), src if s else "", day]
+        F = S.find(todo[i:i + 8])
+        if F is None: miss += len(todo[i:i + 8]); continue   # no answer: left as it was, asked again next time
+        for m in todo[i:i + 8]:
+            k = str(m[0]); rg = F[k]; s = S.genres(rg) if rg and rg.get("tags") else []
+            if s is None: miss += 1; continue
+            if s: old[k] = [", ".join(s), "m", day]
+            elif old.get(k, ["", ""])[1] == "m": old[k][2] = day
+            else: old[k] = ["", "", day]
     json.dump(old, open(p, "w"), ensure_ascii=False, separators=(",", ":"))
-    c = collections.Counter(old[k][1] if k in old else "-" for k in N); print("new albums", len(N), "| MusicBrainz", c["m"], "| none yet, Apple's label", c[""], "| not checked yet", c["-"])
+    c = collections.Counter(old[k][1] if k in old else "-" for k in N); print("new albums", len(N), "| MusicBrainz", c["m"], "| none yet, Apple's label", c[""], "| not checked yet", c["-"], "| no answer this time", miss)
 if __name__ == "__main__": main()
