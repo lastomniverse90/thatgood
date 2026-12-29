@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 528 · Dec 29, 2026
+- Main and demo: Top genre and your average skip Just a rating; demo catches up on 525 to 528
+
 ## Build 527 · Dec 29, 2026
 - Main only: Your taste is a simple Less or More per genre, repeats gone from Profile and album pages, Just a rating pulls zero
 
