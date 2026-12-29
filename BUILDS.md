@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 546 · Dec 29, 2026
+- Map sounds all the way around, Niche opens like Energy, smooth Curate a Vibe beside the For You title (owner, main), critic scores weighted per person, demo caught up
+
 ## Build 544 · Dec 29, 2026
 - Main only: genre tags on For You covers without the pill
 
