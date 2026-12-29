@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 514 · Dec 29, 2026
+- Main only: even spacing on the full album page
+
 ## Build 513 · Dec 28, 2026
 - Main only: album counts removed from genres and moods, news bubble no longer covers albums
 
