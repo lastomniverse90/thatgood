@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 515 · Dec 29, 2026
+- Main only: slim FAQ, 14 questions in 3 tabs
+
 ## Build 514 · Dec 29, 2026
 - Main only: even spacing on the full album page
 
