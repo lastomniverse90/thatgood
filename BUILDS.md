@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 539 · Dec 29, 2026
+- Main only: the genre map opens in three steps, genres then sounds then albums, with a back button in the middle
+
 ## Build 538 · Dec 29, 2026
 - Main only: the bell sits under the color wheel and reads out the newest notification, the map never closes while spinning
 
