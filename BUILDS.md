@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 532 · Dec 29, 2026
+- Main only: your top genres as a map you can spin and dive into
+
 ## Build 531 · Dec 29, 2026
 - Main and demo: Home heading without the Today line, Big 3 in the accent color
 
