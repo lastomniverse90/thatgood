@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 517 · Dec 29, 2026
+- Demo catches up with main: album page, taste switch, Energy and Niche, slim FAQ. Tabs no longer rebuild when something small changed. Genres of four albums
+
 ## Build 516 · Dec 29, 2026
 - Main only: taste switch on one line with room above the tab bar, tighter reason line
 
