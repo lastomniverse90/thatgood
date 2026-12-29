@@ -3034,7 +3034,7 @@ let ev=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;c
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 528;
+const BUILD = 529;
 const RAW = window.__RAW; window.__RAW = null;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -5396,7 +5396,7 @@ const nBody = () => { const t = ymd(new Date()), all = feedItems(), past = nList
   const list = (nSoon ? all.filter(x => x.date > t).sort((x, y) => x.date.localeCompare(y.date) || nKr(x) - nKr(y)) : past).filter(x => kindMatch(x.kind, newKind)), nm = { all: ["release", "releases"], Album: ["album", "albums"], EP: ["EP", "EPs"], Single: ["single", "singles"] }[newKind];
   const sortb = `<div class="nsort" role="group" aria-label="Sort"><button data-nsort="new" aria-pressed="${nSort === "new"}">Newest</button><button data-nsort="fit" aria-pressed="${nSort === "fit"}">Best for you</button></div>`;
   if (!list.length) return `<div class="empty" style="margin-top:14px">${nSoon ? `No ${nm[1]} announced right now. Upcoming ones from artists you follow show up here.` : `No ${nm[1]} from your artists in the last four months.`}</div>`;
-  return `<div class="nh2row nhs"><span class="muted">${list.length} ${nSoon ? "upcoming " : ""}${nm[list.length === 1 ? 0 : 1]}</span>${nSoon ? `<span class="muted">Soonest first</span>` : sortb}</div>${nHero(list[0])}<div class="ngrid${nSoon ? " nsn" : ""}">${list.slice(1).map(x => nTile(x)).join("")}</div>`; };
+  return `<div class="nh2row nhs">${nSoon ? `<span class="muted">Soonest first</span>` : sortb}</div>${nHero(list[0])}<div class="ngrid${nSoon ? " nsn" : ""}">${list.slice(1).map(x => nTile(x)).join("")}</div>`; };
 const feedHtml = () => { const fl = follows(); if (!fl.length) return ""; const all = feedItems(), v = all.filter(isNew);
   const seg = `<div class="nh2row nhr"><div class="ntt" role="tablist" aria-label="Releases"><button role="tab" data-nsn="0" aria-selected="${!nSoon}">New releases</button><button role="tab" data-nsn="1" aria-selected="${nSoon}">Coming soon</button></div>${nclrHtml(nSoon ? 0 : newCount())}</div><div class="nsort aseg nkt" role="group" aria-label="Show">${KTAB.map(([k, l]) => `<button data-nk="${k}" aria-pressed="${newKind === k}">${l}${k === "all" ? "" : `<i class="kdot${!nSoon && v.some(x => kindMatch(x.kind, k)) ? "" : " off"}"></i>`}</button>`).join("")}</div>`;
   const foot = `<p class="muted" style="text-align:center;margin-top:18px">${feeding ? "Checking…" : feedAt || Object.values(REL)[0] ? `Checked ${esc(agoOf(Math.max(feedAt, ...Object.values(REL).map(v => v.t))))} · next check ${esc(new Date(feedNext()).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }))}` : ""} · <button class="linkbtn" id="frefresh">Check now</button></p>`;
@@ -8820,7 +8820,7 @@ setTimeout(cloudTick, 4000); setInterval(cloudTick, 20 * 60e3);
 }
 </script>
 <script>
-window.THATGOOD_BUILD = 528;
+window.THATGOOD_BUILD = 529;
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
 (() => { if (!("caches" in window)) return;
   const CN = "thatgood-v3", PAGE = new URL("./", location.href.split(/[?#]/)[0]).href, MARK = PAGE + "__build"; let busy = false, ready = 0;
