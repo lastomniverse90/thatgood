@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 543 · Dec 29, 2026
+- Main only: Curate a Vibe rebuilt, new look and new matching
+
 ## Build 542 · Dec 29, 2026
 - Main only: shorter Home, lighter album page, map depth and calm sky, heard or unheard in genres, clearer genre colors
 
