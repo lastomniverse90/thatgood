@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 538 · Dec 29, 2026
+- Main only: the bell sits under the color wheel and reads out the newest notification, the map never closes while spinning
+
 ## Build 537 · Dec 29, 2026
 - Main only: the genre map rolls freely in every direction
 
