@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 526 · Dec 29, 2026
+- Main only: an album marked Just a rating is never a reason for anything
+
 ## Build 525 · Dec 29, 2026
 - Main only: no match percentages, Close to your favorites instead. The last week pulls hardest. One name and one number for each thing
 
