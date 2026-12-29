@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 535 · Dec 29, 2026
+- Main only: less text and fewer repeats on every screen , cleaner genre map (Builds 534, 535)
+
 ## Build 533 · Dec 29, 2026
 - Main only: a low rating and a thumbs down on the same album add up
 
