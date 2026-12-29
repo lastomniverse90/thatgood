@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 544 · Dec 29, 2026
+- Main only: genre tags on For You covers without the pill
+
 ## Build 543 · Dec 29, 2026
 - Main only: Curate a Vibe rebuilt, new look and new matching
 
