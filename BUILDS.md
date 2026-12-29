@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 536 · Dec 29, 2026
+- Main only: shorter Shape tomorrow, Home Screen page and XP warning
+
 ## Build 535 · Dec 29, 2026
 - Main only: less text and fewer repeats on every screen , cleaner genre map (Builds 534, 535)
 
