@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 521 · Dec 29, 2026
+- Main only: listen list albums never in the first 10 picks
+
 ## Build 520 · Dec 29, 2026
 - Main only: right year, scores and links for same-named albums
 
