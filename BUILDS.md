@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 541 · Dec 29, 2026
+- Main only: cleaner New tab, one-line titles with counts, shorter Profile, brighter Activity, calmer new-user Profile
+
 ## Build 540 · Dec 29, 2026
 - Main and demo: genre map with percentages, slimmer rings and northern lights in your accent, smaller Home icons with the FAQ under the bell, small fixes
 
