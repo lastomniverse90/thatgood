@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 531 · Dec 29, 2026
+- Main and demo: Home heading without the Today line, Big 3 in the accent color
+
 ## Build 530 · Dec 29, 2026
 - Main and demo: Your taste page removed, listened counts half, thumbs down take genre spots
 
