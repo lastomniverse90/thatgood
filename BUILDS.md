@@ -2,8 +2,12 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 530 · Dec 29, 2026
+- Main and demo: Your taste page removed, listened counts half, thumbs down take genre spots
+
 ## Build 529 · Dec 29, 2026
 - Main and demo: the line counting releases on New is gone
+- New releases 2026-12-29
 
 ## Build 528 · Dec 29, 2026
 - Main and demo: Top genre and your average skip Just a rating; demo catches up on 525 to 528
