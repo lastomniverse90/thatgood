@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 519 · Dec 29, 2026
+- Main only: every score on the Big 3 cards, Just a rating is a small shared nudge
+
 ## Build 518 · Dec 29, 2026
 - Main only: notifications bell on Home, color wheel tinted to the accent
 
