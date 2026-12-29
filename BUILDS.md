@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 524 · Dec 29, 2026
+- Smooth, slower button labels and wheel hint. Just a rating stays out of Energy and Niche. Demo catches up with main
+
 ## Build 523 · Dec 29, 2026
 - Main only: XP opens on your own rank, buttons say what they do, clearer names and icons
 
