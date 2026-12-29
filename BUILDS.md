@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 537 · Dec 29, 2026
+- Main only: the genre map rolls freely in every direction
+
 ## Build 536 · Dec 29, 2026
 - Main only: shorter Shape tomorrow, Home Screen page and XP warning
 
