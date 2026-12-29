@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 540 · Dec 29, 2026
+- Main and demo: genre map with percentages, slimmer rings and northern lights in your accent, smaller Home icons with the FAQ under the bell, small fixes
+
 ## Build 539 · Dec 29, 2026
 - Main only: the genre map opens in three steps, genres then sounds then albums, with a back button in the middle
 
