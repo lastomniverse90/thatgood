@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 525 · Dec 29, 2026
+- Main only: no match percentages, Close to your favorites instead. The last week pulls hardest. One name and one number for each thing
+
 ## Build 524 · Dec 29, 2026
 - Smooth, slower button labels and wheel hint. Just a rating stays out of Energy and Niche. Demo catches up with main
 
