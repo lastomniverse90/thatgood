@@ -1591,6 +1591,12 @@ html[data-led=white]:is([data-base=light],[data-base=white]) :is(.wmicon,.spt){-
 .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;padding:12px 14px 2px;animation:fadein .25s ease}.fgrid .fol{width:auto}.fgrid .fol>span:last-child{max-width:100%}
 
 /* Build 54: living tab bar */
+nav.tabs{--be:cubic-bezier(.3,1.26,.42,1)}nav.tabs::before{transition:opacity .5s ease}nav.tabs.bnm::before{opacity:0}
+nav.tabs>div.bnf{overflow:hidden;transform-origin:0 100%}nav.tabs>div.bnf .tab{flex:0 0 var(--tw);width:var(--tw);min-width:0}
+nav.tabs.bnv>div{transition:transform .5s cubic-bezier(.34,1.56,.64,1),width .62s var(--be),margin-right .62s var(--be),scale .62s var(--be)}nav.tabs.bnv .lens{transition:width .62s var(--be),translate .62s var(--be)}
+nav.tabs.bnv .tab{transition:translate .62s var(--be),scale .56s cubic-bezier(.34,1.56,.64,1) calc(var(--d,0)*38ms),opacity .3s ease calc(var(--d,0)*38ms),color .3s ease .12s}nav.tabs.bnv .tab svg{transition:translate .56s var(--be),scale .56s cubic-bezier(.34,1.56,.64,1),opacity .2s}
+nav.tabs>div::after{transition:background-color .5s ease}nav.tabs.bnm>div::after{background-color:color-mix(in srgb,var(--bg) 42%,transparent)}nav.tabs.bnm .lens{z-index:1}nav.tabs.bnm .tab{z-index:2}nav.tabs.bnv:not(.bnm){pointer-events:auto}nav.tabs.bnm>div{width:64px;margin-right:calc(100% - 64px);scale:.9;cursor:pointer}nav.tabs.bnm .lens{width:54px!important;translate:var(--lx) 0}nav.tabs.bnm .tab{translate:var(--mx) 0;opacity:0;scale:.4;pointer-events:none}nav.tabs.bnm .tab[aria-current=page]{opacity:1;scale:1;color:transparent}nav.tabs.bnm .tab[aria-current=page] svg{color:var(--acc);stroke:var(--acc);translate:0 9px;scale:1.18}nav.tabs.bnm .tbadge{opacity:0}
+nav.tabs.bnm{--bc:cubic-bezier(.32,.86,.3,1)}nav.tabs.bnm.bnv>div{transition:transform .5s cubic-bezier(.34,1.56,.64,1),width .54s var(--bc),margin-right .54s var(--bc),scale .74s cubic-bezier(.3,2.6,.5,1)}nav.tabs.bnm.bnv .lens{transition:width .54s var(--bc),translate .54s var(--bc)}nav.tabs.bnm.bnv .tab{transition:translate .54s var(--bc),scale .34s ease,opacity .2s ease,color .16s ease}nav.tabs.bnm>div.bnk{scale:.8;transition:scale .22s cubic-bezier(.3,.7,.4,1)}@media(prefers-reduced-motion:reduce){nav.tabs.bnv>div,nav.tabs.bnv .lens,nav.tabs.bnv .tab,nav.tabs.bnv .tab svg,nav.tabs::before{transition:none!important}}
 .tabs>div::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(110px 70px at var(--fx,50%) 0%,light-dark(#ffffffb3,#ffffff38),transparent 72%);opacity:0;transition:opacity .35s}
 .tabs>div.press::before{opacity:1}
 .tab svg{transform-origin:50% 80%;transition:stroke .25s;will-change:transform}
@@ -3057,7 +3063,7 @@ let ev=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;c
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 564;
+const BUILD = 565;
 const RAW = window.__RAW; window.__RAW = null;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -7309,7 +7315,7 @@ let heroImg = null;
 let tdrag = null, skipTab = false;
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const TBTN = [...document.querySelectorAll(".tab")], LENS = document.querySelector(".lens"), NB = { on: false, L: [], W: 0, x: 0, w: 0, f: 0, s: 0, vx: 0, vw: 0, vf: 0, vs: 0, tx: 0, tw: 0, tf: 0, ts: 0 }; let nbRaf = 0, nbLast = 0;
-const nbSize = () => { NB.W = bar.offsetWidth; NB.L = TBTN.map((b, i) => ({ b, l: b.offsetLeft, w: b.offsetWidth, k: NB.L[i]?.k ?? "" })); };
+const nbSize = () => { NB.W = bar.classList.contains("bnf") ? bnW() : bar.offsetWidth; NB.L = TBTN.map((b, i) => ({ b, l: b.offsetLeft, w: b.offsetWidth, k: NB.L[i]?.k ?? "" })); };
 const nbMap = (NB_ = NB) => { const p = NB_.s; if (Math.abs(p) < .002 || !NB.L.length) return null; const h = NB.L[0].w / 2, H = h * (1 + .5 * p), f = Math.max(h + 1, Math.min(NB.W - h - 1, NB_.f)), n = f / NB.W, A = -9 * p * Math.max(0, 1 - n * 3.5), Z = NB.W + 9 * p * Math.max(0, 1 - (1 - n) * 3.5), F = Math.max(A + H + 1, Math.min(Z - H - 1, f)); return x => x < f - h ? A + x * (F - H - A) / (f - h) : x > f + h ? F + H + (x - f - h) * (Z - F - H) / (NB.W - f - h) : F + (x - f) * H / h; };
 const nbCalc = N => { const M = nbMap(N), p = Math.max(0, N.s), e = Math.min(.16, Math.abs(N.vx) * .00009); let x = N.x, w = N.w; if (M) { const z = M(x + w); x = M(x); w = z - x; }
   return { x, w, p, t: `translate3d(${x.toFixed(2)}px,0,0) scale(${(1 + e).toFixed(4)},${(1 - e * .6).toFixed(4)})`, ks: NB.L.map(t => { if (!M) return ""; const l = M(t.l), r = M(t.l + t.w), q0 = (r - l) / t.w, q = q0 < 1 ? 1 - (1 - q0) * 1.7 : q0, dx = (l + r) / 2 - t.l - t.w / 2; return Math.abs(q - 1) > .002 || Math.abs(dx) > .05 ? `translate3d(${dx.toFixed(2)}px,${(-17 * Math.max(0, q - 1)).toFixed(2)}px,0) scale(${q.toFixed(4)})` : ""; }) }; };
@@ -7335,7 +7341,7 @@ const bar = document.querySelector(".tabs>div");
 let BX = 0; // where the bar starts on screen: measured once per drag, not on every finger move
 const tabAt = (x, cur) => { const p = x - BX, L = NB.L; if (p < 0 || p > NB.W) return null; const c = cur && L.find(t => t.b === cur); if (c && p > c.l - 6 && p < c.l + c.w + 6) return cur; return L.reduce((a, t) => Math.abs(p - t.l - t.w / 2) < Math.abs(p - a.l - a.w / 2) ? t : a).b; };
 const nbPull = (x, b) => { const t = NB.L.find(t => t.b === b); return t ? Math.max(-1, Math.min(1, (x - BX - t.l - t.w / 2) / (t.w / 2))) * 6 : 0; };
-bar.addEventListener("pointerdown", e => { if (tdrag) { if (!e.isPrimary) return; barFree(); } nbHalt(); nbSize(); const r = bar.getBoundingClientRect(); BX = r.left + (r.width - NB.W) / 2; const b = tabAt(e.clientX); if (!b) return; if (document.activeElement?.matches?.("input,textarea")) document.activeElement.blur(); tdrag = { x0: e.clientX, lx: e.clientX, id: e.pointerId, moved: false, over: b }; bar.classList.add("press"); b.classList.add("over");
+bar.addEventListener("pointerdown", e => { if (BN.on) return bnPress(e); bar.style.overflow = "visible"; if (tdrag) { if (!e.isPrimary) return; barFree(); } nbHalt(); nbSize(); const r = bar.getBoundingClientRect(); BX = bar.classList.contains("bnf") ? bnX() : r.left + (r.width - NB.W) / 2; const b = tabAt(e.clientX); if (!b) return; if (document.activeElement?.matches?.("input,textarea")) document.activeElement.blur(); tdrag = { x0: e.clientX, lx: e.clientX, id: e.pointerId, moved: false, over: b }; bar.classList.add("press"); b.classList.add("over");
   if (Math.abs(NB.s) < .05) { NB.f = NB.L.find(t => t.b === b).l + b.offsetWidth / 2; NB.vf = 0; } nbAim(b, nbPull(e.clientX, b)); nbGo(); try { bar.setPointerCapture(e.pointerId); } catch {} if (b.dataset.tab !== tabNow()) { const me = tdrag; requestAnimationFrame(() => { if (tdrag !== me || me.moved || b.dataset.tab === tabNow()) return; me.went = true; tabFade(b.dataset.tab); }); } }); // frames, not a timer: browsers hold timers back right after a touch
 let moveRaf = 0, moveX = 0;
 bar.addEventListener("pointermove", e => { if (!tdrag || e.pointerId !== tdrag.id) return; if (Math.abs(e.clientX - tdrag.x0) > 6) tdrag.moved = true; moveX = e.clientX; if (!moveRaf) moveRaf = requestAnimationFrame(dragStep); });
@@ -7379,7 +7385,25 @@ for (const ev of ["touchend", "touchcancel"]) addEventListener(ev, e => { if (e.
 addEventListener("touchstart", e => { if (tdrag && e.touches.length === 1 && !e.target.closest?.(".tabs")) barFree(); }, { passive: true, capture: true });
 bar.addEventListener("lostpointercapture", e => { const me = tdrag; if (me && e.pointerId === me.id) requestAnimationFrame(() => { if (tdrag === me) barFree(); }); });
 for (const ev of ["blur", "pagehide", "popstate"]) addEventListener(ev, barFree); document.addEventListener("visibilitychange", barFree);
-addEventListener("resize", () => { moveLens(true); });
+addEventListener("resize", () => { if (BN.on) bnVars(); moveLens(true); });
+/* Build 565: scroll down and the bar pulls into a bubble with the tab you're on; scroll up, tap it, reach the top or open something and it pops back out.
+   Only a finger (or wheel) moves it: pages putting their own scroll back never do. The nav itself keeps its size, so nothing that measures it changes */
+const BN = { on: false, y: 0, a: 0, k: "", live: 0, t: 0 }, BNAV = bar.parentElement;
+const bnBox = () => { const c = getComputedStyle(BNAV), l = parseFloat(c.paddingLeft), w = BNAV.clientWidth - l - parseFloat(c.paddingRight); return { l, w }; }, bnW = () => Math.min(440, bnBox().w), bnX = () => { const b = bnBox(); return b.l + (b.w - Math.min(440, b.w)) / 2; };
+const bnVars = () => { const tw = (bnW() - 10) / TBTN.length, i = Math.max(0, TBTN.findIndex(b => b.getAttribute("aria-current") === "page")), l = 5 + tw * i; bar.style.setProperty("--tw", tw + "px"); bar.style.setProperty("--mx", (32 - l - tw / 2).toFixed(2) + "px"); bar.style.setProperty("--lx", (5 - l).toFixed(2) + "px"); TBTN.forEach((b, j) => b.style.setProperty("--d", Math.abs(j - i))); };
+const barMini = v => { if (v === BN.on) return; if (v && (tdrag || barTyping() || FLY || nbRaf)) return; BN.on = v; BN.a = 0; if (v || !bar.classList.contains("bnf")) bnVars(); bar.classList.add("bnf"); bar.style.overflow = ""; bar.classList.remove("bnk"); void bar.offsetWidth; BNAV.classList.add("bnv"); BNAV.classList.toggle("bnm", v);
+  const c = document.querySelector(".tab[aria-current=page]"); TBTN.forEach(b => { b.tabIndex = v && b !== c ? -1 : 0; b.removeAttribute("aria-label"); }); if (v && c) c.setAttribute("aria-label", c.firstChild.nextSibling.textContent.trim() + ". Show all tabs");
+  clearTimeout(BN.t); BN.t = setTimeout(() => { BNAV.classList.remove("bnv"); if (!BN.on) { bar.classList.remove("bnf"); bar.style.overflow = ""; if (!tdrag && !FLY && !nbRaf) moveLens(true); } }, still.matches ? 0 : 800); };
+const bnTap = () => { barMini(false); const c = document.querySelector(".tab[aria-current=page]"); if (c) bounceTab(c); };
+const bnPress = e => { if (!e.isPrimary) return; bar.classList.add("bnk"); const x0 = e.clientX, y0 = e.clientY, up = u => { bar.classList.remove("bnk"); if (u.type === "pointerup" && BN.on && Math.hypot(u.clientX - x0, u.clientY - y0) < 24) { skipTab = true; setTimeout(() => skipTab = false, 400); bnTap(); } for (const n of ["pointerup", "pointercancel"]) removeEventListener(n, up, true); }; for (const n of ["pointerup", "pointercancel"]) addEventListener(n, up, true); };
+BNAV.addEventListener("click", e => { if (!BN.on) return; e.stopPropagation(); e.preventDefault(); bnTap(); }, true);
+BNAV.addEventListener("pointerdown", e => { if (e.target !== BNAV || BN.on || !bar.classList.contains("bnf")) return; bar.dispatchEvent(new PointerEvent("pointerdown", { pointerId: e.pointerId, isPrimary: e.isPrimary, clientX: e.clientX, clientY: e.clientY, pointerType: e.pointerType })); }); /* a tab tapped while the bar is still growing to it */
+bar.addEventListener("focusin", e => { if (BN.on && e.target.matches(":focus-visible")) barMini(false); });
+const bnScroll = (y, max, k) => { const now = performance.now(), on = now < BN.live; if (on) BN.live = Math.max(BN.live, now + 200); y = Math.max(0, Math.min(max, y)); if (k !== BN.k) { BN.k = k; BN.y = y; BN.a = 0; } const d = y - BN.y; BN.y = y; if (y <= 6) return barMini(false); if (!on) return void (BN.a = 0); if (d * BN.a < 0) BN.a = 0; BN.a += d; if (BN.a > 40 && y > 70 && max > 160) barMini(true); else if (BN.a < -28) barMini(false); };
+for (const ev of ["touchmove", "wheel"]) addEventListener(ev, e => { if (!e.target.closest?.(".tabs")) BN.live = performance.now() + 260; }, { passive: true, capture: true });
+addEventListener("scroll", () => { if ($("scrim").hidden) bnScroll(scrollY, pgMax(), location.hash); }, { passive: true });
+$("sheet").addEventListener("scroll", e => { const s = e.currentTarget; if (e.target === s && s.classList.contains("full")) bnScroll(s.scrollTop, s.scrollHeight - s.clientHeight, "sheet"); }, { passive: true });
+addEventListener("hashchange", () => barMini(false)); { let was = ""; new MutationObserver(() => { const n = $("scrim").hidden + "|" + $("sheet").classList.contains("full"); if (n !== was) { was = n; barMini(false); } }).observe($("scrim"), { attributes: true, subtree: true, attributeFilter: ["hidden", "class"] }); }
 // Tapping the tab you're on starts it over: any open album or artist page closes, New and Search clear their searches, and the page goes back to the top
 // Recent searches: the last 10, newest first, shown under the bar when it's focused and empty
 let RECENT = []; try { RECENT = JSON.parse(localStorage.getItem("thatgood-recent") || "[]").slice(0, 8); } catch {}
@@ -9097,7 +9121,7 @@ setTimeout(cloudTick, 4000); setInterval(cloudTick, 20 * 60e3);
 }
 </script>
 <script>
-window.THATGOOD_BUILD = 564;
+window.THATGOOD_BUILD = 565;
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
 (() => { if (!("caches" in window)) return;
   const CN = "thatgood-v3", PAGE = new URL("./", location.href.split(/[?#]/)[0]).href, MARK = PAGE + "__build"; let busy = false, ready = 0;

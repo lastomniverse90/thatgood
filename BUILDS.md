@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 565 · Dec 30, 2026
+- The tab bar shrinks to a bubble when you scroll down and pops back open
+
 ## Build 564 · Dec 30, 2026
 - Obsession pill with moving bars, follower genres in your colors, music app taps count a little
 
