@@ -4,6 +4,8 @@ Every version of the app, newest first. The live app shows its build number at t
 
 ## Build 552 · Dec 30, 2026
 - Critic scores steer mainstream listeners less, from Dec 31
+- New releases 2026-12-30
+- Demo caught up with main
 
 ## Build 551 · Dec 30, 2026
 - Album list waits for Done, stretch past the bottom is back with a softer nav bar, Energy and Niche glide in
