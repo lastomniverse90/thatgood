@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 563 · Dec 30, 2026
+- Did you play it in the bell, new obsession panel, pop-ups match the app, profile light fixed
+
 ## Build 562 · Dec 30, 2026
 - Reasons after More and Less, scores follow your taste, song ratings count
 
