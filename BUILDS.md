@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 548 · Dec 30, 2026
+- The opening screen takes every touch until it is over, so nothing scrolls under it; no dead first swipe after
+
 ## Build 547 · Dec 30, 2026
 - Album glow on cards, pages and artists; XP lost while away is capped; Curate a Vibe for everyone, main and demo; no scrolling during the opening
 
