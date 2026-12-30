@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 556 · Dec 30, 2026
+- Thumbs down on covers is red
+
 ## Build 555 · Dec 30, 2026
 - Rated covers go soft with a white or accent thumb, no green or red
 
