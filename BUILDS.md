@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 564 · Dec 30, 2026
+- Obsession pill with moving bars, follower genres in your colors, music app taps count a little
+
 ## Build 563 · Dec 30, 2026
 - Did you play it in the bell, new obsession panel, pop-ups match the app, profile light fixed
 
