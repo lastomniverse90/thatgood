@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 554 · Dec 30, 2026
+- Profile top centered with a moving light, shorter Home heading; main also gets genres passing over the map back button and the accent thumbs up (Build 554, demo 553)
+
 ## Build 552 · Dec 30, 2026
 - Critic scores steer mainstream listeners less, from Dec 31
 - New releases 2026-12-30
