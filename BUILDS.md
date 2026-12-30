@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 573 · Dec 30, 2026
+- Energy line in genres and moods, thin rating wheel for songs
+
 ## Build 572 · Dec 30, 2026
 - Genres, subgenres and moods open smoothly
 
