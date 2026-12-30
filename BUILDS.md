@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 547 · Dec 30, 2026
+- Album glow on cards, pages and artists; XP lost while away is capped; Curate a Vibe for everyone, main and demo; no scrolling during the opening
+
 ## Build 546 · Dec 29, 2026
 - Map sounds all the way around, Niche opens like Energy, smooth Curate a Vibe beside the For You title (owner, main), critic scores weighted per person, demo caught up
 
