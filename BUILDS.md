@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 571 · Dec 30, 2026
+- Search field moves beside the bubble, small icon inside genres and moods
+
 ## Build 570 · Dec 30, 2026
 - No strip at the bottom edge, no redraw when flung to the end
 
