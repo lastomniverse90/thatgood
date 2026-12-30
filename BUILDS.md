@@ -2,8 +2,12 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 568 · Dec 30, 2026
+- Lost XP in the bell, quicker tab bar, bubble stays put, obsession in your accent color
+
 ## Build 567 · Dec 30, 2026
 - Fix: scrolling could jump to another tab while the bar opened
+- New releases 2026-12-30
 
 ## Build 566 · Dec 30, 2026
 - The owner's picks for Dec 30 made again with the new algorithm
