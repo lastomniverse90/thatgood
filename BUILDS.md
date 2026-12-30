@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 561 · Dec 30, 2026
+- Big 3 reactions count more, pop-only rule removed
+
 ## Build 560 · Dec 30, 2026
 - Fantano no longer counts in the picks
 
