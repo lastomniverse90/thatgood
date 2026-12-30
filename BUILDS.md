@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 551 · Dec 30, 2026
+- Album list waits for Done, stretch past the bottom is back with a softer nav bar, Energy and Niche glide in
+
 ## Build 550 · Dec 30, 2026
 - Demo caught up: album glow and no scrolling during the opening
 
