@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 572 · Dec 30, 2026
+- Genres, subgenres and moods open smoothly
+
 ## Build 571 · Dec 30, 2026
 - Search field moves beside the bubble, small icon inside genres and moods
 
