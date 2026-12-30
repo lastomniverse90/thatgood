@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 567 · Dec 30, 2026
+- Fix: scrolling could jump to another tab while the bar opened
+
 ## Build 566 · Dec 30, 2026
 - The owner's picks for Dec 30 made again with the new algorithm
 
