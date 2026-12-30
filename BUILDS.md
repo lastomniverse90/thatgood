@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 549 · Dec 30, 2026
+- Fix a panel edge showing behind artist pages opened from an album
+
 ## Build 548 · Dec 30, 2026
 - The opening screen takes every touch until it is over, so nothing scrolls under it; no dead first swipe after
 
