@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 575 · Dec 31, 2026
+- Private profiles (off until the database part is added)
+
 ## Build 574 · Dec 30, 2026
 - Song wheel easier to turn, energy line snaps to five stops
 
