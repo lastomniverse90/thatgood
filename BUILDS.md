@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 590 · Dec 31, 2026
+- For you: the playlist button is gone
+
 ## Build 589 · Dec 31, 2026
 - New: the artists box waits behind a small button
 
