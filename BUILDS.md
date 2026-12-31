@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 588 · Dec 31, 2026
+- Taste: the globe ties your genres together, with a list beside it
+
 ## Build 587 · Dec 31, 2026
 - Other people's profiles: no square behind the picture, covers whole and centered
 
