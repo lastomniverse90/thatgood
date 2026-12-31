@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 580 · Dec 31, 2026
+- Profile fits one screen, new settings with glow, Top 10 clicks into place
+
 ## Build 579 · Dec 31, 2026
 - New profile: tabs, Listen list banner, Top 10 as a Rolodex with the wheel
 
