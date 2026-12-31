@@ -3064,7 +3064,7 @@ let ev=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;c
 {
 // no photo yet: the gray head-and-shoulders picture
 const DPIC = `<svg class="dpic" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><path d="M50 21.5a18 18.6 0 0 1 0 37.2a18 18.6 0 0 1 0-37.2zM50 65.5c19.5 0 33 11 35.5 27V100h-71v-7.500C17 76.500 30.500 65.500 50 65.500z"/></svg>`;
-const BUILD = 576;
+const BUILD = 577;
 const RAW = window.__RAW; window.__RAW = null;
 const FAM = ["Hyperpop", "Disco", "Synth-pop", "Electroclash", "House & club", "Funk & soul", "Techno & bass", "Synthwave", "Rock & punk", "Electronic", "Hip-hop & rap", "R&B & neo-soul", "Indie & alternative", "Metal", "Jazz", "Folk & country", "Pop", "Experimental", "Ambient & downtempo", "Classical & score"];
 const FAMC = ["#2f6fd6", "#1c8fd0", "#1597b5", "#4b5bd6", "#1f7aa3", "#5a72c9", "#26408c", "#3a85bb", "#3b4a66", "#2a6c99", "#3d5fb8", "#2b7fc4", "#4a6fa8", "#2c3e6b", "#1d6f9e", "#4f7fae", "#3a6ed8", "#5560b5", "#2e8bb0", "#465a8c"];
@@ -3467,6 +3467,10 @@ const fTie = (l, f) => { if (!f.size || l.length < 200) return l; const by = FTI
   return h.map(x => f.has(x.a._an ??= norm(x.a.artist)) ? { a: x.a, w: x.w + by } : x).sort((x, y) => y.w - x.w).concat(l.slice(400)); };
 /* Build 454: Dec 26 2026 worked out again for the owner, once, on request: as if a day had passed, so everything rated up to then counts */
 /* Build 566: and Dec 30, with the new algorithm. x = everything already shown (never again for 45 days), o = the picks it replaced, p = days done before */
+/* Build 577: one pick of Dec 31 swapped on request. S.swp = { d: the day, x: the album left out for 45 days, n: what took its place } */
+const SWAPD = 20818, SWAPX = "Vylet Pony|CUTIEMARKS (And the Things That Bind Us)", swpNo = d => S.swp && d >= S.swp.d && d < S.swp.d + 45 ? [S.swp.x] : [], swapDay = () => { const d = SWAPD; if (today() !== d || S.swp || AU?.uid !== "e2acf25d-119e-4b3f-ab26-feb6762ecd9b") return; S.swp = { d, x: SWAPX }; const f = S.days?.[d], i = Array.isArray(f) ? f.indexOf(SWAPX) : -1; RANKS.clear();
+  if (i >= 0 && i < 3) { const hold = new Set([...f, S.wc?.[d]]), ar = new Set(f.map(k => BYK.get(k)?.artist)), past = new Set(Object.entries(S.days).filter(([k]) => +k < d && +k >= d - 45).flatMap(([, g]) => Array.isArray(g) ? g.slice(0, 3) : [])), near = new Map((S.fyT?.d === d ? S.fyT.l ?? [] : []).slice(0, 12).map(k => [BYK.get(k)?.artist, k]).reverse()), a = rankCore(d).list.find(a => !hold.has(a.k) && (near.get(a.artist) ?? a.k) === a.k && !ar.has(a.artist) && !past.has(a.k) && !S.redo?.x?.includes(a.k) && !mine(a).stars && !mine(a).logged && !mine(a).later); if (a) { S.swp.n = a.k; f[i] = a.k; } }
+  const T = S.fyT, b3 = S.days?.[d]; if (T?.d === d && Array.isArray(T.l) && b3) T.l = [...b3, ...T.l.filter(k => k !== SWAPX && !b3.includes(k))]; for (const l of Object.values(S.fyFreeze?.d === d ? S.fyFreeze.l ?? {} : {})) { const j = l.indexOf(SWAPX); if (j >= 0) l.splice(j, 1); } saveMeta(); };
 const REDO = 20817, redoOn = d => !!S.redo && (S.redo.d === d || !!S.redo.p?.includes(d)), redoDay = () => { if (today() !== REDO || S.redo?.d === REDO || AU?.uid !== "e2acf25d-119e-4b3f-ab26-feb6762ecd9b") return; const old = (S.days?.[REDO] ?? []).slice(0, 3), T = S.fyT; S.redo = { d: REDO, o: old, x: [...new Set([...(S.redo?.x ?? []), ...old, S.wc?.[REDO]].filter(Boolean))], p: [...(S.redo?.p ?? []), ...(S.redo?.d ? [S.redo.d] : [])] }; if (S.wc) delete S.wc[REDO];
   if (S.days) delete S.days[REDO]; S.fyFreeze = null; RANKS.clear(); const l = (T?.d === REDO ? T.b : T?.l) ?? []; if (l.length) { const top = new Set(rankCore(REDO).list.slice(0, 250).map(a => a.k)), b = (T.d === REDO ? T.l : l).filter(k => { const m = S.albums[k] ?? {}; return !S.redo.x.includes(k) && top.has(k) && !m.stars && !m.logged && !m.classic; }); S.fyT = { d: REDO, b, l: b, s: 0, bs: 1 }; }
   RANKS.clear(); saveMeta(); };
@@ -3539,7 +3543,7 @@ const leanOf = (t, noEn) => { const N = leanAt(t.sig, nicOf), E = noEn ? null : 
 let RCORE = { sig: null, base: null, m: new Map() };
 /* Build 378: the ranking is worked out in steps, so warming it up after opening never holds the screen */
 const rankCoreG = function* (d, gk = null) { if (redoOn(d)) d++;
-  const ll = llOf(d), llB = beltAt(d).filter(k => ll.ok.has(k)), t = tasteOf(d),  out = new Set([...ll.no, ...Object.keys(S.nope ?? {}).filter(k => nopeB(k, d)), ...(S.seed?.al ?? []), ...Object.entries(S.albums).filter(([, m]) => { const v = before(m, d); return v.stars || v.logged || clsBefore(m, d); }).map(x => x[0])].map(k => BYK.get(k)?.k)), ok = a => { return a.art && canP(a) && !out.has(a.k) && inGk(a); }, canP = canPick(d), crA = crAdd(d), inGk = a => (!gk || (gk.startsWith("n:") ? featOf(a).includes(gk.slice(2)) : broadsOf(a).includes(gk)));
+  const ll = llOf(d), llB = beltAt(d).filter(k => ll.ok.has(k)), t = tasteOf(d),  out = new Set([...ll.no, ...swpNo(d), ...Object.keys(S.nope ?? {}).filter(k => nopeB(k, d)), ...(S.seed?.al ?? []), ...Object.entries(S.albums).filter(([, m]) => { const v = before(m, d); return v.stars || v.logged || clsBefore(m, d); }).map(x => x[0])].map(k => BYK.get(k)?.k)), ok = a => { return a.art && canP(a) && !out.has(a.k) && inGk(a); }, canP = canPick(d), crA = crAdd(d), inGk = a => (!gk || (gk.startsWith("n:") ? featOf(a).includes(gk.slice(2)) : broadsOf(a).includes(gk)));
   const fo = fTieSet(d, t), kn = knOf(d), sig = JSON.stringify([kn.lv, [...kn.big], kn.on, d, t.mass, t.g, t.b, t.w, t.fam, t.ar, t.dec, qMul(d), crFol(d), [...out], d >= FNFROM ? arNoL(d) : 0]), key = JSON.stringify([gk, qkOn(d), S.tune?.d === d ? S.tune : 0, arNoL(d), Object.entries(S.days ?? {}).filter(([k, f]) => +k < d && +k >= d - 45 && Array.isArray(f)).map(([k, f]) => f.slice(0, 3)), [...fo], [...ll.ok.keys()], beltAt(d), Object.keys(S.fyH ?? {}).filter(k => S.fyH[k] < d && S.fyH[k] > d - RESTD)]);
   if (RCORE.sig !== sig) RCORE = { sig, base: null, m: new Map() }; const C = RCORE, hit = C.m.get(key); if (hit) return { list: hit, ok }; C.g ??= new Map(); let run = C.g.get(key); if (!run) C.g.set(key, run = (function* () {
   let list, W = null, rested = []; const rs = restOf(d, gk), split = l => { if (!rs.off.size && !rs.ar.size) return l; const hi = [], mid = [], lo = []; for (const a of l) (rs.off.has(a.k) ? lo : rs.ar.has(a.artist) ? mid : hi).push(a); rested = mid.concat(lo); return hi; };
@@ -4082,7 +4086,7 @@ const FYWHY = new Map(); let sheetWhy = null;
 // and the rest come from deeper in your ranking, shuffled a little differently each day
 let T50 = { k: "", v: [] };
 const top50On = d => { if (d === today() && !RANKS.size && S.fyT?.d === d) { const f = fastGet().t50; if (f && f.s === t50Sig(d)) { if (T50.k === f.s) return T50.v; const v = f.l.map(k => BYK.get(k)).filter(Boolean); if (v.length === f.l.length && v.length >= 50) { T50 = { k: f.s, v }; return v; } } else if (!f && S.tune?.d !== d && S.fyT.l?.length >= 50 && S.days?.[d]?.length) { /* Build 456: an update landed during the day, today's list stays */ const v = S.fyT.l.map(k => BYK.get(k)).filter(a => a?.art && !nopeB(a.k, d)); if (v.length === S.fyT.l.length && S.days[d].slice(0, 3).every((k, i) => k === v[i].k)) { const s = t50Sig(d); T50 = { k: s, v }; fastSet({ t50: { s, l: v.map(a => a.k) } }); return v; } } } const r = rankOn(d), b3 = big3On(d), key = d + "|" + beltAt(d).length + (beltAt(d)[0] ?? "") + beltN(d) + "|" + (S.tune?.d === d) + "|" + b3.map(a => a.k).join() + "|" + r.length + "|" + r[0]?.k + "|" + Object.keys(S.nope ?? {}).length; if (T50.k === key) return T50.v;
-  const t = tasteOf(d), tn = S.tune?.d === d, b0 = beltAt(d), llN = llOf(d).no, stay = a => { if (!a?.art || nopeB(a.k, d) || b3.includes(a) || llN.has(a.k)) return false; const m = S.albums[a.k], v = m && before(m, d); return !(v && (v.stars || v.logged || clsBefore(m, d))) && !((t.ar[a.artist] ?? 0) < 0) && !arNoL(d).includes(norm(a.artist)); }, B = b0.map(k => BYK.get(k)).filter(stay); let out;
+  const t = tasteOf(d), tn = S.tune?.d === d, b0 = beltAt(d), llN = llOf(d).no, stay = a => { if (!a?.art || nopeB(a.k, d) || b3.includes(a) || llN.has(a.k) || swpNo(d).includes(a.k)) return false; const m = S.albums[a.k], v = m && before(m, d); return !(v && (v.stars || v.logged || clsBefore(m, d))) && !((t.ar[a.artist] ?? 0) < 0) && !arNoL(d).includes(norm(a.artist)); }, B = b0.map(k => BYK.get(k)).filter(stay); let out;
   if (!tn && B.length >= 20) { // new ones first, then the rest one step further down
     const n = Math.max(beltN(d), 50 - B.length), nv = Math.floor(n * .3), has = new Set([...b3, ...B].map(a => a.k)), ars = new Set([...b3, ...B].map(a => a.artist)), nw = [...b3], put = a => { nw.push(a); has.add(a.k); ars.add(a.artist); };
     for (const a of r) { if (nw.length >= n - nv) break; if (!has.has(a.k) && !ars.has(a.artist)) put(a); }
@@ -8697,7 +8701,7 @@ addEventListener("claude:export", e => e.detail.setRows("#view", ALL().filter(a 
 for (const ev of ["gesturestart", "gesturechange"]) document.addEventListener(ev, e => e.preventDefault(), { passive: false });
 // the taste model changed (Build 40): rebuild today's Big 3 with it once; earlier days keep theirs
 if (S.algo !== 2) { if (S.days) delete S.days[today()]; S.algo = 2; saveMeta(); }
-redoDay(); if (S.days?.[today()]) fresh3(today()); /* before anything reads today's order */
+redoDay(); swapDay(); if (S.days?.[today()]) fresh3(today()); /* before anything reads today's order */
 try { localStorage.removeItem("thatgood-resume"); } catch {}
 /* Build 204: the screen you left (an artist page, an album, where you'd scrolled) survives a reload too: the app updating itself, or iOS closing it in the background */
 const RESK = "thatgood-resume2";
@@ -9160,7 +9164,7 @@ setTimeout(cloudTick, 4000); setInterval(cloudTick, 20 * 60e3);
 }
 </script>
 <script>
-window.THATGOOD_BUILD = 576;
+window.THATGOOD_BUILD = 577;
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(r => r.update()).catch(() => {});
 (() => { if (!("caches" in window)) return;
   const CN = "thatgood-v3", PAGE = new URL("./", location.href.split(/[?#]/)[0]).href, MARK = PAGE + "__build"; let busy = false, ready = 0;

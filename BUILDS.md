@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 577 · Dec 31, 2026
+- One of today's picks swapped on request
+
 ## Build 576 · Dec 31, 2026
 - Song menu with three dots, songs in lists, thumb question stays when the card opens, reasons stay put
 
