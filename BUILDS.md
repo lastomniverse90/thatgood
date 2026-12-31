@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 584 · Dec 31, 2026
+- Library, Taste, Diary, obsession and ranks redrawn
+
 ## Build 583 · Dec 31, 2026
 - Profile stays put, swipe back follows your finger
 
