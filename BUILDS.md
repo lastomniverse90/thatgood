@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 581 · Dec 31, 2026
+- Roomier profile, glow colors blend, picture roll removed
+
 ## Build 580 · Dec 31, 2026
 - Profile fits one screen, new settings with glow, Top 10 clicks into place
 
