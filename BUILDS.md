@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 582 · Dec 31, 2026
+- New profile, Diary and Activity in one, glow removed
+
 ## Build 581 · Dec 31, 2026
 - Roomier profile, glow colors blend, picture roll removed
 
