@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 587 · Dec 31, 2026
+- Other people's profiles: no square behind the picture, covers whole and centered
+
 ## Build 586 · Dec 31, 2026
 - Friends and their profiles in the new look, opening on the album they have in front
 
