@@ -2,8 +2,12 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 578 · Dec 31, 2026
+- Joke, meme, vocaloid, noise, furry, kids and spoken albums are never suggested
+
 ## Build 577 · Dec 31, 2026
 - One of today's picks swapped on request
+- New releases 2026-12-31
 
 ## Build 576 · Dec 31, 2026
 - Song menu with three dots, songs in lists, thumb question stays when the card opens, reasons stay put
