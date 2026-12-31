@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 586 · Dec 31, 2026
+- Friends and their profiles in the new look, opening on the album they have in front
+
 ## Build 585 · Dec 31, 2026
 - Profile pages, scores and ranks in one look, accent color back, smoother transitions
 
