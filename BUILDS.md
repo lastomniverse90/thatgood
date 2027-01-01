@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 596 · Jan 1, 2027
+- Other people's profiles end above the bar, cleaner strips
+
 ## Build 595 · Jan 1, 2027
 - Everything since 586 on demo too
 
