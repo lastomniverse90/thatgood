@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 594 · Jan 1, 2027
+- Taste list fits one screen, ten albums each on Energy and Niche
+
 ## Build 593 · Jan 1, 2027
 - Album page: three strips that open in place
 
