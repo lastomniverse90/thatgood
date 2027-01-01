@@ -2,6 +2,9 @@
 
 Every version of the app, newest first. The live app shows its build number at the bottom of Home and Profile.
 
+## Build 592 · Jan 1, 2027
+- Globe in one place, list pictures and rearranging, energy sorts, Top 10 add, cover fix, cleaner album grid
+
 ## Build 590 · Dec 31, 2026
 - For you: the playlist button is gone
 
